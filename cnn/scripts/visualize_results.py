@@ -1,6 +1,6 @@
 """
 Visualizações dos resultados de treinamento.
-Gera gráficos principais focados em robustez no teste.
+Gera os 4 gráficos principais para o relatório semestral.
 """
 
 import pandas as pd
@@ -8,285 +8,311 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
-from scipy import stats
-from typing import Optional
 import sys
 
-# Adiciona diretório raiz ao path para importar módulos
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.data.quality_paths import train_quality_sort_key
 
-
-def calculate_confidence_interval(data: np.ndarray, confidence: float = 0.95) -> tuple:
-    """
-    Calcula intervalo de confiança usando distribuição t.
-    
-    Args:
-        data: Array com dados
-        confidence: Nível de confiança (padrão: 0.95)
-        
-    Returns:
-        Tupla (média, erro padrão, limite_inferior, limite_superior)
-    """
-    if len(data) == 0:
-        return (np.nan, np.nan, np.nan, np.nan)
-    
-    mean = np.mean(data)
-    std = np.std(data, ddof=1)  # Desvio padrão amostral
-    n = len(data)
-    
-    # Erro padrão
-    se = std / np.sqrt(n) if n > 0 else 0
-    
-    # Valor crítico da distribuição t
-    alpha = 1 - confidence
-    t_critical = stats.t.ppf(1 - alpha/2, df=n-1) if n > 1 else 1.96
-    
-    # Intervalo de confiança
-    ci_lower = mean - t_critical * se
-    ci_upper = mean + t_critical * se
-    
-    return (mean, se, ci_lower, ci_upper)
+QUALITY_ORDER = ['original', '10', '5', '1']
+QUALITY_LABELS = {'original': 'Original', '1': 'Q1', '5': 'Q5', '10': 'Q10'}
 
 
-def fix_test_quality_order(data: pd.DataFrame) -> pd.DataFrame:
-    """
-    Fixa ordem dos níveis de test_quality.
-    Ordem: original → 50 → 20 → 10 → 5 → 1
-    
-    Args:
-        data: DataFrame
-        
-    Returns:
-        DataFrame com ordem fixa
-    """
-    if 'test_quality' not in data.columns:
-        return data
-    
-    # Define ordem
-    quality_order = ['original', '50', '20', '10', '5', '1']
-    
-    # Converte para categoria ordenada
-    data['test_quality'] = pd.Categorical(
-        data['test_quality'].astype(str),
-        categories=quality_order,
-        ordered=True
-    )
-    
-    return data
+def _sort_key(q):
+    """Ordena: original > 10 > 5 > 1 (melhor para pior qualidade)."""
+    order = {'original': 0, '10': 1, '5': 2, '1': 3}
+    return order.get(str(q), 99)
 
 
-def plot_test_accuracy_vs_quality(
-    df: pd.DataFrame,
-    output_path: Path,
-    dpi: int = 300
-) -> None:
-    """
-    Gráfico principal: test accuracy vs test_quality (linha com IC 95%).
-    
-    Args:
-        df: DataFrame com dados filtrados
-        output_path: Caminho para salvar figura
-        dpi: Resolução da figura
-    """
-    # Filtra dados
-    filtered = df[
+def _load_data(csv_path: str) -> pd.DataFrame:
+    df = pd.read_csv(csv_path)
+    df['train_quality'] = df['train_quality'].astype(str)
+    df['test_quality'] = df['test_quality'].astype(str)
+    return df
+
+
+def _test_acc_best(df: pd.DataFrame) -> pd.DataFrame:
+    return df[
         (df['split'] == 'test') &
         (df['epoch_type'] == 'best') &
         (df['metric'] == 'accuracy')
     ].copy()
-    
-    filtered['value'] = pd.to_numeric(filtered['value'], errors='coerce')
-    filtered = filtered.dropna(subset=['value'])
-    filtered = fix_test_quality_order(filtered)
-    
-    # Prepara dados para plot
-    models = filtered['model'].unique()
-    train_qualities = sorted(filtered['train_quality'].unique(), key=train_quality_sort_key)
-    
-    # Cria figura com subplots
-    n_facets = len(train_qualities)
-    fig, axes = plt.subplots(1, n_facets, figsize=(6*n_facets, 5))
-    if n_facets == 1:
-        axes = [axes]
-    
-    # Cores para modelos
-    colors = sns.color_palette("husl", len(models))
-    model_colors = {model: colors[i] for i, model in enumerate(models)}
-    
-    for idx, train_q in enumerate(train_qualities):
-        ax = axes[idx]
-        
-        for model in models:
-            subset = filtered[
-                (filtered['model'] == model) &
-                (filtered['train_quality'] == train_q)
-            ]
-            
-            if len(subset) == 0:
-                continue
-            
-            # Agrupa por test_quality e calcula IC
-            test_qualities = sorted(subset['test_quality'].cat.categories)
-            means = []
-            ci_lowers = []
-            ci_uppers = []
-            valid_qualities = []
-            
-            for tq in test_qualities:
-                if tq not in subset['test_quality'].values:
-                    continue
-                
-                values = subset[subset['test_quality'] == tq]['value'].values
-                if len(values) > 0:
-                    mean, se, ci_lower, ci_upper = calculate_confidence_interval(values)
-                    means.append(mean)
-                    ci_lowers.append(ci_lower)
-                    ci_uppers.append(ci_upper)
-                    valid_qualities.append(tq)
-            
-            if len(means) > 0:
-                # Plota linha com IC
-                ax.plot(valid_qualities, means, marker='o', label=model,
-                       color=model_colors[model], linewidth=2, markersize=8)
-                ax.fill_between(valid_qualities, ci_lowers, ci_uppers,
-                               alpha=0.2, color=model_colors[model])
-        
-        ax.set_xlabel('Test Quality', fontsize=12)
-        ax.set_ylabel('Test Accuracy (%)', fontsize=12)
-        ax.set_title(f'Train Quality = {train_q}', fontsize=14, fontweight='bold')
-        ax.legend(loc='best')
-        ax.grid(True, alpha=0.3)
-        ax.set_ylim(bottom=0)
-    
+
+
+# ---------------------------------------------------------------------------
+# Gráfico 1 — Heatmap da matriz cross-quality
+# ---------------------------------------------------------------------------
+def plot_heatmap_cross_quality(df: pd.DataFrame, output_path: Path, dpi: int = 300) -> None:
+    """
+    Heatmap: accuracy média (melhor época) para cada combinação
+    (train_quality × test_quality), agregando modelos e seeds.
+    """
+    data = _test_acc_best(df)
+    data['value'] = pd.to_numeric(data['value'], errors='coerce')
+
+    pivot = (
+        data.groupby(['train_quality', 'test_quality'])['value']
+        .mean()
+        .unstack('test_quality')
+    )
+
+    # Ordena linhas e colunas: original > 10 > 5 > 1
+    row_order = sorted(pivot.index.tolist(), key=_sort_key)
+    col_order = [q for q in QUALITY_ORDER if q in pivot.columns]
+    pivot = pivot.loc[row_order, col_order]
+
+    row_labels = [QUALITY_LABELS.get(q, q) for q in row_order]
+    col_labels = [QUALITY_LABELS.get(q, q) for q in col_order]
+
+    fig, ax = plt.subplots(figsize=(7, 5))
+    sns.heatmap(
+        pivot,
+        annot=True,
+        fmt='.1f',
+        cmap='RdYlGn',
+        vmin=0,
+        vmax=100,
+        linewidths=0.5,
+        ax=ax,
+        xticklabels=col_labels,
+        yticklabels=row_labels,
+        cbar_kws={'label': 'Accuracy média (%)'}
+    )
+    ax.set_xlabel('Qualidade de teste', fontsize=12)
+    ax.set_ylabel('Qualidade de treino', fontsize=12)
+    ax.set_title('Accuracy média por qualidade de treino × teste\n(melhor época, média entre modelos e seeds)', fontsize=12)
+
     plt.tight_layout()
     plt.savefig(output_path, dpi=dpi, bbox_inches='tight')
-    print(f"Gráfico salvo em: {output_path}")
+    print(f"Gráfico 1 salvo em: {output_path}")
     plt.close()
 
 
-def plot_test_accuracy_distribution(
-    df: pd.DataFrame,
-    output_path: Path,
-    dpi: int = 300
-) -> None:
+# ---------------------------------------------------------------------------
+# Gráfico 2 — Por arquitetura (Opção B: 1 subplot por modelo)
+# ---------------------------------------------------------------------------
+def plot_accuracy_por_arquitetura(df: pd.DataFrame, output_path: Path, dpi: int = 300) -> None:
     """
-    Boxplot/Violin: distribuição de accuracy por test_quality.
-    
-    Args:
-        df: DataFrame com dados filtrados
-        output_path: Caminho para salvar figura
-        dpi: Resolução da figura
+    3 subplots (um por modelo). Cada subplot: X=test_quality, Y=accuracy média,
+    4 linhas (uma por train_quality). Barras de erro = desvio padrão entre seeds.
     """
-    # Filtra dados
-    filtered = df[
-        (df['split'] == 'test') &
-        (df['epoch_type'] == 'best') &
-        (df['metric'] == 'accuracy')
-    ].copy()
-    
-    filtered['value'] = pd.to_numeric(filtered['value'], errors='coerce')
-    filtered = filtered.dropna(subset=['value'])
-    filtered = fix_test_quality_order(filtered)
-    
-    # Prepara dados
-    train_qualities = sorted(filtered['train_quality'].unique(), key=train_quality_sort_key)
-    n_facets = len(train_qualities)
-    
-    fig, axes = plt.subplots(1, n_facets, figsize=(6*n_facets, 5))
-    if n_facets == 1:
+    data = _test_acc_best(df)
+    data['value'] = pd.to_numeric(data['value'], errors='coerce')
+
+    models = sorted(data['model'].unique())
+    train_qualities = sorted(data['train_quality'].unique(), key=_sort_key)
+    test_qualities = sorted(
+        [q for q in QUALITY_ORDER if q in data['test_quality'].unique()],
+        key=_sort_key
+    )
+
+    colors = sns.color_palette('tab10', len(train_qualities))
+    tq_colors = {tq: colors[i] for i, tq in enumerate(train_qualities)}
+
+    fig, axes = plt.subplots(1, len(models), figsize=(6 * len(models), 5), sharey=True)
+    if len(models) == 1:
         axes = [axes]
-    
-    for idx, train_q in enumerate(train_qualities):
-        ax = axes[idx]
-        
-        subset = filtered[filtered['train_quality'] == train_q]
-        
-        # Boxplot
+
+    for ax, model in zip(axes, models):
+        model_data = data[data['model'] == model]
+
+        for train_q in train_qualities:
+            subset = model_data[model_data['train_quality'] == train_q]
+            means, stds, xs = [], [], []
+
+            for tq in test_qualities:
+                vals = subset[subset['test_quality'] == tq]['value'].dropna().values
+                if len(vals) > 0:
+                    means.append(vals.mean())
+                    stds.append(vals.std(ddof=1) if len(vals) > 1 else 0)
+                    xs.append(QUALITY_LABELS.get(tq, tq))
+
+            if means:
+                ax.errorbar(
+                    xs, means,
+                    yerr=stds,
+                    marker='o',
+                    linewidth=2,
+                    markersize=7,
+                    capsize=4,
+                    label=f'Treino: {QUALITY_LABELS.get(train_q, train_q)}',
+                    color=tq_colors[train_q]
+                )
+
+        ax.set_title(model, fontsize=13, fontweight='bold')
+        ax.set_xlabel('Qualidade de teste', fontsize=11)
+        ax.set_ylim(0, 105)
+        ax.grid(True, alpha=0.3)
+        ax.legend(fontsize=9)
+
+    axes[0].set_ylabel('Accuracy (%)', fontsize=11)
+    fig.suptitle('Accuracy por arquitetura — comparação de qualidades de treino\n(melhor época, média ± dp entre seeds)', fontsize=12)
+    plt.tight_layout()
+    plt.savefig(output_path, dpi=dpi, bbox_inches='tight')
+    print(f"Gráfico 2 salvo em: {output_path}")
+    plt.close()
+
+
+# ---------------------------------------------------------------------------
+# Gráfico 3 — Boxplot por seed (variância)
+# ---------------------------------------------------------------------------
+def plot_boxplot_seeds(df: pd.DataFrame, output_path: Path, dpi: int = 300) -> None:
+    """
+    Boxplot mostrando dispersão entre seeds para cada combinação
+    (train_quality × test_quality), separado por modelo.
+    """
+    data = _test_acc_best(df)
+    data['value'] = pd.to_numeric(data['value'], errors='coerce')
+
+    train_qualities = sorted(data['train_quality'].unique(), key=_sort_key)
+    n = len(train_qualities)
+
+    fig, axes = plt.subplots(1, n, figsize=(6 * n, 5), sharey=True)
+    if n == 1:
+        axes = [axes]
+
+    test_qualities_present = sorted(
+        [q for q in QUALITY_ORDER if q in data['test_quality'].unique()],
+        key=_sort_key
+    )
+
+    for ax, train_q in zip(axes, train_qualities):
+        subset = data[data['train_quality'] == train_q].copy()
+        subset['test_quality'] = pd.Categorical(
+            subset['test_quality'],
+            categories=test_qualities_present,
+            ordered=True
+        )
+        subset = subset.sort_values('test_quality')
+        subset['test_quality_label'] = subset['test_quality'].map(
+            lambda q: QUALITY_LABELS.get(str(q), str(q))
+        )
+
         sns.boxplot(
             data=subset,
-            x='test_quality',
+            x='test_quality_label',
             y='value',
             hue='model',
-            ax=ax
+            ax=ax,
+            order=[QUALITY_LABELS.get(q, q) for q in test_qualities_present],
+            palette='Set2'
         )
-        
-        ax.set_xlabel('Test Quality', fontsize=12)
-        ax.set_ylabel('Test Accuracy (%)', fontsize=12)
-        ax.set_title(f'Train Quality = {train_q}', fontsize=14, fontweight='bold')
-        ax.legend(title='Model', loc='best')
+
+        ax.set_title(f'Treino: {QUALITY_LABELS.get(train_q, train_q)}', fontsize=13, fontweight='bold')
+        ax.set_xlabel('Qualidade de teste', fontsize=11)
         ax.grid(True, alpha=0.3, axis='y')
-    
+        ax.legend(title='Modelo', fontsize=9, title_fontsize=9)
+
+    axes[0].set_ylabel('Accuracy (%)', fontsize=11)
+    fig.suptitle('Dispersão da accuracy entre seeds por qualidade de teste\n(melhor época)', fontsize=12)
     plt.tight_layout()
     plt.savefig(output_path, dpi=dpi, bbox_inches='tight')
-    print(f"Gráfico salvo em: {output_path}")
+    print(f"Gráfico 3 salvo em: {output_path}")
     plt.close()
 
 
+# ---------------------------------------------------------------------------
+# Gráfico 4 — Épocas até convergência por train_quality
+# ---------------------------------------------------------------------------
+def plot_epocas_convergencia(df: pd.DataFrame, output_path: Path, dpi: int = 300) -> None:
+    """
+    Barras com erro: número médio de épocas até a melhor época (early stopping)
+    por qualidade de treino, separado por modelo.
+    Proxy de custo de treinamento.
+    """
+    # Usa train split, best epoch — pega a coluna 'epoch' que indica qual foi a melhor
+    train_best = df[
+        (df['split'] == 'train') &
+        (df['epoch_type'] == 'best') &
+        (df['metric'] == 'accuracy')
+    ][['model', 'train_quality', 'seed', 'epoch']].drop_duplicates().copy()
+
+    train_best['epoch'] = pd.to_numeric(train_best['epoch'], errors='coerce')
+
+    models = sorted(train_best['model'].unique())
+    train_qualities = sorted(train_best['train_quality'].unique(), key=_sort_key)
+    tq_labels = [QUALITY_LABELS.get(q, q) for q in train_qualities]
+
+    x = np.arange(len(train_qualities))
+    width = 0.25
+    colors = sns.color_palette('Set1', len(models))
+
+    fig, ax = plt.subplots(figsize=(9, 5))
+
+    for i, model in enumerate(models):
+        model_data = train_best[train_best['model'] == model]
+        means, stds = [], []
+
+        for tq in train_qualities:
+            vals = model_data[model_data['train_quality'] == tq]['epoch'].dropna().values
+            means.append(vals.mean() if len(vals) > 0 else 0)
+            stds.append(vals.std(ddof=1) if len(vals) > 1 else 0)
+
+        offset = (i - len(models) / 2 + 0.5) * width
+        bars = ax.bar(
+            x + offset, means,
+            width=width,
+            label=model,
+            color=colors[i],
+            alpha=0.85,
+            yerr=stds,
+            capsize=4,
+            error_kw={'elinewidth': 1.5}
+        )
+
+        # Anotações de valor
+        for bar, mean in zip(bars, means):
+            ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                bar.get_height() + 0.3,
+                f'{mean:.1f}',
+                ha='center', va='bottom', fontsize=9
+            )
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(tq_labels, fontsize=11)
+    ax.set_xlabel('Qualidade de treino', fontsize=12)
+    ax.set_ylabel('Número de épocas (melhor época)', fontsize=12)
+    ax.set_title('Épocas até convergência por qualidade de treino\n(proxy de custo de treinamento, média ± dp entre seeds)', fontsize=12)
+    ax.legend(title='Modelo', fontsize=10)
+    ax.grid(True, alpha=0.3, axis='y')
+
+    plt.tight_layout()
+    plt.savefig(output_path, dpi=dpi, bbox_inches='tight')
+    print(f"Gráfico 4 salvo em: {output_path}")
+    plt.close()
+
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
 def main():
-    """Função principal."""
     import argparse
-    
-    parser = argparse.ArgumentParser(
-        description='Gera visualizações dos resultados'
-    )
-    parser.add_argument(
-        '--csv_path',
-        type=str,
-        default='../tabela_resultados.csv',
-        help='Caminho para o CSV de resultados'
-    )
-    parser.add_argument(
-        '--output_dir',
-        type=str,
-        default='../results',
-        help='Diretório de saída para figuras'
-    )
-    parser.add_argument(
-        '--dpi',
-        type=int,
-        default=300,
-        help='Resolução das figuras (padrão: 300)'
-    )
-    
+
+    parser = argparse.ArgumentParser(description='Gera visualizações dos resultados')
+    parser.add_argument('--csv_path', type=str, default='tabela_resultados_merged.csv')
+    parser.add_argument('--output_dir', type=str, default='outs')
+    parser.add_argument('--dpi', type=int, default=300)
     args = parser.parse_args()
-    
-    # Cria diretórios de saída
+
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / 'figures').mkdir(exist_ok=True)
-    
-    # Carrega dados
+
     print(f"Carregando dados de: {args.csv_path}")
-    df = pd.read_csv(args.csv_path)
+    df = _load_data(args.csv_path)
     print(f"Total de linhas: {len(df)}")
-    
-    # Configura estilo
+
     sns.set_style("whitegrid")
-    plt.rcParams['figure.dpi'] = args.dpi
-    plt.rcParams['savefig.dpi'] = args.dpi
-    
-    # Gera gráficos
+    plt.rcParams['font.family'] = 'DejaVu Sans'
+
     print("\nGerando gráficos...")
-    
-    # Gráfico 1: Linha com IC
-    print("1. Gráfico: Test Accuracy vs Test Quality (linha com IC 95%)")
-    plot_test_accuracy_vs_quality(
-        df,
-        output_dir / 'figures' / 'test_accuracy_vs_quality.png',
-        dpi=args.dpi
-    )
-    
-    # Gráfico 2: Boxplot
-    print("2. Gráfico: Distribuição de Test Accuracy (boxplot)")
-    plot_test_accuracy_distribution(
-        df,
-        output_dir / 'figures' / 'test_accuracy_distribution.png',
-        dpi=args.dpi
-    )
-    
-    print("\nVisualizações concluídas!")
+
+    plot_heatmap_cross_quality(df, output_dir / 'heatmap_cross_quality.png', dpi=args.dpi)
+    plot_accuracy_por_arquitetura(df, output_dir / 'accuracy_por_arquitetura.png', dpi=args.dpi)
+    plot_boxplot_seeds(df, output_dir / 'boxplot_seeds.png', dpi=args.dpi)
+    plot_epocas_convergencia(df, output_dir / 'epocas_convergencia.png', dpi=args.dpi)
+
+    print("\nConcluído! Gráficos salvos em:", output_dir.resolve())
 
 
 if __name__ == '__main__':
