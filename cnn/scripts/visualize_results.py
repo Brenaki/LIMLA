@@ -80,7 +80,6 @@ def plot_heatmap_cross_quality(df: pd.DataFrame, output_path: Path, dpi: int = 3
     )
     ax.set_xlabel('Qualidade de teste', fontsize=12)
     ax.set_ylabel('Qualidade de treino', fontsize=12)
-    ax.set_title('Accuracy média por qualidade de treino × teste\n(melhor época, média entre modelos e seeds)', fontsize=12)
 
     plt.tight_layout()
     plt.savefig(output_path, dpi=dpi, bbox_inches='tight')
@@ -91,9 +90,9 @@ def plot_heatmap_cross_quality(df: pd.DataFrame, output_path: Path, dpi: int = 3
 # ---------------------------------------------------------------------------
 # Gráfico 2 — Por arquitetura (Opção B: 1 subplot por modelo)
 # ---------------------------------------------------------------------------
-def plot_accuracy_por_arquitetura(df: pd.DataFrame, output_path: Path, dpi: int = 300) -> None:
+def plot_accuracy_por_arquitetura(df: pd.DataFrame, output_dir: Path, dpi: int = 300) -> None:
     """
-    3 subplots (um por modelo). Cada subplot: X=test_quality, Y=accuracy média,
+    Uma imagem por modelo. X=test_quality, Y=accuracy média,
     4 linhas (uma por train_quality). Barras de erro = desvio padrão entre seeds.
     """
     data = _test_acc_best(df)
@@ -109,12 +108,9 @@ def plot_accuracy_por_arquitetura(df: pd.DataFrame, output_path: Path, dpi: int 
     colors = sns.color_palette('tab10', len(train_qualities))
     tq_colors = {tq: colors[i] for i, tq in enumerate(train_qualities)}
 
-    fig, axes = plt.subplots(1, len(models), figsize=(6 * len(models), 5), sharey=True)
-    if len(models) == 1:
-        axes = [axes]
-
-    for ax, model in zip(axes, models):
+    for model in models:
         model_data = data[data['model'] == model]
+        fig, ax = plt.subplots(figsize=(6, 5))
 
         for train_q in train_qualities:
             subset = model_data[model_data['train_quality'] == train_q]
@@ -139,44 +135,39 @@ def plot_accuracy_por_arquitetura(df: pd.DataFrame, output_path: Path, dpi: int 
                     color=tq_colors[train_q]
                 )
 
-        ax.set_title(model, fontsize=13, fontweight='bold')
         ax.set_xlabel('Qualidade de teste', fontsize=11)
+        ax.set_ylabel('Accuracy (%)', fontsize=11)
         ax.set_ylim(0, 105)
         ax.grid(True, alpha=0.3)
         ax.legend(fontsize=9)
 
-    axes[0].set_ylabel('Accuracy (%)', fontsize=11)
-    fig.suptitle('Accuracy por arquitetura — comparação de qualidades de treino\n(melhor época, média ± dp entre seeds)', fontsize=12)
-    plt.tight_layout()
-    plt.savefig(output_path, dpi=dpi, bbox_inches='tight')
-    print(f"Gráfico 2 salvo em: {output_path}")
-    plt.close()
+        plt.tight_layout()
+        safe_name = model.replace('/', '_').replace(' ', '_')
+        output_path = output_dir / f'accuracy_por_arquitetura_{safe_name}.png'
+        plt.savefig(output_path, dpi=dpi, bbox_inches='tight')
+        print(f"Gráfico 2 salvo em: {output_path}")
+        plt.close()
 
 
 # ---------------------------------------------------------------------------
 # Gráfico 3 — Boxplot por seed (variância)
 # ---------------------------------------------------------------------------
-def plot_boxplot_seeds(df: pd.DataFrame, output_path: Path, dpi: int = 300) -> None:
+def plot_boxplot_seeds(df: pd.DataFrame, output_dir: Path, dpi: int = 300) -> None:
     """
-    Boxplot mostrando dispersão entre seeds para cada combinação
-    (train_quality × test_quality), separado por modelo.
+    Uma imagem por train_quality. Boxplot mostrando dispersão entre seeds para cada
+    combinação (train_quality × test_quality), separado por modelo.
     """
     data = _test_acc_best(df)
     data['value'] = pd.to_numeric(data['value'], errors='coerce')
 
     train_qualities = sorted(data['train_quality'].unique(), key=_sort_key)
-    n = len(train_qualities)
-
-    fig, axes = plt.subplots(1, n, figsize=(6 * n, 5), sharey=True)
-    if n == 1:
-        axes = [axes]
 
     test_qualities_present = sorted(
         [q for q in QUALITY_ORDER if q in data['test_quality'].unique()],
         key=_sort_key
     )
 
-    for ax, train_q in zip(axes, train_qualities):
+    for train_q in train_qualities:
         subset = data[data['train_quality'] == train_q].copy()
         subset['test_quality'] = pd.Categorical(
             subset['test_quality'],
@@ -188,6 +179,7 @@ def plot_boxplot_seeds(df: pd.DataFrame, output_path: Path, dpi: int = 300) -> N
             lambda q: QUALITY_LABELS.get(str(q), str(q))
         )
 
+        fig, ax = plt.subplots(figsize=(6, 5))
         sns.boxplot(
             data=subset,
             x='test_quality_label',
@@ -198,17 +190,16 @@ def plot_boxplot_seeds(df: pd.DataFrame, output_path: Path, dpi: int = 300) -> N
             palette='Set2'
         )
 
-        ax.set_title(f'Treino: {QUALITY_LABELS.get(train_q, train_q)}', fontsize=13, fontweight='bold')
         ax.set_xlabel('Qualidade de teste', fontsize=11)
+        ax.set_ylabel('Accuracy (%)', fontsize=11)
         ax.grid(True, alpha=0.3, axis='y')
         ax.legend(title='Modelo', fontsize=9, title_fontsize=9)
 
-    axes[0].set_ylabel('Accuracy (%)', fontsize=11)
-    fig.suptitle('Dispersão da accuracy entre seeds por qualidade de teste\n(melhor época)', fontsize=12)
-    plt.tight_layout()
-    plt.savefig(output_path, dpi=dpi, bbox_inches='tight')
-    print(f"Gráfico 3 salvo em: {output_path}")
-    plt.close()
+        plt.tight_layout()
+        output_path = output_dir / f'boxplot_seeds_{train_q}.png'
+        plt.savefig(output_path, dpi=dpi, bbox_inches='tight')
+        print(f"Gráfico 3 salvo em: {output_path}")
+        plt.close()
 
 
 # ---------------------------------------------------------------------------
@@ -273,7 +264,6 @@ def plot_epocas_convergencia(df: pd.DataFrame, output_path: Path, dpi: int = 300
     ax.set_xticklabels(tq_labels, fontsize=11)
     ax.set_xlabel('Qualidade de treino', fontsize=12)
     ax.set_ylabel('Número de épocas (melhor época)', fontsize=12)
-    ax.set_title('Épocas até convergência por qualidade de treino\n(proxy de custo de treinamento, média ± dp entre seeds)', fontsize=12)
     ax.legend(title='Modelo', fontsize=10)
     ax.grid(True, alpha=0.3, axis='y')
 
@@ -308,8 +298,8 @@ def main():
     print("\nGerando gráficos...")
 
     plot_heatmap_cross_quality(df, output_dir / 'heatmap_cross_quality.png', dpi=args.dpi)
-    plot_accuracy_por_arquitetura(df, output_dir / 'accuracy_por_arquitetura.png', dpi=args.dpi)
-    plot_boxplot_seeds(df, output_dir / 'boxplot_seeds.png', dpi=args.dpi)
+    plot_accuracy_por_arquitetura(df, output_dir, dpi=args.dpi)
+    plot_boxplot_seeds(df, output_dir, dpi=args.dpi)
     plot_epocas_convergencia(df, output_dir / 'epocas_convergencia.png', dpi=args.dpi)
 
     print("\nConcluído! Gráficos salvos em:", output_dir.resolve())
