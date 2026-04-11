@@ -9,7 +9,6 @@ from pathlib import Path
 from scipy import stats
 from scipy.stats import f_oneway, levene
 from statsmodels.stats.multicomp import pairwise_tukeyhsd
-from statsmodels.stats.lib import qsturng
 import json
 from typing import Dict, List, Optional
 import sys
@@ -88,9 +87,9 @@ def check_assumptions(data: pd.DataFrame, group_col: str, value_col: str = 'valu
         if len(group_values) >= 3:  # Mínimo para Shapiro-Wilk
             stat, p_value = stats.shapiro(group_values)
             normality_results[group] = {
-                'statistic': stat,
-                'p_value': p_value,
-                'normal': p_value > 0.05
+                'statistic': float(stat),
+                'p_value': float(p_value),
+                'normal': bool(p_value > 0.05)
             }
         else:
             normality_results[group] = {
@@ -106,9 +105,9 @@ def check_assumptions(data: pd.DataFrame, group_col: str, value_col: str = 'valu
     if len(group_data) >= 2 and all(len(g) >= 2 for g in group_data):
         levene_stat, levene_p = levene(*group_data)
         results['homogeneity'] = {
-            'statistic': levene_stat,
-            'p_value': levene_p,
-            'homogeneous': levene_p > 0.05,
+            'statistic': float(levene_stat),
+            'p_value': float(levene_p),
+            'homogeneous': bool(levene_p > 0.05),
             'test': 'Levene'
         }
     else:
