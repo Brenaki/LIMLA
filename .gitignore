@@ -2,3 +2,9 @@
 /compressed_images
 /raw-img
 /compressed
+.claude/
+.github/
+openspec/
+cnn/.omx
+cnn/outs
+outs/
