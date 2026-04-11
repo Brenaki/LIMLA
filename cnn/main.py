@@ -373,13 +373,14 @@ def main():
             print(f"  Test ({test_q}) - Loss: {test_metrics['loss']:.4f}, "
                   f"Accuracy: {test_metrics['accuracy']:.2f}%")
             
-            # Salva resultados no CSV
+            # Salva resultados no CSV (filtra chaves de predições brutas)
+            csv_test_metrics = {k: v for k, v in test_metrics.items() if k not in ('all_labels', 'all_preds')}
             save_test_results_to_csv(
                 model_name=args.model,
                 train_quality=args.quality,
                 test_quality=test_q,
                 seed=args.seed,
-                test_metrics=test_metrics,
+                test_metrics=csv_test_metrics,
                 output_dir=str(output_dir),
                 best_epoch=best_epoch,
                 n_train=n_train,

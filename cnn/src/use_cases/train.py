@@ -138,43 +138,50 @@ def evaluate_test(
     dataloader: DataLoader,
     criterion: nn.Module,
     device: torch.device
-) -> Dict[str, float]:
+) -> Dict:
     """
     Executa avaliação no conjunto de teste.
-    
+
     Args:
         model: Modelo a ser avaliado
         dataloader: DataLoader com dados de teste
         criterion: Função de perda
         device: Dispositivo (CPU ou GPU)
-        
+
     Returns:
-        Dicionário com métricas do teste (loss, accuracy)
+        Dicionário com métricas do teste (loss, accuracy) e listas de predições
+        para cálculo externo de precision/recall/f1 (all_labels, all_preds).
     """
     model.eval()
     running_loss = 0.0
     correct = 0
     total = 0
-    
+    all_labels_list: List[int] = []
+    all_preds_list: List[int] = []
+
     # Barra de progresso
     pbar = tqdm(dataloader, desc="Teste", leave=False)
-    
+
     with torch.no_grad():
         for images, labels in pbar:
             # Move dados para dispositivo
             images = images.to(device)
             labels = labels.to(device)
-            
+
             # Forward pass
             outputs = model(images)
             loss = criterion(outputs, labels)
-            
+
             # Calcula métricas
             running_loss += loss.item()
             _, predicted = torch.max(outputs.data, 1)
             total += labels.size(0)
             correct += (predicted == labels).sum().item()
-            
+
+            # Coleta predições para métricas externas (sklearn)
+            all_labels_list.extend(labels.cpu().tolist())
+            all_preds_list.extend(predicted.cpu().tolist())
+
             # Atualiza barra de progresso
             current_loss = running_loss / len(dataloader)
             current_acc = 100 * correct / total
@@ -182,13 +189,15 @@ def evaluate_test(
                 'loss': f'{current_loss:.4f}',
                 'acc': f'{current_acc:.2f}%'
             })
-    
+
     epoch_loss = running_loss / len(dataloader)
     epoch_accuracy = 100 * correct / total
-    
+
     return {
         'loss': epoch_loss,
-        'accuracy': epoch_accuracy
+        'accuracy': epoch_accuracy,
+        'all_labels': all_labels_list,
+        'all_preds': all_preds_list,
     }
 
 
@@ -203,11 +212,12 @@ def train_model(
     early_stopping = None,
     start_epoch: int = 0,
     history: Optional[Dict[str, List[float]]] = None,
-    checkpoint_callback = None
+    checkpoint_callback = None,
+    sacred_log_callback = None,
 ) -> Dict[str, List[float]]:
     """
     Loop principal de treinamento.
-    
+
     Args:
         model: Modelo a ser treinado
         train_loader: DataLoader de treinamento
@@ -220,7 +230,8 @@ def train_model(
         start_epoch: Época inicial (para resume, padrão: 0)
         history: Histórico anterior (para resume, padrão: None)
         checkpoint_callback: Função callback para salvar checkpoint (epoch, model, optimizer, history) -> None
-        
+        sacred_log_callback: Callback opcional para rastreabilidade Sacred (epoch, train_metrics, val_metrics) -> None
+
     Returns:
         Dicionário com histórico de treinamento
     """
@@ -274,10 +285,14 @@ def train_model(
                 early_stopping.restore_best_model(model)
                 break
         
+        # Notifica rastreabilidade Sacred se callback fornecido
+        if sacred_log_callback:
+            sacred_log_callback(epoch, train_metrics, val_metrics)
+
         # Salva checkpoint periódico se callback fornecido
         if checkpoint_callback:
             checkpoint_callback(epoch, model, optimizer, history)
-        
+
         print()
     
     return history
