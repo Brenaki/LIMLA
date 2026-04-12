@@ -12,7 +12,11 @@ from pathlib import Path
 
 from src.presentation.cli import parse_args
 from src.presentation.progress import print_config, print_training_summary
-from src.data.dataloader import create_dataloaders, create_test_loader
+from src.data.dataloader import (
+    create_dataloaders, create_test_loader,
+    create_manifest_dataloaders, create_manifest_test_loader,
+)
+from src.data.manifest_dataset import load_manifest
 from src.data.quality_paths import find_original_dir, quality_tag
 from src.infrastructure.model_builder import build_model
 from src.infrastructure.checkpoint import (
@@ -69,13 +73,25 @@ def main():
     
     # Cria DataLoaders
     print("Carregando dados...")
-    train_loader, val_loader, classes = create_dataloaders(
-        data_dir=args.data_dir,
-        quality=args.quality,
-        batch_size=args.batch_size,
-        num_workers=args.num_workers,
-        seed=args.seed
-    )
+    if args.manifest:
+        print(f"Modo manifest: {args.manifest} (run {args.run})")
+        train_loader, val_loader, classes = create_manifest_dataloaders(
+            data_dir=args.data_dir,
+            manifest_path=args.manifest,
+            quality=args.quality,
+            run_id=args.run,
+            batch_size=args.batch_size,
+            num_workers=args.num_workers,
+            seed=args.seed,
+        )
+    else:
+        train_loader, val_loader, classes = create_dataloaders(
+            data_dir=args.data_dir,
+            quality=args.quality,
+            batch_size=args.batch_size,
+            num_workers=args.num_workers,
+            seed=args.seed,
+        )
     
     num_classes = len(classes)
     n_train = len(train_loader.dataset)
@@ -310,54 +326,62 @@ def main():
     # Detecta automaticamente todas as qualidades disponíveis para teste
     data_dir_path = Path(args.data_dir)
     test_qualities = []
-    
-    # Detecta qualidades numéricas (q1, q5, q10, etc)
-    available_qualities = []
-    for item in data_dir_path.iterdir():
-        if item.is_dir() and item.name.startswith('q') and item.name[1:].isdigit():
-            quality_num = int(item.name[1:])
-            # Verifica se tem pasta test
-            test_dir = item / 'test'
-            if test_dir.exists():
-                available_qualities.append(quality_num)
-    
-    # Ordena as qualidades
-    available_qualities.sort()
-    
-    # Adiciona todas as qualidades disponíveis
-    for q in available_qualities:
-        test_qualities.append(str(q))
-    
-    # Detecta pasta original (qualquer pasta que não seja q* e tenha test/)
-    original_dir = find_original_dir(data_dir_path, split='test')
-    
-    # Se encontrou pasta original, adiciona 'original' à lista
-    if original_dir:
-        test_qualities.append('original')
-        print(f"Pasta original detectada: {original_dir.name}")
-    
-    print(f"Qualidades disponíveis para teste: {test_qualities}")
-    
+
+    if args.manifest:
+        # Manifest mode: usa qualidades declaradas no manifest
+        manifest_data = load_manifest(args.manifest)
+        test_qualities = [str(q) for q in manifest_data.get("qualities", [])]
+        print(f"Qualidades do manifest disponíveis para teste: {test_qualities}")
+    else:
+        # Folder mode: detecta qualidades por estrutura de pastas
+        available_qualities = []
+        for item in data_dir_path.iterdir():
+            if item.is_dir() and item.name.startswith('q') and item.name[1:].isdigit():
+                quality_num = int(item.name[1:])
+                if (item / 'test').exists():
+                    available_qualities.append(quality_num)
+        available_qualities.sort()
+        test_qualities = [str(q) for q in available_qualities]
+
+        original_dir = find_original_dir(data_dir_path, split='test')
+        if original_dir:
+            test_qualities.append('original')
+            print(f"Pasta original detectada: {original_dir.name}")
+
+        print(f"Qualidades disponíveis para teste: {test_qualities}")
+
     criterion = nn.CrossEntropyLoss()
-    
+
     for test_q in test_qualities:
         print(f"\nAvaliando com test_quality = {test_q}...")
         try:
-            # Cria test loader
-            # Se for 'original', passa o diretório original detectado
-            original_data_dir = None
-            if test_q == 'original' and original_dir:
-                original_data_dir = str(original_dir)
-            
-            test_loader, test_classes = create_test_loader(
-                data_dir=args.data_dir,
-                test_quality=test_q,
-                batch_size=args.batch_size,
-                num_workers=args.num_workers,
-                classes=classes,  # Usa classes do treino
-                seed=args.seed,
-                original_data_dir=original_data_dir
-            )
+            if args.manifest:
+                test_loader, test_classes = create_manifest_test_loader(
+                    data_dir=args.data_dir,
+                    manifest_path=args.manifest,
+                    test_quality=test_q,
+                    run_id=args.run,
+                    batch_size=args.batch_size,
+                    num_workers=args.num_workers,
+                    classes=classes,
+                    seed=args.seed,
+                )
+            else:
+                original_data_dir = None
+                if test_q == 'original':
+                    original_dir = find_original_dir(data_dir_path, split='test')
+                    if original_dir:
+                        original_data_dir = str(original_dir)
+
+                test_loader, test_classes = create_test_loader(
+                    data_dir=args.data_dir,
+                    test_quality=test_q,
+                    batch_size=args.batch_size,
+                    num_workers=args.num_workers,
+                    classes=classes,
+                    seed=args.seed,
+                    original_data_dir=original_data_dir,
+                )
             
             n_test = len(test_loader.dataset)
             print(f"Imagens de teste: {n_test}")
