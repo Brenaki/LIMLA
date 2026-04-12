@@ -7,6 +7,7 @@
 mod cli;
 mod config;
 mod image;
+mod manifest;
 mod training;
 
 use clap::Parser;
@@ -15,8 +16,10 @@ use indicatif::ProgressBar;
 use cli::{Args, CnnCommand};
 use config::{parse_quality_levels, CompressionContext, SplitConfig};
 use image::collector::collect_images_by_class;
-use image::splitter::split_and_compress_class;
+use image::processor::process_class;
 use image::transform::{GrayscaleTransform, SaturationTransform};
+use manifest::builder::ManifestBuilder;
+use manifest::writer::write_manifest;
 use training::train_cnn;
 
 fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
@@ -68,11 +71,17 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         transforms,
     };
 
-    for (class_name, images) in images_by_class {
-        split_and_compress_class(&class_name, images, &split_config, &ctx)?;
+    for (class_name, images) in &images_by_class {
+        process_class(images, class_name, &ctx)?;
     }
 
     bar.finish_with_message("Compression complete!");
+
+    // Build manifest with N independent random splits and write to output dir
+    let manifest = ManifestBuilder::new(&images_by_class, &split_config, args.runs).build();
+    let manifest_path = std::path::Path::new(&args.output).join("manifest.vls");
+    write_manifest(&manifest, &quality_levels, &manifest_path)?;
+    println!("Manifest written to: {}", manifest_path.display());
 
     if let Some(CnnCommand::Run(cnn_args)) = args.cnn {
         train_cnn(&args.output, &quality_levels, &cnn_args)?;
