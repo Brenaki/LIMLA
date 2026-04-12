@@ -59,7 +59,17 @@ A CNN model training system using PyTorch, following Clean Architecture.
 ```
 LIMLA/
 ├── src/
-│   └── main.rs              # Compression pipeline in Rust
+│   ├── main.rs              # Entry point: CLI parsing + pipeline orchestration
+│   ├── cli.rs               # CLI definitions (Args, CnnCommand, CnnRunArgs)
+│   ├── config.rs            # SplitConfig, CompressionContext, parse_quality_levels
+│   ├── image/
+│   │   ├── mod.rs
+│   │   ├── collector.rs     # collect_images_by_class
+│   │   ├── compressor.rs    # compress_jpeg, compress_image
+│   │   ├── splitter.rs      # split_and_compress_class, process_split
+│   │   └── transform.rs     # ImageTransform trait + GrayscaleTransform + SaturationTransform
+│   └── training/
+│       └── mod.rs           # train_cnn (Rust → Python CNN bridge)
 ├── cnn/                     # CNN training system
 │   ├── src/
 │   │   ├── domain/          # Domain layer (entities and interfaces)
