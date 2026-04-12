@@ -23,7 +23,6 @@ pub fn compress_jpeg(
 
 pub fn compress_image(
     img_path: &Path,
-    split: &str,
     class: &str,
     ctx: &CompressionContext,
 ) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
@@ -41,7 +40,7 @@ pub fn compress_image(
 
     ctx.quality_levels.par_iter().try_for_each(
         |&quality| -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
-            let out_dir = format!("{}/q{}/{}/{}", ctx.output, quality, split, class);
+            let out_dir = format!("{}/q{}/{}", ctx.output, quality, class);
             fs::create_dir_all(&out_dir)?;
 
             let output_path = format!("{}/{}.jpg", out_dir, file_name);

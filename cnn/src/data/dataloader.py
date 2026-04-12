@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Optional, Tuple, List
 
 from .dataset import ImageClassificationDataset
+from .manifest_dataset import ManifestDataset
 from .quality_paths import QualityValue, find_original_dir, normalize_quality_value
 
 
@@ -254,4 +255,137 @@ def create_test_loader(
         generator=generator
     )
     
+    return test_loader, classes
+
+
+def create_manifest_dataloaders(
+    data_dir: str,
+    manifest_path: str,
+    quality: QualityValue,
+    run_id: int = 1,
+    batch_size: int = 32,
+    num_workers: int = 4,
+    seed: Optional[int] = None,
+) -> Tuple[DataLoader, DataLoader, List[str]]:
+    """
+    Cria DataLoaders para treinamento e validação a partir de manifest.vls.
+
+    Args:
+        data_dir: Diretório base dos dados comprimidos
+        manifest_path: Caminho para manifest.vls
+        quality: Qualidade da imagem (1, 5, 10, etc) ou 'original'
+        run_id: ID do run no manifest (1-based)
+        batch_size: Tamanho do batch
+        num_workers: Número de workers
+        seed: Seed para reprodutibilidade
+
+    Returns:
+        Tupla (train_loader, val_loader, classes)
+    """
+    normalized_quality = normalize_quality_value(quality)
+
+    train_dataset = ManifestDataset(
+        data_dir=data_dir,
+        manifest_path=manifest_path,
+        quality=normalized_quality,
+        split="train",
+        run_id=run_id,
+        transform=get_transforms(is_training=True),
+    )
+
+    val_dataset = ManifestDataset(
+        data_dir=data_dir,
+        manifest_path=manifest_path,
+        quality=normalized_quality,
+        split="val",
+        run_id=run_id,
+        classes=train_dataset.get_classes(),
+        transform=get_transforms(is_training=False),
+    )
+
+    classes = train_dataset.get_classes()
+
+    generator = None
+    if seed is not None:
+        generator = torch.Generator()
+        generator.manual_seed(seed)
+
+    train_loader = DataLoader(
+        train_dataset,
+        batch_size=batch_size,
+        shuffle=True,
+        num_workers=num_workers,
+        pin_memory=torch.cuda.is_available(),
+        worker_init_fn=worker_init_fn if seed is not None else None,
+        generator=generator,
+    )
+
+    val_loader = DataLoader(
+        val_dataset,
+        batch_size=batch_size,
+        shuffle=False,
+        num_workers=num_workers,
+        pin_memory=torch.cuda.is_available(),
+        worker_init_fn=worker_init_fn if seed is not None else None,
+        generator=generator,
+    )
+
+    return train_loader, val_loader, classes
+
+
+def create_manifest_test_loader(
+    data_dir: str,
+    manifest_path: str,
+    test_quality: QualityValue,
+    run_id: int = 1,
+    batch_size: int = 32,
+    num_workers: int = 4,
+    classes: Optional[List[str]] = None,
+    seed: Optional[int] = None,
+) -> Tuple[DataLoader, List[str]]:
+    """
+    Cria DataLoader para teste a partir de manifest.vls.
+
+    Args:
+        data_dir: Diretório base dos dados comprimidos
+        manifest_path: Caminho para manifest.vls
+        test_quality: Qualidade da imagem para teste
+        run_id: ID do run no manifest (1-based)
+        batch_size: Tamanho do batch
+        num_workers: Número de workers
+        classes: Lista de classes (detecta automaticamente se None)
+        seed: Seed para reprodutibilidade
+
+    Returns:
+        Tupla (test_loader, classes)
+    """
+    normalized_quality = normalize_quality_value(test_quality)
+
+    test_dataset = ManifestDataset(
+        data_dir=data_dir,
+        manifest_path=manifest_path,
+        quality=normalized_quality,
+        split="test",
+        run_id=run_id,
+        classes=classes,
+        transform=get_transforms(is_training=False),
+    )
+
+    classes = test_dataset.get_classes()
+
+    generator = None
+    if seed is not None:
+        generator = torch.Generator()
+        generator.manual_seed(seed)
+
+    test_loader = DataLoader(
+        test_dataset,
+        batch_size=batch_size,
+        shuffle=False,
+        num_workers=num_workers,
+        pin_memory=torch.cuda.is_available(),
+        worker_init_fn=worker_init_fn if seed is not None else None,
+        generator=generator,
+    )
+
     return test_loader, classes
