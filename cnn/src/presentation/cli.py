@@ -137,7 +137,22 @@ Exemplos de uso:
         default=5,
         help='Intervalo em épocas para salvar checkpoints intermediários (padrão: 5)'
     )
-    
+
+    # Manifest
+    parser.add_argument(
+        '--manifest',
+        type=str,
+        default=None,
+        help='Caminho para manifest.vls gerado pelo pipeline Rust (ex: ./compressed/manifest.vls)'
+    )
+
+    parser.add_argument(
+        '--run',
+        type=int,
+        default=1,
+        help='ID do run no manifest.vls a utilizar para train/val/test (padrão: 1)'
+    )
+
     args = parser.parse_args()
 
     # Validações
@@ -145,16 +160,21 @@ Exemplos de uso:
         args.quality = validate_quality_value(args.quality)
     except ValueError as exc:
         parser.error(str(exc))
-    
+
     data_dir = Path(args.data_dir)
     if not data_dir.exists():
         parser.error(f"Diretório de dados não encontrado: {args.data_dir}")
-    
-    # Valida estrutura de pastas
-    try:
-        train_dir = resolve_quality_split_dir(data_dir, args.quality, 'train')
-        val_dir = resolve_quality_split_dir(data_dir, args.quality, 'val')
-    except ValueError as exc:
-        parser.error(str(exc))
-    
+
+    if args.manifest:
+        # Manifest mode: skip folder-based structure validation
+        if not Path(args.manifest).exists():
+            parser.error(f"Manifest não encontrado: {args.manifest}")
+    else:
+        # Folder mode: valida estrutura de pastas
+        try:
+            resolve_quality_split_dir(data_dir, args.quality, 'train')
+            resolve_quality_split_dir(data_dir, args.quality, 'val')
+        except ValueError as exc:
+            parser.error(str(exc))
+
     return args
