@@ -36,6 +36,10 @@ pub struct Args {
     #[arg(short, long, default_value_t = false)]
     pub saturation: bool,
 
+    /// number of independent random split selections to generate in manifest.vls (Example: 3)
+    #[arg(short = 'n', long, default_value_t = 1)]
+    pub runs: u32,
+
     /// call cnn to train
     #[command(subcommand)]
     pub cnn: Option<CnnCommand>,
