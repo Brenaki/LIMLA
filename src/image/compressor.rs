@@ -5,6 +5,14 @@ use std::path::Path;
 
 use crate::config::CompressionContext;
 
+pub fn save_original(
+    img: &DynamicImage,
+    output_path: &Path,
+) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    img.save_with_format(output_path, image::ImageFormat::Png)?;
+    Ok(())
+}
+
 pub fn compress_jpeg(
     img: &DynamicImage,
     output_path: &str,
@@ -38,6 +46,15 @@ pub fn compress_image(
         .to_string_lossy()
         .to_string();
 
+    if ctx.include_original {
+        let out_dir = Path::new(ctx.output).join("original").join(class);
+        fs::create_dir_all(&out_dir)?;
+
+        let output_path = out_dir.join(format!("{}.png", file_name));
+        save_original(&img, &output_path)?;
+        ctx.bar.inc(1);
+    }
+
     ctx.quality_levels.par_iter().try_for_each(
         |&quality| -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
             let out_dir = format!("{}/q{}/{}", ctx.output, quality, class);
@@ -58,8 +75,21 @@ pub fn compress_image(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::config::CompressionContext;
+    use crate::image::transform::ImageTransform;
+    use image::GenericImageView;
+    use indicatif::ProgressBar;
     use std::fs;
     use std::path::Path;
+    use tempfile::tempdir;
+
+    struct ResizeTransform;
+
+    impl ImageTransform for ResizeTransform {
+        fn apply(&self, img: DynamicImage) -> DynamicImage {
+            img.resize_exact(8, 6, image::imageops::FilterType::Nearest)
+        }
+    }
 
     #[test]
     fn test_compress_jpeg() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
@@ -124,5 +154,43 @@ mod tests {
 
         let result = compress_jpeg(&dynamic_image, "/nonexistent/path/test.jpg", 50);
         assert!(result.is_err(), "Compression with invalid path should fail");
+    }
+
+    #[test]
+    fn test_original_reuses_transform_and_is_saved_losslessly(
+    ) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+        let tmp = tempdir()?;
+        let input_path = tmp.path().join("sample.jpg");
+        let source =
+            image::RgbImage::from_fn(16, 12, |x, y| image::Rgb([x as u8, y as u8, (x + y) as u8]));
+        source.save(&input_path)?;
+
+        let output = tmp.path().join("compressed");
+        let output_string = output.to_string_lossy().to_string();
+        let bar = ProgressBar::hidden();
+        let quality_levels = [10];
+        let ctx = CompressionContext {
+            output: &output_string,
+            include_original: true,
+            quality_levels: &quality_levels,
+            bar: &bar,
+            transforms: vec![Box::new(ResizeTransform)],
+        };
+
+        compress_image(&input_path, "class-a", &ctx)?;
+
+        let original_path = output.join("original/class-a/sample.png");
+        let jpeg_path = output.join("q10/class-a/sample.jpg");
+        let original = image::open(&original_path)?;
+        let jpeg = image::open(&jpeg_path)?;
+
+        assert_eq!(original.dimensions(), (8, 6));
+        assert_eq!(jpeg.dimensions(), (8, 6));
+        assert_eq!(
+            original_path.extension().and_then(|ext| ext.to_str()),
+            Some("png")
+        );
+
+        Ok(())
     }
 }

@@ -10,9 +10,9 @@ Cada grupo mapeia a uma spec/issue. Ordem de bloqueio em `design.md`.
 - [x] Definir critérios de resultado oficial vs. validação técnica.
 - [x] Guia de reprodução.
 
-### 2. original-baseline-rust (Issue #2)
-- [ ] Emitir `compressed/original/{class}/{stem}` com mesmo pipeline geométrico, sem quantização JPEG (lossless).
-- [ ] Aceitar token/flag `original` na CLI e no parser de qualidades.
+### 2. original-baseline-rust (Issue #19)
+- [x] Emitir `compressed/original/{class}/{stem}` com mesmo pipeline geométrico, sem quantização JPEG (lossless).
+- [x] Aceitar token/flag `original` na CLI e no parser de qualidades.
 
 ### 3. typed-quality-manifest (Issue #3)
 - [ ] Escrever schema tipado `{id,kind,path,quality_factor}` no writer Rust.
