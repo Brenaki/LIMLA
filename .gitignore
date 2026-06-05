@@ -3,6 +3,7 @@
 /raw-img
 /compressed
 .claude/
+.codex/
 .github/
 openspec/
 cnn/.omx
