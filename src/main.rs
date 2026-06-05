@@ -38,8 +38,8 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         split_config.test * 100.0
     );
 
-    let quality_levels = parse_quality_levels(&args.quality)?;
-    println!("Quality levels: {:?}", quality_levels);
+    let quality_selection = parse_quality_levels(&args.quality)?;
+    println!("Quality selection: {:?}", quality_selection);
 
     let images_by_class = collect_images_by_class(&args.path)?;
 
@@ -54,7 +54,7 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     }
 
     let total_images = images_by_class.values().map(|v| v.len()).sum::<usize>();
-    let bar = ProgressBar::new((total_images * quality_levels.len()) as u64);
+    let bar = ProgressBar::new((total_images * quality_selection.len()) as u64);
 
     let mut transforms: Vec<Box<dyn image::transform::ImageTransform + Send + Sync>> = Vec::new();
     if args.grayscale {
@@ -66,7 +66,8 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
 
     let ctx = CompressionContext {
         output: &args.output,
-        quality_levels: &quality_levels,
+        include_original: quality_selection.include_original,
+        quality_levels: &quality_selection.jpeg_levels,
         bar: &bar,
         transforms,
     };
@@ -80,11 +81,11 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     // Build manifest with N independent random splits and write to output dir
     let manifest = ManifestBuilder::new(&images_by_class, &split_config, args.runs).build();
     let manifest_path = std::path::Path::new(&args.output).join("manifest.vls");
-    write_manifest(&manifest, &quality_levels, &manifest_path)?;
+    write_manifest(&manifest, &quality_selection.jpeg_levels, &manifest_path)?;
     println!("Manifest written to: {}", manifest_path.display());
 
     if let Some(CnnCommand::Run(cnn_args)) = args.cnn {
-        train_cnn(&args.output, &quality_levels, &cnn_args)?;
+        train_cnn(&args.output, &quality_selection.jpeg_levels, &cnn_args)?;
     }
 
     Ok(())
