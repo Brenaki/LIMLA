@@ -20,7 +20,7 @@ pub struct Args {
     #[arg(short, long, default_value_t = 0.1)]
     pub test: f32,
 
-    /// quality levels to compress (Example: "1,5,10")
+    /// variants to generate (Example: "original,1,5,10")
     #[arg(short, long, default_value = "1,5,10")]
     pub quality: String,
 

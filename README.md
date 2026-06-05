@@ -133,7 +133,7 @@ The pipeline processes an image dataset, applies compression, and organizes the 
 # Basic usage
 cargo run --release -- \
     --path ./dataset \
-    --quality "1,5,10" \
+    --quality "original,1,5,10" \
     --output ./compressed
 
 # With custom split (train/val/test)
@@ -159,7 +159,7 @@ cargo run --release -- \
 **Parameters:**
 - `--path`: Path to the dataset (structure: `dataset/class1/*.jpeg`, `dataset/class2/*.jpeg`)
 - `--train`, `--val`, `--test`: Split percentages (default: 0.8, 0.1, 0.1)
-- `--quality`: JPEG quality levels separated by comma (default: "1,5,10")
+- `--quality`: Variants separated by comma; accepts `original` and numeric JPEG qualities (default: "1,5,10")
 - `--output`: Output directory (default: "./compressed")
 - `--runs`: Number of independent random split selections to generate in `manifest.vls` (default: 1)
 
@@ -213,6 +213,12 @@ The pipeline generates a flat directory structure per quality level. Split assig
 
 ```
 compressed/
+├── original/              # Controlled lossless baseline (PNG)
+│   ├── class1/
+│   │   ├── img1.png
+│   │   └── img2.png
+│   └── class2/
+│       └── ...
 ├── q1/                    # Quality 1
 │   ├── class1/
 │   │   ├── img1.jpg
