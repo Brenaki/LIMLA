@@ -7,6 +7,7 @@ from typing import Optional
 
 
 QualityValue = int | str
+IMAGE_EXTENSIONS = ('.png', '.jpg', '.jpeg', '.webp', '.bmp', '.tif', '.tiff')
 
 
 def normalize_quality_value(quality: QualityValue) -> QualityValue:
@@ -61,6 +62,102 @@ def quality_tag(quality: QualityValue) -> str:
     if normalized_quality == 'original':
         return 'original'
     return f"q{normalized_quality}"
+
+
+def manifest_quality_entries(manifest: dict) -> list[dict]:
+    """
+    Retorna as entradas [[quality]] do schema tipado do manifest.
+    """
+    entries = manifest.get('quality', [])
+    if not isinstance(entries, list):
+        raise ValueError("Manifest inválido: campo 'quality' deve ser uma lista de tabelas.")
+    return [entry for entry in entries if isinstance(entry, dict)]
+
+
+def manifest_quality_value(entry: dict) -> QualityValue:
+    """
+    Converte uma entrada tipada do manifest para o valor usado pela CLI/dataloaders.
+
+    Kinds desconhecidos retornam o path para não quebrar o parsing global.
+    """
+    kind = str(entry.get('kind', '')).lower()
+    path = str(entry.get('path', ''))
+    quality_factor = entry.get('quality_factor')
+
+    if kind == 'original' or path == 'original':
+        return 'original'
+    if kind == 'jpeg' and isinstance(quality_factor, int):
+        return quality_factor
+    return path
+
+
+def manifest_quality_values(
+    manifest: dict,
+    include_unknown: bool = True,
+) -> list[QualityValue]:
+    """
+    Lista as qualidades declaradas no manifest tipado, preservando a ordem.
+    """
+    values = []
+    for entry in manifest_quality_entries(manifest):
+        kind = str(entry.get('kind', '')).lower()
+        if not include_unknown and kind not in {'original', 'jpeg'}:
+            continue
+        values.append(manifest_quality_value(entry))
+    return values
+
+
+def find_manifest_quality_entry(manifest: dict, quality: QualityValue) -> dict:
+    """
+    Localiza a entrada [[quality]] correspondente a uma qualidade solicitada.
+
+    O match não valida todos os kinds do manifest, preservando extensibilidade futura.
+    """
+    normalized_quality = normalize_quality_value(quality)
+    entries = manifest_quality_entries(manifest)
+
+    for entry in entries:
+        kind = str(entry.get('kind', '')).lower()
+        path = str(entry.get('path', ''))
+        quality_factor = entry.get('quality_factor')
+
+        if normalized_quality == 'original':
+            if kind == 'original' or path == 'original':
+                return entry
+            continue
+
+        if isinstance(normalized_quality, int):
+            if (
+                (kind == 'jpeg' and quality_factor == normalized_quality)
+                or path == f"q{normalized_quality}"
+            ):
+                return entry
+            continue
+
+        if path == str(normalized_quality) or kind == str(normalized_quality).lower():
+            return entry
+
+    available = [manifest_quality_value(entry) for entry in entries]
+    raise ValueError(
+        f"Qualidade {quality!r} não encontrada no manifest. Disponíveis: {available}"
+    )
+
+
+def resolve_manifest_image_path(
+    data_dir: str | Path,
+    quality_path: str,
+    class_name: str,
+    stem: str,
+) -> Optional[Path]:
+    """
+    Resolve {data_dir}/{quality.path}/{class}/{stem} usando extensões de imagem conhecidas.
+    """
+    directory = Path(data_dir) / quality_path / class_name
+    for extension in IMAGE_EXTENSIONS:
+        candidate = directory / f"{stem}{extension}"
+        if candidate.exists():
+            return candidate
+    return None
 
 
 def _find_original_dir(data_dir: Path, split: Optional[str] = None) -> Optional[Path]:

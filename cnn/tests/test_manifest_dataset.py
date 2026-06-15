@@ -3,19 +3,39 @@ Testes para manifest_dataset.py.
 Verifica carregamento correto de imagens por split/run a partir do manifest.vls.
 """
 
-import os
-import tempfile
-from pathlib import Path
-
 import pytest
 from PIL import Image
 
 from src.data.manifest_dataset import ManifestDataset, get_run, load_manifest
+from src.data.quality_paths import manifest_quality_values
 
 
 MANIFEST_CONTENT = b"""
-qualities = [1, 5]
 runs = 2
+
+[[quality]]
+id = 0
+kind = "original"
+path = "original"
+quality_factor = 0
+
+[[quality]]
+id = 1
+kind = "jpeg"
+path = "q1"
+quality_factor = 1
+
+[[quality]]
+id = 2
+kind = "jpeg"
+path = "q5"
+quality_factor = 5
+
+[[quality]]
+id = 3
+kind = "h264"
+path = "h264-low"
+quality_factor = 0
 
 [[run]]
 id = 1
@@ -48,6 +68,13 @@ def compressed_dir(tmp_path):
                "dog": ["img001", "img002"]}
     qualities = [1, 5]
 
+    for cls, stems in classes.items():
+        class_dir = tmp_path / "original" / cls
+        class_dir.mkdir(parents=True)
+        for stem in stems:
+            img = Image.new("RGB", (10, 10), color=(100, 150, 200))
+            img.save(class_dir / f"{stem}.png")
+
     for q in qualities:
         for cls, stems in classes.items():
             class_dir = tmp_path / f"q{q}" / cls
@@ -63,7 +90,18 @@ def compressed_dir(tmp_path):
 
 def test_load_manifest_qualities(manifest_file):
     m = load_manifest(manifest_file)
-    assert m["qualities"] == [1, 5]
+    assert manifest_quality_values(m) == ["original", 1, 5, "h264-low"]
+
+
+def test_load_manifest_unknown_kind_does_not_break_known_quality(manifest_file, compressed_dir):
+    ds = ManifestDataset(
+        data_dir=compressed_dir,
+        manifest_path=manifest_file,
+        quality=5,
+        split="train",
+        run_id=1,
+    )
+    assert len(ds) == 3
 
 
 def test_load_manifest_run_count(manifest_file):
@@ -116,6 +154,19 @@ def test_manifest_dataset_val_count(manifest_file, compressed_dir):
         run_id=1,
     )
     assert len(ds) == 1
+
+
+def test_manifest_dataset_loads_original_png(manifest_file, compressed_dir):
+    ds = ManifestDataset(
+        data_dir=compressed_dir,
+        manifest_path=manifest_file,
+        quality="original",
+        split="train",
+        run_id=1,
+    )
+
+    assert len(ds) == 3
+    assert all(path.endswith(".png") for path, _ in ds.samples)
 
 
 def test_manifest_dataset_detects_classes(manifest_file, compressed_dir):

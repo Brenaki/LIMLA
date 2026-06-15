@@ -14,9 +14,9 @@ Cada grupo mapeia a uma spec/issue. Ordem de bloqueio em `design.md`.
 - [x] Emitir `compressed/original/{class}/{stem}` com mesmo pipeline geométrico, sem quantização JPEG (lossless).
 - [x] Aceitar token/flag `original` na CLI e no parser de qualidades.
 
-### 3. typed-quality-manifest (Issue #3)
-- [ ] Escrever schema tipado `{id,kind,path,quality_factor}` no writer Rust.
-- [ ] Atualizar parser Python (`manifest_dataset.py`, `quality_paths.py`).
+### 3. typed-quality-manifest (Issue #20)
+- [x] Escrever schema tipado `{id,kind,path,quality_factor}` no writer Rust.
+- [x] Atualizar parser Python (`manifest_dataset.py`, `quality_paths.py`).
 
 ### 4. quality-count-parity-tests (Issue #4)
 - [ ] Teste: mesmos stems entre `original/q10/q5/q1`.
