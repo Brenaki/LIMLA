@@ -4,10 +4,15 @@ Verifica carregamento correto de imagens por split/run a partir do manifest.vls.
 """
 
 import pytest
+from pathlib import Path
 from PIL import Image
 
 from src.data.manifest_dataset import ManifestDataset, get_run, load_manifest
 from src.data.quality_paths import manifest_quality_values
+
+
+CONTROLLED_QUALITIES = ("original", 10, 5, 1)
+CONTROLLED_SPLITS = ("train", "val", "test")
 
 
 MANIFEST_CONTENT = b"""
@@ -22,8 +27,8 @@ quality_factor = 0
 [[quality]]
 id = 1
 kind = "jpeg"
-path = "q1"
-quality_factor = 1
+path = "q10"
+quality_factor = 10
 
 [[quality]]
 id = 2
@@ -33,6 +38,12 @@ quality_factor = 5
 
 [[quality]]
 id = 3
+kind = "jpeg"
+path = "q1"
+quality_factor = 1
+
+[[quality]]
+id = 4
 kind = "h264"
 path = "h264-low"
 quality_factor = 0
@@ -66,7 +77,7 @@ def compressed_dir(tmp_path):
     """
     classes = {"cat": ["img001", "img002", "img003", "img004"],
                "dog": ["img001", "img002"]}
-    qualities = [1, 5]
+    qualities = [1, 5, 10]
 
     for cls, stems in classes.items():
         class_dir = tmp_path / "original" / cls
@@ -86,11 +97,63 @@ def compressed_dir(tmp_path):
     return str(tmp_path)
 
 
+def _manifest_dataset_for(compressed_dir, manifest_file, quality, split):
+    return ManifestDataset(
+        data_dir=compressed_dir,
+        manifest_path=manifest_file,
+        quality=quality,
+        split=split,
+        run_id=1,
+    )
+
+
+def _dataset_stems(dataset):
+    return {
+        f"{Path(path).parent.name}/{Path(path).stem}"
+        for path, _ in dataset.samples
+    }
+
+
+def _assert_quality_split_parity(
+    compressed_dir,
+    manifest_file,
+    qualities=CONTROLLED_QUALITIES,
+    splits=CONTROLLED_SPLITS,
+):
+    reference_quality = qualities[0]
+    for split in splits:
+        reference_ds = _manifest_dataset_for(
+            compressed_dir,
+            manifest_file,
+            reference_quality,
+            split,
+        )
+        reference_stems = _dataset_stems(reference_ds)
+        reference_count = len(reference_ds)
+
+        for quality in qualities[1:]:
+            ds = _manifest_dataset_for(compressed_dir, manifest_file, quality, split)
+            stems = _dataset_stems(ds)
+            if stems != reference_stems:
+                missing = sorted(reference_stems - stems)
+                extra = sorted(stems - reference_stems)
+                raise AssertionError(
+                    f"Stems divergentes para quality={quality!r} split={split!r} "
+                    f"run_id=1: referencia={reference_quality!r}, "
+                    f"missing={missing}, extra={extra}"
+                )
+            if len(ds) != reference_count:
+                raise AssertionError(
+                    f"Contagem divergente para quality={quality!r} split={split!r} "
+                    f"run_id=1: esperado={reference_count}, recebido={len(ds)}"
+                )
+
+
 # --- load_manifest ---
 
 def test_load_manifest_qualities(manifest_file):
     m = load_manifest(manifest_file)
-    assert manifest_quality_values(m) == ["original", 1, 5, "h264-low"]
+    assert manifest_quality_values(m) == ["original", 10, 5, 1, "h264-low"]
 
 
 def test_load_manifest_unknown_kind_does_not_break_known_quality(manifest_file, compressed_dir):
@@ -102,6 +165,33 @@ def test_load_manifest_unknown_kind_does_not_break_known_quality(manifest_file, 
         run_id=1,
     )
     assert len(ds) == 3
+
+
+def test_quality_split_stems_identical_for_split_id_1(manifest_file, compressed_dir):
+    _assert_quality_split_parity(manifest_file=manifest_file, compressed_dir=compressed_dir)
+
+
+def test_quality_split_counts_identical_for_split_id_1(manifest_file, compressed_dir):
+    for split in CONTROLLED_SPLITS:
+        counts = {
+            quality: len(_manifest_dataset_for(compressed_dir, manifest_file, quality, split))
+            for quality in CONTROLLED_QUALITIES
+        }
+        assert len(set(counts.values())) == 1, (
+            f"Contagens divergentes para split={split!r} run_id=1: {counts}"
+        )
+
+
+def test_quality_parity_failure_identifies_quality_and_split(manifest_file, compressed_dir):
+    (Path(compressed_dir) / "q5" / "cat" / "img001.jpg").unlink()
+
+    with pytest.raises(AssertionError, match=r"quality=5.*split='train'"):
+        _assert_quality_split_parity(
+            manifest_file=manifest_file,
+            compressed_dir=compressed_dir,
+            qualities=("original", 5),
+            splits=("train",),
+        )
 
 
 def test_load_manifest_run_count(manifest_file):
