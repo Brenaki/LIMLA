@@ -4,8 +4,32 @@ use rand::seq::SliceRandom;
 use std::collections::HashMap;
 use std::path::PathBuf;
 
-use crate::config::SplitConfig;
-use crate::manifest::{Manifest, ManifestRun};
+use crate::config::{QualitySelection, SplitConfig};
+use crate::manifest::{Manifest, ManifestQuality, ManifestRun};
+
+pub fn build_quality_manifest(selection: &QualitySelection) -> Vec<ManifestQuality> {
+    let mut qualities = Vec::with_capacity(selection.len());
+
+    if selection.include_original {
+        qualities.push(ManifestQuality {
+            id: qualities.len() as u32,
+            kind: "original",
+            path: "original".to_string(),
+            quality_factor: 0,
+        });
+    }
+
+    for &quality_factor in &selection.jpeg_levels {
+        qualities.push(ManifestQuality {
+            id: qualities.len() as u32,
+            kind: "jpeg",
+            path: format!("q{}", quality_factor),
+            quality_factor,
+        });
+    }
+
+    qualities
+}
 
 pub struct ManifestBuilder<'a> {
     images_by_class: &'a HashMap<String, Vec<PathBuf>>,
@@ -19,11 +43,17 @@ impl<'a> ManifestBuilder<'a> {
         split_config: &'a SplitConfig,
         num_runs: u32,
     ) -> Self {
-        ManifestBuilder { images_by_class, split_config, num_runs }
+        ManifestBuilder {
+            images_by_class,
+            split_config,
+            num_runs,
+        }
     }
 
     pub fn build(self) -> Manifest {
-        let runs = (1..=self.num_runs).map(|run_id| self.build_run(run_id)).collect();
+        let runs = (1..=self.num_runs)
+            .map(|run_id| self.build_run(run_id))
+            .collect();
         Manifest { runs }
     }
 
@@ -69,7 +99,12 @@ impl<'a> ManifestBuilder<'a> {
             }
         }
 
-        ManifestRun { id: run_id, train, val, test }
+        ManifestRun {
+            id: run_id,
+            train,
+            val,
+            test,
+        }
     }
 }
 
@@ -79,7 +114,39 @@ mod tests {
     use std::collections::HashSet;
 
     fn make_images(class: &str, count: usize) -> Vec<PathBuf> {
-        (0..count).map(|i| PathBuf::from(format!("{}/img{:03}.jpg", class, i))).collect()
+        (0..count)
+            .map(|i| PathBuf::from(format!("{}/img{:03}.jpg", class, i)))
+            .collect()
+    }
+
+    #[test]
+    fn test_build_quality_manifest_includes_original_and_jpegs() {
+        let selection = QualitySelection {
+            include_original: true,
+            jpeg_levels: vec![10, 5, 1],
+        };
+
+        let qualities = build_quality_manifest(&selection);
+
+        assert_eq!(qualities.len(), 4);
+        assert_eq!(
+            qualities[0],
+            ManifestQuality {
+                id: 0,
+                kind: "original",
+                path: "original".to_string(),
+                quality_factor: 0,
+            }
+        );
+        assert_eq!(
+            qualities[1],
+            ManifestQuality {
+                id: 1,
+                kind: "jpeg",
+                path: "q10".to_string(),
+                quality_factor: 10,
+            }
+        );
     }
 
     #[test]
@@ -88,7 +155,11 @@ mod tests {
         images_by_class.insert("cat".to_string(), make_images("cat", 10));
         images_by_class.insert("dog".to_string(), make_images("dog", 10));
 
-        let split_config = SplitConfig { train: 0.8, val: 0.1, test: 0.1 };
+        let split_config = SplitConfig {
+            train: 0.8,
+            val: 0.1,
+            test: 0.1,
+        };
         let manifest = ManifestBuilder::new(&images_by_class, &split_config, 1).build();
         let run = &manifest.runs[0];
 
@@ -98,7 +169,10 @@ mod tests {
             .iter()
             .map(|split| split.iter().filter(|s| s.starts_with("cat/")).count())
             .sum();
-        assert_eq!(cat_in_manifest, cat_total, "All cat images must appear in manifest");
+        assert_eq!(
+            cat_in_manifest, cat_total,
+            "All cat images must appear in manifest"
+        );
     }
 
     #[test]
@@ -106,7 +180,11 @@ mod tests {
         let mut images_by_class = HashMap::new();
         images_by_class.insert("cat".to_string(), make_images("cat", 20));
 
-        let split_config = SplitConfig { train: 0.8, val: 0.1, test: 0.1 };
+        let split_config = SplitConfig {
+            train: 0.8,
+            val: 0.1,
+            test: 0.1,
+        };
         let manifest = ManifestBuilder::new(&images_by_class, &split_config, 1).build();
         let run = &manifest.runs[0];
 
@@ -114,9 +192,18 @@ mod tests {
         let val_set: HashSet<_> = run.val.iter().collect();
         let test_set: HashSet<_> = run.test.iter().collect();
 
-        assert!(train_set.is_disjoint(&val_set), "train and val must not overlap");
-        assert!(train_set.is_disjoint(&test_set), "train and test must not overlap");
-        assert!(val_set.is_disjoint(&test_set), "val and test must not overlap");
+        assert!(
+            train_set.is_disjoint(&val_set),
+            "train and val must not overlap"
+        );
+        assert!(
+            train_set.is_disjoint(&test_set),
+            "train and test must not overlap"
+        );
+        assert!(
+            val_set.is_disjoint(&test_set),
+            "val and test must not overlap"
+        );
     }
 
     #[test]
@@ -124,14 +211,21 @@ mod tests {
         let mut images_by_class = HashMap::new();
         images_by_class.insert("cat".to_string(), make_images("cat", 20));
 
-        let split_config = SplitConfig { train: 0.7, val: 0.15, test: 0.15 };
+        let split_config = SplitConfig {
+            train: 0.7,
+            val: 0.15,
+            test: 0.15,
+        };
         let manifest = ManifestBuilder::new(&images_by_class, &split_config, 3).build();
 
         assert_eq!(manifest.runs.len(), 3);
         // Different runs should produce different train sets (different shuffles)
         let run1_train: HashSet<_> = manifest.runs[0].train.iter().collect();
         let run2_train: HashSet<_> = manifest.runs[1].train.iter().collect();
-        assert_ne!(run1_train, run2_train, "Different runs should produce different splits");
+        assert_ne!(
+            run1_train, run2_train,
+            "Different runs should produce different splits"
+        );
     }
 
     #[test]
@@ -139,12 +233,22 @@ mod tests {
         let mut images_by_class = HashMap::new();
         images_by_class.insert("cat".to_string(), make_images("cat", 10));
 
-        let split_config = SplitConfig { train: 0.8, val: 0.1, test: 0.1 };
+        let split_config = SplitConfig {
+            train: 0.8,
+            val: 0.1,
+            test: 0.1,
+        };
 
         let manifest_a = ManifestBuilder::new(&images_by_class, &split_config, 2).build();
         let manifest_b = ManifestBuilder::new(&images_by_class, &split_config, 2).build();
 
-        assert_eq!(manifest_a.runs[0].train, manifest_b.runs[0].train, "Same run must be deterministic");
-        assert_eq!(manifest_a.runs[1].train, manifest_b.runs[1].train, "Same run must be deterministic");
+        assert_eq!(
+            manifest_a.runs[0].train, manifest_b.runs[0].train,
+            "Same run must be deterministic"
+        );
+        assert_eq!(
+            manifest_a.runs[1].train, manifest_b.runs[1].train,
+            "Same run must be deterministic"
+        );
     }
 }

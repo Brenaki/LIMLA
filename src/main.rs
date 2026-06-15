@@ -14,11 +14,11 @@ use clap::Parser;
 use indicatif::ProgressBar;
 
 use cli::{Args, CnnCommand};
-use config::{parse_quality_levels, CompressionContext, SplitConfig};
+use config::{CompressionContext, SplitConfig, parse_quality_levels};
 use image::collector::collect_images_by_class;
 use image::processor::process_class;
 use image::transform::{GrayscaleTransform, SaturationTransform};
-use manifest::builder::ManifestBuilder;
+use manifest::builder::{ManifestBuilder, build_quality_manifest};
 use manifest::writer::write_manifest;
 use training::train_cnn;
 
@@ -26,7 +26,11 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let args = Args::parse();
 
     let split_config = if args.train + args.val + args.test == 1.0 {
-        SplitConfig { train: args.train, val: args.val, test: args.test }
+        SplitConfig {
+            train: args.train,
+            val: args.val,
+            test: args.test,
+        }
     } else {
         SplitConfig::default()
     };
@@ -80,8 +84,9 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
 
     // Build manifest with N independent random splits and write to output dir
     let manifest = ManifestBuilder::new(&images_by_class, &split_config, args.runs).build();
+    let manifest_qualities = build_quality_manifest(&quality_selection);
     let manifest_path = std::path::Path::new(&args.output).join("manifest.vls");
-    write_manifest(&manifest, &quality_selection.jpeg_levels, &manifest_path)?;
+    write_manifest(&manifest, &manifest_qualities, &manifest_path)?;
     println!("Manifest written to: {}", manifest_path.display());
 
     if let Some(CnnCommand::Run(cnn_args)) = args.cnn {
