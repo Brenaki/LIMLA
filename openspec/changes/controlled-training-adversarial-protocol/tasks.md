@@ -18,9 +18,10 @@ Cada grupo mapeia a uma spec/issue. Ordem de bloqueio em `design.md`.
 - [x] Escrever schema tipado `{id,kind,path,quality_factor}` no writer Rust.
 - [x] Atualizar parser Python (`manifest_dataset.py`, `quality_paths.py`).
 
-### 4. quality-count-parity-tests (Issue #4)
-- [ ] Teste: mesmos stems entre `original/q10/q5/q1`.
-- [ ] Teste: `n_train/n_val/n_test` idênticos entre qualidades para `split_id=1`.
+### 4. quality-count-parity-tests (Issue #21)
+- [x] Teste: mesmos stems entre `original/q10/q5/q1`.
+- [x] Teste: `n_train/n_val/n_test` idênticos entre qualidades para `split_id=1`.
+- [x] Teste: falha aponta qualidade/split divergente quando houver diferença.
 
 ## M2 — Reprodutibilidade
 
