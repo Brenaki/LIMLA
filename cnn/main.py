@@ -17,6 +17,7 @@ from src.data.dataloader import (
     create_manifest_dataloaders, create_manifest_test_loader,
 )
 from src.data.manifest_dataset import load_manifest
+from src.data.quality_paths import manifest_quality_values
 from src.data.quality_paths import find_original_dir, quality_tag
 from src.infrastructure.model_builder import build_model
 from src.infrastructure.checkpoint import (
@@ -330,7 +331,9 @@ def main():
     if args.manifest:
         # Manifest mode: usa qualidades declaradas no manifest
         manifest_data = load_manifest(args.manifest)
-        test_qualities = [str(q) for q in manifest_data.get("qualities", [])]
+        test_qualities = [
+            str(q) for q in manifest_quality_values(manifest_data, include_unknown=False)
+        ]
         print(f"Qualidades do manifest disponíveis para teste: {test_qualities}")
     else:
         # Folder mode: detecta qualidades por estrutura de pastas
