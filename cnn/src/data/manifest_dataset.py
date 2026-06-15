@@ -2,7 +2,7 @@
 Dataset PyTorch orientado a manifest.vls.
 Carrega imagens a partir de um manifest TOML ao invés de varredura de pastas.
 
-Estrutura esperada em disco: {data_dir}/q{quality}/{class}/{stem}.jpg
+Estrutura esperada em disco: {data_dir}/{quality.path}/{class}/{stem}.{ext}
 O manifest declara quais stems pertencem a cada split/run.
 """
 
@@ -13,6 +13,12 @@ from typing import Dict, List, Optional, Tuple
 import torch
 from PIL import Image
 from torch.utils.data import Dataset
+
+from .quality_paths import (
+    QualityValue,
+    find_manifest_quality_entry,
+    resolve_manifest_image_path,
+)
 
 
 def load_manifest(manifest_path: str) -> dict:
@@ -54,15 +60,15 @@ class ManifestDataset(Dataset):
     """
     Dataset orientado a manifest.vls para classificação de imagens.
 
-    Ao invés de varrer pastas por split (q1/train/class/img.jpg),
-    lê a lista de imagens do manifest (q1/class/img.jpg).
+    Ao invés de varrer pastas por split, lê a lista de stems do manifest
+    e resolve o path pela tabela [[quality]].
     """
 
     def __init__(
         self,
         data_dir: str,
         manifest_path: str,
-        quality: int | str,
+        quality: QualityValue,
         split: str,
         run_id: int = 1,
         classes: Optional[List[str]] = None,
@@ -86,6 +92,10 @@ class ManifestDataset(Dataset):
         run = get_run(manifest, run_id)
 
         image_refs: List[str] = run[split]
+        quality_entry = find_manifest_quality_entry(manifest, quality)
+        quality_path = str(quality_entry.get("path", ""))
+        if not quality_path:
+            raise ValueError(f"Entrada de qualidade sem path no manifest: {quality_entry}")
 
         # Detecta classes a partir das referências se não fornecidas
         if classes is None:
@@ -102,7 +112,7 @@ class ManifestDataset(Dataset):
             cls: idx for idx, cls in enumerate(self.classes)
         }
 
-        self.samples = self._build_samples(image_refs, quality)
+        self.samples = self._build_samples(image_refs, quality_path)
 
         if not self.samples:
             raise ValueError(
@@ -111,18 +121,13 @@ class ManifestDataset(Dataset):
             )
 
     def _build_samples(
-        self, image_refs: List[str], quality: int | str
+        self, image_refs: List[str], quality_path: str
     ) -> List[Tuple[str, int]]:
         """
         Constrói lista de (caminho_absoluto, índice_classe) a partir das referências do manifest.
 
-        O caminho é construído como: {data_dir}/q{quality}/{class}/{stem}.jpg
+        O caminho é construído como: {data_dir}/{quality.path}/{class}/{stem}.{ext}
         """
-        if quality == "original":
-            quality_prefix = "original"
-        else:
-            quality_prefix = f"q{quality}"
-
         samples = []
         for ref in image_refs:
             parts = ref.split("/", 1)
@@ -132,8 +137,13 @@ class ManifestDataset(Dataset):
             if class_name not in self.class_to_idx:
                 continue
 
-            img_path = self.data_dir / quality_prefix / class_name / f"{stem}.jpg"
-            if img_path.exists():
+            img_path = resolve_manifest_image_path(
+                self.data_dir,
+                quality_path,
+                class_name,
+                stem,
+            )
+            if img_path:
                 samples.append((str(img_path), self.class_to_idx[class_name]))
 
         return samples
