@@ -10,17 +10,18 @@ from PIL import Image
 import torch
 from torch.utils.data import Dataset
 
+from .augmentation import DeterministicAugmentationMixin, DeterministicAugmentationV1
 from .quality_paths import QualityValue, resolve_quality_split_dir
 
 
-class ImageClassificationDataset(Dataset):
+class ImageClassificationDataset(DeterministicAugmentationMixin, Dataset):
     """
     Dataset para classificação de imagens.
-    
+
     Carrega imagens de uma estrutura de pastas organizada por classes.
     Estrutura esperada: {data_dir}/q{quality}/{split}/{class_name}/*.jpg
     """
-    
+
     def __init__(
         self,
         data_dir: str,
@@ -28,11 +29,13 @@ class ImageClassificationDataset(Dataset):
         split: str,
         classes: Optional[List[str]] = None,
         transform: Optional[callable] = None,
-        custom_split_path: Optional[str] = None
+        custom_split_path: Optional[str] = None,
+        augmentation_policy: Optional[DeterministicAugmentationV1] = None,
+        augmentation_seed: int = 0,
     ):
         """
         Inicializa o dataset.
-        
+
         Args:
             data_dir: Diretório base dos dados (ex: ./compressed)
             quality: Qualidade da imagem (1, 5, 10, etc) ou 'original'
@@ -40,11 +43,17 @@ class ImageClassificationDataset(Dataset):
             classes: Lista de classes. Se None, detecta automaticamente
             transform: Transformações a aplicar nas imagens
             custom_split_path: Caminho customizado para o split (sobrescreve construção padrão)
+            augmentation_policy: Política determinística por amostra (controlled-v1).
+                Se definida, tem precedência sobre `transform`.
+            augmentation_seed: Seed base da augmentation determinística.
         """
         self.data_dir = Path(data_dir)
         self.quality = quality
         self.split = split
         self.transform = transform
+        self.augmentation_policy = augmentation_policy
+        self.augmentation_seed = augmentation_seed
+        self.epoch = 0
         
         # Se custom_split_path fornecido, usa ele; senão constrói caminho padrão
         if custom_split_path:
@@ -137,11 +146,10 @@ class ImageClassificationDataset(Dataset):
             image = Image.open(img_path).convert('RGB')
         except Exception as e:
             raise RuntimeError(f"Erro ao carregar imagem {img_path}: {e}")
-        
-        # Aplica transformações
-        if self.transform:
-            image = self.transform(image)
-        
+
+        # Augmentation determinística (por stem/epoch) ou transform clássico.
+        image = self.apply_transform(image, img_path)
+
         return image, class_idx
     
     def get_classes(self) -> List[str]:
