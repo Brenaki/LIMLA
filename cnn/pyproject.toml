@@ -16,11 +16,23 @@ dependencies = [
     "seaborn>=0.12.0",
     "sacred>=0.8.5",
     "scikit-learn>=1.3.0",
+    # sacred 0.8.x importa pkg_resources em runtime; setuptools>=81 o removeu.
+    "setuptools<81",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
 ]
 [tool.uv]
 environments = [
   "sys_platform == 'linux' and python_full_version >= '3.11' and python_full_version < '3.13'"
 ]
+
+# Considera versões de TODOS os índices, não só do primeiro. Sem isto o
+# índice pytorch-rocm (primeiro) esconde pacotes do pypi — ex: some com
+# tqdm>=4.67.1 e a resolução falha. Mantém o wheel ROCm do torch.
+index-strategy = "unsafe-best-match"
 
 [[tool.uv.index]]
 url = "https://download.pytorch.org/whl/rocm7.1"
