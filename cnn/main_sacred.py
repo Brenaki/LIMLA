@@ -29,15 +29,8 @@ from src.data.augmentation import DeterministicAugmentationV1
 from src.data.dataloader import (
     create_dataloaders,
     create_manifest_dataloaders,
-    create_manifest_test_loader,
-    create_test_loader,
 )
-from src.data.manifest_dataset import load_manifest
-from src.data.quality_paths import (
-    find_original_dir,
-    manifest_quality_values,
-    quality_tag,
-)
+from src.data.quality_paths import quality_tag
 from src.infrastructure.checkpoint import (
     CheckpointLoadError,
     load_checkpoint,
@@ -48,14 +41,11 @@ from src.infrastructure.checkpoint import (
     save_test_results_to_csv,
 )
 from src.infrastructure.model_builder import build_model
-from src.infrastructure.sacred_experiment import (
-    SacredLogger,
-    compute_sklearn_metrics,
-    ex,
-)
+from src.infrastructure.sacred_experiment import SacredLogger, ex
 from src.infrastructure.seeding import derive_seeds, seed_everything
 from src.use_cases.early_stopping import EarlyStopping
-from src.use_cases.train import evaluate_test, train_model
+from src.use_cases.evaluate import evaluate_quality, resolve_test_qualities
+from src.use_cases.train import train_model
 
 
 @ex.main
@@ -351,35 +341,8 @@ def run(_config, _run):
         print("AVISO: Melhor modelo não encontrado, usando modelo atual")
         best_epoch = best_epoch_idx + 1
 
-    # Detecta qualidades disponíveis
-    data_dir_path = Path(data_dir)
-    test_qualities = []
-    original_dir = None
-
-    if manifest:
-        # Manifest-mode: qualidades declaradas no manifest, sem varredura de pastas
-        manifest_data = load_manifest(manifest)
-        test_qualities = [
-            str(q) for q in manifest_quality_values(manifest_data, include_unknown=False)
-        ]
-        print(f"Qualidades do manifest disponíveis para teste: {test_qualities}")
-    else:
-        # Folder-mode: detecta qualidades por estrutura de pastas
-        available_qualities = []
-        for item in data_dir_path.iterdir():
-            if item.is_dir() and item.name.startswith("q") and item.name[1:].isdigit():
-                quality_num = int(item.name[1:])
-                if (item / "test").exists():
-                    available_qualities.append(quality_num)
-        available_qualities.sort()
-        test_qualities = [str(q) for q in available_qualities]
-
-        original_dir = find_original_dir(data_dir_path, split="test")
-        if original_dir:
-            test_qualities.append("original")
-            print(f"Pasta original detectada: {original_dir.name}")
-
-        print(f"Qualidades disponíveis para teste: {test_qualities}")
+    # Resolve as qualidades de teste (manifest-mode ou folder-mode).
+    test_qualities, original_dir = resolve_test_qualities(manifest, data_dir)
 
     criterion = nn.CrossEntropyLoss()
     final_accuracy: Optional[float] = None
@@ -388,53 +351,29 @@ def run(_config, _run):
     for test_q in test_qualities:
         print(f"\nAvaliando com test_quality = {test_q}...")
         try:
-            if manifest:
-                test_loader, _ = create_manifest_test_loader(
-                    data_dir=data_dir,
-                    manifest_path=manifest,
-                    test_quality=test_q,
-                    run_id=split_id,
-                    batch_size=batch_size,
-                    num_workers=num_workers,
-                    classes=classes,
-                    seed=seeds.data_order_seed,
-                    augmentation_seed=seeds.augmentation_seed,
-                )
-            else:
-                original_data_dir = None
-                if test_q == "original" and original_dir:
-                    original_data_dir = str(original_dir)
-
-                test_loader, _ = create_test_loader(
-                    data_dir=data_dir,
-                    test_quality=test_q,
-                    batch_size=batch_size,
-                    num_workers=num_workers,
-                    classes=classes,
-                    seed=seeds.data_order_seed,
-                    augmentation_seed=seeds.augmentation_seed,
-                    original_data_dir=original_data_dir,
-                )
-
-            n_test = len(test_loader.dataset)
-            print(f"Imagens de teste: {n_test}")
-
-            test_metrics = evaluate_test(
-                model=model,
-                dataloader=test_loader,
+            # Avaliação limpa isolada no use case (sem Sacred).
+            evaluation = evaluate_quality(
+                model,
+                test_quality=test_q,
+                manifest=manifest,
+                data_dir=data_dir,
+                split_id=split_id,
+                batch_size=batch_size,
+                num_workers=num_workers,
+                classes=classes,
+                data_order_seed=seeds.data_order_seed,
+                augmentation_seed=seeds.augmentation_seed,
+                original_dir=original_dir,
                 criterion=criterion,
                 device=device,
             )
+            test_metrics = evaluation.metrics
+            sklearn_metrics = evaluation.sklearn_metrics
+            n_test = evaluation.n_test
 
             print(
                 f"  Test ({test_q}) - Loss: {test_metrics['loss']:.4f}, "
                 f"Accuracy: {test_metrics['accuracy']:.2f}%"
-            )
-
-            # Métricas sklearn (precision, recall, f1)
-            sklearn_metrics = compute_sklearn_metrics(
-                test_metrics["all_labels"],
-                test_metrics["all_preds"],
             )
             print(
                 f"  Precision: {sklearn_metrics['precision']:.4f} | "
@@ -442,7 +381,7 @@ def run(_config, _run):
                 f"F1: {sklearn_metrics['f1']:.4f}"
             )
 
-            # Registra no Sacred
+            # Registra no Sacred (tracking fino, no orquestrador)
             SacredLogger.log_test_metrics(
                 test_q=test_q,
                 accuracy=test_metrics["accuracy"],
