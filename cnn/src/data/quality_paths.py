@@ -64,6 +64,17 @@ def quality_tag(quality: QualityValue) -> str:
     return f"q{normalized_quality}"
 
 
+def quality_kind(quality: QualityValue) -> str:
+    """
+    Retorna o 'kind' do schema tipado do manifest para uma qualidade.
+
+    'original' para o baseline lossless; 'jpeg' para qualidades numéricas.
+    Usado na rastreabilidade (CSV/Sacred) para carimbar a natureza da qualidade.
+    """
+    normalized_quality = normalize_quality_value(quality)
+    return 'original' if normalized_quality == 'original' else 'jpeg'
+
+
 def manifest_quality_entries(manifest: dict) -> list[dict]:
     """
     Retorna as entradas [[quality]] do schema tipado do manifest.
