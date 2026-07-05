@@ -3,13 +3,12 @@ Ponto de entrada principal para treinamento de modelos CNN.
 Orquestra todas as camadas seguindo Clean Architecture.
 """
 
-import random
-import numpy as np
 import torch
 import torch.nn as nn
 import torch.optim as optim
 from pathlib import Path
 
+from src.infrastructure.seeding import seed_everything
 from src.presentation.cli import parse_args
 from src.presentation.progress import print_config, print_training_summary
 from src.data.dataloader import (
@@ -32,26 +31,15 @@ from src.use_cases.early_stopping import EarlyStopping
 def set_seed(seed: int, deterministic: bool = False) -> None:
     """
     Configura seeds para reprodutibilidade.
-    
+
+    Delega para ``seed_everything`` (fonte única de seeding); mantido como wrapper
+    para backward-compat da API deste entry point.
+
     Args:
         seed: Valor do seed
         deterministic: Se True, habilita modo totalmente determinístico (mais lento)
     """
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed(seed)
-        torch.cuda.manual_seed_all(seed)
-    
-    if deterministic:
-        torch.backends.cudnn.deterministic = True
-        torch.backends.cudnn.benchmark = False
-        # Cuidado: use_deterministic_algorithms pode quebrar algumas operações
-        try:
-            torch.use_deterministic_algorithms(True)
-        except Exception as e:
-            print(f"AVISO: Não foi possível habilitar algoritmos determinísticos: {e}")
+    seed_everything(seed, deterministic)
 
 
 def main():

@@ -8,24 +8,51 @@ import torch
 from torch.utils.data import DataLoader
 from torchvision import transforms
 from pathlib import Path
-from typing import Optional, Tuple, List
+from typing import Callable, Optional, Tuple, List
 
 from .dataset import ImageClassificationDataset
 from .manifest_dataset import ManifestDataset
 from .quality_paths import QualityValue, find_original_dir, normalize_quality_value
+# Helper puro de seeding (fonte única do worker_init_fn semeado por
+# augmentation_seed). Importado da camada de infraestrutura para evitar
+# duplicar a lógica de reprodutibilidade.
+from ..infrastructure.seeding import make_worker_init_fn
 
 
 def worker_init_fn(worker_id: int) -> None:
     """
-    Inicializa seed para cada worker do DataLoader.
-    Garante reprodutibilidade mesmo com múltiplos workers.
-    
+    Inicializa seed para cada worker do DataLoader (modo legado).
+
+    Deriva o seed de ``torch.initial_seed()`` — acoplado ao generator do
+    DataLoader. Mantido para backward-compat (folder-mode sem augmentation_seed);
+    no protocolo controlled-v1 prefira ``make_worker_init_fn(augmentation_seed)``,
+    que independe da ordem de apresentação.
+
     Args:
         worker_id: ID do worker
     """
     worker_seed = torch.initial_seed() % 2**32
     np.random.seed(worker_seed)
     random.seed(worker_seed)
+
+
+def _resolve_worker_init(
+    seed: Optional[int],
+    augmentation_seed: Optional[int],
+) -> Optional[Callable[[int], None]]:
+    """
+    Escolhe o ``worker_init_fn`` conforme os seeds fornecidos.
+
+    - ``augmentation_seed`` definido → worker semeado por augmentation_seed
+      (independente da ordem/generator); é o caminho controlled-v1.
+    - Só ``seed`` definido → worker legado (derivado de ``torch.initial_seed()``).
+    - Nenhum → sem semeadura de worker.
+    """
+    if augmentation_seed is not None:
+        return make_worker_init_fn(augmentation_seed)
+    if seed is not None:
+        return worker_init_fn
+    return None
 
 
 def get_transforms(is_training: bool = True) -> transforms.Compose:
@@ -68,19 +95,23 @@ def create_dataloaders(
     batch_size: int = 32,
     num_workers: int = 4,
     classes: Optional[list] = None,
-    seed: Optional[int] = None
+    seed: Optional[int] = None,
+    augmentation_seed: Optional[int] = None,
 ) -> Tuple[DataLoader, DataLoader, List[str]]:
     """
     Cria DataLoaders para treinamento e validação.
-    
+
     Args:
         data_dir: Diretório base dos dados
         quality: Qualidade da imagem (1, 5, 10, etc) ou 'original'
         batch_size: Tamanho do batch
         num_workers: Número de workers para carregamento de dados
         classes: Lista de classes (opcional, detecta automaticamente se None)
-        seed: Seed para reprodutibilidade (opcional)
-        
+        seed: Seed do generator — controla APENAS a ordem de apresentação
+            (data_order_seed no protocolo controlled-v1).
+        augmentation_seed: Seed da augmentation/workers. Se definido, os workers
+            são semeados de forma independente da ordem (generator).
+
     Returns:
         Tupla (train_loader, val_loader, classes)
     """
@@ -106,12 +137,14 @@ def create_dataloaders(
     # Obtém lista de classes
     classes = train_dataset.get_classes()
     
-    # Configura generator para reprodutibilidade se seed fornecido
+    # Configura generator (ordem de apresentação) para reprodutibilidade
     generator = None
     if seed is not None:
         generator = torch.Generator()
         generator.manual_seed(seed)
-    
+
+    worker_fn = _resolve_worker_init(seed, augmentation_seed)
+
     # Cria DataLoaders
     train_loader = DataLoader(
         train_dataset,
@@ -119,20 +152,20 @@ def create_dataloaders(
         shuffle=True,
         num_workers=num_workers,
         pin_memory=True if torch.cuda.is_available() else False,
-        worker_init_fn=worker_init_fn if seed is not None else None,
+        worker_init_fn=worker_fn,
         generator=generator
     )
-    
+
     val_loader = DataLoader(
         val_dataset,
         batch_size=batch_size,
         shuffle=False,
         num_workers=num_workers,
         pin_memory=True if torch.cuda.is_available() else False,
-        worker_init_fn=worker_init_fn if seed is not None else None,
+        worker_init_fn=worker_fn,
         generator=generator
     )
-    
+
     return train_loader, val_loader, classes
 
 
@@ -143,7 +176,8 @@ def create_test_loader(
     num_workers: int = 4,
     classes: Optional[list] = None,
     seed: Optional[int] = None,
-    original_data_dir: Optional[str] = None
+    original_data_dir: Optional[str] = None,
+    augmentation_seed: Optional[int] = None,
 ) -> Tuple[DataLoader, List[str]]:
     """
     Cria DataLoader para o conjunto de teste.
@@ -243,7 +277,9 @@ def create_test_loader(
     if seed is not None:
         generator = torch.Generator()
         generator.manual_seed(seed)
-    
+
+    worker_fn = _resolve_worker_init(seed, augmentation_seed)
+
     # Cria DataLoader
     test_loader = DataLoader(
         test_dataset,
@@ -251,10 +287,10 @@ def create_test_loader(
         shuffle=False,
         num_workers=num_workers,
         pin_memory=True if torch.cuda.is_available() else False,
-        worker_init_fn=worker_init_fn if seed is not None else None,
+        worker_init_fn=worker_fn,
         generator=generator
     )
-    
+
     return test_loader, classes
 
 
@@ -266,6 +302,7 @@ def create_manifest_dataloaders(
     batch_size: int = 32,
     num_workers: int = 4,
     seed: Optional[int] = None,
+    augmentation_seed: Optional[int] = None,
 ) -> Tuple[DataLoader, DataLoader, List[str]]:
     """
     Cria DataLoaders para treinamento e validação a partir de manifest.vls.
@@ -277,7 +314,9 @@ def create_manifest_dataloaders(
         run_id: ID do run no manifest (1-based)
         batch_size: Tamanho do batch
         num_workers: Número de workers
-        seed: Seed para reprodutibilidade
+        seed: Seed do generator — controla APENAS a ordem de apresentação
+            (data_order_seed no protocolo controlled-v1).
+        augmentation_seed: Seed da augmentation/workers, independente da ordem.
 
     Returns:
         Tupla (train_loader, val_loader, classes)
@@ -310,13 +349,15 @@ def create_manifest_dataloaders(
         generator = torch.Generator()
         generator.manual_seed(seed)
 
+    worker_fn = _resolve_worker_init(seed, augmentation_seed)
+
     train_loader = DataLoader(
         train_dataset,
         batch_size=batch_size,
         shuffle=True,
         num_workers=num_workers,
         pin_memory=torch.cuda.is_available(),
-        worker_init_fn=worker_init_fn if seed is not None else None,
+        worker_init_fn=worker_fn,
         generator=generator,
     )
 
@@ -326,7 +367,7 @@ def create_manifest_dataloaders(
         shuffle=False,
         num_workers=num_workers,
         pin_memory=torch.cuda.is_available(),
-        worker_init_fn=worker_init_fn if seed is not None else None,
+        worker_init_fn=worker_fn,
         generator=generator,
     )
 
@@ -342,6 +383,7 @@ def create_manifest_test_loader(
     num_workers: int = 4,
     classes: Optional[List[str]] = None,
     seed: Optional[int] = None,
+    augmentation_seed: Optional[int] = None,
 ) -> Tuple[DataLoader, List[str]]:
     """
     Cria DataLoader para teste a partir de manifest.vls.
@@ -354,7 +396,8 @@ def create_manifest_test_loader(
         batch_size: Tamanho do batch
         num_workers: Número de workers
         classes: Lista de classes (detecta automaticamente se None)
-        seed: Seed para reprodutibilidade
+        seed: Seed do generator (ordem de apresentação).
+        augmentation_seed: Seed da augmentation/workers, independente da ordem.
 
     Returns:
         Tupla (test_loader, classes)
@@ -378,13 +421,15 @@ def create_manifest_test_loader(
         generator = torch.Generator()
         generator.manual_seed(seed)
 
+    worker_fn = _resolve_worker_init(seed, augmentation_seed)
+
     test_loader = DataLoader(
         test_dataset,
         batch_size=batch_size,
         shuffle=False,
         num_workers=num_workers,
         pin_memory=torch.cuda.is_available(),
-        worker_init_fn=worker_init_fn if seed is not None else None,
+        worker_init_fn=worker_fn,
         generator=generator,
     )
 
