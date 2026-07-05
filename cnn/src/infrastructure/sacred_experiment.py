@@ -1,20 +1,20 @@
 """
 Módulo central de rastreabilidade Sacred para o LIMLA.
 
-Define o Experiment, a configuração canônica de parâmetros,
-o SacredLogger e helpers para métricas sklearn.
+Define o Experiment, a configuração canônica de parâmetros e o SacredLogger —
+uma camada FINA de tracking que observa/embrulha os use cases sem que estes
+dependam de Sacred. O cálculo de métricas vive em `use_cases/metrics.py`.
 
 Uso:
-    from src.infrastructure.sacred_experiment import ex, SacredLogger, compute_sklearn_metrics
+    from src.infrastructure.sacred_experiment import ex, SacredLogger
 """
 
 import hashlib
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 
 from sacred import Experiment
 from sacred.observers import FileStorageObserver
-from sklearn.metrics import f1_score, precision_score, recall_score
 
 # Carimbo do protocolo controlado — separa resultado oficial de validação técnica.
 PROTOCOL_VERSION = "controlled-v1"
@@ -96,44 +96,6 @@ def cfg():
 
     # ── Saída ───────────────────────────────────────────────────────────────
     output_dir = "out"
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Métricas sklearn
-# ─────────────────────────────────────────────────────────────────────────────
-
-def compute_sklearn_metrics(
-    all_labels: List[int],
-    all_preds: List[int],
-) -> Dict[str, Any]:
-    """
-    Computa precision, recall e F1 via scikit-learn (média macro).
-
-    robust_accuracy e tasr são None — placeholders para a etapa de
-    ataques adversariais.
-
-    Args:
-        all_labels: Rótulos verdadeiros (índices de classe).
-        all_preds:  Predições do modelo (índices de classe).
-
-    Returns:
-        Dicionário com precision, recall, f1, robust_accuracy, tasr.
-    """
-    avg = "macro"
-    return {
-        "precision": float(
-            precision_score(all_labels, all_preds, average=avg, zero_division=0)
-        ),
-        "recall": float(
-            recall_score(all_labels, all_preds, average=avg, zero_division=0)
-        ),
-        "f1": float(
-            f1_score(all_labels, all_preds, average=avg, zero_division=0)
-        ),
-        # Placeholders — serão preenchidos quando attack_type != 'none'
-        "robust_accuracy": None,
-        "tasr": None,
-    }
 
 
 # ─────────────────────────────────────────────────────────────────────────────
