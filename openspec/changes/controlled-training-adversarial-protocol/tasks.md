@@ -52,8 +52,8 @@ Cada grupo mapeia a uma spec/issue. Ordem de bloqueio em `design.md`.
 ## M4 — Adversarial (validação técnica)
 
 ### 11. art-fgsm-standalone (Issue #11)
-- [ ] Dep ART; `PyTorchClassifier` (clip 0-1, preprocessing mean/std, entrada [0,1]).
-- [ ] FGSM + Robust Accuracy/TASR/ΔAcc; protótipo em modelos antigos.
+- [x] Dep ART; `PyTorchClassifier` (clip 0-1, preprocessing mean/std, entrada [0,1]).
+- [x] FGSM + Robust Accuracy/TASR/ΔAcc; protótipo em modelos antigos.
 
 ## M5 — Adversarial (oficial)
 
