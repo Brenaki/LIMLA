@@ -10,6 +10,7 @@ from torchvision import transforms
 from pathlib import Path
 from typing import Callable, Optional, Tuple, List
 
+from .augmentation import DeterministicAugmentationV1
 from .dataset import ImageClassificationDataset
 from .manifest_dataset import ManifestDataset
 from .quality_paths import QualityValue, find_original_dir, normalize_quality_value
@@ -34,6 +35,17 @@ def worker_init_fn(worker_id: int) -> None:
     worker_seed = torch.initial_seed() % 2**32
     np.random.seed(worker_seed)
     random.seed(worker_seed)
+
+
+def _train_augmentation_policy(
+    augmentation_seed: Optional[int],
+) -> Optional[DeterministicAugmentationV1]:
+    """
+    Retorna a política de augmentation determinística (`v1`) quando um
+    ``augmentation_seed`` é fornecido (caminho controlled-v1); senão ``None``,
+    caindo no transform clássico (backward-compat folder-mode).
+    """
+    return DeterministicAugmentationV1() if augmentation_seed is not None else None
 
 
 def _resolve_worker_init(
@@ -117,15 +129,20 @@ def create_dataloaders(
     """
     normalized_quality = normalize_quality_value(quality)
 
+    # Política de augmentation determinística por amostra (controlled-v1).
+    train_policy = _train_augmentation_policy(augmentation_seed)
+
     # Cria datasets
     train_dataset = ImageClassificationDataset(
         data_dir=data_dir,
         quality=normalized_quality,
         split='train',
         classes=classes,
-        transform=get_transforms(is_training=True)
+        transform=get_transforms(is_training=True),
+        augmentation_policy=train_policy,
+        augmentation_seed=augmentation_seed or 0,
     )
-    
+
     val_dataset = ImageClassificationDataset(
         data_dir=data_dir,
         quality=normalized_quality,
@@ -323,6 +340,9 @@ def create_manifest_dataloaders(
     """
     normalized_quality = normalize_quality_value(quality)
 
+    # Política de augmentation determinística por amostra (controlled-v1).
+    train_policy = _train_augmentation_policy(augmentation_seed)
+
     train_dataset = ManifestDataset(
         data_dir=data_dir,
         manifest_path=manifest_path,
@@ -330,6 +350,8 @@ def create_manifest_dataloaders(
         split="train",
         run_id=run_id,
         transform=get_transforms(is_training=True),
+        augmentation_policy=train_policy,
+        augmentation_seed=augmentation_seed or 0,
     )
 
     val_dataset = ManifestDataset(

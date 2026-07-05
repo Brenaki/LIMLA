@@ -9,6 +9,20 @@ from typing import Dict, List, Optional
 from tqdm import tqdm
 
 
+def _set_loader_epoch(loader: DataLoader, epoch: int) -> None:
+    """
+    Informa a época atual ao dataset do loader, se ele suportar.
+
+    Necessário para a augmentation determinística (controlled-v1): o seed por
+    amostra depende da época, então cada época precisa atualizar esse valor.
+    Datasets sem `set_epoch` (ou loaders sem dataset) são ignorados.
+    """
+    dataset = getattr(loader, "dataset", None)
+    set_epoch = getattr(dataset, "set_epoch", None)
+    if callable(set_epoch):
+        set_epoch(epoch)
+
+
 def train_epoch(
     model: nn.Module,
     dataloader: DataLoader,
@@ -252,7 +266,10 @@ def train_model(
     
     for epoch in range(start_epoch, epochs):
         print(f"Época {epoch + 1}/{epochs}")
-        
+
+        # Informa a época ao dataset de treino (augmentation determinística).
+        _set_loader_epoch(train_loader, epoch)
+
         # Treinamento
         train_metrics = train_epoch(model, train_loader, criterion, optimizer, device)
         history['train_loss'].append(train_metrics['loss'])

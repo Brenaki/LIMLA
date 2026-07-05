@@ -14,6 +14,7 @@ import torch
 from PIL import Image
 from torch.utils.data import Dataset
 
+from .augmentation import DeterministicAugmentationMixin, DeterministicAugmentationV1
 from .quality_paths import (
     QualityValue,
     find_manifest_quality_entry,
@@ -56,7 +57,7 @@ def get_run(manifest: dict, run_id: int) -> dict:
     )
 
 
-class ManifestDataset(Dataset):
+class ManifestDataset(DeterministicAugmentationMixin, Dataset):
     """
     Dataset orientado a manifest.vls para classificação de imagens.
 
@@ -73,6 +74,8 @@ class ManifestDataset(Dataset):
         run_id: int = 1,
         classes: Optional[List[str]] = None,
         transform: Optional[callable] = None,
+        augmentation_policy: Optional[DeterministicAugmentationV1] = None,
+        augmentation_seed: int = 0,
     ):
         """
         Args:
@@ -83,10 +86,16 @@ class ManifestDataset(Dataset):
             run_id: ID do run no manifest (1-based)
             classes: Lista de classes. Se None, detecta automaticamente a partir do manifest
             transform: Transformações a aplicar nas imagens
+            augmentation_policy: Política determinística por amostra (controlled-v1).
+                Se definida, tem precedência sobre `transform`.
+            augmentation_seed: Seed base da augmentation determinística.
         """
         self.data_dir = Path(data_dir)
         self.split = split
         self.transform = transform
+        self.augmentation_policy = augmentation_policy
+        self.augmentation_seed = augmentation_seed
+        self.epoch = 0
 
         manifest = load_manifest(manifest_path)
         run = get_run(manifest, run_id)
@@ -158,8 +167,8 @@ class ManifestDataset(Dataset):
         except Exception as e:
             raise RuntimeError(f"Erro ao carregar imagem {img_path}: {e}")
 
-        if self.transform:
-            image = self.transform(image)
+        # Augmentation determinística (por stem/epoch) ou transform clássico.
+        image = self.apply_transform(image, img_path)
 
         return image, class_idx
 
