@@ -18,8 +18,8 @@ from sklearn.metrics import f1_score, precision_score, recall_score
 # Diretório de runs relativo ao cnn/
 _SACRED_RUNS_DIR = str(Path(__file__).parent.parent.parent / "sacred_runs")
 
-ex = Experiment("limla_cnn")
-ex.observers.append(FileStorageObserver(_SACRED_RUNS_DIR, save_git_info=False))
+ex = Experiment("limla_cnn", save_git_info=False)
+ex.observers.append(FileStorageObserver(_SACRED_RUNS_DIR))
 
 
 @ex.config
@@ -36,6 +36,15 @@ def cfg():
 
     # Caminho para o diretório de dados comprimidos
     data_dir = ""
+
+    # Caminho para manifest.vls (schema tipado de qualidades + splits).
+    # Vazio = folder-mode (varredura de pastas, backward-compat).
+    manifest = ""
+
+    # ID do run/split no manifest.vls (1-based). Usado como run_id nas
+    # funções create_manifest_*. O mesmo split_id garante splits idênticos
+    # entre original/q10/q5/q1. Só tem efeito em manifest-mode.
+    split_id = 1
 
     # ── Reprodutibilidade ───────────────────────────────────────────────────
     seed = 42
