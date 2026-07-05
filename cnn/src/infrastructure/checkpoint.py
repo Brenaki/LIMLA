@@ -11,7 +11,12 @@ import torch
 import torch.nn as nn
 from typing import Optional, Dict, List
 
-from src.data.quality_paths import QualityValue, normalize_quality_value, quality_tag
+from src.data.quality_paths import (
+    QualityValue,
+    normalize_quality_value,
+    quality_kind,
+    quality_tag,
+)
 
 
 class CheckpointLoadError(RuntimeError):
@@ -201,13 +206,15 @@ def save_results_to_csv(
     n_train: Optional[int] = None,
     n_val: Optional[int] = None,
     n_test: Optional[int] = None,
-    device: str = 'cpu'
+    device: str = 'cpu',
+    split_id: Optional[int] = None,
+    data_order_id: Optional[int] = None
 ) -> None:
     """
     Salva ou atualiza CSV com resultados do treinamento no formato longo.
     O CSV é salvo na pasta anterior ao diretório de saída.
     Formato longo: uma linha por combinação (split, metric, epoch_type).
-    
+
     Args:
         model_name: Nome do modelo
         train_quality: Qualidade usada no treino (1-100 ou 'original')
@@ -220,6 +227,8 @@ def save_results_to_csv(
         n_val: Número de amostras de validação
         n_test: Número de amostras de teste
         device: Dispositivo usado ('cpu' ou 'cuda')
+        split_id: ID do split no manifest (proveniência controlled-v1)
+        data_order_id: ID da ordem de apresentação (proveniência controlled-v1)
     """
     # Encontra a melhor época (menor val_loss)
     best_epoch_idx = min(
@@ -236,20 +245,25 @@ def save_results_to_csv(
     seed_str = f"seed{seed}" if seed is not None else "noseed"
     train_quality = normalize_quality_value(train_quality)
     run_id = f"{model_name}_{quality_tag(train_quality)}_{seed_str}"
-    
+
+    # Kind da qualidade de treino (original/jpeg) para proveniência.
+    kind = quality_kind(train_quality)
+
     # Timestamp
     timestamp = datetime.now().isoformat()
-    
+
     # Determina o caminho do CSV (pasta anterior ao output_dir)
     output_path = Path(output_dir)
     csv_dir = output_path.parent
     csv_path = csv_dir / 'tabela_resultados.csv'
-    
-    # Cabeçalho do CSV (formato longo)
+
+    # Cabeçalho do CSV (formato longo). Colunas de proveniência ao final para
+    # manter compatibilidade posicional com leituras existentes.
     header = [
         'run_id', 'seed', 'model', 'train_quality', 'test_quality', 'split',
         'metric', 'value', 'epoch_type', 'epoch', 'timestamp',
-        'n_train', 'n_val', 'n_test', 'device'
+        'n_train', 'n_val', 'n_test', 'device',
+        'split_id', 'data_order_id', 'quality_kind'
     ]
     
     # Verifica se o CSV já existe
@@ -306,7 +320,11 @@ def save_results_to_csv(
             'accuracy', f'{last_acc:.6f}', 'last', last_epoch, timestamp,
             n_train, n_val, n_test, device
         ])
-    
+
+    # Acrescenta a proveniência controlled-v1 ao final de cada linha.
+    for row in rows:
+        row.extend([split_id, data_order_id, kind])
+
     # Abre o arquivo em modo append se existir, ou write se não existir
     mode = 'a' if file_exists else 'w'
     
@@ -334,11 +352,13 @@ def save_test_results_to_csv(
     n_train: Optional[int] = None,
     n_val: Optional[int] = None,
     n_test: Optional[int] = None,
-    device: str = 'cpu'
+    device: str = 'cpu',
+    split_id: Optional[int] = None,
+    data_order_id: Optional[int] = None
 ) -> None:
     """
     Salva resultados do test split no CSV (formato longo).
-    
+
     Args:
         model_name: Nome do modelo
         train_quality: Qualidade usada no treino (1-100 ou 'original')
@@ -351,30 +371,37 @@ def save_test_results_to_csv(
         n_val: Número de amostras de validação
         n_test: Número de amostras de teste
         device: Dispositivo usado
+        split_id: ID do split no manifest (proveniência controlled-v1)
+        data_order_id: ID da ordem de apresentação (proveniência controlled-v1)
     """
     # Gera run_id
     seed_str = f"seed{seed}" if seed is not None else "noseed"
     train_quality = normalize_quality_value(train_quality)
     run_id = f"{model_name}_{quality_tag(train_quality)}_{seed_str}"
-    
+
+    # Kind da qualidade de teste (original/jpeg) para proveniência.
+    kind = quality_kind(test_quality)
+
     # Timestamp
     timestamp = datetime.now().isoformat()
-    
+
     # Determina o caminho do CSV
     output_path = Path(output_dir)
     csv_dir = output_path.parent
     csv_path = csv_dir / 'tabela_resultados.csv'
-    
-    # Cabeçalho do CSV
+
+    # Cabeçalho do CSV. Colunas de proveniência ao final para manter
+    # compatibilidade posicional com leituras existentes.
     header = [
         'run_id', 'seed', 'model', 'train_quality', 'test_quality', 'split',
         'metric', 'value', 'epoch_type', 'epoch', 'timestamp',
-        'n_train', 'n_val', 'n_test', 'device'
+        'n_train', 'n_val', 'n_test', 'device',
+        'split_id', 'data_order_id', 'quality_kind'
     ]
-    
+
     # Verifica se o CSV já existe
     file_exists = csv_path.exists()
-    
+
     # Prepara linhas de dados
     rows = []
     for metric, value in test_metrics.items():
@@ -383,7 +410,11 @@ def save_test_results_to_csv(
             metric, f'{value:.6f}', 'best', best_epoch, timestamp,
             n_train, n_val, n_test, device
         ])
-    
+
+    # Acrescenta a proveniência controlled-v1 ao final de cada linha.
+    for row in rows:
+        row.extend([split_id, data_order_id, kind])
+
     # Abre o arquivo em modo append
     mode = 'a' if file_exists else 'w'
     
