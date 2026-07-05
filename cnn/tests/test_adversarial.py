@@ -20,6 +20,8 @@ from torch.utils.data import DataLoader, TensorDataset
 
 from src.use_cases.adversarial import (
     DEFAULT_FGSM_EPSILONS,
+    DEFAULT_PGD_EPS_STEP,
+    DEFAULT_PGD_MAX_ITER,
     IMAGENET_MEAN,
     IMAGENET_STD,
     SUPPORTED_ATTACKS,
@@ -142,13 +144,9 @@ def test_evaluate_adversarial_rejects_unknown_attack():
         )
 
 
-def test_pgd_still_not_implemented():
-    """FGSM já existe; PGD continua sinalizado para a Issue #12."""
-    with pytest.raises(NotImplementedError):
-        evaluate_adversarial(
-            model=nn.Linear(2, 2), dataloader=[],
-            attack_type="pgd", epsilon=0.03, device=torch.device("cpu"),
-        )
+def test_default_pgd_params():
+    assert DEFAULT_PGD_EPS_STEP == 2 / 255
+    assert DEFAULT_PGD_MAX_ITER == 10
 
 
 def test_fgsm_requires_nb_classes():
@@ -156,6 +154,16 @@ def test_fgsm_requires_nb_classes():
         evaluate_adversarial(
             model=nn.Linear(2, 2), dataloader=_tiny_loader(),
             attack_type="fgsm", epsilon=0.01, device=torch.device("cpu"),
+            nb_classes=None,
+        )
+
+
+def test_pgd_requires_nb_classes():
+    # A checagem de nb_classes ocorre antes de importar o ART (CI-safe).
+    with pytest.raises(ValueError):
+        evaluate_adversarial(
+            model=nn.Linear(2, 2), dataloader=_tiny_loader(),
+            attack_type="pgd", epsilon=0.03, device=torch.device("cpu"),
             nb_classes=None,
         )
 
@@ -229,6 +237,28 @@ def test_fgsm_robust_accuracy_is_monotonic():
     assert all(a >= b for a, b in zip(accuracies, accuracies[1:])), accuracies
     assert accuracies[0] >= accuracies[-1]
     assert accuracies[-1] < accuracies[0]
+
+
+def test_pgd_at_least_as_strong_as_fgsm():
+    """Robust Accuracy sob PGD ≤ sob FGSM ao mesmo eps (critério da spec)."""
+    _skip_without_art()
+    model = _MeanBrightnessClassifier()
+    loader = _tiny_loader()
+
+    for k in (64, 128, 200):
+        eps = k / 255.0
+        fgsm = evaluate_adversarial(
+            model, loader, attack_type="fgsm", epsilon=eps,
+            device=torch.device("cpu"), nb_classes=2, input_shape=(3, 8, 8),
+        )
+        pgd = evaluate_adversarial(
+            model, loader, attack_type="pgd", epsilon=eps,
+            device=torch.device("cpu"), nb_classes=2, input_shape=(3, 8, 8),
+            eps_step=eps / 4, max_iter=10,
+        )
+        assert pgd.robust_accuracy <= fgsm.robust_accuracy + 1e-9, (
+            k, pgd.robust_accuracy, fgsm.robust_accuracy
+        )
 
 
 def test_wrapper_clean_parity():

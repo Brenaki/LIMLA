@@ -2,9 +2,11 @@
 Avaliação adversarial (protocolo controlled-v1) — módulo isolado e SEM Sacred.
 
 A decomposição do entry point (Issue #9) reservou aqui o *contrato* da avaliação
-adversarial. A Issue #11 (este módulo) implementa o ataque FGSM via ART,
-prototipável sobre modelos já treinados (validação técnica). O PGD e os cenários
-A/B/C chegam na Issue #12.
+adversarial. A Issue #11 implementou FGSM via ART; a Issue #12 adiciona PGD
+(`ProjectedGradientDescent`, iterativo) sobre o mesmo wrapper. Os três cenários
+que cruzam ataque com compressão JPEG (A/B/C) vivem em `adversarial_scenarios.py`,
+que compõe as primitivas daqui (`build_art_classifier`, `build_attack`,
+`predict_labels`, `compute_robustness_metrics`).
 
 Princípios de projeto:
 - **Sacred-free**: scripts e testes importam e compõem este módulo sem arrastar
@@ -34,6 +36,10 @@ IMAGENET_STD: Tuple[float, float, float] = (0.229, 0.224, 0.225)
 
 # Grade padrão de epsilons FGSM em espaço de pixel (design.md): {1,2,4,8}/255.
 DEFAULT_FGSM_EPSILONS: Tuple[float, ...] = (1 / 255, 2 / 255, 4 / 255, 8 / 255)
+
+# Padrões do PGD (design.md): passo por iteração e número de iterações.
+DEFAULT_PGD_EPS_STEP: float = 2 / 255
+DEFAULT_PGD_MAX_ITER: int = 10
 
 # Formato de entrada esperado pelos modelos (transfer learning ImageNet).
 DEFAULT_INPUT_SHAPE: Tuple[int, int, int] = (3, 224, 224)
@@ -165,6 +171,35 @@ def _predict_clean(
     return preds, all_labels
 
 
+def predict_numpy(
+    model: nn.Module,
+    x,
+    *,
+    mean: Sequence[float] = IMAGENET_MEAN,
+    std: Sequence[float] = IMAGENET_STD,
+    device: torch.device,
+    batch_size: int = 256,
+) -> List[int]:
+    """
+    Prediz rótulos para um lote numpy em [0, 1], normalizando manualmente (sem
+    ART). Usado pelos cenários (adversarial_scenarios.py) para prever imagens
+    já comprimidas no ramo `attack_type='none'`, mantendo-o executável sem ART.
+    """
+    model = model.to(device)
+    model.eval()
+    mean_t = torch.tensor(mean, dtype=torch.float32, device=device).view(1, 3, 1, 1)
+    std_t = torch.tensor(std, dtype=torch.float32, device=device).view(1, 3, 1, 1)
+
+    x_t = torch.as_tensor(x, dtype=torch.float32, device=device)
+    preds: List[int] = []
+    with torch.no_grad():
+        for start in range(0, x_t.shape[0], batch_size):
+            batch = x_t[start:start + batch_size]
+            logits = model((batch - mean_t) / std_t)
+            preds.extend(logits.argmax(dim=1).cpu().tolist())
+    return preds
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Wrapper ART
 # ─────────────────────────────────────────────────────────────────────────────
@@ -205,6 +240,39 @@ def build_art_classifier(
     )
 
 
+def build_attack(classifier, *, attack_type: str, epsilon: float, **kwargs: Any):
+    """
+    Constrói o objeto de ataque do ART (FGSM ou PGD) sobre um classificador.
+
+    FGSM (`FastGradientMethod`) é o passo único; PGD (`ProjectedGradientDescent`)
+    é iterativo com `eps_step`/`max_iter` configuráveis (padrões em
+    DEFAULT_PGD_*). Import do ART adiado. Primitiva reutilizada pelos cenários
+    A/B/C (Issue #12), que intercalam compressão entre gerar e prever.
+    """
+    if attack_type == "fgsm":
+        from art.attacks.evasion import FastGradientMethod
+
+        return FastGradientMethod(estimator=classifier, eps=float(epsilon), **kwargs)
+
+    if attack_type == "pgd":
+        from art.attacks.evasion import ProjectedGradientDescent
+
+        params: Dict[str, Any] = {
+            "eps": float(epsilon),
+            "eps_step": float(kwargs.pop("eps_step", DEFAULT_PGD_EPS_STEP)),
+            "max_iter": int(kwargs.pop("max_iter", DEFAULT_PGD_MAX_ITER)),
+        }
+        params.update(kwargs)
+        return ProjectedGradientDescent(estimator=classifier, **params)
+
+    raise ValueError(f"Ataque sem construtor ART: {attack_type!r}.")
+
+
+def predict_labels(classifier, x) -> List[int]:
+    """Rótulos preditos (argmax) pelo classificador ART para um lote numpy."""
+    return classifier.predict(x).argmax(axis=1).tolist()
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Avaliação adversarial
 # ─────────────────────────────────────────────────────────────────────────────
@@ -231,25 +299,22 @@ def evaluate_adversarial(
         dataloader: Loader do conjunto a atacar, com imagens em [0, 1] (RAW, sem
             `Normalize` — a normalização é delegada ao wrapper ART).
         attack_type: Um de SUPPORTED_ATTACKS. 'none' apenas mede a acurácia
-            limpa (robust == clean); 'fgsm' aplica FGSM; 'pgd' ainda não.
+            limpa (robust == clean); 'fgsm' aplica FGSM; 'pgd' aplica PGD
+            iterativo (`eps_step`/`max_iter` via **attack_kwargs).
         epsilon: Orçamento de perturbação L-infinito em espaço de pixel.
         device: Dispositivo de execução.
-        clean_accuracy: Ignorado para 'fgsm'/'none' (a acurácia limpa é medida a
-            partir das predições); mantido por compatibilidade de contrato.
-        nb_classes: Número de classes — obrigatório para FGSM (wrapper ART).
+        clean_accuracy: Ignorado para 'fgsm'/'pgd'/'none' (a acurácia limpa é
+            medida a partir das predições); mantido por compatibilidade.
+        nb_classes: Número de classes — obrigatório para FGSM/PGD (wrapper ART).
         mean, std: Normalização delegada ao wrapper.
         input_shape: Forma da entrada do modelo.
-        **attack_kwargs: Parâmetros extras repassados ao ataque do ART.
+        **attack_kwargs: Parâmetros extras do ataque (ex.: `eps_step`, `max_iter`
+            do PGD) repassados ao construtor do ART.
     """
     if attack_type not in SUPPORTED_ATTACKS:
         raise ValueError(
             f"attack_type inválido: {attack_type!r}. "
             f"Suportados: {SUPPORTED_ATTACKS}"
-        )
-
-    if attack_type == "pgd":
-        raise NotImplementedError(
-            "PGD e os cenários A/B/C chegam na Issue #12 (pgd-attack-scenarios)."
         )
 
     if attack_type == "none":
@@ -270,11 +335,11 @@ def evaluate_adversarial(
             },
         )
 
-    # ── FGSM (ART) ──────────────────────────────────────────────────────────
+    # ── FGSM / PGD (ART) ────────────────────────────────────────────────────
     if nb_classes is None:
-        raise ValueError("nb_classes é obrigatório para o ataque FGSM.")
-
-    from art.attacks.evasion import FastGradientMethod
+        raise ValueError(
+            f"nb_classes é obrigatório para o ataque {attack_type.upper()}."
+        )
 
     x, y = _gather_inputs(dataloader)
     labels = y.tolist()
@@ -288,15 +353,17 @@ def evaluate_adversarial(
         input_shape=input_shape,
     )
 
-    clean_preds = classifier.predict(x).argmax(axis=1).tolist()
+    clean_preds = predict_labels(classifier, x)
 
-    attack = FastGradientMethod(estimator=classifier, eps=float(epsilon), **attack_kwargs)
+    attack = build_attack(
+        classifier, attack_type=attack_type, epsilon=epsilon, **attack_kwargs
+    )
     x_adv = attack.generate(x=x)
-    adv_preds = classifier.predict(x_adv).argmax(axis=1).tolist()
+    adv_preds = predict_labels(classifier, x_adv)
 
     metrics = compute_robustness_metrics(clean_preds, adv_preds, labels)
     return AdversarialResult(
-        attack_type="fgsm",
+        attack_type=attack_type,
         epsilon=float(epsilon),
         robust_accuracy=metrics["robust_accuracy"],
         tasr=metrics["tasr"],

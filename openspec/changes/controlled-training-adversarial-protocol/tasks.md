@@ -58,5 +58,5 @@ Cada grupo mapeia a uma spec/issue. Ordem de bloqueio em `design.md`.
 ## M5 — Adversarial (oficial)
 
 ### 12. pgd-attack-scenarios (Issue #12)
-- [ ] PGD; cenários A (ataque→compressão), B (compressão→ataque), C (cruzado por qualidade).
-- [ ] Escalar VGG16/VGG19 + `data_order_id` 0–4; resultados oficiais (`controlled-v1`).
+- [x] PGD; cenários A (ataque→compressão), B (compressão→ataque), C (cruzado por qualidade).
+- [x] Escalar VGG16/VGG19 + `data_order_id` 0–4; resultados oficiais (`controlled-v1`).
