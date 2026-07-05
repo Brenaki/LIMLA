@@ -34,8 +34,8 @@ Cada grupo mapeia a uma spec/issue. Ordem de bloqueio em `design.md`.
 - [x] `worker_init_fn` derivado de `augmentation_seed`; generator do DataLoader só para ordem.
 
 ### 7. deterministic-augmentation (Issue #7)
-- [ ] Augmentation por `hash(stem+augmentation_seed+epoch)`.
-- [ ] Política `v1` serializável.
+- [x] Augmentation por `hash(stem+augmentation_seed+epoch)`.
+- [x] Política `v1` serializável.
 
 ### 8. experiment-traceability (Issue #8)
 - [ ] Registrar manifest hash, split_id, data_order_id, 4 seeds, augmentation_policy, `protocol=controlled-v1` no Sacred e CSV.
