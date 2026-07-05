@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Rust](https://img.shields.io/badge/Rust-1.70+-orange.svg)](https://www.rust-lang.org/)
-[![Python](https://img.shields.io/badge/Python-3.13+-blue.svg)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.11--3.12-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-red.svg)](https://pytorch.org/)
 [![wakatime](https://wakatime.com/badge/user/fdb75ce3-7263-4128-b59f-498eaf060cb7/project/ff82487a-5423-4677-8f63-fa51816fa944.svg)](https://wakatime.com/badge/user/fdb75ce3-7263-4128-b59f-498eaf060cb7/project/ff82487a-5423-4677-8f63-fa51816fa944)
 
@@ -95,7 +95,7 @@ LIMLA/
 ### Prerequisites
 
 - **Rust** 1.70 or higher
-- **Python** 3.13 or higher
+- **Python** 3.11 or 3.12 (`>=3.11,<3.13`)
 - **PyTorch** 2.0 or higher
 - **CUDA** (optional, for GPU acceleration)
 
@@ -297,7 +297,7 @@ Trained models are saved with:
 - **indicatif** - Progress bars
 
 ### CNN System
-- **Python 3.13+**
+- **Python 3.11–3.12**
 - **PyTorch** - Deep Learning (DL) framework
 - **torchvision** - Pre-trained models and transformations
 - **tqdm** - Progress bars
