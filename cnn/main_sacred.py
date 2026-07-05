@@ -27,8 +27,18 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 
-from src.data.dataloader import create_dataloaders, create_test_loader
-from src.data.quality_paths import find_original_dir, quality_tag
+from src.data.dataloader import (
+    create_dataloaders,
+    create_manifest_dataloaders,
+    create_manifest_test_loader,
+    create_test_loader,
+)
+from src.data.manifest_dataset import load_manifest
+from src.data.quality_paths import (
+    find_original_dir,
+    manifest_quality_values,
+    quality_tag,
+)
 from src.infrastructure.checkpoint import (
     CheckpointLoadError,
     load_checkpoint,
@@ -74,6 +84,8 @@ def run(_config, _run):
     seed: int = _config["seed"]
     data_order_id: int = _config["data_order_id"]
     data_dir: str = _config["data_dir"]
+    manifest: str = _config["manifest"]
+    split_id: int = _config["split_id"]
     output_dir_str: str = _config["output_dir"]
     epochs: int = _config["epochs"]
     batch_size: int = _config["batch_size"]
@@ -102,13 +114,25 @@ def run(_config, _run):
 
     # ── DataLoaders ─────────────────────────────────────────────────────────
     print("Carregando dados...")
-    train_loader, val_loader, classes = create_dataloaders(
-        data_dir=data_dir,
-        quality=train_quality,
-        batch_size=batch_size,
-        num_workers=num_workers,
-        seed=dataloader_seed,
-    )
+    if manifest:
+        print(f"Modo manifest: {manifest} (split_id={split_id})")
+        train_loader, val_loader, classes = create_manifest_dataloaders(
+            data_dir=data_dir,
+            manifest_path=manifest,
+            quality=train_quality,
+            run_id=split_id,
+            batch_size=batch_size,
+            num_workers=num_workers,
+            seed=dataloader_seed,
+        )
+    else:
+        train_loader, val_loader, classes = create_dataloaders(
+            data_dir=data_dir,
+            quality=train_quality,
+            batch_size=batch_size,
+            num_workers=num_workers,
+            seed=dataloader_seed,
+        )
 
     num_classes = len(classes)
     n_train = len(train_loader.dataset)
@@ -323,22 +347,32 @@ def run(_config, _run):
     # Detecta qualidades disponíveis
     data_dir_path = Path(data_dir)
     test_qualities = []
+    original_dir = None
 
-    available_qualities = []
-    for item in data_dir_path.iterdir():
-        if item.is_dir() and item.name.startswith("q") and item.name[1:].isdigit():
-            quality_num = int(item.name[1:])
-            if (item / "test").exists():
-                available_qualities.append(quality_num)
-    available_qualities.sort()
-    test_qualities = [str(q) for q in available_qualities]
+    if manifest:
+        # Manifest-mode: qualidades declaradas no manifest, sem varredura de pastas
+        manifest_data = load_manifest(manifest)
+        test_qualities = [
+            str(q) for q in manifest_quality_values(manifest_data, include_unknown=False)
+        ]
+        print(f"Qualidades do manifest disponíveis para teste: {test_qualities}")
+    else:
+        # Folder-mode: detecta qualidades por estrutura de pastas
+        available_qualities = []
+        for item in data_dir_path.iterdir():
+            if item.is_dir() and item.name.startswith("q") and item.name[1:].isdigit():
+                quality_num = int(item.name[1:])
+                if (item / "test").exists():
+                    available_qualities.append(quality_num)
+        available_qualities.sort()
+        test_qualities = [str(q) for q in available_qualities]
 
-    original_dir = find_original_dir(data_dir_path, split="test")
-    if original_dir:
-        test_qualities.append("original")
-        print(f"Pasta original detectada: {original_dir.name}")
+        original_dir = find_original_dir(data_dir_path, split="test")
+        if original_dir:
+            test_qualities.append("original")
+            print(f"Pasta original detectada: {original_dir.name}")
 
-    print(f"Qualidades disponíveis para teste: {test_qualities}")
+        print(f"Qualidades disponíveis para teste: {test_qualities}")
 
     criterion = nn.CrossEntropyLoss()
     final_accuracy: Optional[float] = None
@@ -347,19 +381,31 @@ def run(_config, _run):
     for test_q in test_qualities:
         print(f"\nAvaliando com test_quality = {test_q}...")
         try:
-            original_data_dir = None
-            if test_q == "original" and original_dir:
-                original_data_dir = str(original_dir)
+            if manifest:
+                test_loader, _ = create_manifest_test_loader(
+                    data_dir=data_dir,
+                    manifest_path=manifest,
+                    test_quality=test_q,
+                    run_id=split_id,
+                    batch_size=batch_size,
+                    num_workers=num_workers,
+                    classes=classes,
+                    seed=dataloader_seed,
+                )
+            else:
+                original_data_dir = None
+                if test_q == "original" and original_dir:
+                    original_data_dir = str(original_dir)
 
-            test_loader, _ = create_test_loader(
-                data_dir=data_dir,
-                test_quality=test_q,
-                batch_size=batch_size,
-                num_workers=num_workers,
-                classes=classes,
-                seed=dataloader_seed,
-                original_data_dir=original_data_dir,
-            )
+                test_loader, _ = create_test_loader(
+                    data_dir=data_dir,
+                    test_quality=test_q,
+                    batch_size=batch_size,
+                    num_workers=num_workers,
+                    classes=classes,
+                    seed=dataloader_seed,
+                    original_data_dir=original_data_dir,
+                )
 
             n_test = len(test_loader.dataset)
             print(f"Imagens de teste: {n_test}")

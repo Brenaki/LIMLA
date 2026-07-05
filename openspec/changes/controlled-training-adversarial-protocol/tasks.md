@@ -26,8 +26,8 @@ Cada grupo mapeia a uma spec/issue. Ordem de bloqueio em `design.md`.
 ## M2 — Reprodutibilidade
 
 ### 5. manifest-sacred-split-id (Issue #5)
-- [ ] Migrar entry point para `create_manifest_*` com `run_id=split_id`.
-- [ ] Ler qualidades do manifest (sem varrer pastas).
+- [x] Migrar entry point para `create_manifest_*` com `run_id=split_id`.
+- [x] Ler qualidades do manifest (sem varrer pastas).
 
 ### 6. independent-seeds (Issue #6)
 - [ ] Módulo `seeding.py` com 4 seeds independentes.
