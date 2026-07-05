@@ -1,28 +1,21 @@
 """
-Testes de rastreabilidade de experimentos (protocolo controlled-v1, Issue #8).
+Testes de rastreabilidade de experimentos — parte independente de Sacred
+(protocolo controlled-v1, Issue #8).
 
-Cobre:
-- carimbo de proveniência no Sacred (`log_provenance`): hash do manifest, quatro
-  seeds independentes, split/data_order, política de augmentation e `protocol`;
-- colunas de proveniência (`split_id`, `data_order_id`, `quality_kind`) nos CSVs,
-  acrescentadas ao final de forma compatível com leituras existentes.
+Cobre as colunas de proveniência (`split_id`, `data_order_id`, `quality_kind`)
+nos CSVs, acrescentadas ao final de forma compatível com leituras existentes, e
+o helper `quality_kind`. Estes testes não dependem de `sacred`/`scikit-learn`,
+logo rodam na CI enxuta (só torch/pillow). A parte que depende de Sacred fica em
+`test_provenance.py`.
 """
 
 import csv
-import hashlib
-from types import SimpleNamespace
 
 from src.data.quality_paths import quality_kind
 from src.infrastructure.checkpoint import (
     save_results_to_csv,
     save_test_results_to_csv,
 )
-from src.infrastructure.sacred_experiment import (
-    PROTOCOL_VERSION,
-    SacredLogger,
-    compute_file_sha256,
-)
-from src.infrastructure.seeding import derive_seeds
 
 
 # Colunas legadas (posição estável) + novas colunas de proveniência ao final.
@@ -32,11 +25,6 @@ _LEGACY_HEADER = [
     'n_train', 'n_val', 'n_test', 'device',
 ]
 _PROVENANCE_HEADER = ['split_id', 'data_order_id', 'quality_kind']
-
-
-def _fake_run() -> SimpleNamespace:
-    """Run Sacred mínimo: só precisa de `.info` (dict) para `log_metadata`."""
-    return SimpleNamespace(info={})
 
 
 def _read_csv(path):
@@ -63,68 +51,6 @@ def test_quality_kind_maps_original_and_jpeg():
     assert quality_kind(1) == 'jpeg'
     assert quality_kind('10') == 'jpeg'
     assert quality_kind('q5') == 'jpeg'
-
-
-# ── compute_file_sha256 ──────────────────────────────────────────────────────
-
-def test_compute_file_sha256_matches_hashlib(tmp_path):
-    manifest = tmp_path / "manifest.vls"
-    payload = b"[[quality]]\nid = 1\nkind = 'original'\n"
-    manifest.write_bytes(payload)
-    assert compute_file_sha256(manifest) == hashlib.sha256(payload).hexdigest()
-
-
-def test_compute_file_sha256_none_for_missing_or_empty(tmp_path):
-    assert compute_file_sha256(None) is None
-    assert compute_file_sha256("") is None
-    assert compute_file_sha256(tmp_path / "inexistente.vls") is None
-
-
-# ── log_provenance ───────────────────────────────────────────────────────────
-
-def test_log_provenance_stamps_protocol_seeds_and_manifest_hash(tmp_path):
-    manifest = tmp_path / "manifest.vls"
-    manifest.write_bytes(b"conteudo do manifest")
-    seeds = derive_seeds(base_seed=42, data_order_id=2)
-    run = _fake_run()
-
-    SacredLogger.log_provenance(
-        run,
-        manifest_path=str(manifest),
-        split_id=1,
-        data_order_id=2,
-        seeds=seeds,
-        augmentation_policy={"version": "v1"},
-    )
-
-    info = run.info
-    assert info["protocol"] == PROTOCOL_VERSION == "controlled-v1"
-    assert info["manifest_path"] == str(manifest)
-    assert info["manifest_sha256"] == compute_file_sha256(manifest)
-    assert info["split_id"] == 1
-    assert info["data_order_id"] == 2
-    # Os quatro seeds independentes.
-    assert info["split_seed"] == seeds.split_seed
-    assert info["model_init_seed"] == seeds.model_init_seed
-    assert info["augmentation_seed"] == seeds.augmentation_seed
-    assert info["data_order_seed"] == seeds.data_order_seed
-    # Política de augmentation registrada como metadado.
-    assert info["augmentation_policy"] == {"version": "v1"}
-
-
-def test_log_provenance_without_manifest_has_none_hash():
-    run = _fake_run()
-    SacredLogger.log_provenance(
-        run,
-        manifest_path=None,
-        split_id=1,
-        data_order_id=0,
-        seeds=derive_seeds(),
-    )
-    assert run.info["manifest_path"] == ""
-    assert run.info["manifest_sha256"] is None
-    # Sem política informada, a chave não é registrada.
-    assert "augmentation_policy" not in run.info
 
 
 # ── CSV: colunas de proveniência ─────────────────────────────────────────────
