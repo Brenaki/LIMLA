@@ -25,6 +25,7 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 
+from src.data.augmentation import DeterministicAugmentationV1
 from src.data.dataloader import (
     create_dataloaders,
     create_manifest_dataloaders,
@@ -139,6 +140,18 @@ def run(_config, _run):
             "classes": classes,
         },
         _run,
+    )
+
+    # Proveniência controlled-v1: hash do manifest, 4 seeds, split/data_order,
+    # política de augmentation versionada e rótulo de protocolo. A augmentation
+    # está sempre ativa aqui (augmentation_seed é sempre passado aos loaders).
+    SacredLogger.log_provenance(
+        _run,
+        manifest_path=manifest or None,
+        split_id=split_id,
+        data_order_id=data_order_id,
+        seeds=seeds,
+        augmentation_policy=DeterministicAugmentationV1().describe(),
     )
 
     # ── Modelo ──────────────────────────────────────────────────────────────
@@ -313,6 +326,8 @@ def run(_config, _run):
         n_val=n_val,
         n_test=None,
         device=device_str,
+        split_id=split_id,
+        data_order_id=data_order_id,
     )
 
     # ── Avaliação no test split ──────────────────────────────────────────────
@@ -462,6 +477,8 @@ def run(_config, _run):
                 n_val=n_val,
                 n_test=n_test,
                 device=device_str,
+                split_id=split_id,
+                data_order_id=data_order_id,
             )
 
         except Exception as e:
