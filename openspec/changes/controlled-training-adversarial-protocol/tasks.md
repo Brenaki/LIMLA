@@ -38,7 +38,7 @@ Cada grupo mapeia a uma spec/issue. Ordem de bloqueio em `design.md`.
 - [x] Política `v1` serializável.
 
 ### 8. experiment-traceability (Issue #8)
-- [ ] Registrar manifest hash, split_id, data_order_id, 4 seeds, augmentation_policy, `protocol=controlled-v1` no Sacred e CSV.
+- [x] Registrar manifest hash, split_id, data_order_id, 4 seeds, augmentation_policy, `protocol=controlled-v1` no Sacred e CSV.
 
 ## M3 — Experimentos limpos
 

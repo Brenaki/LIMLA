@@ -8,6 +8,7 @@ Uso:
     from src.infrastructure.sacred_experiment import ex, SacredLogger, compute_sklearn_metrics
 """
 
+import hashlib
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -15,8 +16,30 @@ from sacred import Experiment
 from sacred.observers import FileStorageObserver
 from sklearn.metrics import f1_score, precision_score, recall_score
 
+# Carimbo do protocolo controlado — separa resultado oficial de validação técnica.
+PROTOCOL_VERSION = "controlled-v1"
+
 # Diretório de runs relativo ao cnn/
 _SACRED_RUNS_DIR = str(Path(__file__).parent.parent.parent / "sacred_runs")
+
+
+def compute_file_sha256(path: Optional[str | Path]) -> Optional[str]:
+    """
+    Calcula o SHA-256 (hex) de um arquivo, lendo em blocos.
+
+    Retorna None quando o caminho é vazio ou o arquivo não existe — útil para
+    o folder-mode, onde não há manifest a ser carimbado.
+    """
+    if not path:
+        return None
+    file_path = Path(path)
+    if not file_path.is_file():
+        return None
+    digest = hashlib.sha256()
+    with open(file_path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 ex = Experiment("limla_cnn", save_git_info=False)
 ex.observers.append(FileStorageObserver(_SACRED_RUNS_DIR))
@@ -186,3 +209,37 @@ class SacredLogger:
         """
         for key, value in meta.items():
             _run.info[key] = value
+
+    @staticmethod
+    def log_provenance(
+        _run,
+        *,
+        manifest_path: Optional[str],
+        split_id: Optional[int],
+        data_order_id: Optional[int],
+        seeds,
+        augmentation_policy: Optional[Dict[str, Any]] = None,
+        protocol: str = PROTOCOL_VERSION,
+    ) -> None:
+        """
+        Carimba a proveniência controlled-v1 no run Sacred (_run.info).
+
+        Registra caminho e SHA-256 do manifest, split_id, data_order_id, os quatro
+        seeds independentes (`seeds` é um SeedSet ou objeto com os mesmos atributos),
+        a política de augmentation versionada e o rótulo de protocolo — permitindo
+        auditoria completa e a separação oficial vs. validação técnica.
+        """
+        provenance: Dict[str, Any] = {
+            "protocol": protocol,
+            "manifest_path": str(manifest_path) if manifest_path else "",
+            "manifest_sha256": compute_file_sha256(manifest_path),
+            "split_id": split_id,
+            "data_order_id": data_order_id,
+            "split_seed": seeds.split_seed,
+            "model_init_seed": seeds.model_init_seed,
+            "augmentation_seed": seeds.augmentation_seed,
+            "data_order_seed": seeds.data_order_seed,
+        }
+        if augmentation_policy is not None:
+            provenance["augmentation_policy"] = augmentation_policy
+        SacredLogger.log_metadata(provenance, _run)
