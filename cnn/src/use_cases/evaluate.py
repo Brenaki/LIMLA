@@ -17,7 +17,6 @@ import torch.nn as nn
 from ..data.dataloader import create_manifest_test_loader, create_test_loader
 from ..data.manifest_dataset import load_manifest
 from ..data.quality_paths import find_original_dir, manifest_quality_values
-from .train import evaluate_test
 
 
 @dataclass
@@ -93,11 +92,13 @@ def evaluate_quality(
     Avalia o modelo em uma qualidade de teste, retornando métricas estruturadas.
 
     Constrói o test loader (manifest ou folder-mode), roda `evaluate_test` e
-    calcula precision/recall/F1. O import de sklearn é adiado para o corpo, de
-    forma que o módulo permaneça importável sem scikit-learn (CI enxuta).
+    calcula precision/recall/F1. Os imports de `train` (tqdm) e `metrics`
+    (scikit-learn) são adiados para o corpo, de modo que o módulo permaneça
+    importável na CI enxuta — só `resolve_test_qualities` roda lá.
     """
-    # Import adiado: mantém o módulo importável mesmo sem scikit-learn instalado.
+    # Imports adiados: mantêm o módulo importável mesmo sem tqdm/scikit-learn.
     from .metrics import compute_sklearn_metrics
+    from .train import evaluate_test
 
     if manifest:
         test_loader, _ = create_manifest_test_loader(
