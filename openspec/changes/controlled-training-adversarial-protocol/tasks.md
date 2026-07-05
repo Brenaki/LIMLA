@@ -43,7 +43,7 @@ Cada grupo mapeia a uma spec/issue. Ordem de bloqueio em `design.md`.
 ## M3 — Experimentos limpos
 
 ### 9. training-architecture-refactor (Issue #9)
-- [ ] Decompor `main_sacred.py` (train/evaluate/adversarial/tracking/runners).
+- [x] Decompor `main_sacred.py` (train/evaluate/adversarial/tracking/runners).
 
 ### 10. idempotent-matrix-runner (Issue #10)
 - [ ] Runner idempotente por `(model, train_q, test_q, split_id, data_order_id)`.
