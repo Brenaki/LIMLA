@@ -17,12 +17,10 @@ Uso:
     python main_sacred.py print_config
 """
 
-import random
 from datetime import datetime
 from pathlib import Path
 from typing import Optional
 
-import numpy as np
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -54,25 +52,9 @@ from src.infrastructure.sacred_experiment import (
     compute_sklearn_metrics,
     ex,
 )
+from src.infrastructure.seeding import derive_seeds, seed_everything
 from src.use_cases.early_stopping import EarlyStopping
 from src.use_cases.train import evaluate_test, train_model
-
-
-def _set_seed(seed: int, deterministic: bool = False) -> None:
-    """Configura seeds para reprodutibilidade."""
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed(seed)
-        torch.cuda.manual_seed_all(seed)
-    if deterministic:
-        torch.backends.cudnn.deterministic = True
-        torch.backends.cudnn.benchmark = False
-        try:
-            torch.use_deterministic_algorithms(True)
-        except Exception as e:
-            print(f"AVISO: Não foi possível habilitar algoritmos determinísticos: {e}")
 
 
 @ex.main
@@ -99,13 +81,17 @@ def run(_config, _run):
     if not data_dir:
         raise ValueError("Parâmetro 'data_dir' é obrigatório. Use: with data_dir=/caminho/dados")
 
-    # ── Seed ────────────────────────────────────────────────────────────────
-    # data_order_id modula apenas o seed do DataLoader, preservando o seed
-    # base para inicialização do modelo e demais operações.
-    dataloader_seed: int = seed + data_order_id * 1000
-    _set_seed(seed, deterministic)
-    print(f"Seed modelo: {seed} | Seed DataLoader: {dataloader_seed} "
-          f"(data_order_id={data_order_id}, determinístico: {deterministic})")
+    # ── Seeds independentes (protocolo controlled-v1) ────────────────────────
+    # Quatro eixos independentes: variar data_order_id altera SOMENTE a ordem de
+    # apresentação (data_order_seed), sem contaminar split, init do modelo ou
+    # augmentation. model_init_seed é reaplicado logo antes de build_model.
+    seeds = derive_seeds(base_seed=seed, data_order_id=data_order_id)
+    seed_everything(seed, deterministic)  # RNG global base do processo
+    print(
+        f"Seeds → split={seeds.split_seed} model_init={seeds.model_init_seed} "
+        f"augmentation={seeds.augmentation_seed} data_order={seeds.data_order_seed} "
+        f"(data_order_id={data_order_id}, determinístico: {deterministic})"
+    )
 
     # ── Dispositivo ─────────────────────────────────────────────────────────
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -123,7 +109,8 @@ def run(_config, _run):
             run_id=split_id,
             batch_size=batch_size,
             num_workers=num_workers,
-            seed=dataloader_seed,
+            seed=seeds.data_order_seed,
+            augmentation_seed=seeds.augmentation_seed,
         )
     else:
         train_loader, val_loader, classes = create_dataloaders(
@@ -131,7 +118,8 @@ def run(_config, _run):
             quality=train_quality,
             batch_size=batch_size,
             num_workers=num_workers,
-            seed=dataloader_seed,
+            seed=seeds.data_order_seed,
+            augmentation_seed=seeds.augmentation_seed,
         )
 
     num_classes = len(classes)
@@ -154,6 +142,10 @@ def run(_config, _run):
     )
 
     # ── Modelo ──────────────────────────────────────────────────────────────
+    # Reaplica model_init_seed imediatamente antes de construir o modelo, para
+    # que a inicialização dos pesos independa de data_order_id e da criação dos
+    # DataLoaders (que consomem RNG do processo).
+    seed_everything(seeds.model_init_seed)
     print(f"Construindo modelo {model_name}...")
     model = build_model(model_name=model_name, num_classes=num_classes, pretrained=True)
     model = model.to(device)
@@ -390,7 +382,8 @@ def run(_config, _run):
                     batch_size=batch_size,
                     num_workers=num_workers,
                     classes=classes,
-                    seed=dataloader_seed,
+                    seed=seeds.data_order_seed,
+                    augmentation_seed=seeds.augmentation_seed,
                 )
             else:
                 original_data_dir = None
@@ -403,7 +396,8 @@ def run(_config, _run):
                     batch_size=batch_size,
                     num_workers=num_workers,
                     classes=classes,
-                    seed=dataloader_seed,
+                    seed=seeds.data_order_seed,
+                    augmentation_seed=seeds.augmentation_seed,
                     original_data_dir=original_data_dir,
                 )
 

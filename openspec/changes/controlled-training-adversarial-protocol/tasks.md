@@ -30,8 +30,8 @@ Cada grupo mapeia a uma spec/issue. Ordem de bloqueio em `design.md`.
 - [x] Ler qualidades do manifest (sem varrer pastas).
 
 ### 6. independent-seeds (Issue #6)
-- [ ] Módulo `seeding.py` com 4 seeds independentes.
-- [ ] `worker_init_fn` derivado de `augmentation_seed`; generator do DataLoader só para ordem.
+- [x] Módulo `seeding.py` com 4 seeds independentes.
+- [x] `worker_init_fn` derivado de `augmentation_seed`; generator do DataLoader só para ordem.
 
 ### 7. deterministic-augmentation (Issue #7)
 - [ ] Augmentation por `hash(stem+augmentation_seed+epoch)`.
