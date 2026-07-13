@@ -167,6 +167,10 @@ def run(_config, _run):
     model_dir_name = f"{model_name}_{quality_tag(train_quality)}"
     if seed is not None:
         model_dir_name = f"{model_dir_name}_seed{seed}"
+    # data_order_id entra no nome para não colidir entre ordens (protocolo
+    # controlled-v1 fixa a seed e varia a ordem): cada ordem preserva seu próprio
+    # checkpoint, viabilizando o adversarial por ordem.
+    model_dir_name = f"{model_dir_name}_order{data_order_id}"
     model_output_dir = output_dir / model_dir_name
     best_model_path = model_output_dir / "best.pt"
     last_checkpoint_path = model_output_dir / "last.pt"

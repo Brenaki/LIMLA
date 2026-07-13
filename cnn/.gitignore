@@ -11,3 +11,12 @@ out/
 *.pyzzz
 *.pywzzz
 reports/
+
+# Symlinks para armazenamento externo (HD/NVMe) — não versionar
+out
+sacred_runs
+sacred_runs/
+
+# Artefatos de piloto e logs de execução — não versionar
+*_pilot.csv
+adv_*.log

@@ -36,6 +36,8 @@ from torch.utils.data import DataLoader
 
 from src.infrastructure.model_builder import build_model
 from src.infrastructure.checkpoint import load_checkpoint
+from src.data.manifest_dataset import ManifestDataset
+from src.data.quality_paths import normalize_quality_value
 from src.use_cases.adversarial_scenarios import (
     evaluate_scenario_a,
     evaluate_scenario_b,
@@ -44,7 +46,10 @@ from src.use_cases.adversarial_scenarios import (
 
 
 def build_raw_test_loader(data_dir: str, *, batch_size: int, num_workers: int) -> DataLoader:
-    """Loader de teste em [0, 1] (Resize 224 → ToTensor, SEM Normalize)."""
+    """Loader de teste em [0, 1] (Resize 224 → ToTensor, SEM Normalize).
+
+    Modo folder-mode (legado): varre a pasta inteira com ImageFolder.
+    """
     transform = transforms.Compose([
         transforms.Resize((224, 224)),
         transforms.ToTensor(),
@@ -53,19 +58,53 @@ def build_raw_test_loader(data_dir: str, *, batch_size: int, num_workers: int) -
     return DataLoader(dataset, batch_size=batch_size, shuffle=False, num_workers=num_workers)
 
 
+def build_manifest_raw_test_loader(
+    data_dir: str,
+    manifest_path: str,
+    quality: str,
+    *,
+    split_id: int,
+    batch_size: int,
+    num_workers: int,
+) -> DataLoader:
+    """Loader do split de TESTE do manifest em [0, 1] (Resize 224 → ToTensor, SEM Normalize).
+
+    Garante paridade metodológica com o treino: ataca apenas o split de teste do run
+    (split_id) para a qualidade dada, e não a pasta inteira (train+val+test) da
+    qualidade. Reutiliza a resolução de split de `ManifestDataset`.
+    """
+    transform = transforms.Compose([
+        transforms.Resize((224, 224)),
+        transforms.ToTensor(),
+    ])
+    dataset = ManifestDataset(
+        data_dir=data_dir,
+        manifest_path=manifest_path,
+        quality=normalize_quality_value(quality),
+        split="test",
+        run_id=split_id,
+        transform=transform,
+    )
+    return DataLoader(dataset, batch_size=batch_size, shuffle=False, num_workers=num_workers)
+
+
 def parse_int_list(raw: str) -> List[int]:
     return [int(tok) for tok in raw.split(",") if tok.strip()]
 
 
 def parse_epsilons(raw: str) -> List[float]:
-    """'4,8' (numeradores k/255) → floats em [0,1]."""
+    """'4,8' (numeradores k/255) → floats em [0,1].
+
+    Numeradores >= 1 viram k/255; frações < 1 já vêm normalizadas (assim "1" é
+    1/255, não 1.0 = escala cheia).
+    """
     out: List[float] = []
     for tok in raw.split(","):
         tok = tok.strip()
         if not tok:
             continue
         num = float(tok)
-        out.append(num / 255.0 if num > 1.0 else num)
+        out.append(num / 255.0 if num >= 1.0 else num)
     return out
 
 
@@ -73,10 +112,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Cenários adversariais A/B/C.")
     parser.add_argument("--model", required=True, help="MobileNetV2 | VGG16 | VGG19")
     parser.add_argument("--checkpoint", required=True)
-    parser.add_argument("--data_dir", required=True, help="Pasta de teste (Qy)")
+    parser.add_argument("--data_dir", required=True,
+                        help="Base dos dados (../compressed no modo manifest; pasta de teste no folder-mode)")
+    parser.add_argument("--manifest", default="",
+                        help="manifest.vls: usa o split de TESTE (paridade com o treino). Vazio = folder-mode")
+    parser.add_argument("--split_id", type=int, default=1, help="ID do run/split no manifest")
+    parser.add_argument("--quality", default="",
+                        help="Qualidade do split de teste limpo (ex: 1, 5, 10, original). Obrigatório no modo manifest")
     parser.add_argument("--attack", default="pgd", choices=["fgsm", "pgd"])
     parser.add_argument("--epsilons", default="4,8", help="Numeradores k/255")
-    parser.add_argument("--jpeg_qualities", default="10,1", help="Fatores JPEG p/ A/B")
+    parser.add_argument("--jpeg_qualities", default="10,5,1", help="Fatores JPEG p/ A/B (q5 incluído)")
     parser.add_argument("--scenarios", default="A,B,C", help="Subconjunto de A,B,C")
     parser.add_argument("--train_quality", default="", help="Qx (qualidade de treino)")
     parser.add_argument("--attack_quality", default="", help="Qy (qualidade do ataque, cenário C)")
@@ -95,9 +140,17 @@ def main() -> None:
         if args.device == "auto" else torch.device(args.device)
     )
 
-    loader = build_raw_test_loader(
-        args.data_dir, batch_size=args.batch_size, num_workers=args.num_workers
-    )
+    if args.manifest:
+        if not args.quality:
+            parser.error("--quality é obrigatório no modo manifest (qualidade do split de teste).")
+        loader = build_manifest_raw_test_loader(
+            args.data_dir, args.manifest, args.quality,
+            split_id=args.split_id, batch_size=args.batch_size, num_workers=args.num_workers,
+        )
+    else:
+        loader = build_raw_test_loader(
+            args.data_dir, batch_size=args.batch_size, num_workers=args.num_workers
+        )
     classes = loader.dataset.classes
     nb_classes = len(classes)
     print(f"Classes ({nb_classes}): {classes}")
@@ -158,7 +211,9 @@ def _row(args, result, eps) -> dict:
         "protocol": args.protocol,
         "model": args.model,
         "checkpoint": args.checkpoint,
+        "split_id": args.split_id,
         "data_order_id": args.data_order_id,
+        "test_quality": args.quality or "",
         "scenario": result.scenario,
         "attack": result.attack_type,
         "epsilon": round(eps, 6),
