@@ -20,3 +20,6 @@ sacred_runs/
 # Artefatos de piloto e logs de execução — não versionar
 *_pilot.csv
 adv_*.log
+
+# Utilitário de monitoração local — não versionar (por enquanto)
+monitor_adversarial.sh
