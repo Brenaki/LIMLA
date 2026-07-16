@@ -93,8 +93,11 @@ LIMLA/
 │   ├── main_sacred.py       # Sacred-tracked entry point
 │   └── README.md            # CNN module documentation
 ├── docs/
+│   ├── datasets.md                             # Dataset card (Animals-10)
+│   ├── reproduction-guide.md                   # End-to-end reproduction guide
 │   ├── controlled-v1-protocol.md               # Frozen experimental protocol
 │   ├── adversarial-robustness-controlled-v1.md # Adversarial results + statistics
+│   ├── expansion-criteria.md                   # Criteria for new benchmarks / media
 │   └── i18n/
 │       └── pt/              # Portuguese (Brazilian) translations
 ├── openspec/                # Spec-driven change tracking (OpenSpec)
@@ -350,6 +353,18 @@ The project follows a systematic methodology:
 ## 📝 References
 
 This project is based on academic research on the impact of lossy compression on Machine Learning (ML) models. For more details on the theoretical foundation, see `subproject.md`.
+
+## 📚 Documentation
+
+| Document | Description |
+|----------|-------------|
+| [`docs/datasets.md`](docs/datasets.md) | Dataset card for Animals-10 (classes, counts, splits, provenance) |
+| [`docs/reproduction-guide.md`](docs/reproduction-guide.md) | Executed end-to-end guide: compress → train matrix → adversarial → statistics |
+| [`docs/controlled-v1-protocol.md`](docs/controlled-v1-protocol.md) | Frozen normative experimental protocol |
+| [`docs/adversarial-robustness-controlled-v1.md`](docs/adversarial-robustness-controlled-v1.md) | Adversarial results, conclusions, and statistical validation |
+| [`docs/expansion-criteria.md`](docs/expansion-criteria.md) | Acceptance criteria for new image benchmarks and other media |
+
+Portuguese translations of every document are in [`docs/i18n/pt/`](docs/i18n/pt/).
 
 ## 🌐 Translations
 

@@ -1,6 +1,6 @@
 # ROADMAP - LIMLA
 
-Detailed roadmap of the LIMLA project, aligned with the [subproject.md](subproject.md) document and the next-period activities defined in the semiannual report. The roadmap is organized into four scientific experimental stages, each driven by a central scientific question. The operational sequence for the next period is documented in [PDR.md](PDR.md).
+Detailed roadmap of the LIMLA project, aligned with the [subproject.md](subproject.md) document and the next-period activities defined in the semiannual report. The roadmap is organized into four scientific experimental stages, each driven by a central scientific question. The operational sequence for the next period is documented in [PDR.md](PDR.md). Supporting documentation lives in [`docs/`](docs/): [dataset card](docs/datasets.md), [reproduction guide](docs/reproduction-guide.md), [controlled protocol](docs/controlled-v1-protocol.md), [adversarial results](docs/adversarial-robustness-controlled-v1.md), and [expansion criteria](docs/expansion-criteria.md).
 
 **Legend:**
 - `[x]` = Completed
@@ -95,8 +95,8 @@ Detailed roadmap of the LIMLA project, aligned with the [subproject.md](subproje
 - [x] Controlled MobileNetV2 pilot: Original, Q10, Q5, and Q1 with fixed `seed = 42` and explicit `data_order_id` — 2026-07-16
 - [x] Scale the validated controlled protocol to VGG16 and VGG19 — full official matrix: 3 models × 4 qualities × 5 data orders = 60 trainings 2026-07-16
 - [x] Precision, Recall, and F1-score — implemented in the Sacred flow 2026-04-11; controlled execution 2026-07-16
-- [~] Document Animals-10 as the current classification benchmark and add an experiment reproduction guide
-- [ ] Evaluate additional classification benchmark databases only after consolidating the Animals-10 controlled cycle
+- [x] Document Animals-10 as the current classification benchmark and add an experiment reproduction guide — `docs/datasets.md` + `docs/reproduction-guide.md` 2026-07-16
+- [x] Evaluate additional classification benchmark databases only after consolidating the Animals-10 controlled cycle — documented evaluation (criteria + candidate shortlist, recommends Imagenette), execution deferred: `docs/expansion-criteria.md` §1 2026-07-16
 
 ---
 
@@ -139,9 +139,9 @@ Detailed roadmap of the LIMLA project, aligned with the [subproject.md](subproje
 ### Image results consolidation
 
 - [~] Cross-stage synthesis: seed stability (Stage 1), compression matrix (Stage 2), adversarial robustness (Stage 3) — adversarial synthesis in `docs/adversarial-robustness-controlled-v1.md` 2026-07-16; full cross-stage write-up pending
-- [ ] Define acceptance criteria for controlled expansion to other media types
-- [ ] Documentation of used databases
-- [ ] Experiment reproduction guide
+- [x] Define acceptance criteria for controlled expansion to other media types — `docs/expansion-criteria.md` §2 (five gates per medium; video/audio/detection remain deferred) 2026-07-16
+- [x] Documentation of used databases — `docs/datasets.md` (Animals-10 dataset card) 2026-07-16
+- [x] Experiment reproduction guide — `docs/reproduction-guide.md` (executed end-to-end walkthrough) 2026-07-16
 
 ### Controlled expansion — Video (deferred)
 
@@ -174,4 +174,4 @@ Detailed roadmap of the LIMLA project, aligned with the [subproject.md](subproje
 | Stage 1 | ✅ Controlled protocol consolidated and executed (seed 42 fixed, `data_order_id` 0–4, typed manifest, frozen augmentation, full traceability) |
 | Stage 2 | ✅ Controlled Animals-10 matrix complete — 60 trainings (3 models × 4 qualities × 5 data orders) |
 | Stage 3 | ✅ Adversarial matrix complete — FGSM (technical) + PGD official, scenarios A/B/C, 60/60 checkpoints, statistics done |
-| Stage 4 | 🔜 Cross-stage consolidation next; video/audio/detection deferred |
+| Stage 4 | ✅ Documentation consolidated (dataset card, reproduction guide, expansion criteria); full cross-stage synthesis next; video/audio/detection deferred by criteria |

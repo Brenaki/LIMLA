@@ -1,6 +1,6 @@
 # ROADMAP - LIMLA
 
-Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subproject.md) e às atividades para o próximo período definidas no relatório semestral. O roadmap é organizado em quatro etapas científicas experimentais, cada uma orientada por uma questão científica central. A sequência operacional para o próximo período está documentada em [PDR.md](../../../PDR.md).
+Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subproject.md) e às atividades para o próximo período definidas no relatório semestral. O roadmap é organizado em quatro etapas científicas experimentais, cada uma orientada por uma questão científica central. A sequência operacional para o próximo período está documentada em [PDR.md](../../../PDR.md). A documentação de apoio está em [`docs/`](../../): [cartão de dados](datasets.md), [guia de reprodução](reproduction-guide.md), [protocolo controlado](controlled-v1-protocol.md), [resultados adversariais](adversarial-robustness-controlled-v1.md) e [critérios de expansão](expansion-criteria.md).
 
 **Legenda:**
 - `[x]` = Concluído
@@ -19,27 +19,27 @@ Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subp
 
 - [x] Seed global fixo (seed = 42) — 2026-01-08
 - [x] Execução idempotente de experimentos (pula configurações já executadas) — 2026-01-08
-- [~] Definir `data_order_id` como variável experimental explícita, independente da seed do modelo — schema e runner Sacred adicionados em 2026-04-11; integração metodológica pendente
-- [ ] Garantir que alterar `data_order_id` modifique somente a ordem de apresentação das imagens, sem alterar implicitamente splits ou augmentations
-- [ ] Congelar e documentar a política de augmentation nos experimentos controlados
+- [x] Definir `data_order_id` como variável experimental explícita, independente da seed do modelo — schema/runner Sacred 2026-04-11; executado sob controlled-v1 (seed 42 fixa, `data_order_id` 0–4) 2026-07-16
+- [x] Garantir que alterar `data_order_id` modifique somente a ordem de apresentação das imagens, sem alterar implicitamente splits ou augmentations — seeds independentes (`SeedSet`, `derive_seeds`) 2026-07-16
+- [x] Congelar e documentar a política de augmentation nos experimentos controlados — `DeterministicAugmentationV1` + `docs/i18n/pt/controlled-v1-protocol.md` 2026-07-16
 
 ### Rastreabilidade de experimentos
 
 - [x] Exportação de resultados em CSV — 2026-01-08
 - [x] Salvamento de checkpoints (best.pt, last.pt) — 2026-01-08
-- [~] Integrar Sacred para rastreabilidade de execuções (hiperparâmetros, métricas, artefatos) — integração base adicionada em 2026-04-11; suporte a `manifest.vls` pendente
-- [ ] Integrar `manifest.vls` ao entry point de treinamento e ao grid runner do Sacred
+- [x] Integrar Sacred para rastreabilidade de execuções (hiperparâmetros, métricas, artefatos) — base 2026-04-11; `manifest.vls` + proveniência (hash do manifest / quatro seeds / `split_id` / `data_order_id` / protocolo) 2026-07-16
+- [x] Integrar `manifest.vls` ao entry point de treinamento e ao grid runner do Sacred — 2026-07-16
 
 ### Controle de divisão dos dados
 
 - [x] Split train/val/test configurável — 2025-12-14
-- [~] Gerar splits determinísticos no `manifest.vls` e reutilizá-los entre qualidades de compressão — 2026-04-12
-- [ ] Definir `split_id` explicitamente e mantê-lo independente de `data_order_id`
+- [x] Gerar splits determinísticos no `manifest.vls` e reutilizá-los entre qualidades de compressão — 2026-04-12; schema tipado de qualidade executado 2026-07-16
+- [x] Definir `split_id` explicitamente e mantê-lo independente de `data_order_id` — 2026-07-16
 
 ### Próximo protocolo controlado
 
-- [ ] Documentar o protocolo controlado canônico: Animals-10, `seed = 42` fixa, `split_id` fixo, `data_order_id` explícito, política de augmentation congelada e qualidades Original/Q10/Q5/Q1
-- [ ] Validar o protocolo com um piloto mínimo de MobileNetV2 antes de iniciar a matriz completa de treinamento
+- [x] Documentar o protocolo controlado canônico: Animals-10, `seed = 42` fixa, `split_id` fixo, `data_order_id` explícito, política de augmentation congelada e qualidades Original/Q10/Q5/Q1 — `docs/i18n/pt/controlled-v1-protocol.md` 2026-07-16
+- [x] Validar o protocolo com um piloto mínimo de MobileNetV2 antes de iniciar a matriz completa de treinamento — piloto `data_order_id` 0–1, proveniência verificada 2026-07-16
 
 ### Infraestrutura e documentação
 
@@ -92,11 +92,11 @@ Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subp
 - [x] Matriz inicial Animals-10: MobileNetV2, VGG16 e VGG19 × Original/Q10/Q5/Q1 × cinco seeds — 2026-03-22
 - [x] Avaliação homogênea inicial (treino Qx → teste Qx) — 2026-03-22
 - [x] Avaliação heterogênea inicial (treino Qx → teste Qy) para deslocamento de domínio cruzado — 2026-03-22
-- [ ] Piloto controlado MobileNetV2: Original, Q10, Q5 e Q1 com `seed = 42` fixa e `data_order_id` explícito
-- [ ] Escalar o protocolo controlado validado para VGG16 e VGG19
-- [~] Precisão (Precision), Revocação (Recall) e F1-score — implementados no fluxo Sacred em 2026-04-11; execução controlada pendente
-- [~] Documentar Animals-10 como benchmark atual de classificação e adicionar guia de reprodução dos experimentos
-- [ ] Avaliar bases benchmark adicionais para classificação somente após consolidar o ciclo controlado com Animals-10
+- [x] Piloto controlado MobileNetV2: Original, Q10, Q5 e Q1 com `seed = 42` fixa e `data_order_id` explícito — 2026-07-16
+- [x] Escalar o protocolo controlado validado para VGG16 e VGG19 — matriz oficial completa: 3 modelos × 4 qualidades × 5 ordens de dados = 60 treinos 2026-07-16
+- [x] Precisão (Precision), Revocação (Recall) e F1-score — implementados no fluxo Sacred 2026-04-11; execução controlada 2026-07-16
+- [x] Documentar Animals-10 como benchmark atual de classificação e adicionar guia de reprodução dos experimentos — `docs/i18n/pt/datasets.md` + `docs/i18n/pt/reproduction-guide.md` 2026-07-16
+- [x] Avaliar bases benchmark adicionais para classificação somente após consolidar o ciclo controlado com Animals-10 — avaliação documentada (critérios + shortlist de candidatos, recomenda Imagenette), execução diferida: `docs/i18n/pt/expansion-criteria.md` §1 2026-07-16
 
 ---
 
@@ -108,23 +108,25 @@ Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subp
 
 ### Implementação de ataques adversariais
 
-- [ ] Implementar e validar FGSM (Fast Gradient Sign Method) como primeiro marco adversarial
-- [ ] Prototipar FGSM sobre modelos já treinados enquanto o ciclo controlado estiver em execução
-- [ ] Implementar PGD (Projected Gradient Descent) após validar o pipeline FGSM
-- [ ] Pipeline para geração de exemplos adversariais com epsilon configurável
+- [x] Implementar e validar FGSM (Fast Gradient Sign Method) como primeiro marco adversarial — baseado em ART, `use_cases/adversarial.py` 2026-07-16
+- [x] Prototipar FGSM sobre modelos já treinados enquanto o ciclo controlado estiver em execução — varredura de validação técnica ε∈{1,2,4,8}/255 sobre todos os 60 checkpoints controlados 2026-07-16
+- [x] Implementar PGD (Projected Gradient Descent) após validar o pipeline FGSM — `ProjectedGradientDescent`, resultados oficiais 2026-07-16
+- [x] Pipeline para geração de exemplos adversariais com epsilon configurável — ataca somente o split de teste do manifest (`n_test = 2622`) 2026-07-16
 
 ### Cenários de avaliação
 
-- [ ] Cenário A: ataque antes da compressão (exemplo adversarial → JPEG → modelo)
-- [ ] Cenário B: compressão antes do ataque (original → JPEG → perturbação adversarial → modelo)
-- [ ] Cenário C: ataque cruzado por qualidade (modelo treinado em Qx, imagem atacada em Qy)
+- [x] Cenário A: ataque antes da compressão (exemplo adversarial → JPEG → modelo) — 2026-07-16
+- [x] Cenário B: compressão antes do ataque (original → JPEG → perturbação adversarial → modelo) — 2026-07-16
+- [x] Cenário C: ataque cruzado por qualidade (modelo treinado em Qx, imagem atacada em Qy) — 2026-07-16
 
 ### Métricas de robustez
 
-- [ ] Acurácia robusta sob FGSM e PGD
-- [ ] Degradação de acurácia em relação ao baseline limpo (ΔAcc)
-- [ ] Avaliação nos diferentes níveis de compressão (Q1, Q5, Q10, original)
-- [ ] Reexecutar avaliações adversariais finais com os modelos produzidos pelo protocolo controlado
+- [x] Acurácia robusta sob FGSM e PGD — 2026-07-16
+- [x] Degradação de acurácia em relação ao baseline limpo (ΔAcc) — 2026-07-16
+- [x] Taxa de Sucesso do Ataque Alvo (TASR) — 2026-07-16
+- [x] Avaliação nos diferentes níveis de compressão (Q1, Q5, Q10, original) — 2026-07-16
+- [x] Reexecutar avaliações adversariais finais com os modelos produzidos pelo protocolo controlado — matriz PGD oficial 60/60 2026-07-16
+- [x] Análise estatística dos resultados adversariais (ANOVA + Tukey HSD / Games-Howell) — `scripts/analyze_adversarial_stats.py`, `docs/i18n/pt/adversarial-robustness-controlled-v1.md` 2026-07-16
 
 ---
 
@@ -136,10 +138,10 @@ Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subp
 
 ### Consolidação dos resultados em imagens
 
-- [ ] Síntese transversal das etapas: estabilidade da seed (Etapa 1), matriz de compressão (Etapa 2), robustez adversarial (Etapa 3)
-- [ ] Definir critérios de aceitação para expansão controlada a outros tipos de mídia
-- [ ] Documentação das bases de dados utilizadas
-- [ ] Guia de reprodução dos experimentos
+- [~] Síntese transversal das etapas: estabilidade da seed (Etapa 1), matriz de compressão (Etapa 2), robustez adversarial (Etapa 3) — síntese adversarial em `docs/i18n/pt/adversarial-robustness-controlled-v1.md` 2026-07-16; síntese transversal completa pendente
+- [x] Definir critérios de aceitação para expansão controlada a outros tipos de mídia — `docs/i18n/pt/expansion-criteria.md` §2 (cinco gates por mídia; vídeo/áudio/detecção permanecem diferidos) 2026-07-16
+- [x] Documentação das bases de dados utilizadas — `docs/i18n/pt/datasets.md` (cartão de dados do Animals-10) 2026-07-16
+- [x] Guia de reprodução dos experimentos — `docs/i18n/pt/reproduction-guide.md` (passo a passo executado, fim a fim) 2026-07-16
 
 ### Expansão controlada — Vídeo (adiado)
 
@@ -167,9 +169,9 @@ Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subp
 
 ## Resumo por etapa
 
-| Etapa | Foco atual |
-|-------|------------|
-| Etapa 1 | Consolidar o protocolo controlado antes de reiniciar os treinamentos |
-| Etapa 2 | Executar o piloto MobileNetV2 e depois escalar a matriz controlada Animals-10 |
-| Etapa 3 | Prototipar FGSM em paralelo; usar modelos controlados nos resultados finais |
-| Etapa 4 | Adiada até a consolidação dos experimentos com imagens |
+| Etapa | Status |
+|-------|--------|
+| Etapa 1 | ✅ Protocolo controlado consolidado e executado (seed 42 fixa, `data_order_id` 0–4, manifest tipado, augmentation congelada, rastreabilidade completa) |
+| Etapa 2 | ✅ Matriz controlada Animals-10 completa — 60 treinos (3 modelos × 4 qualidades × 5 ordens de dados) |
+| Etapa 3 | ✅ Matriz adversarial completa — FGSM (técnico) + PGD oficial, cenários A/B/C, 60/60 checkpoints, estatística concluída |
+| Etapa 4 | ✅ Documentação consolidada (cartão de dados, guia de reprodução, critérios de expansão); síntese transversal completa a seguir; vídeo/áudio/detecção diferidos por critério |

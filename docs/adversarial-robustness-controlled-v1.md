@@ -1,132 +1,138 @@
-# Robustez adversarial — resultados `controlled-v1`
+# Adversarial robustness — `controlled-v1` results
 
-Este documento resume os resultados dos ataques adversariais executados sobre a
-matriz oficial `controlled-v1` (seed fixa 42, ordem dos dados variada). Serve de
-base para a próxima versão do Relatório Semestral. Os números aqui **não
-substituem** os CSVs longos — eles são derivados deles e reproduzíveis a
-qualquer momento.
+> Canonical English version. Portuguese translation:
+> [`docs/i18n/pt/adversarial-robustness-controlled-v1.md`](i18n/pt/adversarial-robustness-controlled-v1.md).
 
-## 1. Escopo e desenho experimental
+This document summarizes the results of the adversarial attacks run over the
+official `controlled-v1` matrix (fixed seed 42, varied data order). It is the
+basis for the next version of the Semiannual Report. The numbers here **do not
+replace** the long CSVs — they are derived from them and reproducible at any
+time.
 
-- **Checkpoints atacados:** 60 = 3 arquiteturas (MobileNetV2, VGG16, VGG19)
-  × 4 qualidades de treino (`original`, q10, q5, q1) × 5 ordens de dados
-  (`data_order_id` 0–4, seed fixa 42).
-- **Alvo do ataque:** apenas o **split de teste** do manifest (`n_test = 2622`),
-  em paridade com o treino — carregado por manifest, `Resize(224)+ToTensor`,
-  **sem** normalização (ataque no espaço `[0, 1]`).
+## 1. Scope and experimental design
+
+- **Attacked checkpoints:** 60 = 3 architectures (MobileNetV2, VGG16, VGG19)
+  × 4 train qualities (`original`, q10, q5, q1) × 5 data orders
+  (`data_order_id` 0–4, fixed seed 42).
+- **Attack target:** only the manifest **test split** (`n_test = 2622`), in
+  parity with training — loaded via manifest, `Resize(224)+ToTensor`, **without**
+  normalization (attack in the `[0, 1]` space).
 - **FGSM** (`adversarial_fgsm.csv`, `result_kind=technical-validation`) —
-  validação técnica. Varredura `ε ∈ {1, 2, 4, 8}/255`, 4 linhas por checkpoint
-  → **240 linhas**.
-- **PGD** (`adversarial_scenarios.csv`, `kind=official`) — resultado oficial.
-  `ε ∈ {4, 8}/255`, cenários A/B/C, JPEG `{10, 5, 1}` → **14 linhas por
-  checkpoint** → **840 linhas**.
-- **Cenários** (ordem entre ataque e compressão):
-  - **A** — atacar → **depois** comprimir em JPEG. Compressão como *defesa*.
-  - **B** — comprimir → **depois** atacar. Ataque vê a imagem já comprimida.
-  - **C** — cruzado por qualidade (ataque numa qualidade, avaliação em outra).
-- **Métricas:** `clean_accuracy`, `robust_accuracy`, `delta_accuracy` (ΔAcc),
-  `tasr` (taxa de sucesso do ataque, 0–1).
+  technical validation. Sweep `ε ∈ {1, 2, 4, 8}/255`, 4 rows per checkpoint
+  → **240 rows**.
+- **PGD** (`adversarial_scenarios.csv`, `kind=official`) — official result.
+  `ε ∈ {4, 8}/255`, scenarios A/B/C, JPEG `{10, 5, 1}` → **14 rows per
+  checkpoint** → **840 rows**.
+- **Scenarios** (order between attack and compression):
+  - **A** — attack → **then** compress with JPEG. Compression as a *defense*.
+  - **B** — compress → **then** attack. The attack sees the already-compressed
+    image.
+  - **C** — cross-quality (attack at one quality, evaluate at another).
+- **Metrics:** `clean_accuracy`, `robust_accuracy`, `delta_accuracy` (ΔAcc),
+  `tasr` (attack success rate, 0–1).
 
-Salvo indicação, as tabelas abaixo fixam **ε = 4/255** (regime saturado, ver §3).
+Unless stated otherwise, the tables below fix **ε = 4/255** (saturated regime,
+see §3).
 
-## 2. Conclusões principais
+## 2. Main conclusions
 
-### 2.1 A ordem ataque×compressão domina tudo (achado principal)
+### 2.1 The attack×compression order dominates everything (main finding)
 
-PGD @ 4/255, `robust_accuracy` média (%) e `tasr`:
+PGD @ 4/255, mean `robust_accuracy` (%) and `tasr`:
 
-| Cenário | MobileNetV2 | VGG16 | VGG19 | tasr (faixa) |
+| Scenario | MobileNetV2 | VGG16 | VGG19 | tasr (range) |
 |---|---|---|---|---|
-| **A** ataque→JPEG | 50.91 | 56.50 | 58.29 | 0.34–0.44 |
-| **B** JPEG→ataque | 14.09 | 15.70 | 16.11 | **0.93–0.99** |
-| **C** cruzado | 5.82 | 28.51 | 29.33 | 0.74–0.99 |
+| **A** attack→JPEG | 50.91 | 56.50 | 58.29 | 0.34–0.44 |
+| **B** JPEG→attack | 14.09 | 15.70 | 16.11 | **0.93–0.99** |
+| **C** cross-quality | 5.82 | 28.51 | 29.33 | 0.74–0.99 |
 
-Comprimir **depois** do ataque (A) destrói a perturbação e recupera acurácia;
-comprimir **antes** (B) não oferece defesa (o ataque quase sempre tem sucesso,
-`tasr ≈ 1`). Mesma magnitude `ε`, resultado oposto — **quem comprime por último
-vence**.
+Compressing **after** the attack (A) destroys the perturbation and recovers
+accuracy; compressing **before** (B) offers no defense (the attack almost always
+succeeds, `tasr ≈ 1`). Same `ε` magnitude, opposite result — **whoever compresses
+last wins**.
 
-### 2.2 JPEG pós-ataque: quanto mais leve a compressão, melhor a defesa
+### 2.2 Post-attack JPEG: the lighter the compression, the better the defense
 
-Cenário A, `robust_accuracy` por qualidade JPEG aplicada após o ataque:
-**q10 = 72.00 > q5 = 56.66 > q1 = 37.04**. Compressão agressiva (q1) remove a
-perturbação, mas também remove sinal útil demais; q10 mata a perturbação
-preservando a imagem.
+Scenario A, `robust_accuracy` by JPEG quality applied after the attack:
+**q10 = 72.00 > q5 = 56.66 > q1 = 37.04**. Aggressive compression (q1) removes the
+perturbation, but also removes too much useful signal; q10 kills the perturbation
+while preserving the image.
 
-### 2.3 PGD satura em 4/255
+### 2.3 PGD saturates at 4/255
 
-`robust_accuracy` média global: **ε=4/255 → 33.26** vs **ε=8/255 → 32.68**.
-Dobrar `ε` praticamente não muda o resultado — 4/255 já está no regime saturado.
+Global mean `robust_accuracy`: **ε=4/255 → 33.26** vs **ε=8/255 → 32.68**.
+Doubling `ε` barely changes the result — 4/255 is already in the saturated
+regime.
 
-### 2.4 Arquitetura: VGG resiste melhor no ataque limpo, mas o efeito é
-condicional
+### 2.4 Architecture: VGG resists better under the clean attack, but the effect is conditional
 
-FGSM @ 4/255, `robust_accuracy` sobre imagens `original`: **VGG19 = 54.35,
-VGG16 = 51.70, MobileNetV2 = 17.32** — as três com `clean_accuracy ≈ 95.8 %`.
-A capacidade extra do VGG absorve a perturbação; a MobileNetV2 colapsa.
-**Porém o efeito é condicional** (ver §2.5 e §3): some quando o JPEG já defende
-(cenário A) e **se inverte** na qualidade mais agressiva (q1).
+FGSM @ 4/255, `robust_accuracy` over `original` images: **VGG19 = 54.35,
+VGG16 = 51.70, MobileNetV2 = 17.32** — all three with `clean_accuracy ≈ 95.8 %`.
+The extra VGG capacity absorbs the perturbation; MobileNetV2 collapses.
+**However the effect is conditional** (see §2.5 and §3): it vanishes when JPEG
+already defends (scenario A) and **inverts** at the most aggressive quality (q1).
 
-### 2.5 q5 é o melhor compromisso de treino
+### 2.5 q5 is the best training trade-off
 
-A robustez cresce à medida que o treino usa compressão mais agressiva, mas q1
-sacrifica a acurácia limpa (`clean ≈ 68 %`). q5 mantém `clean ≈ 83 %` com
-robustez intermediária — o melhor equilíbrio limpa×robusta.
+Robustness grows as training uses more aggressive compression, but q1 sacrifices
+clean accuracy (`clean ≈ 68 %`). q5 keeps `clean ≈ 83 %` with intermediate
+robustness — the best clean×robust balance.
 
-## 3. Validação estatística (ANOVA + pós-teste)
+## 3. Statistical validation (ANOVA + post-hoc)
 
-ANOVA one-way sobre `robust_accuracy` (`tasr` quando indicado), fixando
-ε = 4/255. O pós-teste é escolhido pelo teste de homocedasticidade de Levene:
-**Tukey HSD** (variâncias homogêneas) ou **Games-Howell** (heterogêneas).
-Gerado por `cnn/scripts/analyze_adversarial_stats.py`; tabelas completas em
+One-way ANOVA over `robust_accuracy` (`tasr` where indicated), fixing ε = 4/255.
+The post-hoc test is chosen by Levene's homoscedasticity test: **Tukey HSD**
+(homogeneous variances) or **Games-Howell** (heterogeneous). Generated by
+`cnn/scripts/analyze_adversarial_stats.py`; full tables in
 `cnn/results/adversarial/tables/`.
 
-| Pergunta | Fator | Teste | Estatística | p | Conclusão |
+| Question | Factor | Test | Statistic | p | Conclusion |
 |---|---|---|---|---|---|
-| PGD — efeito do cenário | scenario (A/B/C) | ANOVA | F(2,417)=430.85 | 3.4e-102 | **significativo** |
-| PGD — cenário (tasr) | scenario | ANOVA | F(2,417)=662.22 | 3.7e-130 | **significativo** |
-| PGD — JPEG pós-ataque (cen. A) | jpeg_quality (10/5/1) | ANOVA | F(2,177)=161.83 | 1.1e-40 | **significativo** |
-| PGD — arquitetura no cen. A | model | ANOVA | F(2,177)=2.85 | 0.061 | **n.s.** |
-| PGD — arquitetura no cen. C | model | ANOVA | F(2,57)=27.90 | 3.6e-9 | **significativo** |
-| FGSM — arquitetura (original) | model | ANOVA | F(2,12)=101.14 | 3.1e-8 | **significativo** |
-| FGSM — arquitetura (q1) | model | ANOVA | F(2,12)=11.48 | 1.6e-3 | **significativo (invertido)** |
-| FGSM — qualidade (por modelo) | test_quality | ANOVA | todos p<0.01 | — | **significativo** |
+| PGD — scenario effect | scenario (A/B/C) | ANOVA | F(2,417)=430.85 | 3.4e-102 | **significant** |
+| PGD — scenario (tasr) | scenario | ANOVA | F(2,417)=662.22 | 3.7e-130 | **significant** |
+| PGD — post-attack JPEG (sc. A) | jpeg_quality (10/5/1) | ANOVA | F(2,177)=161.83 | 1.1e-40 | **significant** |
+| PGD — architecture in sc. A | model | ANOVA | F(2,177)=2.85 | 0.061 | **n.s.** |
+| PGD — architecture in sc. C | model | ANOVA | F(2,57)=27.90 | 3.6e-9 | **significant** |
+| FGSM — architecture (original) | model | ANOVA | F(2,12)=101.14 | 3.1e-8 | **significant** |
+| FGSM — architecture (q1) | model | ANOVA | F(2,12)=11.48 | 1.6e-3 | **significant (inverted)** |
+| FGSM — quality (per model) | test_quality | ANOVA | all p<0.01 | — | **significant** |
 
-Pós-testes que sustentam as conclusões:
+Post-hoc tests supporting the conclusions:
 
-- **Cenário (Games-Howell):** os três pares diferem — A>B (Δ=39.9, p≈0),
-  A>C (Δ=34.0, p≈0), C>B (Δ=5.9, p=0.015). A ordem A ≫ C > B é estatisticamente
-  firme.
-- **JPEG pós-ataque (Games-Howell):** q10>q5 (Δ=15.3), q10>q1 (Δ=35.0),
-  q5>q1 (Δ=19.6), todos p<1e-12.
-- **Arquitetura no cenário A (Tukey):** nenhum par difere — **quando o JPEG
-  defende, a arquitetura deixa de importar**.
-- **Arquitetura no cenário C (Games-Howell):** MobileNetV2 ≪ VGG16 e ≪ VGG19
-  (Δ≈-23, p<1e-6); VGG16 vs VGG19 n.s. A MobileNetV2 colapsa (5.82 %) sob ataque
-  cruzado.
-- **FGSM arquitetura (q1, Tukey):** o sinal se **inverte** — MobileNetV2 supera
-  VGG16 (Δ=+3.9, p=0.002) e VGG19 (Δ=+3.5, p=0.006). A vantagem do VGG só existe
-  nas qualidades mais altas; na compressão mais agressiva ela desaparece e vira
-  desvantagem.
+- **Scenario (Games-Howell):** all three pairs differ — A>B (Δ=39.9, p≈0),
+  A>C (Δ=34.0, p≈0), C>B (Δ=5.9, p=0.015). The order A ≫ C > B is statistically
+  firm.
+- **Post-attack JPEG (Games-Howell):** q10>q5 (Δ=15.3), q10>q1 (Δ=35.0),
+  q5>q1 (Δ=19.6), all p<1e-12.
+- **Architecture in scenario A (Tukey):** no pair differs — **when JPEG defends,
+  architecture stops mattering**.
+- **Architecture in scenario C (Games-Howell):** MobileNetV2 ≪ VGG16 and ≪ VGG19
+  (Δ≈-23, p<1e-6); VGG16 vs VGG19 n.s. MobileNetV2 collapses (5.82 %) under the
+  cross-quality attack.
+- **FGSM architecture (q1, Tukey):** the sign **inverts** — MobileNetV2 beats
+  VGG16 (Δ=+3.9, p=0.002) and VGG19 (Δ=+3.5, p=0.006). The VGG advantage exists
+  only at the higher qualities; under the most aggressive compression it
+  disappears and turns into a disadvantage.
 
-## 4. Ressalvas
+## 4. Caveats
 
-- A vantagem de robustez do VGG **não é universal**: é forte em `original`/q10,
-  encolhe em q5, some no cenário A e **inverte** em q1. Reportar como efeito
-  **condicional à qualidade e ao cenário**, não como regra geral.
-- O `games_howell` do repo aplica correção de Bonferroni sobre t de Welch (não a
-  amplitude estudentizada clássica) — conservador, adequado para triagem.
-- FGSM é validação técnica (single-step); as conclusões oficiais de robustez vêm
-  do PGD.
+- The VGG robustness advantage is **not universal**: it is strong at
+  `original`/q10, shrinks at q5, vanishes in scenario A, and **inverts** at q1.
+  Report it as an effect **conditional on quality and scenario**, not as a general
+  rule.
+- The repo's `games_howell` applies a Bonferroni correction over Welch t (not the
+  classic studentized range) — conservative, adequate for screening.
+- FGSM is technical validation (single-step); the official robustness conclusions
+  come from PGD.
 
-## 5. Artefatos e reprodução
+## 5. Artifacts and reproduction
 
-- `cnn/adversarial_fgsm.csv` — FGSM, 240 linhas, 60 checkpoints.
-- `cnn/adversarial_scenarios.csv` — PGD A/B/C, 840 linhas, 60 checkpoints.
-- `cnn/results/adversarial/tables/adversarial_anova.csv` — 13 perguntas ANOVA.
-- `cnn/results/adversarial/tables/adversarial_posthoc.csv` — 48 comparações.
+- `cnn/adversarial_fgsm.csv` — FGSM, 240 rows, 60 checkpoints.
+- `cnn/adversarial_scenarios.csv` — PGD A/B/C, 840 rows, 60 checkpoints.
+- `cnn/results/adversarial/tables/adversarial_anova.csv` — 13 ANOVA questions.
+- `cnn/results/adversarial/tables/adversarial_posthoc.csv` — 48 comparisons.
 
-Reproduzir a estatística:
+Reproduce the statistics:
 
 ```bash
 cd cnn
