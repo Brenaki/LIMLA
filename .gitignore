@@ -11,6 +11,7 @@
 openspec/
 cnn/.omx
 cnn/outs
+cnn/out_imagenette
 outs/
 
 # MemPalace per-project files (issue #185)

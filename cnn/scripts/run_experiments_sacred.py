@@ -277,13 +277,19 @@ def check_sacred_already_run(
     seed: int,
     data_order_id: int,
     split_id: Optional[int] = None,
+    dataset: str = "",
 ) -> bool:
     """
     Verifica se já existe um run Sacred COMPLETED para esta combinação.
 
     Complementa o gate baseado no CSV (útil quando o CSV foi movido). Quando
     `split_id` é fornecido, ele entra na chave — respeitando o 5-tuplo do
-    protocolo. Escaneia sacred_runs/*/config.json + run.json.
+    protocolo. `dataset` também entra na chave: como `sacred_runs/` é
+    compartilhado entre benchmarks (ex.: Animals-10 e Imagenette), sem esse
+    filtro os runs de um dataset falsamente pulariam os do outro (mesmo
+    model/quality/seed/order/split_id). `dataset=""` só casa com runs cujo
+    config tem dataset vazio/ausente (retrocompatível com Animals-10).
+    Escaneia sacred_runs/*/config.json + run.json.
     """
     if not sacred_runs_dir.exists():
         return False
@@ -312,6 +318,7 @@ def check_sacred_already_run(
             and config.get("seed") == seed
             and config.get("data_order_id") == data_order_id
             and (split_id is None or config.get("split_id") == split_id)
+            and (config.get("dataset", "") or "") == (dataset or "")
         ):
             return True
 
@@ -575,7 +582,8 @@ def main():
             test_qualities=args.test_qualities,
         )
         sacred_complete = check_sacred_already_run(
-            sacred_runs_dir, model, train_q, seed, data_order_id, split_id=split_id
+            sacred_runs_dir, model, train_q, seed, data_order_id,
+            split_id=split_id, dataset=args.dataset,
         )
 
         if args.skip_existing and (csv_complete or sacred_complete):

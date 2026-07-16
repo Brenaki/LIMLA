@@ -9,6 +9,7 @@ pandas.
 """
 
 import importlib.util
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -236,3 +237,57 @@ def test_runner_imports_without_sacred_or_pandas():
         text=True,
     )
     assert result.returncode == 0, result.stderr
+
+
+# ── idempotência Sacred: escopo por dataset ──────────────────────────────────
+# sacred_runs/ é compartilhado entre benchmarks; sem filtro de dataset os runs de
+# um (ex.: Animals-10) falsamente pulariam os do outro (ex.: Imagenette) por terem
+# o mesmo model/quality/seed/order/split_id.
+
+def _write_sacred_run(sacred_dir: Path, idx: int, config, status="COMPLETED") -> Path:
+    run_dir = sacred_dir / str(idx)
+    run_dir.mkdir(parents=True)
+    (run_dir / "config.json").write_text(json.dumps(config), encoding="utf-8")
+    (run_dir / "run.json").write_text(json.dumps({"status": status}), encoding="utf-8")
+    return run_dir
+
+
+def _sacred_config(**overrides):
+    cfg = {
+        "model": "MobileNetV2", "train_quality": "original", "seed": 42,
+        "data_order_id": 0, "split_id": 1, "dataset": "imagenette",
+    }
+    cfg.update(overrides)
+    return cfg
+
+
+def _check(sacred_dir, dataset):
+    return runner.check_sacred_already_run(
+        sacred_dir, "MobileNetV2", "original", 42, 0,
+        split_id=1, dataset=dataset,
+    )
+
+
+def test_check_sacred_skips_when_same_dataset(tmp_path):
+    _write_sacred_run(tmp_path, 1, _sacred_config(dataset="imagenette"))
+    assert _check(tmp_path, "imagenette") is True
+
+
+def test_check_sacred_ignores_run_of_other_dataset(tmp_path):
+    # Run Animals-10 (dataset="") não deve pular a mesma célula do Imagenette.
+    _write_sacred_run(tmp_path, 1, _sacred_config(dataset=""))
+    assert _check(tmp_path, "imagenette") is False
+
+
+def test_check_sacred_legacy_missing_dataset_matches_empty(tmp_path):
+    # Runs antigos sem o campo dataset (Animals-10) casam com dataset="" (retrocompat).
+    cfg = _sacred_config()
+    del cfg["dataset"]
+    _write_sacred_run(tmp_path, 1, cfg)
+    assert _check(tmp_path, "") is True
+    assert _check(tmp_path, "imagenette") is False
+
+
+def test_check_sacred_ignores_non_completed(tmp_path):
+    _write_sacred_run(tmp_path, 1, _sacred_config(dataset="imagenette"), status="RUNNING")
+    assert _check(tmp_path, "imagenette") is False

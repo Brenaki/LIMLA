@@ -29,7 +29,10 @@ SRC=$REPO/imagenette2                                   # dataset baixado (train
 RAW=${RAW:-$REPO/imagenette-raw}                        # arvore class-folder consolidada
 OUTPUT=${OUTPUT:-/data/hd/LIMLA/compressed_imagenette}  # saida compressao + manifest.vls
 MANIFEST="$OUTPUT/manifest.vls"
-CKPT_DIR=${CKPT_DIR:-out_imagenette}                    # checkpoints (relativo a cnn/)
+CKPT_DIR=${CKPT_DIR:-out_imagenette/models}             # checkpoints em out_imagenette/models/ (relativo a cnn/);
+                                                        # o runner deriva o CSV de output_dir.parent -> out_imagenette/tabela_resultados.csv,
+                                                        # isolando os resultados imagenette do CSV Animals-10 (cnn/tabela_resultados.csv).
+                                                        # out_imagenette e symlink -> /data/hd, entao checkpoints+CSV ficam fora do /home.
 DATASET_TAG=imagenette
 EPOCHS=${EPOCHS:-50}
 SPLIT_ID=1
