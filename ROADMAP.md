@@ -19,27 +19,27 @@ Detailed roadmap of the LIMLA project, aligned with the [subproject.md](subproje
 
 - [x] Fixed global seed (seed = 42) — 2026-01-08
 - [x] Idempotent experiment execution (skip already-run configurations) — 2026-01-08
-- [~] Define `data_order_id` as an explicit experimental variable, separate from the model seed — schema and Sacred runner added on 2026-04-11; methodological integration pending
-- [ ] Ensure that changing `data_order_id` changes only image presentation order, without implicitly changing splits or augmentation behavior
-- [ ] Freeze and document the augmentation policy across controlled experiments
+- [x] Define `data_order_id` as an explicit experimental variable, separate from the model seed — schema/Sacred runner 2026-04-11; executed under controlled-v1 (seed 42 fixed, `data_order_id` 0–4) 2026-07-16
+- [x] Ensure that changing `data_order_id` changes only image presentation order, without implicitly changing splits or augmentation behavior — independent seeds (`SeedSet`, `derive_seeds`) 2026-07-16
+- [x] Freeze and document the augmentation policy across controlled experiments — `DeterministicAugmentationV1` + `docs/controlled-v1-protocol.md` 2026-07-16
 
 ### Experiment traceability
 
 - [x] CSV export of results — 2026-01-08
 - [x] Checkpoint saving (best.pt, last.pt) — 2026-01-08
-- [~] Integrate Sacred for run traceability (hyperparameters, metrics, artifacts) — base integration added on 2026-04-11; `manifest.vls` support pending
-- [ ] Integrate `manifest.vls` into the Sacred training entry point and grid runner
+- [x] Integrate Sacred for run traceability (hyperparameters, metrics, artifacts) — base 2026-04-11; `manifest.vls` + provenance (manifest hash / four seeds / `split_id` / `data_order_id` / protocol) 2026-07-16
+- [x] Integrate `manifest.vls` into the Sacred training entry point and grid runner — 2026-07-16
 
 ### Split control
 
 - [x] Configurable train/val/test split — 2025-12-14
-- [~] Generate deterministic splits in `manifest.vls` and reuse them across compression qualities — 2026-04-12
-- [ ] Define `split_id` explicitly and keep it independent from `data_order_id`
+- [x] Generate deterministic splits in `manifest.vls` and reuse them across compression qualities — 2026-04-12; typed quality schema executed 2026-07-16
+- [x] Define `split_id` explicitly and keep it independent from `data_order_id` — 2026-07-16
 
 ### Next controlled protocol
 
-- [ ] Document the canonical controlled protocol: Animals-10, fixed `seed = 42`, fixed `split_id`, explicit `data_order_id`, frozen augmentation policy, and Original/Q10/Q5/Q1 qualities
-- [ ] Validate the protocol with a minimal MobileNetV2 pilot before starting the full training matrix
+- [x] Document the canonical controlled protocol: Animals-10, fixed `seed = 42`, fixed `split_id`, explicit `data_order_id`, frozen augmentation policy, and Original/Q10/Q5/Q1 qualities — `docs/controlled-v1-protocol.md` 2026-07-16
+- [x] Validate the protocol with a minimal MobileNetV2 pilot before starting the full training matrix — pilot `data_order_id` 0–1, provenance verified 2026-07-16
 
 ### Infrastructure and documentation
 
@@ -92,9 +92,9 @@ Detailed roadmap of the LIMLA project, aligned with the [subproject.md](subproje
 - [x] Initial Animals-10 matrix: MobileNetV2, VGG16, and VGG19 × Original/Q10/Q5/Q1 × five seeds — 2026-03-22
 - [x] Initial homogeneous evaluation (train Qx → test Qx) — 2026-03-22
 - [x] Initial heterogeneous evaluation (train Qx → test Qy) for cross-quality domain shift — 2026-03-22
-- [ ] Controlled MobileNetV2 pilot: Original, Q10, Q5, and Q1 with fixed `seed = 42` and explicit `data_order_id`
-- [ ] Scale the validated controlled protocol to VGG16 and VGG19
-- [~] Precision, Recall, and F1-score — implemented in the Sacred flow on 2026-04-11; controlled execution pending
+- [x] Controlled MobileNetV2 pilot: Original, Q10, Q5, and Q1 with fixed `seed = 42` and explicit `data_order_id` — 2026-07-16
+- [x] Scale the validated controlled protocol to VGG16 and VGG19 — full official matrix: 3 models × 4 qualities × 5 data orders = 60 trainings 2026-07-16
+- [x] Precision, Recall, and F1-score — implemented in the Sacred flow 2026-04-11; controlled execution 2026-07-16
 - [~] Document Animals-10 as the current classification benchmark and add an experiment reproduction guide
 - [ ] Evaluate additional classification benchmark databases only after consolidating the Animals-10 controlled cycle
 
@@ -108,23 +108,25 @@ Detailed roadmap of the LIMLA project, aligned with the [subproject.md](subproje
 
 ### Adversarial attack implementation
 
-- [ ] Implement and validate FGSM (Fast Gradient Sign Method) as the first adversarial milestone
-- [ ] Prototype FGSM against existing trained models while the controlled training cycle is running
-- [ ] Implement PGD (Projected Gradient Descent) after validating the FGSM pipeline
-- [ ] Pipeline to generate adversarial examples at configurable epsilon levels
+- [x] Implement and validate FGSM (Fast Gradient Sign Method) as the first adversarial milestone — ART-based, `use_cases/adversarial.py` 2026-07-16
+- [x] Prototype FGSM against existing trained models while the controlled training cycle is running — technical-validation sweep ε∈{1,2,4,8}/255 over all 60 controlled checkpoints 2026-07-16
+- [x] Implement PGD (Projected Gradient Descent) after validating the FGSM pipeline — `ProjectedGradientDescent`, official results 2026-07-16
+- [x] Pipeline to generate adversarial examples at configurable epsilon levels — attacks the manifest test split only (`n_test = 2622`) 2026-07-16
 
 ### Evaluation scenarios
 
-- [ ] Scenario A: attack before compression (adversarial example → JPEG → model)
-- [ ] Scenario B: compression before attack (original → JPEG → adversarial perturbation → model)
-- [ ] Scenario C: cross-quality attack (model trained at Qx, image attacked at Qy)
+- [x] Scenario A: attack before compression (adversarial example → JPEG → model) — 2026-07-16
+- [x] Scenario B: compression before attack (original → JPEG → adversarial perturbation → model) — 2026-07-16
+- [x] Scenario C: cross-quality attack (model trained at Qx, image attacked at Qy) — 2026-07-16
 
 ### Robustness metrics
 
-- [ ] Robust Accuracy under FGSM and PGD
-- [ ] Accuracy degradation relative to clean baseline (ΔAcc)
-- [ ] Evaluation across compression levels (Q1, Q5, Q10, original)
-- [ ] Re-run final adversarial evaluations with models produced by the controlled protocol
+- [x] Robust Accuracy under FGSM and PGD — 2026-07-16
+- [x] Accuracy degradation relative to clean baseline (ΔAcc) — 2026-07-16
+- [x] Target Attack Success Rate (TASR) — 2026-07-16
+- [x] Evaluation across compression levels (Q1, Q5, Q10, original) — 2026-07-16
+- [x] Re-run final adversarial evaluations with models produced by the controlled protocol — official PGD matrix 60/60 2026-07-16
+- [x] Statistical analysis of adversarial results (ANOVA + Tukey HSD / Games-Howell) — `scripts/analyze_adversarial_stats.py`, `docs/adversarial-robustness-controlled-v1.md` 2026-07-16
 
 ---
 
@@ -136,7 +138,7 @@ Detailed roadmap of the LIMLA project, aligned with the [subproject.md](subproje
 
 ### Image results consolidation
 
-- [ ] Cross-stage synthesis: seed stability (Stage 1), compression matrix (Stage 2), adversarial robustness (Stage 3)
+- [~] Cross-stage synthesis: seed stability (Stage 1), compression matrix (Stage 2), adversarial robustness (Stage 3) — adversarial synthesis in `docs/adversarial-robustness-controlled-v1.md` 2026-07-16; full cross-stage write-up pending
 - [ ] Define acceptance criteria for controlled expansion to other media types
 - [ ] Documentation of used databases
 - [ ] Experiment reproduction guide
@@ -167,9 +169,9 @@ Detailed roadmap of the LIMLA project, aligned with the [subproject.md](subproje
 
 ## Summary by stage
 
-| Stage | Current focus |
-|-------|---------------|
-| Stage 1 | Consolidate the controlled protocol before restarting model training |
-| Stage 2 | Run the MobileNetV2 pilot, then scale the controlled Animals-10 matrix |
-| Stage 3 | Prototype FGSM in parallel; use controlled models for final results |
-| Stage 4 | Deferred until image experiments are consolidated |
+| Stage | Status |
+|-------|--------|
+| Stage 1 | ✅ Controlled protocol consolidated and executed (seed 42 fixed, `data_order_id` 0–4, typed manifest, frozen augmentation, full traceability) |
+| Stage 2 | ✅ Controlled Animals-10 matrix complete — 60 trainings (3 models × 4 qualities × 5 data orders) |
+| Stage 3 | ✅ Adversarial matrix complete — FGSM (technical) + PGD official, scenarios A/B/C, 60/60 checkpoints, statistics done |
+| Stage 4 | 🔜 Cross-stage consolidation next; video/audio/detection deferred |

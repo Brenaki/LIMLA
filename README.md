@@ -48,10 +48,14 @@ A system developed in Rust that processes image datasets, applies JPEG compressi
 A CNN model training system using PyTorch, following Clean Architecture.
 
 **Features:**
-- Support for multiple architectures (MobileNetV2, VGG16)
-- Transfer learning with pre-trained models
+- Support for multiple architectures (MobileNetV2, VGG16, VGG19)
+- Transfer learning with pre-trained models (frozen backbone, replaced classifier head)
 - Configurable early stopping
 - Automatic class detection
+- Reproducible `controlled-v1` protocol: fixed `seed = 42`, explicit `data_order_id`, deterministic per-sample augmentation, full Sacred traceability (manifest hash / four independent seeds / `split_id`)
+- Idempotent train × test matrix runner (resumes after interruption)
+- Adversarial robustness pipeline (FGSM + PGD via ART) with scenarios A/B/C
+- Statistical analysis (ANOVA + Tukey HSD / Games-Howell)
 - Scripts for testing individual images
 
 ## 📁 Project Structure
@@ -78,12 +82,22 @@ LIMLA/
 │   │   ├── infrastructure/  # Infrastructure layer (models and checkpoints)
 │   │   └── presentation/    # Presentation layer (CLI and progress)
 │   ├── scripts/
-│   │   └── test_image.py    # Individual image testing
-│   ├── main.py              # Main entry point
+│   │   ├── test_image.py               # Individual image testing
+│   │   ├── run_experiments_sacred.py   # Idempotent train × test matrix runner
+│   │   ├── run_adversarial_matrix.py   # Adversarial matrix driver (FGSM + PGD)
+│   │   ├── evaluate_adversarial.py     # FGSM standalone (technical validation)
+│   │   ├── run_adversarial_scenarios.py# PGD scenarios A/B/C (official)
+│   │   ├── statistical_analysis.py     # Classification ANOVA + Tukey HSD
+│   │   └── analyze_adversarial_stats.py# Adversarial ANOVA + Tukey/Games-Howell
+│   ├── main.py              # Main entry point (argparse)
+│   ├── main_sacred.py       # Sacred-tracked entry point
 │   └── README.md            # CNN module documentation
 ├── docs/
+│   ├── controlled-v1-protocol.md               # Frozen experimental protocol
+│   ├── adversarial-robustness-controlled-v1.md # Adversarial results + statistics
 │   └── i18n/
 │       └── pt/              # Portuguese (Brazilian) translations
+├── openspec/                # Spec-driven change tracking (OpenSpec)
 ├── Cargo.toml               # Rust dependencies
 ├── ROADMAP.md               # Project roadmap
 ├── subproject.md            # Research project documentation
@@ -189,7 +203,7 @@ python main.py \
 ```
 
 **Parameters:**
-- `--model`: Model to train (MobileNetV2 or VGG16)
+- `--model`: Model to train (MobileNetV2, VGG16, or VGG19)
 - `--data_dir`: Base directory of compressed data
 - `--quality`: Image quality (1, 5, 10, etc.)
 - `--epochs`: Maximum number of epochs (default: 50)
@@ -287,6 +301,22 @@ Trained models are saved with:
 - Class mapping
 - Best model information (JSON)
 
+### Adversarial robustness
+
+Under the `controlled-v1` protocol the trained checkpoints are attacked on the
+manifest test split with FGSM (technical validation) and PGD (official),
+across three scenarios:
+
+- **A** — attack, then JPEG compress (compression as a defense)
+- **B** — JPEG compress, then attack (attack sees the compressed image)
+- **C** — cross-quality (model trained at Qx, image attacked at Qy)
+
+Reported per checkpoint: **Robust Accuracy**, **ΔAcc** (drop vs. clean
+baseline), and **TASR** (attack success rate). Results are consolidated in
+[`docs/adversarial-robustness-controlled-v1.md`](docs/adversarial-robustness-controlled-v1.md);
+the frozen methodology lives in
+[`docs/controlled-v1-protocol.md`](docs/controlled-v1-protocol.md).
+
 ## 🛠️ Technologies Used
 
 ### Compression Pipeline
@@ -300,6 +330,10 @@ Trained models are saved with:
 - **Python 3.11–3.12**
 - **PyTorch** - Deep Learning (DL) framework
 - **torchvision** - Pre-trained models and transformations
+- **Adversarial Robustness Toolbox (ART)** - FGSM / PGD attacks
+- **Sacred** - Experiment tracking and provenance
+- **scikit-learn** - Classification metrics (precision/recall/F1)
+- **SciPy + statsmodels** - ANOVA, Tukey HSD, Games-Howell
 - **tqdm** - Progress bars
 - **Pillow** - Image processing
 - **NumPy** - Numerical computation
