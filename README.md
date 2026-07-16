@@ -98,6 +98,8 @@ LIMLA/
 │   ├── controlled-v1-protocol.md               # Frozen experimental protocol
 │   ├── adversarial-robustness-controlled-v1.md # Adversarial results + statistics
 │   ├── expansion-criteria.md                   # Criteria for new benchmarks / media
+│   ├── imagenette-benchmark.md                 # Second benchmark (Imagenette) card + pipeline
+│   ├── storage-and-archival.md                 # Disk layout, archival, restore
 │   └── i18n/
 │       └── pt/              # Portuguese (Brazilian) translations
 ├── openspec/                # Spec-driven change tracking (OpenSpec)
@@ -363,6 +365,8 @@ This project is based on academic research on the impact of lossy compression on
 | [`docs/controlled-v1-protocol.md`](docs/controlled-v1-protocol.md) | Frozen normative experimental protocol |
 | [`docs/adversarial-robustness-controlled-v1.md`](docs/adversarial-robustness-controlled-v1.md) | Adversarial results, conclusions, and statistical validation |
 | [`docs/expansion-criteria.md`](docs/expansion-criteria.md) | Acceptance criteria for new image benchmarks and other media |
+| [`docs/imagenette-benchmark.md`](docs/imagenette-benchmark.md) | Second benchmark (Imagenette): dataset card + `controlled-v1` pipeline |
+| [`docs/storage-and-archival.md`](docs/storage-and-archival.md) | Disk layout, archiving the Animals-10 cycle, restore, free-space guidance |
 
 Portuguese translations of every document are in [`docs/i18n/pt/`](docs/i18n/pt/).
 

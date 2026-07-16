@@ -67,10 +67,13 @@ Adopt **Imagenette** as the natural second benchmark: 10-class scale allows a
 direct methodological comparison with Animals-10, full resolution keeps the JPEG
 study meaningful, the license is permissive, and it is already class-folder
 structured. **Food-101** is the recommended scale-up when the many-class regime
-is in scope. **Execution is deferred** to the next compute cycle; when it starts,
-follow [`reproduction-guide.md`](reproduction-guide.md) unchanged (the pipeline
-is dataset-agnostic) and document the new base in
-[`datasets.md`](datasets.md).
+is in scope. Imagenette has since been downloaded and its dataset card +
+reproduction pipeline prepared in
+[`imagenette-benchmark.md`](imagenette-benchmark.md)
+([`scripts/run_imagenette_pipeline.sh`](../scripts/run_imagenette_pipeline.sh));
+the pipeline is dataset-agnostic (same steps as
+[`reproduction-guide.md`](reproduction-guide.md)), so **only the
+training/adversarial matrix remains — not yet executed**.
 
 ---
 

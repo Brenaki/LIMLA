@@ -1,6 +1,6 @@
 # ROADMAP - LIMLA
 
-Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subproject.md) e às atividades para o próximo período definidas no relatório semestral. O roadmap é organizado em quatro etapas científicas experimentais, cada uma orientada por uma questão científica central. A sequência operacional para o próximo período está documentada em [PDR.md](../../../PDR.md). A documentação de apoio está em [`docs/`](../../): [cartão de dados](datasets.md), [guia de reprodução](reproduction-guide.md), [protocolo controlado](controlled-v1-protocol.md), [resultados adversariais](adversarial-robustness-controlled-v1.md) e [critérios de expansão](expansion-criteria.md).
+Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subproject.md) e às atividades para o próximo período definidas no relatório semestral. O roadmap é organizado em quatro etapas científicas experimentais, cada uma orientada por uma questão científica central. A sequência operacional para o próximo período está documentada em [PDR.md](../../../PDR.md). A documentação de apoio está em [`docs/`](../../): [cartão de dados](datasets.md), [guia de reprodução](reproduction-guide.md), [protocolo controlado](controlled-v1-protocol.md), [resultados adversariais](adversarial-robustness-controlled-v1.md), [critérios de expansão](expansion-criteria.md), [benchmark Imagenette](imagenette-benchmark.md) e [armazenamento e arquivamento](storage-and-archival.md).
 
 **Legenda:**
 - `[x]` = Concluído
@@ -97,6 +97,7 @@ Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subp
 - [x] Precisão (Precision), Revocação (Recall) e F1-score — implementados no fluxo Sacred 2026-04-11; execução controlada 2026-07-16
 - [x] Documentar Animals-10 como benchmark atual de classificação e adicionar guia de reprodução dos experimentos — `docs/i18n/pt/datasets.md` + `docs/i18n/pt/reproduction-guide.md` 2026-07-16
 - [x] Avaliar bases benchmark adicionais para classificação somente após consolidar o ciclo controlado com Animals-10 — avaliação documentada (critérios + shortlist de candidatos, recomenda Imagenette), execução diferida: `docs/i18n/pt/expansion-criteria.md` §1 2026-07-16
+- [~] Preparar o segundo benchmark selecionado (Imagenette) sob `controlled-v1` — dataset card + pipeline de reprodução (`docs/imagenette-benchmark.md`, `scripts/run_imagenette_pipeline.sh`); matriz de treino/adversarial pendente de execução — 2026-07-16
 
 ---
 

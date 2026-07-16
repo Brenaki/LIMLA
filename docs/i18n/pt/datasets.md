@@ -110,7 +110,10 @@ find raw-img -type f | sort | xargs sha256sum > raw-img.inventory.sha256
 
 ## 2. Benchmarks adicionais
 
-Nenhum segundo benchmark de classificação está em uso ainda. Adicionar um está
-condicionado à consolidação do ciclo controlado Animals-10 (agora concluída) e
-aos critérios de aceitação em [`expansion-criteria.md`](expansion-criteria.md),
-que também guarda a shortlist de candidatos avaliados.
+Um segundo benchmark, **Imagenette**, foi selecionado e preparado: seu dataset
+card e pipeline de reprodução estão em
+[`imagenette-benchmark.md`](imagenette-benchmark.md). Adicioná-lo estava
+condicionado à consolidação do ciclo controlado Animals-10 (agora concluída) e aos
+critérios de aceitação em [`expansion-criteria.md`](expansion-criteria.md), que
+também guarda a shortlist de candidatos avaliados. A matriz de treino/adversarial
+do Imagenette ainda não foi executada.

@@ -1,6 +1,6 @@
 # ROADMAP - LIMLA
 
-Detailed roadmap of the LIMLA project, aligned with the [subproject.md](subproject.md) document and the next-period activities defined in the semiannual report. The roadmap is organized into four scientific experimental stages, each driven by a central scientific question. The operational sequence for the next period is documented in [PDR.md](PDR.md). Supporting documentation lives in [`docs/`](docs/): [dataset card](docs/datasets.md), [reproduction guide](docs/reproduction-guide.md), [controlled protocol](docs/controlled-v1-protocol.md), [adversarial results](docs/adversarial-robustness-controlled-v1.md), and [expansion criteria](docs/expansion-criteria.md).
+Detailed roadmap of the LIMLA project, aligned with the [subproject.md](subproject.md) document and the next-period activities defined in the semiannual report. The roadmap is organized into four scientific experimental stages, each driven by a central scientific question. The operational sequence for the next period is documented in [PDR.md](PDR.md). Supporting documentation lives in [`docs/`](docs/): [dataset card](docs/datasets.md), [reproduction guide](docs/reproduction-guide.md), [controlled protocol](docs/controlled-v1-protocol.md), [adversarial results](docs/adversarial-robustness-controlled-v1.md), [expansion criteria](docs/expansion-criteria.md), [Imagenette benchmark](docs/imagenette-benchmark.md), and [storage & archival](docs/storage-and-archival.md).
 
 **Legend:**
 - `[x]` = Completed
@@ -97,6 +97,7 @@ Detailed roadmap of the LIMLA project, aligned with the [subproject.md](subproje
 - [x] Precision, Recall, and F1-score — implemented in the Sacred flow 2026-04-11; controlled execution 2026-07-16
 - [x] Document Animals-10 as the current classification benchmark and add an experiment reproduction guide — `docs/datasets.md` + `docs/reproduction-guide.md` 2026-07-16
 - [x] Evaluate additional classification benchmark databases only after consolidating the Animals-10 controlled cycle — documented evaluation (criteria + candidate shortlist, recommends Imagenette), execution deferred: `docs/expansion-criteria.md` §1 2026-07-16
+- [~] Prepare the selected second benchmark (Imagenette) under `controlled-v1` — dataset card + reproduction pipeline (`docs/imagenette-benchmark.md`, `scripts/run_imagenette_pipeline.sh`); training/adversarial matrix pending execution — 2026-07-16
 
 ---
 

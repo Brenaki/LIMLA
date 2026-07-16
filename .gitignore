@@ -2,6 +2,9 @@
 /compressed_images
 /raw-img
 /compressed
+/imagenette2
+/imagenette-raw
+/imagewang
 .claude/
 .codex/
 .github/
