@@ -1,6 +1,6 @@
 # ROADMAP - LIMLA
 
-Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subproject.md) e às atividades para o próximo período definidas no relatório semestral. O roadmap é organizado em quatro etapas científicas experimentais, cada uma orientada por uma questão científica central. A sequência operacional para o próximo período está documentada em [PDR.md](../../../PDR.md). A documentação de apoio está em [`docs/`](../../): [cartão de dados](datasets.md), [guia de reprodução](reproduction-guide.md), [protocolo controlado](controlled-v1-protocol.md), [resultados adversariais](adversarial-robustness-controlled-v1.md), [critérios de expansão](expansion-criteria.md), [benchmark Imagenette](imagenette-benchmark.md), [comparação entre bases](cross-dataset-comparison.md) e [armazenamento e arquivamento](storage-and-archival.md).
+Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subproject.md) e às atividades para o próximo período definidas no relatório semestral. O roadmap é organizado em quatro etapas científicas experimentais, cada uma orientada por uma questão científica central. A sequência operacional para o próximo período está documentada em [PDR.md](../../../PDR.md). A documentação de apoio está em [`docs/`](../../): [cartão de dados](datasets.md), [guia de reprodução](reproduction-guide.md), [protocolo controlado](controlled-v1-protocol.md), [resultados adversariais](adversarial-robustness-controlled-v1.md), [critérios de expansão](expansion-criteria.md), [benchmark Imagenette](imagenette-benchmark.md), [comparação entre bases](cross-dataset-comparison.md), [síntese transversal](cross-stage-synthesis.md) e [armazenamento e arquivamento](storage-and-archival.md).
 
 **Legenda:**
 - `[x]` = Concluído
@@ -139,7 +139,7 @@ Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subp
 
 ### Consolidação dos resultados em imagens
 
-- [~] Síntese transversal das etapas: estabilidade da seed (Etapa 1), matriz de compressão (Etapa 2), robustez adversarial (Etapa 3) — síntese adversarial em `docs/i18n/pt/adversarial-robustness-controlled-v1.md` 2026-07-16; síntese transversal completa pendente
+- [x] Síntese transversal das etapas: estabilidade da seed (Etapa 1), matriz de compressão (Etapa 2), robustez adversarial (Etapa 3) — documento completo em `docs/i18n/pt/cross-stage-synthesis.md` (efeito da ordem ~1 pt ≪ compressão 10–27 pts ≪ adversarial ≤60 pts; q5 é o joelho de qualidade; a acurácia limpa esconde o gap de robustez de arquitetura; hipóteses levadas à Etapa 4) 2026-07-20
 - [x] Estudo de generalização entre bases: replicar a matriz adversarial controlada num segundo benchmark (Imagenette) e comparar quais achados generalizam — `docs/i18n/pt/cross-dataset-comparison.md` (a direção dos efeitos generaliza; magnitudes e a inversão de arquitetura em q1 são específicas da base) 2026-07-19
 - [x] Definir critérios de aceitação para expansão controlada a outros tipos de mídia — `docs/i18n/pt/expansion-criteria.md` §2 (cinco gates por mídia; vídeo/áudio/detecção permanecem diferidos) 2026-07-16
 - [x] Documentação das bases de dados utilizadas — `docs/i18n/pt/datasets.md` (cartão de dados do Animals-10) 2026-07-16
@@ -176,4 +176,4 @@ Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subp
 | Etapa 1 | ✅ Protocolo controlado consolidado e executado (seed 42 fixa, `data_order_id` 0–4, manifest tipado, augmentation congelada, rastreabilidade completa) |
 | Etapa 2 | ✅ Matriz controlada completa em duas bases — Animals-10 e Imagenette, 60 treinos cada (3 modelos × 4 qualidades × 5 ordens de dados) |
 | Etapa 3 | ✅ Matriz adversarial completa nas duas bases — FGSM (técnico) + PGD oficial, cenários A/B/C, 60/60 checkpoints cada, estatística concluída |
-| Etapa 4 | ✅ Documentação consolidada (cartão de dados, guia de reprodução, critérios de expansão) + estudo de generalização entre bases (Animals-10 vs Imagenette); síntese transversal completa a seguir; vídeo/áudio/detecção diferidos por critério |
+| Etapa 4 | ✅ Consolidação completa — documentação (cartão de dados, guia de reprodução, critérios de expansão), estudo de generalização entre bases (Animals-10 vs Imagenette) e síntese transversal completa (Etapas 1–3); vídeo/áudio/detecção diferidos por critério |

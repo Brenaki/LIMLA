@@ -1,6 +1,6 @@
 # ROADMAP - LIMLA
 
-Detailed roadmap of the LIMLA project, aligned with the [subproject.md](subproject.md) document and the next-period activities defined in the semiannual report. The roadmap is organized into four scientific experimental stages, each driven by a central scientific question. The operational sequence for the next period is documented in [PDR.md](PDR.md). Supporting documentation lives in [`docs/`](docs/): [dataset card](docs/datasets.md), [reproduction guide](docs/reproduction-guide.md), [controlled protocol](docs/controlled-v1-protocol.md), [adversarial results](docs/adversarial-robustness-controlled-v1.md), [expansion criteria](docs/expansion-criteria.md), [Imagenette benchmark](docs/imagenette-benchmark.md), [cross-dataset comparison](docs/cross-dataset-comparison.md), and [storage & archival](docs/storage-and-archival.md).
+Detailed roadmap of the LIMLA project, aligned with the [subproject.md](subproject.md) document and the next-period activities defined in the semiannual report. The roadmap is organized into four scientific experimental stages, each driven by a central scientific question. The operational sequence for the next period is documented in [PDR.md](PDR.md). Supporting documentation lives in [`docs/`](docs/): [dataset card](docs/datasets.md), [reproduction guide](docs/reproduction-guide.md), [controlled protocol](docs/controlled-v1-protocol.md), [adversarial results](docs/adversarial-robustness-controlled-v1.md), [expansion criteria](docs/expansion-criteria.md), [Imagenette benchmark](docs/imagenette-benchmark.md), [cross-dataset comparison](docs/cross-dataset-comparison.md), [cross-stage synthesis](docs/cross-stage-synthesis.md), and [storage & archival](docs/storage-and-archival.md).
 
 **Legend:**
 - `[x]` = Completed
@@ -139,7 +139,7 @@ Detailed roadmap of the LIMLA project, aligned with the [subproject.md](subproje
 
 ### Image results consolidation
 
-- [~] Cross-stage synthesis: seed stability (Stage 1), compression matrix (Stage 2), adversarial robustness (Stage 3) — adversarial synthesis in `docs/adversarial-robustness-controlled-v1.md` 2026-07-16; full cross-stage write-up pending
+- [x] Cross-stage synthesis: seed stability (Stage 1), compression matrix (Stage 2), adversarial robustness (Stage 3) — full write-up in `docs/cross-stage-synthesis.md` (order effect ~1 pt ≪ compression 10–27 pts ≪ adversarial ≤60 pts; q5 is the quality knee; clean accuracy hides the architecture robustness gap; hypotheses carried to Stage 4) 2026-07-20
 - [x] Cross-dataset generalization study: replicate the controlled adversarial matrix on a second benchmark (Imagenette) and compare which findings generalize — `docs/cross-dataset-comparison.md` (direction of effects generalizes; magnitudes and the q1 architecture inversion are dataset-specific) 2026-07-19
 - [x] Define acceptance criteria for controlled expansion to other media types — `docs/expansion-criteria.md` §2 (five gates per medium; video/audio/detection remain deferred) 2026-07-16
 - [x] Documentation of used databases — `docs/datasets.md` (Animals-10 dataset card) 2026-07-16
@@ -176,4 +176,4 @@ Detailed roadmap of the LIMLA project, aligned with the [subproject.md](subproje
 | Stage 1 | ✅ Controlled protocol consolidated and executed (seed 42 fixed, `data_order_id` 0–4, typed manifest, frozen augmentation, full traceability) |
 | Stage 2 | ✅ Controlled matrix complete on two benchmarks — Animals-10 and Imagenette, each 60 trainings (3 models × 4 qualities × 5 data orders) |
 | Stage 3 | ✅ Adversarial matrix complete on both benchmarks — FGSM (technical) + PGD official, scenarios A/B/C, 60/60 checkpoints each, statistics done |
-| Stage 4 | ✅ Documentation consolidated (dataset card, reproduction guide, expansion criteria) + cross-dataset generalization study (Animals-10 vs Imagenette); full cross-stage synthesis next; video/audio/detection deferred by criteria |
+| Stage 4 | ✅ Consolidation complete — documentation (dataset card, reproduction guide, expansion criteria), cross-dataset generalization study (Animals-10 vs Imagenette), and full cross-stage synthesis (Stages 1–3); video/audio/detection deferred by criteria |
