@@ -22,8 +22,8 @@ coerente com [`PDR.md`](../../../PDR.md) "Fora do Escopo Imediato".
 **Gate:** avaliar benchmarks adicionais *somente após* consolidar o ciclo
 controlado Animals-10. Esse ciclo está **concluído** (60 treinos controlados +
 matriz adversarial + estatística), então este gate está satisfeito e a avaliação
-abaixo está destravada. A execução permanece diferida ao próximo ciclo de compute
-por decisão.
+abaixo está destravada. O candidato recomendado (Imagenette) foi então
+**executado fim-a-fim** sob `controlled-v1` — ver §1.3.
 
 ### 1.1 Critérios de aceitação para um segundo benchmark
 
@@ -74,8 +74,11 @@ pipeline de reprodução preparados em
 [`imagenette-benchmark.md`](imagenette-benchmark.md)
 ([`scripts/run_imagenette_pipeline.sh`](../../../scripts/run_imagenette_pipeline.sh));
 o pipeline é dataset-agnóstico (mesmos passos do
-[`reproduction-guide.md`](reproduction-guide.md)), então **resta só a matriz de
-treino/adversarial — ainda não executada**.
+[`reproduction-guide.md`](reproduction-guide.md)). A matriz de treino/adversarial
+foi então **executada fim-a-fim** (60 treinos + FGSM/PGD cenários A/B/C +
+estatística); os achados entre bases estão em
+[`cross-dataset-comparison.md`](cross-dataset-comparison.md). **Food-101** segue
+como o scale-up diferido para o regime de muitas classes.
 
 ---
 

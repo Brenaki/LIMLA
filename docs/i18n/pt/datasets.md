@@ -116,4 +116,7 @@ card e pipeline de reprodução estão em
 condicionado à consolidação do ciclo controlado Animals-10 (agora concluída) e aos
 critérios de aceitação em [`expansion-criteria.md`](expansion-criteria.md), que
 também guarda a shortlist de candidatos avaliados. A matriz de treino/adversarial
-do Imagenette ainda não foi executada.
+do Imagenette foi então **executada fim-a-fim** (60 treinos + FGSM/PGD cenários
+A/B/C + estatística; split `n_train/n_val/n_test = 10715/1339/1340`); os resultados
+e a comparação com o Animals-10 estão em
+[`cross-dataset-comparison.md`](cross-dataset-comparison.md).

@@ -9,11 +9,13 @@ benchmark de classificação de imagem, **Imagenette**. Foi selecionado em
 mesmo protocolo `controlled-v1` do Animals-10
 ([`controlled-v1-protocol.md`](controlled-v1-protocol.md)).
 
-**Status:** tooling preparado
-([`scripts/run_imagenette_pipeline.sh`](../../../scripts/run_imagenette_pipeline.sh)),
-consolidação de dados validada; a matriz de treino/adversarial **ainda não** foi
-executada. As contagens abaixo são contagens de pasta bruta; as contagens de split
-derivadas do manifest são produzidas pela fase `compress` (execução pendente).
+**Status:** **executado fim-a-fim**
+([`scripts/run_imagenette_pipeline.sh`](../../../scripts/run_imagenette_pipeline.sh)) —
+consolidação de dados, 60 treinos controlados, FGSM/PGD cenários A/B/C e estatística
+todos concluídos. O split derivado do manifest é
+`n_train/n_val/n_test = 10715/1339/1340`. Os resultados e a comparação com o
+Animals-10 estão em [`cross-dataset-comparison.md`](cross-dataset-comparison.md). As
+contagens na §1 são contagens de pasta bruta.
 
 ## 1. Identidade e proveniência
 

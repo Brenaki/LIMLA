@@ -9,11 +9,13 @@ second image-classification benchmark, **Imagenette**. It was selected in
 through the same `controlled-v1` protocol as Animals-10
 ([`controlled-v1-protocol.md`](controlled-v1-protocol.md)).
 
-**Status:** tooling prepared
-([`scripts/run_imagenette_pipeline.sh`](../scripts/run_imagenette_pipeline.sh)),
-data consolidation validated; the training/adversarial matrix has **not** been
-executed yet. Counts below are raw-folder counts; manifest-derived split counts
-are produced by the `compress` phase (pending run).
+**Status:** **executed end-to-end**
+([`scripts/run_imagenette_pipeline.sh`](../scripts/run_imagenette_pipeline.sh)) —
+data consolidation, 60 controlled trainings, FGSM/PGD scenarios A/B/C, and
+statistics are all complete. The manifest-derived split is
+`n_train/n_val/n_test = 10715/1339/1340`. Results and the Animals-10 comparison are
+in [`cross-dataset-comparison.md`](cross-dataset-comparison.md). Counts in §1 are
+raw-folder counts.
 
 ## 1. Identity and provenance
 

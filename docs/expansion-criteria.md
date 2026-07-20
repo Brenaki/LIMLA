@@ -21,8 +21,8 @@ consistent with [`PDR.md`](../PDR.md) "Out of immediate scope".
 **Gate:** evaluate additional benchmarks *only after* consolidating the
 Animals-10 controlled cycle. That cycle is **complete** (60 controlled trainings
 + adversarial matrix + statistics), so this gate is satisfied and the evaluation
-below is unblocked. Execution remains deferred to the next compute cycle by
-decision.
+below is unblocked. The recommended candidate (Imagenette) has since been
+**executed end-to-end** under `controlled-v1` — see §1.3.
 
 ### 1.1 Acceptance criteria for a second benchmark
 
@@ -72,8 +72,11 @@ reproduction pipeline prepared in
 [`imagenette-benchmark.md`](imagenette-benchmark.md)
 ([`scripts/run_imagenette_pipeline.sh`](../scripts/run_imagenette_pipeline.sh));
 the pipeline is dataset-agnostic (same steps as
-[`reproduction-guide.md`](reproduction-guide.md)), so **only the
-training/adversarial matrix remains — not yet executed**.
+[`reproduction-guide.md`](reproduction-guide.md)). The training/adversarial matrix
+has since been **executed end-to-end** (60 trainings + FGSM/PGD scenarios A/B/C +
+statistics); the cross-benchmark findings are in
+[`cross-dataset-comparison.md`](cross-dataset-comparison.md). **Food-101** remains
+the deferred scale-up for the many-class regime.
 
 ---
 

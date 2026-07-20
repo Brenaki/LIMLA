@@ -110,5 +110,7 @@ card and reproduction pipeline are in
 [`imagenette-benchmark.md`](imagenette-benchmark.md). Adding it was gated on
 consolidating the Animals-10 controlled cycle (now complete) and on the acceptance
 criteria in [`expansion-criteria.md`](expansion-criteria.md), which also holds the
-evaluated candidate shortlist. The Imagenette training/adversarial matrix has not
-been executed yet.
+evaluated candidate shortlist. The Imagenette training/adversarial matrix has since
+been **executed end-to-end** (60 trainings + FGSM/PGD scenarios A/B/C + statistics;
+split `n_train/n_val/n_test = 10715/1339/1340`); the results and the Animals-10
+comparison are in [`cross-dataset-comparison.md`](cross-dataset-comparison.md).
