@@ -1,6 +1,6 @@
 # ROADMAP - LIMLA
 
-Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subproject.md) e às atividades para o próximo período definidas no relatório semestral. O roadmap é organizado em quatro etapas científicas experimentais, cada uma orientada por uma questão científica central. A sequência operacional para o próximo período está documentada em [PDR.md](../../../PDR.md). A documentação de apoio está em [`docs/`](../../): [cartão de dados](datasets.md), [guia de reprodução](reproduction-guide.md), [protocolo controlado](controlled-v1-protocol.md), [resultados adversariais](adversarial-robustness-controlled-v1.md), [critérios de expansão](expansion-criteria.md), [benchmark Imagenette](imagenette-benchmark.md) e [armazenamento e arquivamento](storage-and-archival.md).
+Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subproject.md) e às atividades para o próximo período definidas no relatório semestral. O roadmap é organizado em quatro etapas científicas experimentais, cada uma orientada por uma questão científica central. A sequência operacional para o próximo período está documentada em [PDR.md](../../../PDR.md). A documentação de apoio está em [`docs/`](../../): [cartão de dados](datasets.md), [guia de reprodução](reproduction-guide.md), [protocolo controlado](controlled-v1-protocol.md), [resultados adversariais](adversarial-robustness-controlled-v1.md), [critérios de expansão](expansion-criteria.md), [benchmark Imagenette](imagenette-benchmark.md), [comparação entre bases](cross-dataset-comparison.md) e [armazenamento e arquivamento](storage-and-archival.md).
 
 **Legenda:**
 - `[x]` = Concluído
@@ -97,7 +97,7 @@ Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subp
 - [x] Precisão (Precision), Revocação (Recall) e F1-score — implementados no fluxo Sacred 2026-04-11; execução controlada 2026-07-16
 - [x] Documentar Animals-10 como benchmark atual de classificação e adicionar guia de reprodução dos experimentos — `docs/i18n/pt/datasets.md` + `docs/i18n/pt/reproduction-guide.md` 2026-07-16
 - [x] Avaliar bases benchmark adicionais para classificação somente após consolidar o ciclo controlado com Animals-10 — avaliação documentada (critérios + shortlist de candidatos, recomenda Imagenette), execução diferida: `docs/i18n/pt/expansion-criteria.md` §1 2026-07-16
-- [~] Preparar o segundo benchmark selecionado (Imagenette) sob `controlled-v1` — dataset card + pipeline de reprodução (`docs/imagenette-benchmark.md`, `scripts/run_imagenette_pipeline.sh`); matriz de treino/adversarial pendente de execução — 2026-07-16
+- [x] Preparar o segundo benchmark selecionado (Imagenette) sob `controlled-v1` — dataset card + pipeline de reprodução (`docs/imagenette-benchmark.md`, `scripts/run_imagenette_pipeline.sh`); matriz completa de treino + adversarial executada fim-a-fim (60 treinos + FGSM/PGD cenários A/B/C + estatística), resultados isolados do Animals-10, comparação entre bases em `docs/i18n/pt/cross-dataset-comparison.md` — 2026-07-19
 
 ---
 
@@ -140,6 +140,7 @@ Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subp
 ### Consolidação dos resultados em imagens
 
 - [~] Síntese transversal das etapas: estabilidade da seed (Etapa 1), matriz de compressão (Etapa 2), robustez adversarial (Etapa 3) — síntese adversarial em `docs/i18n/pt/adversarial-robustness-controlled-v1.md` 2026-07-16; síntese transversal completa pendente
+- [x] Estudo de generalização entre bases: replicar a matriz adversarial controlada num segundo benchmark (Imagenette) e comparar quais achados generalizam — `docs/i18n/pt/cross-dataset-comparison.md` (a direção dos efeitos generaliza; magnitudes e a inversão de arquitetura em q1 são específicas da base) 2026-07-19
 - [x] Definir critérios de aceitação para expansão controlada a outros tipos de mídia — `docs/i18n/pt/expansion-criteria.md` §2 (cinco gates por mídia; vídeo/áudio/detecção permanecem diferidos) 2026-07-16
 - [x] Documentação das bases de dados utilizadas — `docs/i18n/pt/datasets.md` (cartão de dados do Animals-10) 2026-07-16
 - [x] Guia de reprodução dos experimentos — `docs/i18n/pt/reproduction-guide.md` (passo a passo executado, fim a fim) 2026-07-16
@@ -173,6 +174,6 @@ Roadmap detalhado do projeto LIMLA, alinhado ao documento [subproject.md](./subp
 | Etapa | Status |
 |-------|--------|
 | Etapa 1 | ✅ Protocolo controlado consolidado e executado (seed 42 fixa, `data_order_id` 0–4, manifest tipado, augmentation congelada, rastreabilidade completa) |
-| Etapa 2 | ✅ Matriz controlada Animals-10 completa — 60 treinos (3 modelos × 4 qualidades × 5 ordens de dados) |
-| Etapa 3 | ✅ Matriz adversarial completa — FGSM (técnico) + PGD oficial, cenários A/B/C, 60/60 checkpoints, estatística concluída |
-| Etapa 4 | ✅ Documentação consolidada (cartão de dados, guia de reprodução, critérios de expansão); síntese transversal completa a seguir; vídeo/áudio/detecção diferidos por critério |
+| Etapa 2 | ✅ Matriz controlada completa em duas bases — Animals-10 e Imagenette, 60 treinos cada (3 modelos × 4 qualidades × 5 ordens de dados) |
+| Etapa 3 | ✅ Matriz adversarial completa nas duas bases — FGSM (técnico) + PGD oficial, cenários A/B/C, 60/60 checkpoints cada, estatística concluída |
+| Etapa 4 | ✅ Documentação consolidada (cartão de dados, guia de reprodução, critérios de expansão) + estudo de generalização entre bases (Animals-10 vs Imagenette); síntese transversal completa a seguir; vídeo/áudio/detecção diferidos por critério |

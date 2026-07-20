@@ -1,0 +1,49 @@
+label,post_hoc,group1,group2,meandiff,p-adj,lower,upper,reject,mean_diff,se,t_stat,df,p_value,p_adj
+FGSM/arquitetura/q=original,Tukey HSD,MobileNetV2,VGG16,31.9701,0.0,24.4422,39.4981,True,,,,,,
+FGSM/arquitetura/q=original,Tukey HSD,MobileNetV2,VGG19,33.6418,0.0,26.1139,41.1697,True,,,,,,
+FGSM/arquitetura/q=original,Tukey HSD,VGG16,VGG19,1.6717,0.8267,-5.8563,9.1996,False,,,,,,
+FGSM/arquitetura/q=10,Tukey HSD,MobileNetV2,VGG16,29.7911,0.0,21.1481,38.434,True,,,,,,
+FGSM/arquitetura/q=10,Tukey HSD,MobileNetV2,VGG19,36.0149,0.0,27.372,44.6579,True,,,,,,
+FGSM/arquitetura/q=10,Tukey HSD,VGG16,VGG19,6.2239,0.1751,-2.4191,14.8668,False,,,,,,
+FGSM/arquitetura/q=5,Tukey HSD,MobileNetV2,VGG16,30.5373,0.0,27.0472,34.0274,True,,,,,,
+FGSM/arquitetura/q=5,Tukey HSD,MobileNetV2,VGG19,23.0,0.0,19.5099,26.4901,True,,,,,,
+FGSM/arquitetura/q=5,Tukey HSD,VGG16,VGG19,-7.5373,0.0002,-11.0274,-4.0472,True,,,,,,
+FGSM/arquitetura/q=1,Tukey HSD,MobileNetV2,VGG16,12.4179,0.0002,6.7051,18.1307,True,,,,,,
+FGSM/arquitetura/q=1,Tukey HSD,MobileNetV2,VGG19,11.1492,0.0006,5.4364,16.862,True,,,,,,
+FGSM/arquitetura/q=1,Tukey HSD,VGG16,VGG19,-1.2687,0.8267,-6.9815,4.4441,False,,,,,,
+FGSM/qualidade/MobileNetV2,Tukey HSD,1,10,4.7612,0.1543,-1.3167,10.839,False,,,,,,
+FGSM/qualidade/MobileNetV2,Tukey HSD,1,5,2.0895,0.7606,-3.9883,8.1674,False,,,,,,
+FGSM/qualidade/MobileNetV2,Tukey HSD,1,original,15.9253,0.0,9.8475,22.0032,True,,,,,,
+FGSM/qualidade/MobileNetV2,Tukey HSD,10,5,-2.6716,0.6012,-8.7495,3.4062,False,,,,,,
+FGSM/qualidade/MobileNetV2,Tukey HSD,10,original,11.1642,0.0004,5.0863,17.242,True,,,,,,
+FGSM/qualidade/MobileNetV2,Tukey HSD,5,original,13.8358,0.0,7.7579,19.9137,True,,,,,,
+FGSM/qualidade/VGG16,Tukey HSD,1,10,22.1343,0.0,14.5397,29.7289,True,,,,,,
+FGSM/qualidade/VGG16,Tukey HSD,1,5,20.2089,0.0,12.6143,27.8036,True,,,,,,
+FGSM/qualidade/VGG16,Tukey HSD,1,original,35.4776,0.0,27.883,43.0722,True,,,,,,
+FGSM/qualidade/VGG16,Tukey HSD,10,5,-1.9254,0.8855,-9.52,5.6692,False,,,,,,
+FGSM/qualidade/VGG16,Tukey HSD,10,original,13.3433,0.0006,5.7486,20.9379,True,,,,,,
+FGSM/qualidade/VGG16,Tukey HSD,5,original,15.2686,0.0002,7.674,22.8633,True,,,,,,
+FGSM/qualidade/VGG19,Tukey HSD,1,10,29.6268,0.0,22.0539,37.1997,True,,,,,,
+FGSM/qualidade/VGG19,Tukey HSD,1,5,13.9403,0.0004,6.3674,21.5132,True,,,,,,
+FGSM/qualidade/VGG19,Tukey HSD,1,original,38.4179,0.0,30.845,45.9908,True,,,,,,
+FGSM/qualidade/VGG19,Tukey HSD,10,5,-15.6865,0.0001,-23.2594,-8.1136,True,,,,,,
+FGSM/qualidade/VGG19,Tukey HSD,10,original,8.7911,0.0203,1.2182,16.364,True,,,,,,
+FGSM/qualidade/VGG19,Tukey HSD,5,original,24.4776,0.0,16.9047,32.0505,True,,,,,,
+PGD/cenario/global,Games-Howell,A,B,,,,,True,48.81384333333334,1.4604558241822558,33.42370411009547,216.1121923484286,0.0,0.0
+PGD/cenario/global,Games-Howell,A,C,,,,,True,37.065092222222226,3.0756082832567886,12.051304590379655,91.16242612019207,0.0,0.0
+PGD/cenario/global,Games-Howell,B,C,,,,,True,-11.748751111111112,2.780486220306009,-4.2254304392194015,62.19903368429875,7.937554491443954e-05,0.00023812663474331863
+PGD/cenario/global/tasr,Games-Howell,A,B,,,,,True,-0.6213027111111109,0.015813463629278157,-39.289476719115946,237.69813508458603,0.0,0.0
+PGD/cenario/global/tasr,Games-Howell,A,C,,,,,True,-0.41856663888888884,0.03253008514304489,-12.867062506855463,90.77735229300986,0.0,0.0
+PGD/cenario/global/tasr,Games-Howell,B,C,,,,,True,0.20273607222222212,0.029669949196082974,6.8330441310289585,64.11255582864159,3.6222815857911428e-09,1.0866844757373428e-08
+PGD/arquitetura/cenario=A,Tukey HSD,MobileNetV2,VGG16,-6.0,0.1831,-14.0172,2.0172,False,,,,,,
+PGD/arquitetura/cenario=A,Tukey HSD,MobileNetV2,VGG19,-3.8831,0.4879,-11.9002,4.1341,False,,,,,,
+PGD/arquitetura/cenario=A,Tukey HSD,VGG16,VGG19,2.1169,0.8071,-5.9002,10.1341,False,,,,,,
+PGD/arquitetura/cenario=B,Tukey HSD,MobileNetV2,VGG16,8.4602,0.0,6.4562,10.4642,True,,,,,,
+PGD/arquitetura/cenario=B,Tukey HSD,MobileNetV2,VGG19,7.954,0.0,5.95,9.958,True,,,,,,
+PGD/arquitetura/cenario=B,Tukey HSD,VGG16,VGG19,-0.5062,0.8219,-2.5102,1.4978,False,,,,,,
+PGD/arquitetura/cenario=C,Games-Howell,MobileNetV2,VGG16,,,,,True,-36.97014000000001,3.319294554070425,-11.137950970534934,19.470291860948713,6.830616072761586e-10,2.049184821828476e-09
+PGD/arquitetura/cenario=C,Games-Howell,MobileNetV2,VGG19,,,,,True,-36.432829999999996,3.461604190474867,-10.524839928334528,19.43199819443336,1.8081738328845631e-09,5.424521498653689e-09
+PGD/arquitetura/cenario=C,Games-Howell,VGG16,VGG19,,,,,False,0.5373100000000122,4.767703875754196,0.11269785498475739,37.93163911862324,0.9108644279441749,1.0
+PGD/jpeg_pos_ataque/cenarioA,Games-Howell,10.0,5.0,,,,,True,13.638058333333333,1.182276159665307,11.53542530807198,115.28409491128305,0.0,0.0
+PGD/jpeg_pos_ataque/cenarioA,Games-Howell,10.0,1.0,,,,,True,40.39054999999999,1.566623222790303,25.781917063670633,93.04419074503505,0.0,0.0
+PGD/jpeg_pos_ataque/cenarioA,Games-Howell,5.0,1.0,,,,,True,26.752491666666657,1.6336613485597067,16.375787852392172,102.01283357044815,0.0,0.0
