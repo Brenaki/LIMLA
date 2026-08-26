@@ -1,0 +1,443 @@
+% Relatório Final PIBIC-AF 2025/2026 — LIMLA
+% Compilar com: tectonic main.tex
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+% Liberation Sans é uma alternativa métrica livre à Arial e evita que o
+% Tectonic percorra todo o catálogo de fontes do sistema a cada compilação.
+\setmainfont{Liberation Sans}
+\usepackage[brazil]{babel}
+\usepackage{geometry}
+\geometry{top=3cm,bottom=2cm,left=3cm,right=2cm}
+\usepackage{setspace}
+\singlespacing
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\usepackage{ragged2e}
+\usepackage{graphicx}
+\graphicspath{{figuras/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage[font=normalsize,labelfont=bf,labelsep=endash]{caption}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+% abntex2cite deve ser carregado depois de hyperref para preservar a
+% redefinição de \bibitem usada pelas citações autor-data.
+\usepackage[alf]{abntex2cite}
+\usepackage{xcolor}
+
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\pp}{p.p.}
+\newcommand{\dataset}[1]{\textit{#1}}
+\newcommand{\software}[1]{\texttt{#1}}
+\renewcommand{\refname}{REFERÊNCIAS}
+
+\captionsetup[table]{position=above,skip=6pt}
+\captionsetup[figure]{position=below,skip=6pt}
+
+\begin{document}
+\justifying
+
+\begin{center}
+  {\bfseries\MakeUppercase{Analisar o impacto da compressão com perdas em mídias nos algoritmos de machine learning}\par}
+  \vspace{0.8cm}
+  {Victor Angelo Legat Cerqueira\par}
+  {Orientador: Jonathan de Matos\par}
+  {Relatório Final PIBIC-AF 2025/2026\par}
+  {Período: 01/09/2025 a 31/08/2026\par}
+\end{center}
+
+\vspace{0.5cm}
+\noindent\textbf{PALAVRAS-CHAVE:} compressão com perdas, aprendizado de máquina, robustez adversarial.
+
+\section*{RESUMO}
+
+\noindent A compressão com perdas reduz armazenamento e transmissão, mas altera o sinal recebido por modelos de aprendizado de máquina. Este trabalho investigou o efeito do JPEG sobre classificação de imagens e robustez adversarial. Animals-10 e Imagenette foram processados em Original, Q10, Q5 e Q1 e avaliados com MobileNetV2, VGG16 e VGG19. O protocolo fixou divisão, inicialização e aumento de dados, variando somente cinco ordens de apresentação das amostras. Foram concluídos 120 treinamentos e avaliações cruzadas limpas, FGSM e PGD. A compressão reduziu monotonicamente a acurácia homogênea, enquanto o desalinhamento entre treino e teste ampliou as perdas. Q5 apresentou o melhor compromisso empírico. Nos ataques, aplicar JPEG depois da perturbação mitigou seu efeito, mas comprimir antes não ofereceu proteção. As direções dos efeitos repetiram-se nas duas bases, embora magnitudes e algumas inversões entre arquiteturas fossem específicas do conjunto de dados. Conclui-se que qualidade, domínio e ordem de processamento devem ser controlados conjuntamente na avaliação de sistemas de visão computacional.
+
+\section{INTRODUÇÃO}
+
+O uso de modelos de aprendizado de máquina, em particular de aprendizado profundo, tornou-se central para tarefas que operam sobre mídias digitais, como classificação, detecção, reconhecimento e análise automatizada de imagens, áudio e vídeo. Aplicações nos setores de saúde, segurança e transporte dependem de grandes volumes de dados e frequentemente precisam conciliá-los com limitações de armazenamento, energia e largura de banda \cite{ferreiraCouto2025,ferreiraEtAl2025,jacobellis2024}. Nesse contexto, a compressão com perdas constitui um recurso prático para diminuir o tamanho dos arquivos, mas o ganho de eficiência é acompanhado pela remoção irreversível de informação.
+
+Em imagens, algoritmos como JPEG reduzem a representação de componentes espaciais, sobretudo aqueles associados a variações de alta frequência. O resultado pode ser pouco perceptível para uma pessoa em níveis moderados de compressão, porém ainda alterar bordas, texturas e padrões utilizados por redes neurais. Revisões e estudos aplicados mostram que a degradação pode reduzir o desempenho de classificadores, detectores de objetos e sistemas de reconhecimento, com intensidade dependente da tarefa, do domínio e do parâmetro de codificação \cite{baris2025,ferreiraCouto2025,ferreiraEtAl2025,urbaniak2024,yasin2021}. A literatura também demonstra que o efeito não se limita a imagens: modelos de áudio podem responder de forma diferente a parâmetros de codificação não vistos no treinamento, embora existam tarefas nas quais a compressão observada em plataformas de comunicação não comprometeu o reconhecimento \cite{koops2024,perepelytsia2023}. Essa heterogeneidade impede a adoção de um limite universal de compressão.
+
+A avaliação desse fenômeno requer distinguir a perda intrínseca de informação da mudança de distribuição entre o treinamento e a inferência. Um modelo treinado e testado em imagens igualmente comprimidas observa um cenário homogêneo. Quando a qualidade de teste difere da qualidade usada no treinamento, ocorre uma mudança de domínio, ou \textit{domain shift}, capaz de produzir quedas adicionais mesmo quando cada qualidade, isoladamente, ainda preserva informação suficiente. Muitos estudos analisam uma condição específica de degradação, mas nem sempre cruzam sistematicamente múltiplas qualidades de treino e teste ou quantificam a variabilidade entre execuções. Essa lacuna orientou a construção das matrizes experimentais deste trabalho.
+
+Outra dimensão relevante é a robustez a ataques adversariais. Perturbações de pequena magnitude, deliberadamente escolhidas para induzir erros, podem comprometer modelos que apresentam alta acurácia em dados limpos. Transformações de baixo nível e métodos de compressão já foram investigados como possíveis defesas, mas sua eficácia depende de como o ataque interage com o processamento da entrada \cite{niu2023,yin2020}. Assim, não basta perguntar se o JPEG degrada ou protege o modelo; é necessário estabelecer se a compressão ocorre antes ou depois da construção da perturbação e se ataque e avaliação utilizam a mesma qualidade.
+
+O objetivo geral desta pesquisa foi investigar sistematicamente o impacto da compressão com perdas no desempenho de modelos de aprendizado de máquina. No ciclo executado, o recorte empírico concentrou-se em classificação de imagens JPEG, três arquiteturas convolucionais e dois conjuntos de dados. Os objetivos específicos foram: avaliar o desempenho sob diferentes fatores de qualidade; analisar cenários homogêneos e heterogêneos de treino e teste; controlar a variabilidade experimental; estudar a interação entre compressão e ataques adversariais; e verificar quais conclusões se repetem em uma segunda base. Essa delimitação concretiza os objetivos de classificação e robustez previstos no subprojeto. A extensão para áudio, vídeo e detecção, embora fundamentada por trabalhos anteriores \cite{ahmad2021,baris2025,obaid2025}, foi tratada como continuidade e não como resultado realizado.
+
+\section{MATERIAL E MÉTODOS}
+
+\subsection{Conjuntos de dados}
+
+O primeiro conjunto de dados foi o \dataset{Animals-10}, disponibilizado publicamente na plataforma Kaggle \cite{animals10}. A coleção contém dez classes de animais identificadas originalmente por nomes em italiano. Dos 26.179 arquivos brutos, 51 estavam ilegíveis ou corrompidos e foram descartados pelo pipeline, resultando em 26.128 amostras válidas. O manifesto controlado distribuiu 20.898 imagens para treinamento, 2.608 para validação e 2.622 para teste, aproximadamente 80\%, 10\% e 10\%, respectivamente.
+
+O segundo benchmark foi o \dataset{Imagenette}, subconjunto de dez classes do ImageNet distribuído pela fast.ai. Foram utilizadas 13.394 imagens em resolução integral. A estrutura original de treino e validação foi consolidada por classe e, em seguida, repartida pelo mesmo procedimento do \dataset{Animals-10}, produzindo 10.715 amostras de treinamento, 1.339 de validação e 1.340 de teste. A escolha preservou o número de classes e a tarefa de classificação de rótulo único, mas introduziu um domínio visual distinto e mais separável, adequado para examinar a generalização dos resultados.
+
+Em ambas as bases, a identidade de cada amostra foi definida pelo par classe e nome-base do arquivo. O mesmo identificador foi mantido em todas as qualidades, impedindo que uma imagem mudasse de partição ou rótulo em função da compressão. A Tabela~\ref{tab:desenho} resume o desenho compartilhado.
+
+\begin{table}[H]
+  \centering
+  \caption{Desenho experimental controlado nas duas bases.}
+  \label{tab:desenho}
+  \begin{tabularx}{\textwidth}{lYY}
+    \toprule
+    \textbf{Característica} & \textbf{Animals-10} & \textbf{Imagenette} \\
+    \midrule
+    Classes & 10 classes de animais & 10 classes do ImageNet \\
+    Imagens válidas & 26.128 & 13.394 \\
+    Treino/validação/teste & 20.898/2.608/2.622 & 10.715/1.339/1.340 \\
+    Qualidades & Original, Q10, Q5 e Q1 & Original, Q10, Q5 e Q1 \\
+    Modelos & MobileNetV2, VGG16 e VGG19 & MobileNetV2, VGG16 e VGG19 \\
+    Treinamentos & 3 modelos $\times$ 4 qualidades $\times$ 5 ordens = 60 & Idêntico: 60 \\
+    Avaliações limpas & 60 modelos $\times$ 4 qualidades de teste = 240 & Idêntico: 240 \\
+    FGSM/PGD (ataques adversariais) & 240/840 registros & 240/840 registros \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip
+  Fonte: elaboração própria a partir dos manifestos e arquivos de resultados.
+\end{table}
+
+\subsection{Geração das condições de qualidade}
+
+Um pipeline desenvolvido em Rust processou as imagens e gerou quatro condições: \textit{original}, Q10, Q5 e Q1. A condição \textit{original} é uma linha de base controlada: recebe o mesmo processamento geométrico das variantes comprimidas, omite somente a quantização JPEG e é salva sem perdas em PNG. Portanto, não corresponde ao arquivo bruto ou a uma imagem sem qualquer transformação. Q10, Q5 e Q1 são fatores de qualidade JPEG, e não percentuais da qualidade perceptual original. Valores menores indicam compressão mais agressiva.
+
+A Figura~\ref{fig:compressao} mostra a degradação progressiva em uma amostra. Q10 preserva grande parte da estrutura visual, embora já apresente blocos e perda de textura. Q5 intensifica esses artefatos, e Q1 remove detalhes finos de forma severa. A imagem tem função ilustrativa; as conclusões quantitativas decorrem das avaliações sobre os conjuntos completos.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.68\textwidth]{exemplo_compressao.png}
+  \caption{Exemplo de imagem nas condições Original, Q10, Q5 e Q1.}
+  \label{fig:compressao}
+  \par\smallskip
+  Fonte: elaboração própria, preservada do relatório semestral.
+\end{figure}
+
+O programa produziu as quatro variantes na mesma execução e escreveu o arquivo \software{manifest.vls}. Esse manifesto tipado registrou o \textit{split} (a partição de treino, validação e teste de cada amostra), a espécie de cada qualidade e os identificadores das amostras. Verificações automáticas exigiram igualdade de \textit{stems}, rótulos e contagens entre as variantes e ausência de sobreposição entre treino, validação e teste. Qualquer divergência invalidaria a base controlada.
+
+\subsection{Arquiteturas e treinamento}
+
+Foram avaliadas MobileNetV2, VGG16 e VGG19, inicializadas com pesos pré-treinados no ImageNet. As camadas extratoras de características foram congeladas e o classificador final foi substituído e ajustado para as dez classes de cada base. Essa estratégia de transferência de aprendizado permitiu comparar arquiteturas com capacidades e custos distintos sob um protocolo comum.
+
+No treinamento, cada imagem foi redimensionada para 256 pixels, submetida a recorte de $224\times224$ pixels, espelhamento horizontal com probabilidade 0,5, conversão para tensor e normalização do ImageNet. Para validação e teste não houve aumento aleatório. O treinamento empregou parada antecipada com monitoramento da perda de validação, estabilização de cinco épocas e melhoria mínima de 0,001; ao final, foram restaurados os pesos da época com menor perda de validação.
+
+O relatório semestral havia variado cinco sementes completas (42, 123, 456, 789 e 1000). Essa versão foi útil como análise preliminar, porém confundia inicialização, aumento de dados e ordem de apresentação. No protocolo final \software{controlled-v1}, a semente de divisão, a inicialização do modelo e a política de aumento foram fixadas em 42, valor mantido apenas por conveniência de reprodutibilidade, sem significado especial. Apenas a sequência das amostras de treinamento variou por meio de \software{data\_order\_id} de 0 a 4, com semente $42 + 1000\times\software{data\_order\_id}$. As decisões de recorte e espelhamento foram determinísticas por amostra e época. Dessa forma, a dispersão entre as cinco execuções mede especificamente a sensibilidade à ordem dos dados.
+
+Cada uma das três arquiteturas foi treinada nas quatro qualidades e nas cinco ordens, totalizando 60 treinamentos por base e 120 no estudo. Todo \textit{checkpoint} foi avaliado em Original, Q10, Q5 e Q1, formando uma matriz $4\times4$ de qualidade de treino por qualidade de teste. A diagonal representa condições homogêneas; as demais células representam mudança de domínio. Foram registradas acurácia, perda, precisão macro, revocação macro e F1 macro. A discussão privilegia a acurácia da melhor época no conjunto de teste, agregada pelas três arquiteturas e cinco ordens quando não indicado de outra forma.
+
+\subsection{Rastreabilidade e reprodutibilidade}
+
+Os experimentos foram registrados com Sacred. Cada execução incluiu versão do protocolo, \textit{hash} do manifesto, partição, arquitetura, qualidades de treino e teste, identificador da ordem, quatro sementes independentes, política de aumento, hiperparâmetros, estado final e caminho do \textit{checkpoint}. Um executor idempotente permitiu retomar a matriz sem sobrescrever resultados já concluídos. Os resultados foram consolidados em formato longo, preservando os valores individuais antes das agregações.
+
+O pipeline estabeleceu três classes de evidência: resultados oficiais, obtidos com os cinco \software{data\_order\_id} e todos os controles do \software{controlled-v1}; pilotos técnicos, usados para validar integração; e experimentos legados, mantidos apenas como histórico. O relatório final utiliza exclusivamente os resultados oficiais para a matriz limpa e o PGD. O FGSM é apresentado como validação técnica complementar, sem substituir as conclusões do ataque oficial.
+
+\subsection{Avaliação adversarial}
+
+Após o treinamento, os 60 \textit{checkpoints} de cada base foram atacados somente no \textit{split} de teste declarado no manifesto. As imagens foram redimensionadas para $224\times224$ pixels e convertidas para o intervalo $[0,1]$, sem normalização externa durante a construção da perturbação. Foram calculadas: acurácia limpa; acurácia robusta após o ataque; $\Delta$Acc, diferença em pontos percentuais entre as duas; e TASR, proporção de amostras originalmente corretas que se tornaram incorretas após o ataque.
+
+O método FGSM foi aplicado com $\varepsilon\in\{1,2,4,8\}/255$, produzindo quatro registros por \textit{checkpoint} e 240 por base. O PGD oficial utilizou $\varepsilon\in\{4,8\}/255$ e três cenários de ordem:
+
+\begin{itemize}
+  \item \textbf{Cenário A --- ataque $\rightarrow$ JPEG:} a perturbação é construída e a imagem resultante é comprimida; testa o JPEG como pós-processamento defensivo;
+  \item \textbf{Cenário B --- JPEG $\rightarrow$ ataque:} o ataque observa a imagem já comprimida; testa se a compressão prévia oferece proteção;
+  \item \textbf{Cenário C --- cruzado por qualidade:} o ataque é construído em uma qualidade e avaliado em outra; mede transferência adversarial sob mudança de domínio.
+\end{itemize}
+
+As combinações dos cenários com fatores JPEG 10, 5 e 1 produziram 14 registros PGD por \textit{checkpoint}, ou 840 por base. As comparações apresentadas fixam $\varepsilon=4/255$, pois esse valor já se encontrava em regime de saturação.
+
+\subsection{Análise estatística}
+
+As diferenças entre grupos foram examinadas por ANOVA de uma via, com nível de significância $\alpha=0{,}05$. A homogeneidade das variâncias foi verificada pelo teste de Levene. Quando a premissa foi atendida, utilizou-se Tukey HSD; em caso de heterocedasticidade, foi empregado um procedimento de Games--Howell implementado por testes $t$ de Welch com correção conservadora de Bonferroni. No estudo preliminar limpo também foi examinada a normalidade dos resíduos com Shapiro--Wilk. No conjunto final, a inferência estatística adversarial considerou separadamente cenário, qualidade JPEG, arquitetura e qualidade de teste.
+
+\section{RESULTADOS E DISCUSSÃO}
+
+\subsection{Consolidação do protocolo experimental}
+
+O primeiro resultado do período posterior ao relatório semestral foi metodológico. A substituição da variação irrestrita de sementes por uma semente fixa e cinco ordens de dados reduziu ambiguidades causais. A linha de base \textit{original} também passou a compartilhar exatamente o mesmo processamento geométrico das imagens comprimidas. Com isso, diferenças entre Original, Q10, Q5 e Q1 podem ser atribuídas à quantização JPEG e à qualidade observada, sem que formatos de divisão, amostras ou transformações geométricas mudem simultaneamente.
+
+Na matriz final, o desvio-padrão populacional médio entre ordens foi 1,04 ponto percentual no \dataset{Animals-10} e 0,86 no \dataset{Imagenette}; os máximos foram 4,10 e 3,41 pontos, respectivamente (Figura~\ref{fig:estabilidade}). Essa variação é muito menor do que as perdas produzidas pela compressão e pelos ataques. Portanto, a ordem de apresentação introduziu ruído residual mensurável, mas não foi suficiente para explicar os efeitos principais.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{estabilidade_ordens.png}
+  \caption{Desvio-padrão populacional da acurácia entre cinco ordens de apresentação dos dados.}
+  \label{fig:estabilidade}
+\end{figure}
+
+Esse controle fortalece a interpretação dos resultados. A variabilidade média próxima de um ponto percentual fornece uma referência para distinguir oscilações decorrentes do embaralhamento de diferenças de dezenas de pontos produzidas por Q1 ou pelos ataques. O manifesto, a política de aumento determinística e a proveniência registrada também transformam a reprodutibilidade em parte verificável do desenho experimental, e não apenas em uma descrição procedural.
+
+\subsection{Desempenho limpo em condições homogêneas}
+
+A acurácia média caiu monotonicamente à medida que o fator de qualidade foi reduzido, como mostra a Figura~\ref{fig:homogenea} e a Tabela~\ref{tab:homogenea}. No \dataset{Animals-10}, a passagem de Original para Q1 reduziu a acurácia homogênea de 95,82\% para 68,75\%, diferença de 27,07 pontos percentuais. No \dataset{Imagenette}, a redução foi de 97,86\% para 87,26\%, ou 10,60 pontos. Assim, a direção do efeito é consistente, mas sua magnitude depende da base.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth]{acuracia_limpa_homogenea.png}
+  \caption{Acurácia limpa média quando treinamento e teste usam a mesma qualidade.}
+  \label{fig:homogenea}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Acurácia limpa média em condições homogêneas (\%).}
+  \label{tab:homogenea}
+  \begin{tabular}{lrrrr}
+    \toprule
+    \textbf{Base} & \textbf{Original} & \textbf{Q10} & \textbf{Q5} & \textbf{Q1} \\
+    \midrule
+    Animals-10 & 95,82 & 91,74 & 83,20 & 68,75 \\
+    Imagenette & 97,86 & 96,76 & 94,01 & 87,26 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  Fonte: elaboração própria; média de três arquiteturas e cinco ordens.
+\end{table}
+
+O \dataset{Imagenette} permaneceu acima do \dataset{Animals-10} em todas as qualidades. A maior separabilidade de suas classes oferece uma explicação plausível: mesmo após a remoção de detalhes, ainda restam características discriminantes suficientes para a tarefa. O resultado reforça observações da literatura de que a tolerância à compressão depende do domínio e impede extrapolar um valor absoluto de acurácia entre aplicações \cite{jacobellis2024,urbaniak2024}.
+
+Q5 ocupou a região intermediária das duas curvas. No \dataset{Animals-10}, preservou 83,20\% de acurácia; no \dataset{Imagenette}, 94,01\%. Q1 aumentou a estabilidade aparente em alguns cruzamentos, mas sacrificou excessivamente a informação útil. Por isso, Q5 é interpretado como o ``joelho'' empírico da curva, ou seja, o melhor compromisso observado neste desenho entre desempenho limpo e exposição a degradações. Essa conclusão não define um limiar universal: ela é uma recomendação interna ao conjunto de fatores, arquiteturas e bases avaliados.
+
+\subsection{Mudança de domínio entre qualidade de treino e teste}
+
+O cruzamento das qualidades demonstrou que o nível absoluto de compressão não explica sozinho o desempenho. Na Figura~\ref{fig:domainshift}, o modelo treinado e testado em Original obteve 95,82\% no \dataset{Animals-10}; quando o mesmo treinamento foi avaliado em Q1, a acurácia caiu para 34,87\%. Treinar diretamente em Q1 recuperou o resultado para 68,75\%. A diferença entre Original$\rightarrow$Q1 e Q1$\rightarrow$Q1 indica que parte substancial do dano decorre do desalinhamento de domínio, e não apenas da ausência de detalhes.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{mudanca_dominio.png}
+  \caption{Casos representativos da matriz de qualidade de treino por qualidade de teste.}
+  \label{fig:domainshift}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Acurácia média em transições representativas de qualidade (\%).}
+  \label{tab:domainshift}
+  \begin{tabular}{lrrrr}
+    \toprule
+    \textbf{Base} & \textbf{Orig.$\rightarrow$Orig.} & \textbf{Orig.$\rightarrow$Q1} & \textbf{Q1$\rightarrow$Q1} & \textbf{Q1$\rightarrow$Orig.} \\
+    \midrule
+    Animals-10 & 95,82 & 34,87 & 68,75 & 62,34 \\
+    Imagenette & 97,86 & 64,31 & 87,26 & 90,99 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  Fonte: elaboração própria; média de três arquiteturas e cinco ordens.
+\end{table}
+
+No \dataset{Imagenette}, Original$\rightarrow$Q1 também foi a transição mais prejudicial entre os casos destacados, mas a queda foi menor: 97,86\% para 64,31\%. Treinar em Q1 e testar em Original alcançou 90,99\%, acima dos 87,26\% de Q1$\rightarrow$Q1. No \dataset{Animals-10}, a mesma transferência ocorreu no sentido oposto, com 62,34\% em Q1$\rightarrow$Original, abaixo de Q1$\rightarrow$Q1. Há, portanto, uma assimetria dependente da base: o treinamento degradado pode aprender características que transferem para imagens melhores quando as classes são suficientemente separáveis, mas essa propriedade não se repetiu no domínio mais difícil.
+
+Para tornar essas relações explícitas, as Tabelas~\ref{tab:matrizanimals} e~\ref{tab:matrizimagenette} apresentam a matriz completa $4\times4$ de acurácia média, qualidade de treino por qualidade de teste, para cada base.
+
+\begin{table}[H]
+  \centering
+  \caption{Matriz completa de acurácia média — qualidade de treino por qualidade de teste, Animals-10 (\%).}
+  \label{tab:matrizanimals}
+  \begin{tabular}{lrrrr}
+    \toprule
+     & \multicolumn{4}{c}{\textbf{Qualidade de teste}} \\
+    \cmidrule(lr){2-5}
+    \textbf{Qualidade de treino} & \textbf{Original} & \textbf{Q10} & \textbf{Q5} & \textbf{Q1} \\
+    \midrule
+    Original & \textbf{95,82} & 87,49 & 63,22 & 34,87 \\
+    Q10 & 91,17 & \textbf{91,74} & 76,98 & 42,77 \\
+    Q5 & 79,57 & 83,90 & \textbf{83,20} & 60,82 \\
+    Q1 & 62,34 & 60,87 & 65,04 & \textbf{68,75} \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  Fonte: elaboração própria; média de três arquiteturas e cinco ordens. Diagonal em negrito indica condição homogênea (mesma qualidade em treino e teste).
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Matriz completa de acurácia média — qualidade de treino por qualidade de teste, Imagenette (\%).}
+  \label{tab:matrizimagenette}
+  \begin{tabular}{lrrrr}
+    \toprule
+     & \multicolumn{4}{c}{\textbf{Qualidade de teste}} \\
+    \cmidrule(lr){2-5}
+    \textbf{Qualidade de treino} & \textbf{Original} & \textbf{Q10} & \textbf{Q5} & \textbf{Q1} \\
+    \midrule
+    Original & \textbf{97,86} & 95,70 & 86,90 & 64,31 \\
+    Q10 & 97,58 & \textbf{96,76} & 91,68 & 69,34 \\
+    Q5 & 95,64 & 95,69 & \textbf{94,01} & 81,88 \\
+    Q1 & 90,99 & 89,96 & 90,28 & \textbf{87,26} \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  Fonte: elaboração própria; média de três arquiteturas e cinco ordens. Diagonal em negrito indica condição homogênea (mesma qualidade em treino e teste).
+\end{table}
+
+A matriz completa confirma o padrão discutido: a acurácia decai à medida que a distância entre a qualidade de treino e a qualidade de teste aumenta, e treinar em qualidades mais baixas (Q5, Q1) reduz a perda quando o teste também é degradado, ao custo de acurácia ligeiramente menor quando o teste é limpo. No \dataset{Animals-10}, treinar em Q1 chega a superar o treino em Original quando o teste é feito em Q5 (65,04\% contra 63,22\%), evidenciando que o alinhamento de domínio pode pesar mais que a qualidade absoluta da imagem de treino.
+
+As ANOVAs preliminares do \dataset{Animals-10}, realizadas por combinação de arquitetura e qualidade de treino, detectaram efeito significativo da qualidade de teste nas 12 combinações ($p<0{,}05$). Em modelos treinados em Original, todas as comparações entre qualidades de teste foram significativas. O conjunto dessas evidências sustenta que a qualidade de entrada funciona como uma variável de domínio que deve ser representada no treinamento quando se espera inferência em condições comprimidas.
+
+\subsection{Robustez adversarial e ordem das operações}
+
+O achado adversarial principal foi a dominância da ordem entre ataque e compressão. Com PGD em $\varepsilon=4/255$, o cenário A, no qual o JPEG é aplicado depois do ataque, apresentou a maior acurácia robusta em todas as arquiteturas e bases. O cenário B, no qual o ataque é calculado sobre a imagem já comprimida, apresentou os menores ou quase menores valores. O cenário C permaneceu em posição intermediária no agregado, embora a MobileNetV2 tenha colapsado nesse cruzamento.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{cenarios_pgd_animals_10.png}
+  \caption{Acurácia robusta média por cenário PGD no Animals-10.}
+  \label{fig:pgdanimals}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{cenarios_pgd_imagenette.png}
+  \caption{Acurácia robusta média por cenário PGD no Imagenette.}
+  \label{fig:pgdimagenette}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Acurácia robusta média no PGD com $\varepsilon=4/255$ (\%).}
+  \label{tab:pgd}
+  \begin{tabularx}{\textwidth}{YYrrr}
+    \toprule
+    \textbf{Cenário} & \textbf{Base} & \textbf{MobileNetV2} & \textbf{VGG16} & \textbf{VGG19} \\
+    \midrule
+    \multirow{2}{*}{A: ataque$\rightarrow$JPEG}
+      & Animals-10 & 50,91 & 56,50 & 58,29 \\
+      & Imagenette & 68,58 & 62,58 & 64,69 \\
+    \multirow{2}{*}{B: JPEG$\rightarrow$ataque}
+      & Animals-10 & 14,09 & 15,70 & 16,11 \\
+      & Imagenette & 11,00 & 19,46 & 18,95 \\
+    \multirow{2}{*}{C: cruzado}
+      & Animals-10 & 5,82 & 28,51 & 29,33 \\
+      & Imagenette & 3,75 & 40,72 & 40,18 \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip
+  Fonte: elaboração própria a partir dos 1.680 registros PGD.
+\end{table}
+
+No agregado das arquiteturas, o cenário A atingiu 55,23\% no \dataset{Animals-10} e 65,28\% no \dataset{Imagenette}, com TASR médio de 0,38 e 0,32. No cenário B, as acurácias caíram para 15,30\% e 16,47\%, enquanto o TASR aumentou para 0,96 e 0,94. O cenário C produziu 21,22\% e 28,22\%, com TASR 0,83 e 0,74. Consequentemente, comprimir antes do ataque não constitui defesa: o adversário adapta a perturbação à representação comprimida. Quando aplicado depois, o JPEG remove parte da perturbação que não foi otimizada para sobreviver à transformação. Esse comportamento confirma que a compressão pode atuar como mitigação ou degradação, dependendo da posição no pipeline, em concordância com a natureza condicional descrita por trabalhos sobre transformações de baixo nível \cite{niu2023,yin2020}.
+
+Dobrar a magnitude do PGD teve efeito pequeno. A acurácia robusta média global no \dataset{Animals-10} foi 33,26\% em $4/255$ e 32,68\% em $8/255$; no \dataset{Imagenette}, 39,07\% e 38,57\%. O ganho marginal do ataque indica saturação já em $4/255$, justificando o uso desse nível nas comparações principais.
+
+\subsection{Intensidade do JPEG como pós-processamento}
+
+Embora o JPEG posterior ao ataque tenha removido perturbações, a compressão mais agressiva não foi a melhor defesa. No cenário A, Q10 preservou 72,00\% de acurácia robusta no \dataset{Animals-10} e 83,29\% no \dataset{Imagenette}. Q5 alcançou 56,66\% e 69,65\%, enquanto Q1 caiu para 37,04\% e 42,90\% (Figura~\ref{fig:jpegdefesa}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth]{jpeg_pos_ataque.png}
+  \caption{Acurácia robusta por fator JPEG aplicado após o ataque PGD.}
+  \label{fig:jpegdefesa}
+\end{figure}
+
+O padrão Q10$>$Q5$>$Q1 foi significativo nas duas bases. A compressão severa remove componentes adversariais, mas também destrói características úteis à classificação. Q10 alcançou o melhor equilíbrio porque alterou a perturbação preservando mais conteúdo semântico. O resultado evita uma interpretação simplista segundo a qual maior compressão necessariamente gera maior proteção.
+
+\subsection{Efeito da arquitetura}
+
+A avaliação FGSM em imagens Original revelou uma diferença que não era visível na acurácia limpa. No \dataset{Animals-10}, VGG16 e VGG19 mantiveram 51,70\% e 54,35\% de acurácia robusta, enquanto MobileNetV2 ficou em 17,32\%. No \dataset{Imagenette}, os valores foram 71,39\%, 73,06\% e 39,42\%, respectivamente. Assim, arquiteturas com acurácia limpa semelhante não apresentaram robustez equivalente.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fgsm_arquiteturas_animals_10.png}
+  \caption{Acurácia robusta FGSM por arquitetura no Animals-10.}
+  \label{fig:fgsmanimals}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fgsm_arquiteturas_imagenette.png}
+  \caption{Acurácia robusta FGSM por arquitetura no Imagenette.}
+  \label{fig:fgsimagenette}
+\end{figure}
+
+O efeito, contudo, foi condicionado pela qualidade e pela ordem. No cenário A do PGD, a arquitetura deixou de ser significativa nas duas bases: $F(2,177)=2{,}85$, $p=0{,}061$ no \dataset{Animals-10}, e $F(2,177)=1{,}61$, $p=0{,}203$ no \dataset{Imagenette}. O JPEG aplicado por último equalizou os modelos. No cenário C, MobileNetV2 caiu para 5,82\% e 3,75\%, enquanto as VGG permaneceram entre 28\% e 41\%, diferença significativa em ambas as bases.
+
+Em Q1 ocorreu a principal divergência entre conjuntos de dados. No \dataset{Animals-10}, MobileNetV2 obteve 21,16\% no FGSM, superando VGG16 (17,25\%) e VGG19 (17,69\%); os pós-testes confirmaram a inversão. No \dataset{Imagenette}, MobileNetV2 alcançou 23,49\% e continuou abaixo de VGG16 (35,91\%) e VGG19 (34,64\%). Logo, a inversão em compressão extrema é específica do \dataset{Animals-10} e não deve ser apresentada como propriedade geral da arquitetura.
+
+\subsection{Validação estatística adversarial}
+
+A Tabela~\ref{tab:anova} reúne as comparações centrais. O cenário teve efeito altamente significativo sobre acurácia robusta e TASR nas duas bases. A qualidade JPEG posterior ao ataque também apresentou efeito significativo, com todos os pares Q10, Q5 e Q1 distintos nos pós-testes. Em contraste, o efeito de arquitetura dentro do cenário A não foi significativo, corroborando a equalização visual.
+
+\begin{table}[H]
+  \centering
+  \caption{Síntese das ANOVAs adversariais com $\varepsilon=4/255$.}
+  \label{tab:anova}
+  \begin{tabularx}{\textwidth}{YYllY}
+    \toprule
+    \textbf{Pergunta} & \textbf{Base} & \textbf{Estatística} & \textbf{$p$} & \textbf{Conclusão} \\
+    \midrule
+    Efeito do cenário na acurácia & Animals-10 & $F(2,417)=430{,}85$ & $3{,}4\times10^{-102}$ & significativo \\
+    Efeito do cenário na acurácia & Imagenette & $F(2,417)=486{,}83$ & $8{,}7\times10^{-110}$ & significativo \\
+    Efeito do cenário no TASR & Animals-10 & $F(2,417)=662{,}21$ & $3{,}7\times10^{-130}$ & significativo \\
+    Efeito do cenário no TASR & Imagenette & $F(2,417)=667{,}09$ & $1{,}2\times10^{-130}$ & significativo \\
+    JPEG posterior, cenário A & Animals-10 & $F(2,177)=161{,}83$ & $1{,}1\times10^{-40}$ & significativo \\
+    JPEG posterior, cenário A & Imagenette & $F(2,177)=388{,}45$ & $1{,}8\times10^{-65}$ & significativo \\
+    Arquitetura, cenário A & Animals-10 & $F(2,177)=2{,}85$ & 0,061 & não significativo \\
+    Arquitetura, cenário A & Imagenette & $F(2,177)=1{,}61$ & 0,203 & não significativo \\
+    Arquitetura, cenário C & Animals-10 & $F(2,57)=27{,}90$ & $3{,}6\times10^{-9}$ & significativo \\
+    Arquitetura, cenário C & Imagenette & $F(2,57)=58{,}92$ & $1{,}3\times10^{-14}$ & significativo \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip
+  Fonte: elaboração própria; Tukey HSD para variâncias homogêneas e procedimento Games--Howell para heterogêneas.
+\end{table}
+
+No \dataset{Animals-10}, o pós-teste do cenário indicou A$>$B por 39,9 pontos, A$>$C por 34,0 e C$>$B por 5,9. No \dataset{Imagenette}, as diferenças foram 48,81, 37,07 e 11,75 pontos. A mesma ordenação A$\gg$C$>$B foi, portanto, estatisticamente sustentada nas duas bases. A análise de FGSM também confirmou VGG$>$MobileNetV2 em Original e a divergência de Q1 já discutida.
+
+Esses resultados devem ser interpretados dentro das premissas da análise. O procedimento empregado para grupos heterocedásticos usa testes de Welch com correção de Bonferroni, uma alternativa conservadora à formulação clássica baseada na amplitude estudentizada. Além disso, FGSM é um ataque de passo único e foi utilizado como validação técnica; as conclusões oficiais de robustez decorrem do PGD.
+
+\subsection{Síntese entre bases e objetivos da pesquisa}
+
+A repetição completa no \dataset{Imagenette} permitiu separar efeitos direcionais de magnitudes específicas. A Tabela~\ref{tab:sintese} apresenta essa síntese. Quatro conclusões se repetiram: a acurácia limpa diminui com a compressão; o desalinhamento entre qualidade de treino e teste agrava a perda; aplicar JPEG depois do ataque é muito mais eficaz do que comprimir antes; e MobileNetV2 é particularmente vulnerável ao ataque cruzado. Também se repetiu a ordem Q10$>$Q5$>$Q1 como pós-processamento defensivo.
+
+\begin{table}[H]
+  \centering
+  \caption{Generalização dos principais achados.}
+  \label{tab:sintese}
+  \begin{tabularx}{\textwidth}{YcY}
+    \toprule
+    \textbf{Achado} & \textbf{Repete-se?} & \textbf{Interpretação} \\
+    \midrule
+    Compressão reduz a acurácia homogênea & Sim & A direção é geral; a perda absoluta depende da base. \\
+    Original$\rightarrow$Q1 é a mudança mais prejudicial & Sim & Treinar apenas em alta qualidade não prepara o modelo para compressão severa. \\
+    Q5 é o compromisso empírico & Sim & Preserva desempenho útil antes da queda acentuada de Q1. \\
+    Ordem PGD A$\gg$C$>$B & Sim & O último operador do pipeline domina o resultado adversarial. \\
+    JPEG posterior Q10$>$Q5$>$Q1 & Sim & Compressão extrema também remove sinal útil. \\
+    VGG$>$MobileNetV2 no ataque em Original & Sim & Acurácia limpa parecida não garante robustez parecida. \\
+    MobileNetV2$>$VGG em Q1 & Não & Inversão exclusiva do Animals-10. \\
+    Valores absolutos de robustez & Não & Imagenette é uniformemente mais robusto e mais separável. \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip
+  Fonte: elaboração própria.
+\end{table}
+
+A regra de interpretação resultante é que a direção dos efeitos se transfere melhor do que sua magnitude. Esse resultado responde à necessidade de validar conclusões em mais de uma base e impede recomendações baseadas em uma única coleção. Também mostra que acurácia limpa não substitui uma avaliação adversarial: as arquiteturas ficaram próximas em Original sem ataque, mas se separaram fortemente após a perturbação.
+
+O ciclo executado atingiu os objetivos relacionados a classificação de imagens, severidade da compressão, fases de treinamento e inferência e interação com ataques adversariais. Não foram realizados experimentos com áudio, vídeo ou detecção de objetos. Essa limitação decorre da decisão de concluir primeiro um protocolo reprodutível em imagem e testá-lo em uma segunda base, em vez de ampliar mídias sem paridade metodológica. A literatura indica que codecs, tarefas e modelos podem responder de forma distinta \cite{baris2025,koops2024,perepelytsia2023}; por isso, extrapolações para H.264, HEVC, MP3, Opus ou detecção devem ser formuladas como hipóteses.
+
+Como continuidade, três hipóteses são diretamente testáveis: verificar se ``comprimir por último'' também mitiga ataques quando o codec possui dependência temporal; procurar um ponto de compromisso análogo a Q5 em \textit{bitrate} de áudio ou parâmetro de quantização de vídeo; e testar se diferenças de robustez entre arquiteturas continuam ocultas por métricas limpas. Cada expansão deverá preservar manifestos, identidade das amostras, separação das fontes de aleatoriedade e avaliação cruzada de domínio.
+
+\section{CONCLUSÕES}
+
+Os resultados demonstraram que a compressão JPEG influencia modelos de classificação em três dimensões complementares: reduz a informação disponível, cria mudança de domínio quando treino e teste usam qualidades diferentes e altera a eficácia de perturbações adversariais. Em condições homogêneas, a acurácia caiu monotonicamente de Original até Q1 nas duas bases. O pior desalinhamento ocorreu quando modelos treinados em Original foram avaliados em Q1, evidenciando que o treinamento em alta qualidade não garante robustez a entradas severamente comprimidas.
+
+O protocolo \software{controlled-v1} permitiu isolar esses efeitos. A variação residual entre cinco ordens de dados permaneceu próxima de um ponto percentual, muito abaixo das perdas causadas pela compressão e pelos ataques. A linha de base controlada, o manifesto compartilhado, o aumento determinístico e o registro de proveniência forneceram uma base reprodutível para 120 treinamentos e suas matrizes de avaliação.
+
+Q5 apresentou o melhor compromisso empírico entre desempenho limpo e tolerância a variações de qualidade, enquanto Q1 sacrificou sinal útil em excesso. Esse ponto não deve ser interpretado como limiar universal, mas como referência para os domínios examinados. A magnitude das perdas foi menor no \dataset{Imagenette}, confirmando que características da base condicionam os valores absolutos.
+
+Na avaliação adversarial, a ordem das operações foi o fator dominante. Aplicar JPEG depois do ataque reduziu seu efeito; comprimir antes permitiu que o adversário se adaptasse e não ofereceu proteção. Entre os fatores de pós-processamento, Q10 foi superior a Q5 e Q1, pois preservou mais conteúdo enquanto perturbava o ruído adversarial. VGG16 e VGG19 foram mais robustas que MobileNetV2 em imagens Original, mas essa vantagem desapareceu quando o JPEG posterior dominou o pipeline. A inversão encontrada em Q1 no \dataset{Animals-10} não se repetiu no \dataset{Imagenette}, mostrando que efeitos locais não devem ser generalizados.
+
+Conclui-se que sistemas de visão sujeitos à compressão devem ser avaliados com matrizes cruzadas de qualidade e não apenas em dados limpos ou homogêneos. A compressão não é intrinsecamente uma defesa nem somente uma fonte de degradação: seu efeito depende da qualidade, do domínio, da arquitetura e, sobretudo, da ordem em que é aplicada. As direções dos principais efeitos foram reproduzidas em duas bases, enquanto as magnitudes permaneceram específicas, fornecendo uma base científica para futuras extensões a outras mídias e tarefas.
+
+\section*{AGRADECIMENTOS}
+
+À Fundação Araucária, pelo apoio à iniciação científica na modalidade PIBIC-AF; à Universidade Estadual de Ponta Grossa, pela estrutura institucional e acadêmica disponibilizada; e ao orientador Jonathan de Matos, pelo acompanhamento científico durante o desenvolvimento do subprojeto.
+
+\bibliography{referencias}
+
+\end{document}
