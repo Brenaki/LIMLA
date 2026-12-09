@@ -1,0 +1,82 @@
+{
+ "count": 8,
+ "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28%22adversarial+video%22+OR+%22video+adversarial%22%29+AND+%28compression+OR+codec+OR+%22H.264%22+OR+HEVC%29%2Cpublication_year%3A2016-2026&per-page=40&sort=relevance_score%3Adesc",
+ "results": [
+  {
+   "title": "HEVC Video Adversarial Samples Detection via Joint Features of Compression and Pixel Domains",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/tifs.2024.3516569",
+   "id": "https://openalex.org/W4405304786",
+   "venue": "IEEE Transactions on Information Forensics and Security",
+   "cites": 4,
+   "abstract": "Deep learning models are currently under significant threat from adversarial attacks, while adversarial detection represents an effective means of countering such assaults. However, existing adversarial detection techniques are deficient in localizing video adversarial frames, leading to poor performance on sparse video adversarial attacks. This paper presents an approach for detecting adversarial perturbations in videos based on fusion features derived from the video compression and RGB domain. Our research begins by examining how the introduction of extensive non-natural noise during video adversarial attacks severely disrupts the spatial structure of individual frames and the motion information between frames. This disruption culminates in unnatural variations in the Coding Tree Units (CTU) partitioning during the HEVC video encoding process. Then meticulously mapping the positions and partitioning information of coding units (CU), predictive units (PU), and transformation units (TU) onto specific values and sizes, constituting the video’s Compression Domain Units (CDU) features. Finally, a dual-path network utilizing both the video’s CDU features and the decoded frames RGB features is employed for detecting video adversarial samples. Extensive experiments are conducted to verify the performance. The results show that the proposed scheme outperforms or rivals the state-of-the-art methods in video adversarial detection."
+  },
+  {
+   "title": "Adversarial Video Compression Guided by Soft Edge Detection",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1811.10673",
+   "id": "https://openalex.org/W2902305396",
+   "venue": "arXiv",
+   "cites": 14,
+   "abstract": "We propose a video compression framework using conditional Generative Adversarial Networks (GANs). We rely on two encoders: one that deploys a standard video codec and another which generates low-level maps via a pipeline of down-sampling, a newly devised soft edge detector, and a novel lossless compression scheme. For decoding, we use a standard video decoder as well as a neural network based one, which is trained using a conditional GAN. Recent \"deep\" approaches to video compression require multiple videos to pre-train generative networks to conduct interpolation. In contrast to this prior work, our scheme trains a generative decoder on pairs of a very limited number of key frames taken from a single video and corresponding low-level maps. The trained decoder produces reconstructed frames relying on a guidance of low-level maps, without any interpolation. Experiments on a diverse set of 131 videos demonstrate that our proposed GAN-based compression engine achieves much higher quality reconstructions at very low bitrates than prevailing standard codecs such as H.264 or HEVC."
+  },
+  {
+   "title": "Adversarial Video Compression Guided by Soft Edge Detection",
+   "year": 2020,
+   "doi": "https://doi.org/10.1109/icassp40776.2020.9054165",
+   "id": "https://openalex.org/W3015735582",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 8,
+   "abstract": "We propose a video compression framework using conditional Generative Adversarial Networks (GANs). We rely on two encoders: one that deploys a standard video codec and another one which generates low-level soft edge maps. For decoding, we use a standard video decoder as well as a decoder that is trained using a conditional GAN. Recent \"deep\" approaches to video compression require multiple videos to pre-train generative networks that conduct interpolation. By contrast, our scheme trains a generative decoder that requires only a small number of key frames and edge maps taken from a single video, without any interpolation. Experiments on two video datasets demonstrate that the proposed GAN-based compression engine is a promising alternative to traditional video codec approaches that can achieve higher quality reconstructions for very low bitrates."
+  },
+  {
+   "title": "Defense for adversarial videos by self-adaptive JPEG compression and optical texture",
+   "year": 2021,
+   "doi": "https://doi.org/10.1145/3444685.3446308",
+   "id": "https://openalex.org/W3159852148",
+   "venue": "ACM International Conference on Multimedia in Asia (MMAsia)",
+   "cites": 9,
+   "abstract": "Despite demonstrated outstanding effectiveness in various computer vision tasks, Deep Neural Networks (DNNs) are known to be vulnerable to adversarial examples. Nowadays, adversarial attacks as well as their defenses w.r.t. DNNs in image domain have been intensively studied, and there are some recent works starting to explore adversarial attacks w.r.t. DNNs in video domain. However, the corresponding defense is rarely studied. In this paper, we propose a new two-stage framework for defending video adversarial attack. It contains two main components, namely self-adaptive Joint Photographic Experts Group (JPEG) compression defense and optical texture based defense (OTD). In self-adaptive JPEG compression defense, we propose to adaptively choose an appropriate JPEG quality based on an estimation of moving foreground object, such that the JPEG compression could depress most impact of adversarial noise without losing too much video quality. In OTD, we generate \"optical texture\" containing high-frequency information based on the optical flow map, and use it to edit Y channel (in YCrCb color space) of input frames, thus further reducing the influence of adversarial perturbation. Experimental results on a benchmark dataset demonstrate the effectiveness of our framework in recovering the classification performance on perturbed videos."
+  },
+  {
+   "title": "Defense for adversarial videos by self-adaptive JPEG compression and optical texture.",
+   "year": 2020,
+   "doi": null,
+   "id": "https://openalex.org/W3164139812",
+   "venue": null,
+   "cites": 0,
+   "abstract": "Despite demonstrated outstanding effectiveness in various computer vision tasks, Deep Neural Networks (DNNs) are known to be vulnerable to adversarial examples. Nowadays, adversarial attacks as well as their defenses w.r.t. DNNs in image domain have been intensively studied, and there are some recent works starting to explore adversarial attacks w.r.t. DNNs in video domain. However, the corresponding defense is rarely studied. In this paper, we propose a new two-stage framework for defending video adversarial attack. It contains two main components, namely self-adaptive Joint Photographic Experts Group (JPEG) compression defense and optical texture based defense (OTD). In self-adaptive JPEG compression defense, we propose to adaptively choose an appropriate JPEG quality based on an estimation of moving foreground object, such that the JPEG compression could depress most impact of adversarial noise without losing too much video quality. In OTD, we generate optical texture containing high-frequency information based on the optical flow map, and use it to edit Y channel (in YCrCb color space) of input frames, thus further reducing the influence of adversarial perturbation. Experimental results on a benchmark dataset demonstrate the effectiveness of our framework in recovering the classification performance on perturbed videos."
+  },
+  {
+   "title": "Research on video adversarial attack with long living cycle",
+   "year": 2022,
+   "doi": null,
+   "id": "https://openalex.org/W7238562283",
+   "venue": "Uncertainty in Artificial Intelligence",
+   "cites": 0,
+   "abstract": "In recent years, the vulnerability of networks has attracted the attention of researchers. However, in these methods, the impact of video compression coding on the added adversarial perturbation, i.e., the robustness of the video adversarial example, is not considered. When an adversarial sample is just generated, its attack capability is the strongest. However, with multiple video encoding and video decoding in Internet transmission, the added adversarial disturbance will be continuously eliminated, eventually leading to the attack on the adversarial sample performance disappearing. We define this phenomenon as the decay of the lifetime of adversarial examples. We propose an adversarial attack method based on optimized integer space to resist this performance degradation. The robustness of anti-coding, the visual concealment, and the attack success rate are all considered during the attack process. In addition, we have also reduced the rounding loss caused by normalization in the deep neural network model process. The contributions of our methods are 1) We show the performance degradation caused by video compression coding on existing video adversarial attack methods, which seems an effective way for detecting of defending video adversarial examples. 2) A robust video adversarial attack method is proposed to resist video compression coding. The experiment shows that our method performs better on the robustness of anti-coding, visual concealment, and attack success rate."
+  },
+  {
+   "title": "Correction-based Defense Against Adversarial Video Attacks via Discretization-Enhanced Video Compressive Sensing",
+   "year": 2024,
+   "doi": null,
+   "id": "https://openalex.org/W7242739880",
+   "venue": "USENIX Security Symposium",
+   "cites": 1,
+   "abstract": "We introduce SECVID, a correction-based framework that defends video recognition systems against adversarial attacks without prior adversarial knowledge. It uses discretization-enhanced video compressive sensing in a black-box preprocessing module, transforming videos into a sparse domain to disperse and neutralize perturbations. While SECVID's discretized compression disrupts perturbation continuity, its reconstruction process minimizes adversarial elements, causing only minor distortions to the original videos. Though not completely restoring adversarial videos, SECVID significantly enhances their quality, enabling accurate classification by SECVID-enhanced video classifiers and preventing adversarial attacks. Tested on C3D and I3D with the UCF-101 and HMDB-51 datasets against five types of advanced video attacks, SECVID outperforms existing defenses, improving detection accuracy by 38.5% to 866.2%. Specifically designed for high-risk environments, SECVID addresses trade-offs like minor accuracy reduction, additional pre-processing training, and longer inference times, with potential optimization through selective security impacting strategies."
+  },
+  {
+   "title": "Adversarial attacks and defenses for visual signals",
+   "year": 2023,
+   "doi": "https://doi.org/10.32657/10356/164772",
+   "id": "https://openalex.org/W4323270380",
+   "venue": "DR-NTU (Nanyang Technological University)",
+   "cites": 0,
+   "abstract": "Since AlexNet won the 2012 ILSVRC championship, deep neural networks (DNNs) play an increasingly important role in many fields of computer vision research, such as image and video classification and salient object detection (SOD). However, in recent work, it was shown that a small purposeful perturbation of the input can lead to a significant classification error of DNN models. Such perturbed inputs are called \"adversarial examples\", and the corresponding generation methods are termed \"adversarial attacks\". The risk of DNNs is particularly surprising, as these modifications are usually imperceptible. Since then, great effort has been made to study the methods of achieving powerful attacks and the corresponding defense. In this thesis, we explore potential threats and defense methods in different applications of DNNs. Specifically, we choose four research directions. As the adversarial attack against natural image classification task is the classic topic in this field, we choose it as our first research direction. In this part, we post and solve a brand new problem, i.e., how to simultaneously remove the noise of the input images while fooling the DNNs. After we complete the exploration on natural image classification area, the medical image classification task draws our attention. As a result, we pick \"adversarial attack against medical image grading model\" as our second research direction. In this work, we study the inﬂuence of camera exposure from the viewpoint of adversari"
+  }
+ ],
+ "qid": "R2e-OA",
+ "db": "openalex",
+ "q": "(\"adversarial video\" OR \"video adversarial\") AND (compression OR codec OR \"H.264\" OR HEVC)",
+ "date": "2026-12-09"
+}

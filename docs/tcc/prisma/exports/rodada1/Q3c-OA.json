@@ -1,0 +1,370 @@
+{
+ "count": 52,
+ "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28BPDA+OR+%22obfuscated+gradients%22+OR+%22adaptive+attack%22+OR+%22expectation+over+transformation%22%29+AND+%28JPEG+OR+compression%29%2Cpublication_year%3A2016-2026&per-page=40&sort=relevance_score%3Adesc",
+ "results": [
+  {
+   "title": "Feature Distillation: DNN-Oriented JPEG Compression Against Adversarial Examples",
+   "year": 2019,
+   "doi": "https://doi.org/10.1109/cvpr.2019.00095",
+   "id": "https://openalex.org/W2963384482",
+   "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+   "cites": 442,
+   "abstract": "Image compression-based approaches for defending against the adversarial-example attacks, which threaten the safety use of deep neural networks (DNN), have been investigated recently. However, prior works mainly rely on directly tuning parameters like compression rate, to blindly reduce image features, thereby lacking guarantee on both defense efficiency (i.e. accuracy of polluted images) and classification accuracy of benign images, after applying defense methods. To overcome these limitations, we propose a JPEG-based defensive compression framework, namely “feature distillation”, to effectively rectify adversarial examples without impacting classification accuracy on benign data. Our framework significantly escalates the defense efficiency with marginal accuracy reduction using a twostep method: First, we maximize malicious features filtering of adversarial input perturbations by developing defensive quantization in frequency domain of JPEG compression or decompression, guided by a semi-analytical method; Second, we suppress the distortions of benign features to restore classification accuracy through a DNN-oriented quantization refine process. Our experimental results show that proposed “feature distillation” can significantly surpass the latest input-transformation based mitigations such as Quilting and TV Minimization in three aspects, including defense efficiency (improve classification accuracy from ∼ 20% to ∼ 90% on adversarial examples), accuracy of benign images aft"
+  },
+  {
+   "title": "Structure to properties relations of BPDA and PMDA backbone hybrid diamine polyimide aerogels",
+   "year": 2019,
+   "doi": "https://doi.org/10.1016/j.polymer.2019.05.050",
+   "id": "https://openalex.org/W2945807770",
+   "venue": "Polymer",
+   "cites": 80,
+   "abstract": ""
+  },
+  {
+   "title": "Learning to Invert: Simple Adaptive Attacks for Gradient Inversion in Federated Learning",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2210.10880",
+   "id": "https://openalex.org/W4307074185",
+   "venue": "Uncertainty in Artificial Intelligence",
+   "cites": 69,
+   "abstract": "Gradient inversion attack enables recovery of training samples from model gradients in federated learning (FL), and constitutes a serious threat to data privacy. To mitigate this vulnerability, prior work proposed both principled defenses based on differential privacy, as well as heuristic defenses based on gradient compression as countermeasures. These defenses have so far been very effective, in particular those based on gradient compression that allow the model to maintain high accuracy while greatly reducing the effectiveness of attacks. In this work, we argue that such findings underestimate the privacy risk in FL. As a counterexample, we show that existing defenses can be broken by a simple adaptive attack, where a model trained on auxiliary data is able to invert gradients on both vision and language tasks."
+  },
+  {
+   "title": "MOAAM: Multi-watermarking based on orthogonal subspaces and an adaptive attack module",
+   "year": 2026,
+   "doi": "https://doi.org/10.1016/j.sigpro.2026.110776",
+   "id": "https://openalex.org/W7165145825",
+   "venue": "Signal Processing",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "title": "Investigations on 6FDA/BPDA-DAM polymer melt properties and CO2 adsorption using molecular dynamics simulations",
+   "year": 2020,
+   "doi": "https://doi.org/10.1016/j.memsci.2020.118377",
+   "id": "https://openalex.org/W3041931835",
+   "venue": "Journal of Membrane Science",
+   "cites": 35,
+   "abstract": ""
+  },
+  {
+   "title": "Fast Test-Time Refinement for Robust Learned Image Compression",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2608.15113",
+   "id": "https://openalex.org/W7203727732",
+   "venue": "arXiv",
+   "cites": 0,
+   "abstract": "Learned image compression (LIC) has demonstrated remarkable rate-distortion (RD) performance in benign settings. However, the high representational capacity endowed by deep neural networks (DNNs) comes at the expense of increased adversarial vulnerability. This hinders their adoption as trusted standardized codecs. Recent work has sketched test-time refinement (TTR) as a defense in gray-box scenarios, despite its original purpose of improving benign RD performance. Unfortunately, extensive iterations of TTR incur prohibitive overhead, while the robustness mechanism lacks theoretical understanding. Moreover, TTR has not been evaluated in white-box settings or against attacks beyond $\\ell_2$-bounded rate and untargeted distortion objectives. To bridge these gaps, we present a systematic study. Our study reveals an Asymmetric Adversarial Trajectory (AAT) property in LIC systems: transitioning from adversarial to benign regions is significantly easier than the reverse process, where adversarial examples can often be roughly recovered within only 1-2 steps. We provide a two-dimensional Tube Model to explain this phenomenon. Based on AAT, we propose a Fast Test-Time Refinement (FTTR) framework for practical and robust LIC systems. We establish that the robustness arises from the contraction of adversarial regions induced by the Input-as-Label property of LIC systems, rather than from obfuscated gradients. Extensive evaluations with diverse strong adaptive attacks across multiple LI"
+  },
+  {
+   "title": "Mitigating Gradient-based Adversarial Attacks via Denoising and Compression",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2104.01494",
+   "id": "https://openalex.org/W3149093307",
+   "venue": "arXiv",
+   "cites": 5,
+   "abstract": "Gradient-based adversarial attacks on deep neural networks pose a serious threat, since they can be deployed by adding imperceptible perturbations to the test data of any network, and the risk they introduce cannot be assessed through the network's original training performance. Denoising and dimensionality reduction are two distinct methods that have been independently investigated to combat such attacks. While denoising offers the ability to tailor the defense to the specific nature of the attack, dimensionality reduction offers the advantage of potentially removing previously unseen perturbations, along with reducing the training time of the network being defended. We propose strategies to combine the advantages of these two defense mechanisms. First, we propose the cascaded defense, which involves denoising followed by dimensionality reduction. To reduce the training time of the defense for a small trade-off in performance, we propose the hidden layer defense, which involves feeding the output of the encoder of a denoising autoencoder into the network. Further, we discuss how adaptive attacks against these defenses could become significantly weak when an alternative defense is used, or when no defense is used. In this light, we propose a new metric to evaluate a defense which measures the sensitivity of the adaptive attack to modifications in the defense. Finally, we present a guideline for building an ordered repertoire of defenses, a.k.a. a defense infrastructure, that "
+  },
+  {
+   "title": "Demystifying Adversarial Robustness in Diffusion Models: Compression, Randomness, and Geometry",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2505.22839",
+   "id": "https://openalex.org/W4416603338",
+   "venue": "arXiv",
+   "cites": 1,
+   "abstract": "Recent studies suggest that diffusion models significantly improve the empirical adversarial robustness of deep neural network models. While intuitive explanations have been proposed, the mechanisms underlying diffusion-based robustness remain largely unclear. This work aims to demystify how diffusion models improve adversarial robustness. We observe that diffusion models surprisingly increase the $\\ell_p$ distance to clean samples, thus rejecting the hypothesis that purification denoises perturbed images closer to the clean ones. Next, we provide a unifying account of the robustness improvement in diffusion-based purification by decomposing it into two sources: (i) gradient masking induced by randomness; (ii) compression of the image space. First, we find that the purified images are heavily influenced by the internal randomness of diffusion models. This randomness leads to gradient masking that cannot be removed by the previously proposed remedy, i.e., expectation-over-transformation (EOT). The improvement in robustness due to randomness is determined by the cosine similarity of the optimal vs. empirical attack directions, as predicted by a hyperspherical cap model of the adversarial regions. Second, we find that, when fixing the randomness, diffusion models substantially compress the image space. Importantly, we discover a lawful relationship between the model's ability to compress the image space and the genuine adversarial robustness gain. Further theoretical analyses sh"
+  },
+  {
+   "title": "Backdoor Attacks under Lossy Compression: From Failure to Reactivation and Adaptation",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2603.13864",
+   "id": "https://openalex.org/W7137893966",
+   "venue": "arXiv",
+   "cites": 1,
+   "abstract": "Real-world backdoor attacks often require poisoned datasets to be stored and transmitted before they are used to compromise deep learning systems. In the era of big data, however, the inevitable use of lossy compression poses a fundamental challenge to invisible backdoor attacks. We observe that triggers embedded in RGB images can become ineffective once the images are lossily compressed into binary bitstreams, such as JPEG files, for storage and transmission. Consequently, poisoned data may lose their malicious functionality after compression, causing backdoor injection to fail. Prior compression-based attacks typically exploit compression artifacts as certain triggers to distinguish poisoned RGB samples from uncompressed benign ones, rather than addressing whether malicious information can survive a shared lossy storage-and-transmission pipeline. In this paper, we highlight the necessity of explicitly accounting for lossy compression in backdoor attacks. This requires attackers to ensure that transmitted binary bitstreams preserve malicious trigger information, such that effective triggers can be induced after decompression. Building on the region-of-interest (ROI) coding mechanism in image compression, we propose two poisoning strategies tailored to inevitable lossy compression. First, we introduce Universal Attack Reactivation, a general method that uses sample-specific ROI masks to reactivate trigger information in bitstreams for learned image compression (LIC). Second, "
+  },
+  {
+   "title": "Keep It Real: Challenges in Attacking Compression-Based Adversarial Purification",
+   "year": 2025,
+   "doi": "https://doi.org/10.3929/ethz-c-000789408",
+   "id": "https://openalex.org/W7161995777",
+   "venue": "Repository for Publications and Research Data (ETH Zurich)",
+   "cites": 1,
+   "abstract": "Previous work has suggested that preprocessing images through lossy compression can defend against adversarial perturbations, but comprehensive attack evaluations have been lacking. In this paper, we construct strong white-box and adaptive attacks against various compression models and identify a critical challenge for attackers: high realism in reconstructed images significantly increases attack difficulty. Through rigorous evaluation across multiple attack scenarios, we demonstrate that compression models capable of producing realistic, high-fidelity reconstructions are substantially more resistant to our attacks. In contrast, low-realism compression models can be broken. Our analysis reveals that this is not due to gradient masking. Rather, realistic reconstructions maintaining distributional alignment with natural images seem to offer inherent robustness. This work highlights a significant obstacle for future adversarial attacks and suggests that developing more effective techniques to overcome realism represents an essential challenge for comprehensive security evaluation."
+  },
+  {
+   "title": "Input and Model Compression for Adaptive and Robust Neural Networks",
+   "year": 2020,
+   "doi": "https://doi.org/10.6082/9q8f0-4d559",
+   "id": "https://openalex.org/W3167238855",
+   "venue": "Knowledge@UChicago (University of Chicago)",
+   "cites": 0,
+   "abstract": "This dissertation explores compression techniques for neural networks to enable control of resource usage, accelerate training, and increase robustness against adversarial as well as out-of-distribution examples. The convolutional layers are core building blocks of neural network architectures. In general, a convolutional filter applies to the entire frequency spectrum of the input data. Our new band-limiting method artificially constrains the frequency spectra of these filters and data during training and inference. The frequency-domain constraints apply to both the feed-forward and back-propagation steps. Experimental results confirm that band-limited models can effectively control resource usage (GPU and memory). The band-limited method with 50% compression in the frequency domain results in only a 1.5% drop in accuracy for the ReNet-18 model trained on CIFAR-10 data while reducing the GPU memory usage by 40% and the computation time by 30% in comparison to their full-spectra counterparts. The models trained with band-limited layers retain high prediction accuracy and require no modification to existing training algorithms or neural network architectures, unlike other compression schemes. Since band-limited models naturally reject high-frequency noise, they are useful for studying the adversarial robustness of neural networks. I show that band-limited models are actually one instance of a broader family of adversarial defenses called perturbation-based defenses. These defe"
+  },
+  {
+   "title": "Defending Against Adversarial Examples with Adaptive Quantization Table-Guided Image Compression",
+   "year": 2025,
+   "doi": "https://doi.org/10.1007/978-981-96-5527-4_115",
+   "id": "https://openalex.org/W4414670539",
+   "venue": "Lecture notes in mechanical engineering",
+   "cites": 0,
+   "abstract": "Intelligent vehicles rely on deep learning-based image recognition models for accurate environmental perception, which is critical for driving safety. However, recent research has identified the significant threat from adversarial examples, which can mislead models by adding subtle perturbations to input images, thereby endangering intelligent vehicles. Existing defenses typically use image preprocessing to remove perturbations, however, most works overlook the diversity in adversarial perturbation amplitudes, leading to performance degradation in varying conditions. To address this limitation, this paper investigates the relationship between changes in image spatial frequency and varying adversarial perturbation amplitudes, revealing that increasing perturbation amplitudes lead to heightened high-frequency variations in the spectrum. Based on this finding, we propose an adaptive quantization table-guided image compression method that modifies quantization tables based on the image's frequency spectrum, which enhances the defense performance compared to existing methods that rely on fixed quantization tables. Experimental results demonstrate that our adaptive method effectively responds to the dynamic nature of adversarial examples, significantly outperforming state-of-the-art defenses against common adversarial attacks, such as FGSM, PGD, Deepfool, CW, AutoAttack, and BPDA. The proposed method shows potential for application in intelligent vehicles, as it offers robust defen"
+  },
+  {
+   "title": "More or Less (MoL): Defending against Multiple Perturbation Attacks on Deep Neural Networks through Model Ensemble and Compression",
+   "year": 2022,
+   "doi": "https://doi.org/10.1109/wacvw54805.2022.00071",
+   "id": "https://openalex.org/W4213023864",
+   "venue": "IEEE/CVF Winter Conference on Applications of Computer Vision Workshops (WACVW)",
+   "cites": 6,
+   "abstract": "Deep neural networks (DNNs) have been adopted in many application domains due to their superior performance. However, their susceptibility under test-time adversarial perturbations and out-of-distribution shifts has attracted extensive research efforts. The adversarial training provides an effective defense method withstanding evolving attacking methods. However, DNNs obtained by adversarial training are usually robust to only a single type of adversarial perturbation that they are trained with. To tackle this problem, improvements have been made to incorporate multiple perturbation types into adversarial training process, but with limited flexibility in terms of perturbation types. This work investigates the design problem of deep learning (DL) systems robust to multiple perturbation attacks. To maximize flexibility, we adopt the model ensemble approach, where an ensemble of expert models dealing with various perturbation types are integrated through a trainable aggregator module. Expert models are obtained in parallel through adversarial training, targeting at respective perturbation types. Then, the aggregator module is (adversarially) trained together with fine-tuning of expert models, addressing the obfuscated gradients issue in adversarial robustness. Furthermore, in order to practically implement the robust ensemble model onto edge devices, the model compression approach is leveraged to reduce the ensemble model size. By exploring the most suitable model compression sc"
+  },
+  {
+   "title": "Local Gradients Smoothing: Defense Against Localized Adversarial Attacks",
+   "year": 2019,
+   "doi": "https://doi.org/10.1109/wacv.2019.00143",
+   "id": "https://openalex.org/W2810918866",
+   "venue": "IEEE Winter Conference on Applications of Computer Vision",
+   "cites": 264,
+   "abstract": "Deep neural networks (DNNs) have shown vulnerability to adversarial attacks, i.e., carefully perturbed inputs designed to mislead the network at inference time. Recently introduced localized attacks, Localized and Visible Adversarial Noise (LaVAN) and Adversarial patch, pose a new challenge to deep learning security by adding adversarial noise only within a specific region without affecting the salient objects in an image. Driven by the observation that such attacks introduce concentrated high-frequency changes at a particular image location, we have developed an effective method to estimate noise location in gradient domain and transform those high activation regions caused by adversarial noise in image domain while having minimal effect on the salient object that is important for correct classification. Our proposed Local Gradients Smoothing (LGS) scheme achieves this by regularizing gradients in the estimated noisy region before feeding the image to DNN for inference. We have shown the effectiveness of our method in comparison to other defense methods including Digital Watermarking, JPEG compression, Total Variance Minimization (TVM) and Feature squeezing on ImageNet dataset. In addition, we systematically study the robustness of the proposed defense mechanism against Back Pass Differentiable Approximation (BPDA), a state of the art attack recently developed to break defenses that transform an input sample to minimize the adversarial effect. Compared to other defense mecha"
+  },
+  {
+   "title": "(Compress and Restore) N: A Robust Defense Against Adversarial Attacks on Image Classification",
+   "year": 2023,
+   "doi": "https://doi.org/10.1145/3524619",
+   "id": "https://openalex.org/W4220981308",
+   "venue": "ACM Transactions on Multimedia Computing Communications and Applications",
+   "cites": 25,
+   "abstract": "Modern image classification approaches often rely on deep neural networks, which have shown pronounced weakness to adversarial examples: images corrupted with specifically designed yet imperceptible noise that causes the network to misclassify. In this article, we propose a conceptually simple yet robust solution to tackle adversarial attacks on image classification. Our defense works by first applying a JPEG compression with a random quality factor; compression artifacts are subsequently removed by means of a generative model Artifact Restoration GAN. The process can be iterated ensuring the image is not degraded and hence the classification not compromised. We train different AR-GANs for different compression factors, so that we can change its parameters dynamically at each iteration depending on the current compression, making the gradient approximation difficult. We experiment with our defense against three white-box and two black-box attacks, with a particular focus on the state-of-the-art BPDA attack. Our method does not require any adversarial training, and is independent of both the classifier and the attack. Experiments demonstrate that dynamically changing the AR-GAN parameters is of fundamental importance to obtain significant robustness."
+  },
+  {
+   "title": "Attack-Dependent Robustness of Neural Audio Codecs for Adversarial ASR",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2603.09034",
+   "id": "https://openalex.org/W7134965210",
+   "venue": "arXiv",
+   "cites": 0,
+   "abstract": "Neural audio codecs impose a discrete bottleneck through residual vector quantization (RVQ), making them a useful class of inference-time transformations for reducing adversarial perturbations before ASR inference. We study how codec quantization depth affects defended ASR under non-adaptive, standard adaptive, and quantization-aware adaptive untargeted $\\ell_\\infty$ attacks. Under non-adaptive attacks, intermediate RVQ depths yield the lowest word error rates and outperform traditional compression at comparable bitrates. However, this apparent optimum is not stable under adaptive evaluation. The standard identity-gradient adaptive baseline (BPDA+EOT) can overestimate robustness, while an implementation of an RVQ-relaxed adaptive attack (SoftVQ-PGD) substantially changes the observed depth trend and largely removes the intermediate-depth advantage. Overall, neural codecs can improve defended ASR under specific threat models. However, the relationship between robustness and RVQ depth depends on the attack used for evaluation, rather than on the codec architecture alone."
+  },
+  {
+   "title": "Implementasi Metode Steganografi Least Significant Bit (LSB) dalam Menyembunyikan Pesan Teks pada Citra Digital",
+   "year": 2026,
+   "doi": "https://doi.org/10.62671/jikum.v2i2.209",
+   "id": "https://openalex.org/W7134074585",
+   "venue": "JIKUM Jurnal Ilmu Komputer",
+   "cites": 1,
+   "abstract": "In the digital era vulnerable to data security threats, Least Significant Bit (LSB) steganography emerges as an innovative technique for concealing sensitive text messages within digital images without altering visual perception. This study implements an adaptive LSB algorithm on 512x512 pixel grayscale and RGB images, employing random pixel selection based on a secret key to enhance resistance against statistical steganalysis. The embedding process converts text to binary and substitutes the LSB of the green channel, followed by reversible extraction achieving 100% accuracy under ideal conditions. Evaluation on standard datasets yields an average PSNR of 51.8 dB, MSE of 12.4, and embedding capacity up to 0.48 bpp, outperforming conventional LSB by 4-7% in imperceptibility and JPEG compression robustness (92% recovery rate). These findings affirm LSB's potential for practical information security applications, recommending hybrid cryptography integration to bolster resilience against adaptive attacks."
+  },
+  {
+   "title": "Adversarial threats to vision transformers: evaluating robustness beyond CNNs",
+   "year": 2026,
+   "doi": "https://doi.org/10.1007/s00521-025-11734-0",
+   "id": "https://openalex.org/W7132820385",
+   "venue": "Neural Computing and Applications",
+   "cites": 4,
+   "abstract": ""
+  },
+  {
+   "title": "Low shrinkage, mechanically strong polyimide hybrid aerogels containing hollow mesoporous silica nanospheres",
+   "year": 2018,
+   "doi": "https://doi.org/10.1016/j.compscitech.2018.07.021",
+   "id": "https://openalex.org/W2883804371",
+   "venue": "Composites Science and Technology",
+   "cites": 64,
+   "abstract": ""
+  },
+  {
+   "title": "A Curious Case of Remarkable Resilience to Gradient Attacks via Fully Convolutional and Differentiable Front End with a Skip Connection",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2402.17018",
+   "id": "https://openalex.org/W4392270696",
+   "venue": "Transactions on machine learning research",
+   "cites": 0,
+   "abstract": "We experimented with front-end enhanced neural models where a differentiable and fully convolutional model with a skip connection is added before a frozen backbone classifier. By training such composite models using a small learning rate for about one epoch, we obtained models that retained the accuracy of the backbone classifier while being unusually resistant to gradient attacks-including APGD and FAB-T attacks from the AutoAttack package-which we attribute to gradient masking. Although gradient masking is not new, the degree we observe is striking for fully differentiable models without obvious gradient-shattering-e.g., JPEG compression-or gradient-diminishing components. The training recipe to produce such models is also remarkably stable and reproducible: We applied it to three datasets (CIFAR10, CIFAR100, and ImageNet) and several modern architectures (including vision Transformers) without a single failure case. While black-box attacks such as the SQUARE attack and zero-order PGD can partially overcome gradient masking, these attacks are easily defeated by simple randomized ensembles. We estimate that these ensembles achieve near-SOTA AutoAttack accuracy on CIFAR10, CIFAR100, and ImageNet (while retaining almost all clean accuracy of the original classifiers) despite having near-zero accuracy under adaptive attacks. Adversarially training the backbone further amplifies this front-end \"robustness\". On CIFAR10, the respective randomized ensemble achieved 90.8$\\pm 2.5\\%$ "
+  },
+  {
+   "title": "Codec-Robust Attacks on Audio LLMs",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2605.20519",
+   "id": "https://openalex.org/W7161982096",
+   "venue": "arXiv",
+   "cites": 1,
+   "abstract": "Prior attacks on Audio Large Language Models (Audio LLMs) demonstrated that carefully crafted waveform-domain perturbations can force targeted adversarial outputs. As a defense mechanism against these attacks, real-world codec compression preprocessing has been studied to both detect and remove the perturbations. Yet no existing attack has demonstrated robustness against these compressions. We introduce CodecAttack, which optimizes a perturbation in a neural audio codec's continuous latent space rather than directly perturbing the audio waveform. We show that the codec's compression channel, which discards waveform perturbations, transmits perturbations crafted in its own latent space. To further harden the attack across real-world compression channels, we apply multi-bitrate straight-through Expectation-over-Transformation (EoT), all without modifying the target model. Across three realistic Audio LLM deployment scenarios and three target models, CodecAttack achieves an average 85.5% target-substring attack success rate (ASR) on Opus at moderate bitrates, while the waveform baseline trained with identical EoT hardening does not exceed 26% at any bitrate. The attack transfers to held-out codecs, reaching up to 100% ASR on MP3 and 84% on AAC-LC without retraining. A per-band energy analysis shows that the latent perturbation concentrates below 4kHz, exactly where codecs allocate the most bits, while the waveform baseline spreads into higher frequencies that codecs discard. The"
+  },
+  {
+   "title": "Evaluation of RTM370 Polyimide Composites by Resin Film Infusion (RFI)",
+   "year": 2017,
+   "doi": null,
+   "id": "https://openalex.org/W191475657",
+   "venue": "NASA STI Repository (National Aeronautics and Space Administration)",
+   "cites": 0,
+   "abstract": "RTM370 imide oligomer based on 2,3,3',4'-biphenyl dianhydride (a-BPDA), 3,4'-oxydianiline (3,4'-ODA) and terminated with the 4-phenylethynylphthalic (PEPA) endcap has been shown to exhibit a low melt viscosity (10-30 poise) at 280 C with a pot-life of 1-2 h and a high cured glass-transition temperature (Tg) of 370 C. RTM370 resin has been successfully infused into fiberglass-stitched T650-35 carbon-fabric preforms (ranged from 3- to 6-mm thick) by resin film infusion (RFI). The resulting composite panels were inspected by ultrasonic C-scan and by photomicrographs before and after post-curing as a quality control. Mechanical tests such as unnotched compression (UNC), open-hole compression (OHC), and short-beam shear strength (SBS) at ambient and elevated temperatures were performed before and after isothermal aging at 288 C for 1000 h to assess high-temperature performance. Thermal cycling of RTM370 stitched composites was also conducted from -54 C to 288 C for up to 1600 cycles to evaluate the microcrack resistance of RTM370 polyimide composites fabricated by RFI."
+  },
+  {
+   "title": "Towards Robust Protective Perturbation against DeepFake Face Swapping",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2512.07228",
+   "id": "https://openalex.org/W7110926092",
+   "venue": "arXiv",
+   "cites": 1,
+   "abstract": "DeepFake face swapping enables highly realistic identity forgeries, posing serious privacy and security risks. A common defence embeds invisible perturbations into images, but these are fragile and often destroyed by basic transformations such as compression or resizing. In this paper, we first conduct a systematic analysis of 30 transformations across six categories and show that protection robustness is highly sensitive to the choice of training transformations, making the standard Expectation over Transformation (EOT) with uniform sampling fundamentally suboptimal. Motivated by this, we propose Expectation Over Learned distribution of Transformation (EOLT), the framework to treat transformation distribution as a learnable component rather than a fixed design choice. Specifically, EOLT employs a policy network that learns to automatically prioritize critical transformations and adaptively generate instance-specific perturbations via reinforcement learning, enabling explicit modeling of defensive bottlenecks while maintaining broad transferability. Extensive experiments demonstrate that our method achieves substantial improvements over state-of-the-art approaches, with 26% higher average robustness and up to 30% gains on challenging transformation categories."
+  },
+  {
+   "title": "Towards Understanding and Mitigating Audio Adversarial Examples for Speaker Recognition",
+   "year": 2022,
+   "doi": "https://doi.org/10.1109/tdsc.2022.3220673",
+   "id": "https://openalex.org/W4312458120",
+   "venue": "IEEE Transactions on Dependable and Secure Computing",
+   "cites": 67,
+   "abstract": "Speaker recognition systems (SRSs) have recently been shown to be vulnerable to adversarial attacks, raising significant security concerns. In this work, we systematically investigate transformation and adversarial training based defenses for securing SRSs. According to the characteristic of SRSs, we present 22 diverse transformations and thoroughly evaluate them using 7 recent promising adversarial attacks (4 white-box and 3 black-box) on speaker recognition. With careful regard for best practices in defense evaluations, we analyze the strength of transformations to withstand adaptive attacks. We also evaluate and understand their effectiveness against adaptive attacks when combined with adversarial training. Our study provides thirteen useful insights and findings, many of them are new or inconsistent with the conclusions in the image and speech recognition domains, e.g., variable and constant bit rate speech compressions have different performance, and some non-differentiable transformations remain effective against current promising evasion techniques which often work well in the image domain. We demonstrate that the proposed novel feature-level transformation combined with adversarial training is rather effective compared to the sole adversarial training in a complete white-box setting, e.g., increasing the accuracy by 13.62% and attack cost by two orders of magnitude, while other transformations do not necessarily improve the overall defense capability. This work sheds "
+  },
+  {
+   "title": "Copolymerization-designed polyimide backbones enable processable high-performance engineering plastics with strength-toughness synergy",
+   "year": 2025,
+   "doi": "https://doi.org/10.1016/j.polymer.2025.129039",
+   "id": "https://openalex.org/W4414149566",
+   "venue": "Polymer",
+   "cites": 3,
+   "abstract": ""
+  },
+  {
+   "title": "AI Security and Adversarial Attack Mitigation",
+   "year": 2022,
+   "doi": "https://doi.org/10.5281/zenodo.19614598",
+   "id": "https://openalex.org/W7203680559",
+   "venue": "Bio-QI Journal",
+   "cites": 0,
+   "abstract": "Deep learning models are vulnerable to adversarial attacks -- carefully crafted input perturbations that cause confidentmisclassification while remaining imperceptible to humans -- posing serious security risks in safety-critical deploymentsincluding autonomous driving, medical diagnosis, and biometric authentication. This study presents a systematicevaluation of six adversarial defence strategies -- adversarial training (PGD-AT), certified robust training (randomisedsmoothing), input preprocessing (JPEG compression, feature squeezing), adversarial detection (MagNet), modelensembling with diversity, and vision transformer architectures as inherently robust alternatives -- against five attackfamilies: gradient-based (PGD, C&W;), transfer-based (black-box), query-based (Square Attack), patch-based(adversarial patches), and natural corruptions (ImageNet-C). Evaluations were conducted across three security-sensitivedomains: traffic sign recognition (GTSRB), face verification (LFW), and medical image classification (ISIC skin lesion). Atotal of 2,160 attack-defence experiments were conducted under standardised threat models. PGD adversarial trainingachieved the highest robust accuracy under L-infinity attacks (48.6 +- 1.4% at epsilon = 8/255 on CIFAR-10) but imposeda 7.2% clean accuracy cost. Randomised smoothing provided the only certified robustness guarantee (certified radius =0.5 at 72.4% accuracy on CIFAR-10) but was computationally expensive at inference (100x slowdown from "
+  },
+  {
+   "title": "Anisotropic all-aromatic polyimide aerogels with robust and high-temperature stable properties for flexible thermal protection",
+   "year": 2021,
+   "doi": "https://doi.org/10.1016/j.cej.2021.134047",
+   "id": "https://openalex.org/W4200047261",
+   "venue": "Chemical Engineering Journal",
+   "cites": 89,
+   "abstract": ""
+  },
+  {
+   "title": "“In Situ Reaction Cross-Linking” Strategy for Large-scale Construction of Highly Hydrophobic and Superelastic Polyimide Nanofiber Aerogels for Efficient Oil–Water Separation",
+   "year": 2026,
+   "doi": "https://doi.org/10.1021/acsami.5c26266",
+   "id": "https://openalex.org/W7125976372",
+   "venue": "ACS Applied Materials & Interfaces",
+   "cites": 2,
+   "abstract": "Polyimide nanofiber (PINF) aerogels, characterized by low density, high-temperature resistance, and excellent thermal insulation, are a promising class of organic porous materials. However, the scalable and controlled fabrication of PINF aerogels remains a significant challenge for practical applications. In this study, we developed an ″in situ reaction cross-linking″ strategy to fabricate highly hydrophobic and superelastic PINF aerogels with efficient oil-water separation capabilities. Using electrospun poly(amic acid) nanofibers based on BPDA and ODA as the precursor, a robust, self-cross-linked nanofibrous network was formed through interfacial contact reactions during the in situ thermal imidization process. This method enabled the successful preparation of Large-area PINF aerogels (460 mm × 340 mm). The resulting aerogels exhibit superelasticity, achieving complete recovery after 80% compression at an ultralow density of 11.92 mg cm-3 and maintaining structural integrity over 1000 compression cycles under 50% compressive strain. They also show high hydrophobicity with a water contact angle exceeding 135°. For dichloromethane, the aerogels achieve a high flux of up to 127,388.5 L m-2 h-1, adsorption capacity up to 74 g g-1, and separation efficiency greater than 99.99%. This work provides a highly processable foundation for manufacturing functional PINF aerogels and facilitates their large-scale production and application."
+  },
+  {
+   "title": "SSAT: Active Authorization Control and User’s Fingerprint Tracking Framework for DNN IP Protection",
+   "year": 2024,
+   "doi": "https://doi.org/10.1145/3679202",
+   "id": "https://openalex.org/W4400850895",
+   "venue": "ACM Transactions on Multimedia Computing Communications and Applications",
+   "cites": 11,
+   "abstract": "As training a high-performance deep neural network (DNN) model requires a large amount of data, powerful computing resources and expert knowledge, protecting well-trained DNN models from intellectual property (IP) infringement has raised serious concerns in recent years. Most existing methods using DNN watermarks to verify the ownership of the models after IP infringement occurs, which is reactive in the sense that they cannot prevent unauthorized users from using the model in the first place. Different from these methods, in this article, we propose an active authorization control and user’s fingerprint tracking method for the IP protection of DNN models by utilizing sample-specific backdoor attack. The proposed method inversely and multiplely exploits sample-specific trigger as the key to implement authorization control for DNN model, in which the generated triggers are imperceptible and sample-specific for clean images. Specifically, a U-Net model is used to generate backdoor instances. Then, the target model is trained on the clean images and backdoor instances, which are inversely labeled as wrong classes and correct classes, respectively. Only authorized users can use the target model normally by pre-processing the clean images through the U-Net model. Moreover, the images processed by the U-Net model will contain unique fingerprint that can be extracted to verify and track the corresponding user’s identity. This article is the first work that utilizes the sample-specif"
+  },
+  {
+   "title": "Deepfake Detection via Frequency-Aware Vision Transformer and Bidirectional Cross-Attention Fusion with Post-Processing Robustness",
+   "year": 2026,
+   "doi": "https://doi.org/10.3390/info17090819",
+   "id": "https://openalex.org/W7204220696",
+   "venue": "Information",
+   "cites": 0,
+   "abstract": "Today, the use of increasingly ubiquitous synthetic media, or ‘deepfakes’, has become a risk to online trust, information integrity and individual security and is being created by artificial intelligence (AI). The current approaches are mainly based on either spatial features of CNNs or high-level semantic representations of Vision Transformer; both have major drawbacks in effectively leveraging multi-domain forensic cues. This paper presents FAViT (Frequency-Aware Vision Transformer), a hybrid architecture capable of jointly utilizing spatial- and frequency-domain forensic information by the means of a bidirectional cross-attention fusion scheme. We use an 11-channel forensic tensor in each face image (including per-channel Fast Fourier Transform (FFT) magnitude maps, Discrete Wavelet Transform (DWT) sub-bands, channel noise residual maps, Sobel gradient magnitude and channels of Error Level Analysis (ELA)). A Frequency Branch CNN processes this multi-domain tensor and the original RGB image is encoded with a pretrained ViT-B/16 spatial branch. The two streams are combined through the bidirectional cross-attention which allows the model to localize both spatial and spectral manipulation artifacts. We also present an adversarial cleaning simulation pipeline which partitions the training process with five post-processing attack methods, namely GFPGAN neural face restoration, learned autoencoder cleaning, etc., to increase resistance to real-world forensic defenses. Tests of Fa"
+  },
+  {
+   "title": "Sample Efficient Detection and Classification of Adversarial Attacks via Self-Supervised Embeddings",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/iccv48922.2021.00758",
+   "id": "https://openalex.org/W3198300623",
+   "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+   "cites": 35,
+   "abstract": "Adversarial robustness of deep models is pivotal in ensuring safe deployment in real world settings, but most modern defenses have narrow scope and expensive costs. In this paper, we propose a self-supervised method to detect adversarial attacks and classify them to their respective threat models, based on a linear model operating on the embed-dings from a pretrained self-supervised encoder. We use a SimCLR encoder in our experiments, since we show the SimCLR embedding distance is a good proxy for human perceptibility, enabling it to encapsulate many threat models at once. We call our method SimCat since it uses SimCLR encoder to catch and categorize various types of adversarial attacks, including ℓpand non-ℓpevasion attacks, as well as data poisonings. The simple nature of a linear classifier makes our method efficient in both time and sample complexity. For example, on SVHN, using only five pairs of clean and adversarial examples computed with a PGD-ℓ∞attack, SimCat’s detection accuracy is over 85%. More-over, on ImageNet, using only 25 examples from each threat model, SimCat can classify eight different attack types such as PGD-ℓ2, PGD-ℓ∞, CW-ℓ2, PPGD, LPA, StAdv, ReColor, and JPEG-ℓ∞, with over 40% accuracy. On STL10 data, we apply SimCat as a defense against poisoning attacks, such as BP, CP, FC, CLBD, HTBD, halving the success rate while using only twenty total poisons for training. We find that the detectors generalize well to unseen threat models. Lastly, we investiga"
+  },
+  {
+   "title": "HARP: Let Object Detector Undergo Hyperplasia to Counter Adversarial Patches",
+   "year": 2023,
+   "doi": "https://doi.org/10.1145/3581783.3612421",
+   "id": "https://openalex.org/W4387968577",
+   "venue": "ACM International Conference on Multimedia (ACM MM)",
+   "cites": 6,
+   "abstract": "Adversarial patches can mislead object detectors to produce erroneous predictions. To defend against adversarial patches, one can take two types of protections on the model side, including modifying the detector itself (e.g., adversarial training) or attaching a new model in front of the detector. However, the former often deteriorates clean performance of detectors, and the latter may have high deployment costs caused by too many training parameters. Inspired by the phenomenon of \"bone hyperplasia\" in human bodies, we present a novel model-side adversarial patch defense, called HARP (Hyperplasia based Adversarial Patch defense). Just as bone hyperplasia can enhance bone strength and skeletal stability, the hyperostosia of detectors can also help to resist adversarial patches. Following this idea, HARP chooses to improve adversarial robustness by \"growing\" lightweight CNN modules (i.e., hyperplasia modules) on the pre-trained object detectors. We conduct extensive experiments on the PASCAL VOC and COCO datasets to compare HARP with the data-side defense JPEG and the model-side defenses adversarial training, SAC and FNC. Experimental results show that HARP provides excellent defense against adversarial patches while maintaining clean performance, outperforming the compared defense methods. Under PGD-based adaptive attacks, HARP surpasses the recently proposed defense method SAC by 12.5% in mean average precision (mAP) on PASCAL VOC, and 13.2% on COCO dataset. In addition, expe"
+  },
+  {
+   "title": "Heterocycle-embedded self-catalysis enables phenolic-compatible co-curing of aromatic polyimides for high-strength hybrid laminates",
+   "year": 2026,
+   "doi": "https://doi.org/10.2139/ssrn.6380945",
+   "id": "https://openalex.org/W7134974588",
+   "venue": "SSRN Electronic Journal",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "title": "On the Power of Hierarchical Identity-Based Encryption",
+   "year": 2016,
+   "doi": "https://doi.org/10.1007/978-3-662-49896-5_9",
+   "id": "https://openalex.org/W2474054908",
+   "venue": "Lecture notes in computer science",
+   "cites": 13,
+   "abstract": ""
+  },
+  {
+   "title": "Density-consistency framework for attack-agnostic robust inference",
+   "year": 2026,
+   "doi": "https://doi.org/10.1016/j.eswa.2026.133509",
+   "id": "https://openalex.org/W7167643478",
+   "venue": "Expert Systems with Applications",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "title": "Per-Image Adversarial Fragility Is Shared Across Face Recognizers and Can Be Measured Without Gradients: Reproducibility Artifact",
+   "year": 2026,
+   "doi": "https://doi.org/10.5281/zenodo.23448842",
+   "id": "https://openalex.org/W7222899494",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "cites": 1,
+   "abstract": "Reproducibility artifact for the paper Per-Image Adversarial Fragility Is Shared Across Face Recognizers and Can Be Measured Without Gradients (A. Apartsin, Y. Aperstein). Abstract. Under the same small perturbation budget, some face images move far in a recognizer's embedding space and others barely move. We contribute evidence that this per-image adversarial fragility is shared across conventionally trained face recognizers, a gradient-free measure of it, and a test showing that face image quality assessment (FIQA) scores are no substitute. The measure, noise stability, is the similarity of an image's embedding to its embeddings under random pixel noise and takes nine forward passes. Its link to attack gain is expected on the recognizer that computes it, from a first-order expansion; the finding is that the link holds on other recognizers. Computed on one recognizer and given the image's starting position, noise stability forecasts on another the budget an impersonation attack needs to succeed (median partial Spearman −0.63), also when an attack on the photograph passes JPEG compression and re-detection. It matches the input-Jacobian norm. It holds across architecture families, under transfer attacks, on held-out, cross-pose and cross-age identities with galleries of up to 4,024 identities, and on three further recognizers. Recognizers rank images alike, and pairs whose most sensitive input directions align more agree more (Spearman 0.90 to 0.91 over 55 pairs). Once sharpne"
+  },
+  {
+   "title": "Thermally insulating polyimide composite aerogel with flexibility and dimensional stability by flexible chain segments and dual-crosslinked network",
+   "year": 2026,
+   "doi": "https://doi.org/10.1007/s10853-026-13393-5",
+   "id": "https://openalex.org/W7171388269",
+   "venue": "Journal of Materials Science",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "title": "Region-Constrained Adversarial Attacks on Skin Lesion Classifiers: Perturbation Budget and Lesion Proximity Over Boundary Location",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/access.2026.3739673",
+   "id": "https://openalex.org/W7215032818",
+   "venue": "IEEE Access",
+   "cites": 0,
+   "abstract": "Deep learning models for skin lesion classification are vulnerable to adversarial attacks, yet existing work perturbs the whole image, leaving unclear how placement relates to model behavior. We perturb lesion, background and boundary regions separately, adding pixel-count-matched controls and a distance-controlled placement experiment to isolate what drives adversarial efficiency. Lesion masks come from a U-Net validated against ISIC 2018 Task 1 ground truth (mean Dice 0.90). Partitions are separated at lesion level and every correctly classified test image is evaluated, so class-specific and macro-averaged rates accompany pooled rates; the ResNet50 classifier attains 83.0% accuracy and 72.8% balanced accuracy. A thin boundary band reaches 90.1% attack success at$\\epsilon = 2/255$while altering 4.9% of pixels, with structural similarity above 0.998 and roughly four times less distortion than a full-image attack. At matched pixel count the band is not privileged: a patch inside the lesion is stronger at every budget, a shape-matched band at a random position weaker, a background patch weakest. Moving a region of fixed size and shape away from the lesion reduces success monotonically under clustered inference. Adversarial efficiency is governed by the perturbation budget and proximity to the lesion, not the boundary location. The attack is weaker on a Vision Transformer and transfers poorly. Against adaptively attacked pipelines, JPEG success at quality 90 rises from 7.1% to 4"
+  },
+  {
+   "title": "Robust knowledge distillation based on feature variance against backdoored teacher model",
+   "year": 2024,
+   "doi": "https://doi.org/10.1016/j.asoc.2024.111907",
+   "id": "https://openalex.org/W4399953357",
+   "venue": "Applied Soft Computing",
+   "cites": 13,
+   "abstract": ""
+  },
+  {
+   "title": "Polyimide aerogels with low thermal conductivity and high-temperature stable properties prepared by lyophilization for flexible thermal protection",
+   "year": 2023,
+   "doi": "https://doi.org/10.1177/09540083231209487",
+   "id": "https://openalex.org/W4387818275",
+   "venue": "High Performance Polymers",
+   "cites": 9,
+   "abstract": "Polyimide aerogel, presenting an outstanding new material for lightweight protective thermal insulation, has garnered significant attention in the aerospace field. Despite its potential, due to the high production cost of the supercritical drying method used for its preparation, its widespread application is limited. In this research, a series of lightweight polyimide aerogels (F-PIAs, 3,3',4,4'-biphenyl tetracarboxylic dianhydride (s-BPDA) and 4,4'-diaminodiphenyl ether (ODA)) with excellent thermal protection properties were prepared by lyophilization. The findings indicated that F-PIAs (Freeze-dried polyimide aerogels) exhibited comparable physical characteristics to S-PIAs (Supercritical-dried polyimide aerogels), while their preparation cost was even more economical. F-PIAs exhibits excellent flexible and compression behavior (compression strength up to 1.16 MPa, modulus up to 12.8 MPa), which provide a great structural basis for the production of molded thermal insulation protective materials. The average pore diameter of F-PIAs is in the range of 7∼11 nm. The nanoporous structure leads to the gas within the pores of the aerogel producing the Knudsen effect, thereby significantly enhancing the thermal insulation performance of the aerogel. The thermal conductivity of F-PIA-4 (Freeze-dried polyimide aerogels with a solid content of 4%) at room temperature is as low as 0.023 W·m −1 ·K −1, which is superior to the PIAs (0.043 W·m −1 ·K −1) prepared by lyophilization in lit"
+  }
+ ],
+ "qid": "Q3c-OA",
+ "db": "openalex",
+ "q": "(BPDA OR \"obfuscated gradients\" OR \"adaptive attack\" OR \"expectation over transformation\") AND (JPEG OR compression)",
+ "date": "2026-12-09"
+}

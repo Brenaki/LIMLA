@@ -1,0 +1,370 @@
+{
+ "count": 48,
+ "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3Aadversarial+AND+%22JPEG+compression%22+AND+%28defense+OR+defence%29+AND+%28classification+OR+classifier+OR+%22neural+network%22%29%2Cpublication_year%3A2016-2026&per-page=40&sort=relevance_score%3Adesc",
+ "results": [
+  {
+   "title": "Feature Distillation: DNN-Oriented JPEG Compression Against Adversarial Examples",
+   "year": 2019,
+   "doi": "https://doi.org/10.1109/cvpr.2019.00095",
+   "id": "https://openalex.org/W2963384482",
+   "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+   "cites": 442,
+   "abstract": "Image compression-based approaches for defending against the adversarial-example attacks, which threaten the safety use of deep neural networks (DNN), have been investigated recently. However, prior works mainly rely on directly tuning parameters like compression rate, to blindly reduce image features, thereby lacking guarantee on both defense efficiency (i.e. accuracy of polluted images) and classification accuracy of benign images, after applying defense methods. To overcome these limitations, we propose a JPEG-based defensive compression framework, namely “feature distillation”, to effectively rectify adversarial examples without impacting classification accuracy on benign data. Our framework significantly escalates the defense efficiency with marginal accuracy reduction using a twostep method: First, we maximize malicious features filtering of adversarial input perturbations by developing defensive quantization in frequency domain of JPEG compression or decompression, guided by a semi-analytical method; Second, we suppress the distortions of benign features to restore classification accuracy through a DNN-oriented quantization refine process. Our experimental results show that proposed “feature distillation” can significantly surpass the latest input-transformation based mitigations such as Quilting and TV Minimization in three aspects, including defense efficiency (improve classification accuracy from ∼ 20% to ∼ 90% on adversarial examples), accuracy of benign images aft"
+  },
+  {
+   "title": "Defense for adversarial videos by self-adaptive JPEG compression and optical texture",
+   "year": 2021,
+   "doi": "https://doi.org/10.1145/3444685.3446308",
+   "id": "https://openalex.org/W3159852148",
+   "venue": "ACM International Conference on Multimedia in Asia (MMAsia)",
+   "cites": 9,
+   "abstract": "Despite demonstrated outstanding effectiveness in various computer vision tasks, Deep Neural Networks (DNNs) are known to be vulnerable to adversarial examples. Nowadays, adversarial attacks as well as their defenses w.r.t. DNNs in image domain have been intensively studied, and there are some recent works starting to explore adversarial attacks w.r.t. DNNs in video domain. However, the corresponding defense is rarely studied. In this paper, we propose a new two-stage framework for defending video adversarial attack. It contains two main components, namely self-adaptive Joint Photographic Experts Group (JPEG) compression defense and optical texture based defense (OTD). In self-adaptive JPEG compression defense, we propose to adaptively choose an appropriate JPEG quality based on an estimation of moving foreground object, such that the JPEG compression could depress most impact of adversarial noise without losing too much video quality. In OTD, we generate \"optical texture\" containing high-frequency information based on the optical flow map, and use it to edit Y channel (in YCrCb color space) of input frames, thus further reducing the influence of adversarial perturbation. Experimental results on a benchmark dataset demonstrate the effectiveness of our framework in recovering the classification performance on perturbed videos."
+  },
+  {
+   "title": "SHIELD: Fast, Practical Defense and Vaccination for Deep Learning using JPEG Compression",
+   "year": 2018,
+   "doi": "https://doi.org/10.1145/3219819.3219910",
+   "id": "https://openalex.org/W2963268689",
+   "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+   "cites": 257,
+   "abstract": "The rapidly growing body of research in adversarial machine learning has demonstrated that deep neural networks (DNNs) are highly vulnerable to adversarially generated images. This underscores the urgent need for practical defense techniques that can be readily deployed to combat attacks in real-time. Observing that many attack strategies aim to perturb image pixels in ways that are visually imperceptible, we place JPEG compression at the core of our proposed SHIELD defense framework, utilizing its capability to effectively \"compress away\" such pixel manipulation. To immunize a DNN model from artifacts introduced by compression, SHIELD \"vaccinates\" the model by retraining it with compressed images, where different compression levels are applied to generate multiple vaccinated models that are ultimately used together in an ensemble defense. On top of that, SHIELD adds an additional layer of protection by employing randomization at test time that compresses different regions of an image using random compression levels, making it harder for an adversary to estimate the transformation performed. This novel combination of vaccination, ensembling, and randomization makes SHIELD a fortified multi-pronged defense. We conducted extensive, large-scale experiments using the ImageNet dataset, and show that our approaches eliminate up to 98% of gray-box attacks delivered by strong adversarial techniques such as Carlini-Wagner's L2 attack and DeepFool. Our approaches are fast and work with"
+  },
+  {
+   "title": "Defense for adversarial videos by self-adaptive JPEG compression and optical texture.",
+   "year": 2020,
+   "doi": null,
+   "id": "https://openalex.org/W3164139812",
+   "venue": null,
+   "cites": 0,
+   "abstract": "Despite demonstrated outstanding effectiveness in various computer vision tasks, Deep Neural Networks (DNNs) are known to be vulnerable to adversarial examples. Nowadays, adversarial attacks as well as their defenses w.r.t. DNNs in image domain have been intensively studied, and there are some recent works starting to explore adversarial attacks w.r.t. DNNs in video domain. However, the corresponding defense is rarely studied. In this paper, we propose a new two-stage framework for defending video adversarial attack. It contains two main components, namely self-adaptive Joint Photographic Experts Group (JPEG) compression defense and optical texture based defense (OTD). In self-adaptive JPEG compression defense, we propose to adaptively choose an appropriate JPEG quality based on an estimation of moving foreground object, such that the JPEG compression could depress most impact of adversarial noise without losing too much video quality. In OTD, we generate optical texture containing high-frequency information based on the optical flow map, and use it to edit Y channel (in YCrCb color space) of input frames, thus further reducing the influence of adversarial perturbation. Experimental results on a benchmark dataset demonstrate the effectiveness of our framework in recovering the classification performance on perturbed videos."
+  },
+  {
+   "title": "Defense Method against Adversarial Attacks Using JPEG Compression and One-Pixel Attack for Improved Dataset Security",
+   "year": 2023,
+   "doi": "https://doi.org/10.1109/icstcc59206.2023.10308520",
+   "id": "https://openalex.org/W4388562113",
+   "venue": "International Conference on System Theory, Control and Computing (ICSTCC)",
+   "cites": 7,
+   "abstract": "Machine Learning has gained widespread applications, especially in the domain of image recognition due to the high performance of algorithms and models. Nonetheless, the potential threat posed by adversarial samples has impeded their widespread adoption, especially in safety-critical applications. In such cases, the model's final performance is significantly compromised due to the presence of adversarial perturbations that are invisible to human perception. This paper introduces a novel pre-processing solution for protecting image datasets against adversarial attacks such as the Fast Sign Gradient Method or other similar attacks. The proposed method involves utilizing high JPEG compression for removing the adversarial perturbations of the dataset and applying a Targeted One Pixel Attack with the aim of recovering the true class of the images after the compression process. The proposed approach results in a highly secured and clean dataset maintaining a high classification accuracy. The approach was tested on CIFAR10 dataset. The results have shown that the misclassification rate after the FGSM attack was significantly reduced from 89.3% to 12.5% using this method for the compression quality of 20 on a subset of 1000 images."
+  },
+  {
+   "title": "Adversarial Defense of Image Classification Using a Variational Auto-Encoder",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1812.02891",
+   "id": "https://openalex.org/W2905483182",
+   "venue": "arXiv",
+   "cites": 15,
+   "abstract": "Deep neural networks are known to be vulnerable to adversarial attacks. This exposes them to potential exploits in security-sensitive applications and highlights their lack of robustness. This paper uses a variational auto-encoder (VAE) to defend against adversarial attacks for image classification tasks. This VAE defense has a few nice properties: (1) it is quite flexible and its use of randomness makes it harder to attack; (2) it can learn disentangled representations that prevent blurry reconstruction; and (3) a patch-wise VAE defense strategy is used that does not require retraining for different size images. For moderate to severe attacks, this system outperforms or closely matches the performance of JPEG compression, with the best quality parameter. It also has more flexibility and potential for improvement via training."
+  },
+  {
+   "title": "Using Adversarial Defences Against Image Classification CAPTCHA",
+   "year": 2022,
+   "doi": "https://doi.org/10.1145/3508398.3519367",
+   "id": "https://openalex.org/W4224142697",
+   "venue": "ACM Conference on Data and Application Security and Privacy (CODASPY)",
+   "cites": 1,
+   "abstract": "CAPTCHAs are widely used today as a reliable method to set up a Turing test to discern between humans and computers. With the improvements in AI technology, many AI hard problems could now be solved with new techniques, for example, better Optical Character Recognition models. This work highlights the possibility of using adversarial defences techniques such as Spatial smoothing and JPEG compression to defeat image classification CAPTCHAs."
+  },
+  {
+   "title": "Adversarial Resilience in Image Classification: A Hybrid Approach to Defense",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/3ict64318.2024.10824286",
+   "id": "https://openalex.org/W4406323105",
+   "venue": "International Conference on Innovation and Intelligence for Informatics, Computing, and Technologies (3ICT)",
+   "cites": 4,
+   "abstract": "Image classification models have demonstrated remarkable performance across various applications, yet they remain vulnerable to adversarial attacks, which can significantly impair their accuracy and reliability. This paper presents a new hybrid defense scheme to increase adversarial robustness in image classifiers. The approach combines two complementary techniques: adversarial training and input transformations. Adversarial training is implemented using the Projected Gradient Descent (PGD) attack to generate robust features by exposing the model to adversarial samples during training. Concurrently, input transformations, including random resizing, JPEG compression, and noise injection, disrupt adversarial perturbations and preserve critical image features. The integration of these methods results in a multi-layered defense mechanism that improves the model's resilience to a range of adversarial attacks. Extensive experiments are conducted on standard image classification datasets, evaluate the efficacy of the proposed scheme against various attack methods, including FGSM and PGD. The results demonstrate that the hybrid defense strategy significantly enhances robustness while maintaining competitive performance on clean images. This research offers a comprehensive solution for improving the reliability of image classifiers in adversarial settings and provides insights into balancing robustness and accuracy."
+  },
+  {
+   "title": "(Compress and Restore) N: A Robust Defense Against Adversarial Attacks on Image Classification",
+   "year": 2023,
+   "doi": "https://doi.org/10.1145/3524619",
+   "id": "https://openalex.org/W4220981308",
+   "venue": "ACM Transactions on Multimedia Computing Communications and Applications",
+   "cites": 25,
+   "abstract": "Modern image classification approaches often rely on deep neural networks, which have shown pronounced weakness to adversarial examples: images corrupted with specifically designed yet imperceptible noise that causes the network to misclassify. In this article, we propose a conceptually simple yet robust solution to tackle adversarial attacks on image classification. Our defense works by first applying a JPEG compression with a random quality factor; compression artifacts are subsequently removed by means of a generative model Artifact Restoration GAN. The process can be iterated ensuring the image is not degraded and hence the classification not compromised. We train different AR-GANs for different compression factors, so that we can change its parameters dynamically at each iteration depending on the current compression, making the gradient approximation difficult. We experiment with our defense against three white-box and two black-box attacks, with a particular focus on the state-of-the-art BPDA attack. Our method does not require any adversarial training, and is independent of both the classifier and the attack. Experiments demonstrate that dynamically changing the AR-GAN parameters is of fundamental importance to obtain significant robustness."
+  },
+  {
+   "title": "Local Gradients Smoothing: Defense Against Localized Adversarial Attacks",
+   "year": 2019,
+   "doi": "https://doi.org/10.1109/wacv.2019.00143",
+   "id": "https://openalex.org/W2810918866",
+   "venue": "IEEE Winter Conference on Applications of Computer Vision",
+   "cites": 264,
+   "abstract": "Deep neural networks (DNNs) have shown vulnerability to adversarial attacks, i.e., carefully perturbed inputs designed to mislead the network at inference time. Recently introduced localized attacks, Localized and Visible Adversarial Noise (LaVAN) and Adversarial patch, pose a new challenge to deep learning security by adding adversarial noise only within a specific region without affecting the salient objects in an image. Driven by the observation that such attacks introduce concentrated high-frequency changes at a particular image location, we have developed an effective method to estimate noise location in gradient domain and transform those high activation regions caused by adversarial noise in image domain while having minimal effect on the salient object that is important for correct classification. Our proposed Local Gradients Smoothing (LGS) scheme achieves this by regularizing gradients in the estimated noisy region before feeding the image to DNN for inference. We have shown the effectiveness of our method in comparison to other defense methods including Digital Watermarking, JPEG compression, Total Variance Minimization (TVM) and Feature squeezing on ImageNet dataset. In addition, we systematically study the robustness of the proposed defense mechanism against Back Pass Differentiable Approximation (BPDA), a state of the art attack recently developed to break defenses that transform an input sample to minimize the adversarial effect. Compared to other defense mecha"
+  },
+  {
+   "title": "Enhancing CNN Resilience: A Dual-Layer Defense Framework Integrating Neural-Cleanse and JPEG Compression",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/icaiii69475.2026.11521380",
+   "id": "https://openalex.org/W7162119817",
+   "venue": "International Conference on AI Innovations and Industry (ICAIII)",
+   "cites": 0,
+   "abstract": "The widespread deployment of convolutional neural networks (CNNs) across critical domains has raised growing security concerns, particularly regarding their vulnerability to backdoor attacks and adversarial perturbations. Backdoor attacks embed hidden trigger patterns during training, causing targeted misclassification when activated, while adversarial attacks introduce subtle, imperceptible perturbations at inference time to mislead model predictions. This study proposes a dual-layer defense framework that integrates NeuralCleanse (NC) during the training phase with JPEG-Compression (JC) during deployment. Neural-Cleanse is employed to identify and neutralize potential backdoor triggers through trigger reverse-engineering and anomaly-based detection, ensuring model integrity prior to deployment. Complementarily, JPEGCompression acts as a preprocessing filter that suppresses highfrequency adversarial noise, thereby reducing inference-time attack rates. The framework is evaluated using CNN models trained on the CIFAR-10 and CIFAR-100 datasets under FGSM and PGD adversarial attacks. Experimental results demonstrate that Neural-Cleanse significantly improves backdoor robustness by suppressing trigger-conditioned misclassification, while JPEG Compression enhances adversarial robustness by filtering highfrequency perturbations. The combined NC+JC configuration achieves the highest overall resilience while maintaining competitive clean accuracy and acceptable computational overhead"
+  },
+  {
+   "title": "Shape Defense Against Adversarial Attacks",
+   "year": 2020,
+   "doi": "https://doi.org/10.48550/arxiv.2008.13336",
+   "id": "https://openalex.org/W3197157005",
+   "venue": "arXiv",
+   "cites": 6,
+   "abstract": "Humans rely heavily on shape information to recognize objects. Conversely, convolutional neural networks (CNNs) are biased more towards texture. This is perhaps the main reason why CNNs are vulnerable to adversarial examples. Here, we explore how shape bias can be incorporated into CNNs to improve their robustness. Two algorithms are proposed, based on the observation that edges are invariant to moderate imperceptible perturbations. In the first one, a classifier is adversarially trained on images with the edge map as an additional channel. At inference time, the edge map is recomputed and concatenated to the image. In the second algorithm, a conditional GAN is trained to translate the edge maps, from clean and/or perturbed images, into clean images. Inference is done over the generated image corresponding to the input's edge map. Extensive experiments over 10 datasets demonstrate the effectiveness of the proposed algorithms against FGSM and $\\ell_\\infty$ PGD-40 attacks. Further, we show that a) edge information can also benefit other adversarial training methods, and b) CNNs trained on edge-augmented inputs are more robust against natural image corruptions such as motion blur, impulse noise and JPEG compression, than CNNs trained solely on RGB images. From a broader perspective, our study suggests that CNNs do not adequately account for image structures that are crucial for robustness. Code is available at:~\\url{https://github.com/aliborji/Shapedefense.git}."
+  },
+  {
+   "title": "Brain Tumor Classification using Deep Learning: Robustness Against Adversarial Attacks and Defense Strategies",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/ichora65333.2025.11017313",
+   "id": "https://openalex.org/W4411204851",
+   "venue": "International Congress on Human-Computer Interaction, Optimization and Robotic Applications (ICHORA)",
+   "cites": 2,
+   "abstract": "In this paper, we propose a custom convolutional neural network (C-CNN) and a ResNet-50 based transfer learning model to classify three different types of brain tumors: meningioma, glioma, and pituitary-using the open-source brain tumor dataset Figshare. We assess the robustness of both C-CNN and ResNet-50 by applying six different types of adversarial attacks that simulate real-world challenges encountered in MRI scans of brain tumors: Fast Gradient Sign Method (FGSM), Motion Blur, Partial Occlusion, JPEG Compression Artifacts, Gaussian Noise Artifacts, and Adversarial Boundary Noise. To improve the model’s robustness against these adversarial attacks, we designed a defensive strategy which is known as Adversarial attack-driven data augmentation, where we integrate adversarially attacked images into our dataset and evaluate the model on test and validation datasets. Our C-CNN and ResNet-50 obtained the test accuracy of 94.42% and 98.03%, respectively on a clean dataset with a data split of 15% for the test, 15% for the validation, and 70% for the training dataset. After implementing the defensive strategy for C-CNN and ResNet-50, we evaluated both models using two different approaches. The first approach includes random distribution of attacked and clean images among the test, validation, and training sets, we achieved the test accuracies for C-CNN and ResNet-50 of 97.15% and 98.3% respectively. The second approach includes the distribution with a fixed 16:84 ratio of attack"
+  },
+  {
+   "title": "Adversarial attacks and defenses for visual signals",
+   "year": 2023,
+   "doi": "https://doi.org/10.32657/10356/164772",
+   "id": "https://openalex.org/W4323270380",
+   "venue": "DR-NTU (Nanyang Technological University)",
+   "cites": 0,
+   "abstract": "Since AlexNet won the 2012 ILSVRC championship, deep neural networks (DNNs) play an increasingly important role in many fields of computer vision research, such as image and video classification and salient object detection (SOD). However, in recent work, it was shown that a small purposeful perturbation of the input can lead to a significant classification error of DNN models. Such perturbed inputs are called \"adversarial examples\", and the corresponding generation methods are termed \"adversarial attacks\". The risk of DNNs is particularly surprising, as these modifications are usually imperceptible. Since then, great effort has been made to study the methods of achieving powerful attacks and the corresponding defense. In this thesis, we explore potential threats and defense methods in different applications of DNNs. Specifically, we choose four research directions. As the adversarial attack against natural image classification task is the classic topic in this field, we choose it as our first research direction. In this part, we post and solve a brand new problem, i.e., how to simultaneously remove the noise of the input images while fooling the DNNs. After we complete the exploration on natural image classification area, the medical image classification task draws our attention. As a result, we pick \"adversarial attack against medical image grading model\" as our second research direction. In this work, we study the inﬂuence of camera exposure from the viewpoint of adversari"
+  },
+  {
+   "title": "Defense against adversarial attacks by low‐level image transformations",
+   "year": 2020,
+   "doi": "https://doi.org/10.1002/int.22258",
+   "id": "https://openalex.org/W3044541995",
+   "venue": "International Journal of Intelligent Systems",
+   "cites": 29,
+   "abstract": "Deep neural networks (DNNs) are vulnerable to adversarial examples, which can fool classifiers by maliciously adding imperceptible perturbations to the original input. Currently, a large number of research on defending adversarial examples pay little attention to the real-world applications, either with high computational complexity or poor defensive effects. Motivated by this observation, we develop an efficient preprocessing module to defend adversarial attacks. Specifically, before an adversarial example is fed into the model, we perform two low-level image transformations, WebP compression and flip operation, on the picture. Then we can get a de-perturbed sample that can be correctly classified by DNNs. WebP compression is utilized to remove the small adversarial noises. Due to the introduction of loop filtering, there will be no square effect like JPEG compression, so the visual quality of the denoised image is higher. And flip operation, which flips the image once along one side of the image, destroys the specific structure of adversarial perturbations. By taking class activation mapping to localize the discriminative image regions, we show that flipping image may mitigate adversarial effects. Extensive experiments demonstrate that the proposed scheme outperforms the state-of-the-art defense methods. It can effectively defend adversarial attacks while ensuring only slight accuracy drops on normal images."
+  },
+  {
+   "title": "Defense Against Adversarial Examples Using Beneficial Noise",
+   "year": 2022,
+   "doi": "https://doi.org/10.23919/apsipaasc55919.2022.9979828",
+   "id": "https://openalex.org/W4312096556",
+   "venue": "Asia-Pacific Signal and Information Processing Association Annual Summit and Conference (APSIPA ASC)",
+   "cites": 0,
+   "abstract": "The state-of-the-art techniques create adversarial examples with a very low-intensity noise making the detection very hard. In the proposed work, we explore adding extra noise and filtering operations to differentiate between benign and adversarial examples. We hypothesize that adding lightweight noise affects the classification probability of adversarial examples more than benign ones. The proposed architecture uses them as features to train a binary classifier and detect adversarial examples in high-resolution, real-world images. Specifically, we look at beneficial noise generated through targeted adversarial attacks and noise from JPEG compression to perturb adversarial examples. Our standard classifier was able to distinguish benign and adversarial for BIM, PGD, and DeepFool in, approximately, 96.5%, 97%, and 85% of the cases, respectively, on high-resolution images from the ImageNet dataset."
+  },
+  {
+   "title": "Tensorshield: Tensor-based Defense Against Adversarial Attacks on Images",
+   "year": 2022,
+   "doi": "https://doi.org/10.1109/milcom55135.2022.10017763",
+   "id": "https://openalex.org/W3006738123",
+   "venue": "IEEE Military Communications Conference (MILCOM)",
+   "cites": 6,
+   "abstract": "Recent studies have demonstrated that machine learning approaches like deep neural networks (DNNs) are easily fooled by adversarial attacks. Subtle and imperceptible perturbations of the data are able to change the result of deep neural networks. Leveraging vulnerable machine learning methods raises many concerns, especially in domains where security is an important factor. Therefore, it is crucial to design defense mechanisms against adversarial attacks. For the task of image classification, unnoticeable perturbations mostly occur in the high-frequency spectrum of the image. In this paper, we utilize tensor decomposition techniques as a preprocessing step to find a low-rank approximation of images that can significantly discard high-frequency perturbations. Recently a defense framework called Shield [1] could “vaccinate” Convolutional Neural Networks (CNN) against adversarial examples by performing random-quality JPEG compressions on local patches of images on the ImageNet dataset. Our tensor-based defense mechanism outperforms the SLQ method from Shield by 14% against Fast Gradient Descent (FGSM) adversarial attacks, while maintaining comparable speed."
+  },
+  {
+   "title": "Countering Adversarial Images using Input Transformations",
+   "year": 2017,
+   "doi": "https://doi.org/10.48550/arxiv.1711.00117",
+   "id": "https://openalex.org/W2765384636",
+   "venue": "arXiv",
+   "cites": 1663,
+   "abstract": "This paper investigates strategies that defend against adversarial-example attacks on image-classification systems by transforming the inputs before feeding them to the system. Specifically, we study applying image transformations such as bit-depth reduction, JPEG compression, total variance minimization, and image quilting before feeding the image to a convolutional network classifier. Our experiments on ImageNet show that total variance minimization and image quilting are very effective defenses in practice, in particular, when the network is trained on transformed images. The strength of those defenses lies in their non-differentiable nature and their inherent randomness, which makes it difficult for an adversary to circumvent the defenses. Our best defense eliminates 60% of strong gray-box and 90% of strong black-box attacks by a variety of major attack methods"
+  },
+  {
+   "title": "Exploiting Vulnerabilities of Deep Neural Networks for Privacy Protection",
+   "year": 2020,
+   "doi": "https://doi.org/10.1109/tmm.2020.2987694",
+   "id": "https://openalex.org/W3016308890",
+   "venue": "IEEE Transactions on Multimedia",
+   "cites": 32,
+   "abstract": "Adversarial perturbations can be added to images to protect their content from unwanted inferences. These perturbations may, however, be ineffective against classifiers that were not seen during the generation of the perturbation, or against defenses based on re-quantization, median filtering or JPEG compression. To address these limitations, we present an adversarial attack that is specifically designed to protect visual content against unseen classifiers and known defenses. We craft perturbations using an iterative process that is based on the Fast Gradient Signed Method and that randomly selects a classifier and a defense, at each iteration. This randomization prevents an undesirable overfitting to a specific classifier or defense. We validate the proposed attack in both targeted and untargeted settings on the private classes of the Places365-Standard dataset. Using ResNet18, ResNet50, AlexNet and DenseNet161 as classifiers, the performance of the proposed attack exceeds that of eleven state-of-the-art attacks."
+  },
+  {
+   "title": "Adversarial example defense algorithm for MNIST based on image reconstruction",
+   "year": 2022,
+   "doi": "https://doi.org/10.11959/j.issn.2096−109x.2021095",
+   "id": "https://openalex.org/W4319043948",
+   "venue": "网络与信息安全学报",
+   "cites": 1,
+   "abstract": "With the popularization of deep learning, more and more attention has been paid to its security issues. The adversarial sample is to add a small disturbance to the original image, which can cause the deep learning model to misclassify the image, which seriously affects the performance of deep learning technology. To address this challenge, the attack form and harm of the existing adversarial samples were analyzed. An adversarial examples defense method based on image reconstruction was proposed to effectively detect adversarial examples. The defense method used MNIST as the test data set. The core idea was image reconstruction, including central variance minimization and image quilting optimization. The central variance minimization was only processed for the central area of the image. The image quilting optimization incorporated the overlapping area into the patch block selection. Considered and took half the size of the patch as the overlap area. Using FGSM, BIM, DeepFool and C&W attack methods to generate adversarial samples to test the defense performance of the two methods, and compare with the existing three image reconstruction defense methods (cropping and scaling, bit depth compression and JPEG compression). The experimental results show that the central variance minimization and image quilting optimization algorithms proposed have a satisfied defense effect against the attacks of existing common adversarial samples. Image quilting optimization achieves over 75% clas"
+  },
+  {
+   "title": "Unrestricted Adversarial Examples via Semantic Manipulation",
+   "year": 2020,
+   "doi": "https://doi.org/10.48550/arxiv.1904.06347",
+   "id": "https://openalex.org/W2995404272",
+   "venue": "International Conference on Learning Representations",
+   "cites": 208,
+   "abstract": "Machine learning models, especially deep neural networks (DNNs), have been shown to be vulnerable against adversarial examples which are carefully crafted samples with a small magnitude of the perturbation. Such adversarial perturbations are usually restricted by bounding their $\\mathcal{L}_p$ norm such that they are imperceptible, and thus many current defenses can exploit this property to reduce their adversarial impact. In this paper, we instead introduce \"unrestricted\" perturbations that manipulate semantically meaningful image-based visual descriptors - color and texture - in order to generate effective and photorealistic adversarial examples. We show that these semantically aware perturbations are effective against JPEG compression, feature squeezing and adversarially trained model. We also show that the proposed methods can effectively be applied to both image classification and image captioning tasks on complex datasets such as ImageNet and MSCOCO. In addition, we conduct comprehensive user studies to show that our generated semantic adversarial examples are photorealistic to humans despite large magnitude perturbations when compared to other attacks."
+  },
+  {
+   "title": "Magnitude Adversarial Spectrum Search-based Black-box Attack against Image Classification",
+   "year": 2022,
+   "doi": "https://doi.org/10.1145/3560830.3563723",
+   "id": "https://openalex.org/W4307964235",
+   "venue": "ACM Workshop on Artificial Intelligence and Security (AISec)",
+   "cites": 3,
+   "abstract": "Recent development has revealed that deep neural networks used in image classification systems are vulnerable to adversarial attacks. Thus, it is critical to understand the possible adversarial attacks to develop effective defense mechanisms. In this study, we designed an untargeted query-efficient decision-based black-box attack against image classification models that produce imperceptible adversarial examples. The proposed attack method, MASSA, includes two novel components to generate the initial noise and reduce the noise in the frequency domain. The evaluation results show that MASSA requires significantly fewer queries than the state-of-the-art decision-based black-box attack, i.e., HSJA. In addition, MASSA can create adversarial examples with 74,16% lower L2 distance than HSJA after only 250 queries. We also demonstrate that two existing defense mechanisms, namely, JPEG compression and adversarial training, are ineffective in defending against MASSA. Results of the study give new insights into the potential risks of using deep neural networks in critical systems and encourage the community to study improved defense approaches to mitigate the risks."
+  },
+  {
+   "title": "Exploring vulnerability and defense mechanisms in computer vision models against data poisoning, backdoor, and adversarial attacks",
+   "year": 2025,
+   "doi": "https://doi.org/10.32657/10356/201674",
+   "id": "https://openalex.org/W4414025713",
+   "venue": "DR-NTU (Nanyang Technological University)",
+   "cites": 1,
+   "abstract": "The rapid advancement of Artificial Intelligence (AI) technologies, such as image recognition, voice recognition, and natural language processing, has transformed many aspects of daily life, enhancing convenience, effciency, and accessibility. However, the widespread adoption of AI systems has also introduced significant security and privacy challenges. As AI becomes integral to critical applications, its vulnerabilities can have severe consequences. For example, adversarial attacks on image recognition in autonomous driving could cause fatal accidents, while errors in AI-powered medical diagnoses could jeopardize patient safety. The integration of AI into infrastructure like cybersecurity and financial systems amplifies the risks, as malicious interference could disrupt industries or threaten national security. Additionally, adversarial, backdoor, and poisoning attacks pose significant threats to Deep Neural Network (DNN)-based systems, exploiting vulnerabilities across the AI lifecycle. These issues highlight the need for robust, secure AI solutions, especially in critical areas where breaches could lead to disastrous outcomes. This thesis addresses pressing security challenges in computer vision tasks by expanding the study of adversarial and backdoor attacks beyond traditional image classification to more complex real-world applications, such as deraining and image compression, while also investigating methods for purifying poisoned samples caused by data poisoning attack"
+  },
+  {
+   "title": "Physically Induced Atmospheric Adversarial Perturbations: Enhancing Transferability and Robustness in Remote Sensing Image Classification",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/tgrs.2026.3744104",
+   "id": "https://openalex.org/W7154731456",
+   "venue": "IEEE Transactions on Geoscience and Remote Sensing",
+   "cites": 4,
+   "abstract": "Adversarial attacks pose a severe threat to the reliability of deep learning models in remote sensing (RS) image classification. Most existing methods rely on direct pixelwise perturbations, failing to exploit the inherent atmospheric characteristics of RS imagery or survive real-world image degradations. In this article, we propose FogFool, an atmospherically inspired digital-domain adversarial framework that generates visually plausible fog-based perturbations by iteratively optimizing Perlin noise-initialized atmospheric patterns. By modeling fog formations with natural, irregular structures, FogFool generates adversarial examples that are not only visually consistent with authentic RS scenes but also deceptive. By leveraging the spatial coherence and mid-to-low-frequency nature of atmospheric phenomena, FogFool embeds adversarial information into structural features shared across diverse architectures. Extensive experiments on two benchmark RS datasets demonstrate that FogFool achieves superior performance: not only does it exceed in white-box settings but also exhibits exceptional black-box transferability reaching 83.74% transfer attack success rates (TASRs) and robustness against common preprocessing-based defenses such as JPEG compression (JC) and filtering. Detailed analyses, including confusion matrices and class activation map (CAM) visualizations, reveal that our atmospheric-driven perturbations induce a universal shift in model attention. These results indicate t"
+  },
+  {
+   "title": "Generating Adversarial Images in Quantized Domains",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/tifs.2021.3138616",
+   "id": "https://openalex.org/W4205456092",
+   "venue": "IEEE Transactions on Information Forensics and Security",
+   "cites": 24,
+   "abstract": "Many adversarial attacks produce floating-point tensors which are no longer adversarial when converted to raster or JPEG images due to rounding. This paper proposes a method dedicated to quantize adversarial perturbations. This “smart” quantization is conveniently implemented as versatile post-processing. It can be used on top of any white-box attack targeting any model. Its principle is tantamount to a constrained optimization problem aiming to minimize the quantization error while keeping the image adversarial after quantization. A Lagrangian formulation is proposed and an appropriate search of the Lagrangian multiplier enables to increase the success rate. We also add a control mechanism of the$\\ell _\\infty $-distortion. Our method operates in both spatial and JPEG domains with little complexity. This study shows that forging adversarialimagesis not a hard constraint: our quantization does not introduce any extra distortion. Moreover, adversarial images quantized as JPEG also challenge defenses relying on the robustness of neural networks against JPEG compression."
+  },
+  {
+   "title": "Shape Defense",
+   "year": 2021,
+   "doi": null,
+   "id": "https://openalex.org/W3082459983",
+   "venue": "arXiv",
+   "cites": 1,
+   "abstract": "Humans rely heavily on shape information to recognize objects. Conversely, convolutional neural networks (CNNs) are biased more towards texture. This fact is perhaps the main reason why CNNs are susceptible to adversarial examples. Here, we explore how shape bias can be incorporated into CNNs to improve their robustness. Two algorithms are proposed, based on the observation that edges are invariant to moderate imperceptible perturbations. In the first one, a classifier is adversarially trained on images with the edge map as an additional channel. At inference time, the edge map is recomputed and concatenated to the image. In the second algorithm, a conditional GAN is trained to translate the edge maps, from clean and/or perturbed images, into clean images. The inference is done over the generated image corresponding to the input’s edge map. A large number of experiments with more than 10 data sets have proved the effectiveness of the proposed algorithms against FGSM and `1 PGD-40 attacks. against FGSM and `l∞ PGD-40 attacks. Further, we show that edge information can a) benefit other adversarial training methods, b) be even more effective in conjunction with background subtraction, c) be used to defend against poisoning attacks, and d) make CNNs more robust against natural image corruptions such as motion blur, impulse noise, and JPEG compression, than CNNs trained solely on RGB images. From a broader perspective, our study suggests that CNNs do not adequately account for ima"
+  },
+  {
+   "title": "Countering Adversarial Examples: Combining Input Transformation and Noisy Training",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/iccvw54120.2021.00017",
+   "id": "https://openalex.org/W3210567658",
+   "venue": "IEEE International Conference on Computer Vision Workshops",
+   "cites": 17,
+   "abstract": "Recent studies have shown that neural network (NN) based image classifiers are highly vulnerable to adversarial examples, which poses a threat to security-sensitive image recognition task. Prior work has shown that JPEG compression can combat the drop in classification accuracy on adversarial examples to some extent. But, as the compression ratio increases, traditional JPEG compression is insufficient to defend those attacks but can cause an abrupt accuracy decline to the benign images. In this paper, with the aim of fully filtering the adversarial perturbations, we firstly make modifications to traditional JPEG compression algorithm which becomes more favorable for NN. Specifically, based on an analysis of the frequency coefficient, we design a NN-favored quantization table for compression. Considering compression as a data augmentation strategy, we then combine our model-agnostic preprocess with noisy training. We fine-tune the pre-trained model by training with images encoded at different compression levels, thus generating multiple classifiers. Finally, since lower (higher) compression ratio can remove both perturbations and original features slightly (aggressively), we use these trained multiple models for model ensemble. The majority vote of the ensemble of models is adopted as final predictions. Experiments results show our method can improve defense efficiency while maintaining original accuracy."
+  },
+  {
+   "title": "Adversarial Attacks on Face Detectors Using Neural Net Based Constrained Optimization",
+   "year": 2018,
+   "doi": "https://doi.org/10.1109/mmsp.2018.8547128",
+   "id": "https://openalex.org/W2805329444",
+   "venue": "IEEE International Workshop on Multimedia Signal Processing (MMSP)",
+   "cites": 117,
+   "abstract": "Adversarial attacks involve adding, small, often imperceptible, perturbations to inputs with the goal of getting a machine learning model to misclassifying them. While many different adversarial attack strategies have been proposed on image classification models, object detection pipelines have been much harder to break. In this paper, we propose a novel strategy to craft adversarial examples by solving a constrained optimization problem using an adversarial generator network. Our approach is fast and scalable, requiring only a forward pass through our trained generator network to craft an adversarial sample. Unlike in many attack strategies we show that the same trained generator is capable of attacking new images without explicitly optimizing on them. We evaluate our attack on a trained Faster R-CNN face detector on the cropped 300-W face dataset where we manage to reduce the number of detected faces to 0.5% of all originally detected faces. In a different experiment, also on 300-W, we demonstrate the robustness of our attack to a JPEG compression based defense typical JPEG compression level of 75% reduces the effectiveness of our attack from only 0.5% of detected faces to a modest 5.0%."
+  },
+  {
+   "title": "Adversarial Perturbations Straight on JPEG Coefficients",
+   "year": 2024,
+   "doi": "https://doi.org/10.1007/978-3-031-54605-1_36",
+   "id": "https://openalex.org/W4392566083",
+   "venue": "Lecture notes in computer science",
+   "cites": 1,
+   "abstract": ""
+  },
+  {
+   "title": "AI Security and Adversarial Attack Mitigation",
+   "year": 2022,
+   "doi": "https://doi.org/10.5281/zenodo.19614598",
+   "id": "https://openalex.org/W7203680559",
+   "venue": "Bio-QI Journal",
+   "cites": 0,
+   "abstract": "Deep learning models are vulnerable to adversarial attacks -- carefully crafted input perturbations that cause confidentmisclassification while remaining imperceptible to humans -- posing serious security risks in safety-critical deploymentsincluding autonomous driving, medical diagnosis, and biometric authentication. This study presents a systematicevaluation of six adversarial defence strategies -- adversarial training (PGD-AT), certified robust training (randomisedsmoothing), input preprocessing (JPEG compression, feature squeezing), adversarial detection (MagNet), modelensembling with diversity, and vision transformer architectures as inherently robust alternatives -- against five attackfamilies: gradient-based (PGD, C&W;), transfer-based (black-box), query-based (Square Attack), patch-based(adversarial patches), and natural corruptions (ImageNet-C). Evaluations were conducted across three security-sensitivedomains: traffic sign recognition (GTSRB), face verification (LFW), and medical image classification (ISIC skin lesion). Atotal of 2,160 attack-defence experiments were conducted under standardised threat models. PGD adversarial trainingachieved the highest robust accuracy under L-infinity attacks (48.6 +- 1.4% at epsilon = 8/255 on CIFAR-10) but imposeda 7.2% clean accuracy cost. Randomised smoothing provided the only certified robustness guarantee (certified radius =0.5 at 72.4% accuracy on CIFAR-10) but was computationally expensive at inference (100x slowdown from "
+  },
+  {
+   "title": "Investigating robustness of deep learning against adversarial examples",
+   "year": 2019,
+   "doi": null,
+   "id": "https://openalex.org/W3009363027",
+   "venue": "DR-NTU (Nanyang Technological University)",
+   "cites": 0,
+   "abstract": "Deep learning has achieved many unprecedented performances in various fields, such as the field of Computer Vision. Deep neural networks have shown many impressive results in solving complex problems, yet, they are still vulnerable to adversarial attacks, which come in the form of subtle, often imperceptible perturbations. These perturbations that are added to the inputs can cause models to predict incorrectly. In this report, we present the effects of adversarial perturbations that are restricted to their low frequency subspace using the MNIST and CIFAR-10 dataset. We also experimented on generating a universal perturbation that is restricted to its low frequency subspace. The generated image-agnostic perturbation was also tested with a common adversarial defense method – JPEG compression, to observe the effectiveness of such defenses against the perturbation."
+  },
+  {
+   "title": "Defending Against Adversarial Images Using Machine Learning",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/aixdke67294.2026.00033",
+   "id": "https://openalex.org/W7155419446",
+   "venue": "International Conference on AI x Data and Knowledge Engineering (AIxDKE)",
+   "cites": 0,
+   "abstract": "This work introduces a novel layered approach to defend against adversarial attacks in machine learning models. Our research applies three different defenses as bit-depth reduction, binary-filtering, and JPEG compression after perturbations, where each defense is specifically designed to be robust against common attack vectors including Fast Gradient Sign Method (FGSM), Projected Gradient Descent (PGD), and DeepFool attacks. We reinforce security by implementing a credentials-based logging system that runs in a client-server architecture and exercises RBAC. We present the execution of our framework with different parameters, as well as the comparison results with benchmark research on traffic sign classification for it being a security critical real world domain for autonomous vehicle navigation systems. Our framework promises to serve as a generic secure and reliable image classification system for extended use."
+  },
+  {
+   "title": "Adversarial Examples Detection Based on Error Level Analysis and Space Mapping",
+   "year": 2022,
+   "doi": "https://doi.org/10.1109/icassp43922.2022.9747171",
+   "id": "https://openalex.org/W4224928601",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 2,
+   "abstract": "Deep neural network (DNN) shows impressive performance on many tasks but they usually suffer from adversarial examples with human eyes invisible slight perturbation. Such examples can not be distinguished by human but can mislead DNN classifiers leading to its important role in DNN attack and defense. Many adversarial examples detection methods perform well in identifying global perturbation adversarial examples but less efficiently for local perturbation ones. We observe both global perturbation and local perturbation adversarial examples have similar BOF histogram distribution after JPEG compression and Error Level Analysis (ELA) while these distributions are clearly different to clean example’s distribution. Meanwhile, researchers have found that the stability of adversarial example after space mapping is worse than that of the clean example. Therefore, we propose a two-branch architecture to detect adversarial examples based on the aforementioned strategies. Experiments show that our method has achieved better or similar performance compared to several state-of-the-art methods in terms of the detection accuracy and generation property for adversarial examples with global and local perturbation."
+  },
+  {
+   "title": "Detection and Correction of Adversarial Examples Based on IPEG-Compression-Derived Distortion",
+   "year": 2022,
+   "doi": "https://doi.org/10.23919/apsipaasc55919.2022.9980147",
+   "id": "https://openalex.org/W4312069025",
+   "venue": "Asia-Pacific Signal and Information Processing Association Annual Summit and Conference (APSIPA ASC)",
+   "cites": 1,
+   "abstract": "An effective way to defend against adversarial examples (AEs), which are used, for example, to attack applications such as face recognition, is to detect in advance whether an input image is an AE. Some AE defense methods focus on the response characteristics of image classifiers when denoising filters are applied to the input image. However, several filters are required, which results in a large amount of computation. Because JPEG compression of AEs effectively removes adversarial perturbations, the difference between the image before and after JPEG compression should be highly correlated with the perturbations. However, the difference should not be completely consistent with adversarial perturbations. We have developed a filtering operation that modulates this difference by varying their magnitude and positive/negative sign and adding them to an image so that adversarial perturbations can be effectively removed. We consider that adversarial perturbations that could not be removed by simply applying JPEG compression can be removed by modulating this difference. Furthermore, applying a resizing process to the image after adding these distortions enables us to remove perturbations that could not be removed otherwise. The filtering operation will successfully remove the adversarial noise and reconstruct the corrected samples from AEs. We also consider a simple but effective reconstruction method based on the filtering operations. Experiments in which the adversarial attack used"
+  },
+  {
+   "title": "Secure Hardware Accelerator for Resilience Against Adversarial Attacks in ViTs",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/tc.2026.3729147",
+   "id": "https://openalex.org/W7204751682",
+   "venue": "IEEE Transactions on Computers",
+   "cites": 0,
+   "abstract": "Vision Transformers (ViTs) have demonstrated exceptional performance across various computer vision tasks. However, their susceptibility to adversarial white-box attacks poses a significant risk, especially in safety-critical applications. These attacks, with full model access, pose severe threat by drastically reducing accuracy. In response, we propose SAMURAI, a lightweight, preprocessing-based defense pipeline that mitigates adversarial perturbations without requiring model retraining or architectural changes. SAMURAI defends against adversarial inputs by applying a fixed sequence of four transformations: JPEG compression, resizing and center cropping, Gaussian smoothing, and normalization. This process disrupts adversarial attacks while preserving the semantic integrity of the image. Unlike computationally expensive defenses, SAMURAI introduces minimal overhead (e.g., 0.001x for ViT-Large), making it extremely lightweight for real-time deployment. Furthermore, our method generalizes effectively to other vision architectures, such as Convolutional Neural Networks (CNNs), demonstrating strong transferability. To support efficient deployment in resource-constrained environments, we also design a custom hardware accelerator for the SAMURAI pipeline that enables in-situ preprocessing within accelerators, effectively mitigating adversarial attacks. Experimental results show that SAMURAI achieves robust accuracy comparable to state-of-the-art while requiring only 0.009x the comp"
+  },
+  {
+   "title": "Exploring transferable and robust adversarial perturbation generation across network hierarchy",
+   "year": 2024,
+   "doi": "https://doi.org/10.1016/j.neucom.2024.128620",
+   "id": "https://openalex.org/W4402714893",
+   "venue": "Neurocomputing",
+   "cites": 8,
+   "abstract": ""
+  },
+  {
+   "title": "Perceptual Carlini-Wagner Attack: A Robust and Imperceptible Adversarial Attack Using LPIPS",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/access.2025.3588113",
+   "id": "https://openalex.org/W4412352840",
+   "venue": "IEEE Access",
+   "cites": 11,
+   "abstract": "Adversarial attacks on deep neural networks (DNNs) present significant challenges by exploiting model vulnerabilities using perturbations that are often imperceptible to human observers. Traditional approaches typically constrain perturbations usingp-norms, which do not effectively capture human perceptual similarity. In this work, we propose the Perceptual Carlini-Wagner (PCW) attack, which integrates the Learned Perceptual Image Patch Similarity (LPIPS) metric into the adversarial optimization process. By replacingp-norm constraints with LPIPS, PCW generates adversarial examples that are both highly effective at inducing misclassification and visually indistinguishable from the original images. We evaluate PCW on the CIFAR-10, CIFAR-100, and ImageNet datasets. On ImageNet, adversarial examples crafted using PCW achieve an LPIPS distance of only 0.0002 from clean images, in contrast to 0.3 LPIPS for those produced by the CW and PGD attacks. In terms of robustness, PCW shows superior performance under common image processing defenses such as JPEG compression and bit-depth reduction, outperforming CW and SSAH and rivaling PGD. Additionally, we test PCW against adversarially trained models from RobustBench and find that it maintains high attack success rates, significantly outperforming CW and PGD in this more challenging setting. Finally, we assess the transferability of PCW across model architectures. While LPIPS contributes to perceptual alignment, it does not significantly "
+  },
+  {
+   "title": "Zero-Query Adversarial Transfer via Differentiable Photographic Attribute Manipulation",
+   "year": 2026,
+   "doi": "https://doi.org/10.2139/ssrn.7404259",
+   "id": "https://openalex.org/W7204274952",
+   "venue": "SSRN Electronic Journal",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "title": "Imitation Game for Adversarial Disillusion With Chain-of-Thought Reasoning in Generative AI",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/access.2025.3574016",
+   "id": "https://openalex.org/W4410770187",
+   "venue": "IEEE Access",
+   "cites": 1,
+   "abstract": "As the cornerstone of artificial intelligence, machine perception confronts a fundamental threat posed by adversarial illusions. These adversarial attacks manifest in two primary forms: deductive illusion, where specific stimuli are crafted based on the victim model’s general decision logic, and inductive illusion, where the victim model’s general decision logic is shaped by specific stimuli. The former exploits the model’s decision boundaries to create a stimulus that, when applied, interferes with its decision-making process. The latter reinforces a conditioned reflex in the model, embedding a backdoor during its learning phase that, when triggered by a stimulus, causes aberrant behaviours. The multifaceted nature of adversarial illusions calls for a unified defence framework, addressing vulnerabilities across various forms of attack. In this study, we propose a disillusion paradigm based on the concept of an imitation game. At the heart of the imitation game lies a multimodal generative agent, steered by chain-of-thought reasoning, which observes, internalises and reconstructs the semantic essence of a sample, liberated from the classic pursuit of reversing the sample to its original state. As a proof of concept, we conduct experimental simulations using a multimodal generative dialogue agent and evaluates the methodology under a variety of attack scenarios. Experimental results demonstrate that the proposed framework consistently neutralises both deductive and inductive a"
+  },
+  {
+   "title": "RoVISQ: Reduction of Video Service Quality via Adversarial Attacks on Deep Learning-based Video Compression",
+   "year": 2023,
+   "doi": "https://doi.org/10.14722/ndss.2023.23165",
+   "id": "https://openalex.org/W4311005685",
+   "venue": "Network and Distributed System Security Symposium",
+   "cites": 18,
+   "abstract": "Video compression plays a crucial role in video streaming and classification systems by maximizing the end-user quality of experience (QoE) at a given bandwidth budget. In this paper, we conduct the first systematic study for adversarial attacks on deep learning-based video compression and downstream classification systems. Our attack framework, dubbed RoVISQ, manipulates the Rate-Distortion ($\\textit{R}$-$\\textit{D}$) relationship of a video compression model to achieve one or both of the following goals: (1) increasing the network bandwidth, (2) degrading the video quality for end-users. We further devise new objectives for targeted and untargeted attacks to a downstream video classification service. Finally, we design an input-invariant perturbation that universally disrupts video compression and classification systems in real time. Unlike previously proposed attacks on video classification, our adversarial perturbations are the first to withstand compression. We empirically show the resilience of RoVISQ attacks against various defenses, i.e., adversarial training, video denoising, and JPEG compression. Our extensive experimental results on various video datasets show RoVISQ attacks deteriorate peak signal-to-noise ratio by up to 5.6dB and the bit-rate by up to $\\sim$ 2.4$\\times$ while achieving over 90$\\%$ attack success rate on a downstream classifier. Our user study further demonstrates the effect of RoVISQ attacks on users' QoE."
+  }
+ ],
+ "qid": "Q3b-OA",
+ "db": "openalex",
+ "q": "adversarial AND \"JPEG compression\" AND (defense OR defence) AND (classification OR classifier OR \"neural network\")",
+ "date": "2026-12-09"
+}

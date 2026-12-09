@@ -1,0 +1,154 @@
+{
+ "count": 16,
+ "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28%22adversarial+example%22+OR+%22adversarial+attack%22+OR+%22adversarial+perturbation%22%29+AND+%28%22speech+recognition%22+OR+%22audio+classification%22+OR+%22speaker+verification%22%29+AND+%28defense+OR+defence%29+AND+%28compression+OR+MP3+OR+%22input+transformation%22+OR+quantization%29%2Cpublication_year%3A2016-2026&per-page=40&sort=relevance_score%3Adesc",
+ "results": [
+  {
+   "title": "Defending Adversarial Attacks on Cloud-aided Automatic Speech Recognition Systems",
+   "year": 2019,
+   "doi": "https://doi.org/10.1145/3327962.3331456",
+   "id": "https://openalex.org/W2959757889",
+   "venue": "International Workshop on Security in Cloud Computing (SCC)",
+   "cites": 20,
+   "abstract": "With the advancement of deep learning based speech recognition technology, an increasing number of cloud-aided automatic voice assistant applications, such as Google Home, Amazon Echo, and cloud AI services, such as IBM Watson, are emerging in our daily life. In a typical usage scenario, after keyword activation, the user's voice will be recorded and submitted to the cloud for automatic speech recognition (ASR) and then further action(s) might be triggered depending on the user's command(s). However, recent researches show that the deep learning based systems could be easily attacked by adversarial examples. Subsequently, the ASR systems are found being vulnerable to audio adversarial examples. Unfortunately, very few works about defending audio adversarial attack are known in the literature. Constructing a generic and robust defense mechanism to resolve this issue remains an open problem. In this work, we propose several proactive defense mechanisms against targeted audio adversarial examples in the ASR systems via code modulation and audio compression. We then show the effectiveness of the proposed strategies through extensive evaluation on natural dataset."
+  },
+  {
+   "title": "ADAGIO: Interactive Experimentation with Adversarial Attack and Defense for Audio",
+   "year": 2019,
+   "doi": "https://doi.org/10.1007/978-3-030-10997-4_50",
+   "id": "https://openalex.org/W2807336454",
+   "venue": "Lecture notes in computer science",
+   "cites": 53,
+   "abstract": ""
+  },
+  {
+   "title": "Isolated and Ensemble Audio Preprocessing Methods for Detecting Adversarial Examples against Automatic Speech Recognition",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1809.04397",
+   "id": "https://openalex.org/W2889910486",
+   "venue": "arXiv",
+   "cites": 36,
+   "abstract": "An adversarial attack is an exploitative process in which minute alterations are made to natural inputs, causing the inputs to be misclassified by neural models. In the field of speech recognition, this has become an issue of increasing significance. Although adversarial attacks were originally introduced in computer vision, they have since infiltrated the realm of speech recognition. In 2017, a genetic attack was shown to be quite potent against the Speech Commands Model. Limited-vocabulary speech classifiers, such as the Speech Commands Model, are used in a variety of applications, particularly in telephony; as such, adversarial examples produced by this attack pose as a major security threat. This paper explores various methods of detecting these adversarial examples with combinations of audio preprocessing. One particular combined defense incorporating compressions, speech coding, filtering, and audio panning was shown to be quite effective against the attack on the Speech Commands Model, detecting audio adversarial examples with 93.5% precision and 91.2% recall."
+  },
+  {
+   "title": "Adversarial Example Devastation and Detection on Speech Recognition System by Adding Random Noise",
+   "year": 2023,
+   "doi": "https://doi.org/10.17743/jaes.2022.0060",
+   "id": "https://openalex.org/W3196407213",
+   "venue": "Journal of the Audio Engineering Society",
+   "cites": 6,
+   "abstract": "An automatic speech recognition (ASR) system based on a deep neural network is vulnerable to attack by an adversarial example, especially if the command-dependent ASR fails.A defense method against adversarial examples is proposed to improve the robustness and security of the ASR system. We propose an algorithm of devastation and detection on adversarial examples that can attack current advanced ASR systems. We choose an advanced text-and command-dependent ASR system as our target, generating adversarial examples by an optimization-based attack on text-dependent ASR and the GA-based algorithm on command-dependent ASR.The method is based on input transformation of adversarial examples. Different random intensities and kinds of noise are added to adversarial examples to devastate the perturbation previously added to normal examples. Experimental results show that the method performs well. For the devastation of examples, the original speech similarity after adding noise can reach 99.68%, the similarity of adversarial examples can reach zero, and the detection rate of adversarial examples can reach 94%."
+  },
+  {
+   "title": "Characterizing Audio Adversarial Examples Using Temporal Dependency",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1809.10875",
+   "id": "https://openalex.org/W2892852825",
+   "venue": "arXiv",
+   "cites": 170,
+   "abstract": "Recent studies have highlighted adversarial examples as a ubiquitous threat to different neural network models and many downstream applications. Nonetheless, as unique data properties have inspired distinct and powerful learning principles, this paper aims to explore their potentials towards mitigating adversarial inputs. In particular, our results reveal the importance of using the temporal dependency in audio data to gain discriminate power against adversarial examples. Tested on the automatic speech recognition (ASR) tasks and three recent audio adversarial attacks, we find that (i) input transformation developed from image adversarial defense provides limited robustness improvement and is subtle to advanced attacks; (ii) temporal dependency can be exploited to gain discriminative power against audio adversarial examples and is resistant to adaptive attacks considered in our experiments. Our results not only show promising means of improving the robustness of ASR systems, but also offer novel insights in exploiting domain-specific data properties to mitigate negative effects of adversarial examples."
+  },
+  {
+   "title": "Understanding adversarial attack and defense towards deep compressed neural networks",
+   "year": 2018,
+   "doi": "https://doi.org/10.1117/12.2305226",
+   "id": "https://openalex.org/W2799614624",
+   "venue": "Cyber Sensing",
+   "cites": 1,
+   "abstract": "Modern deep neural networks (DNNs) have been demonstrating a phenomenal success in many exciting applications such as computer vision, speech recognition, and natural language processing, thanks to recent machine learning model innovation and computing hardware advancement. However, recent studies show that state-of- the-art DNNs can be easily fooled by carefully crafted input perturbations that are even imperceptible to human eyes, namely “adversarial examples”, causing the emerging security concerns for DNN based intelligent systems. Moreover, to ease the intensive computation and memory resources requirement imposed by the fast-growing DNN model size, aggressively pruning the redundant model parameters through various hardware-favorable DNN techniques (i.e. hash, deep compression, circulant projection) has become a necessity. This procedure further complicates the security issues of DNN systems. In this paper, we first study the vulnerabilities of hardware-oriented deep compressed DNNs under various adversarial attacks. Then we survey the existing mitigation approaches such as gradient distillation, which is originally tailored to the software-based DNN systems. Inspired by the gradient distillation and weight reshaping, we further develop a near zero-cost but effective gradient silence (GS) method to protect both software and hardware-based DNN systems against adversarial attacks. Compared with defensive distillation, our gradient salience method can achieve better resili"
+  },
+  {
+   "title": "Towards Understanding and Mitigating Audio Adversarial Examples for Speaker Recognition",
+   "year": 2022,
+   "doi": "https://doi.org/10.1109/tdsc.2022.3220673",
+   "id": "https://openalex.org/W4312458120",
+   "venue": "IEEE Transactions on Dependable and Secure Computing",
+   "cites": 67,
+   "abstract": "Speaker recognition systems (SRSs) have recently been shown to be vulnerable to adversarial attacks, raising significant security concerns. In this work, we systematically investigate transformation and adversarial training based defenses for securing SRSs. According to the characteristic of SRSs, we present 22 diverse transformations and thoroughly evaluate them using 7 recent promising adversarial attacks (4 white-box and 3 black-box) on speaker recognition. With careful regard for best practices in defense evaluations, we analyze the strength of transformations to withstand adaptive attacks. We also evaluate and understand their effectiveness against adaptive attacks when combined with adversarial training. Our study provides thirteen useful insights and findings, many of them are new or inconsistent with the conclusions in the image and speech recognition domains, e.g., variable and constant bit rate speech compressions have different performance, and some non-differentiable transformations remain effective against current promising evasion techniques which often work well in the image domain. We demonstrate that the proposed novel feature-level transformation combined with adversarial training is rather effective compared to the sole adversarial training in a complete white-box setting, e.g., increasing the accuracy by 13.62% and attack cost by two orders of magnitude, while other transformations do not necessarily improve the overall defense capability. This work sheds "
+  },
+  {
+   "title": "Transfer-based Adversarial Attack with Rectified Adam and Color Invariance",
+   "year": 2022,
+   "doi": "https://doi.org/10.21655/ijsi.1673-7288.00283",
+   "id": "https://openalex.org/W4313216912",
+   "venue": "International Journal of Software and Informatics",
+   "cites": 1,
+   "abstract": "Deep Neural Networks (DNNs) have been widely used in object detection, image classification, natural language processing, speech recognition, and other fields. Nevertheless, DNNs are vulnerable to adversarial examples which are formed by adding imperceptible perturbations to original samples. Moreover, the same perturbation can deceive multiple classifiers across models and even across tasks. The cross-model transfer characteristics of adversarial examples limit the application of DNNs in real life, and the threat of adversarial examples to DNNs has stimulated researchers' interest in adversarial attacks. Recently, researchers have proposed several adversarial attack methods, but most of these methods (especially the black-box attack) have poor cross-model attack ability for defense models with adversarial training or input transformation in particular. Therefore, this study proposes a method to improve the transferability of adversarial examples, namely, RLI-CI-FGSM. RLI-CI-FGSM is a transfer-based attack method, which employs the gradient-based white-box attack RLI-FGSM to generate adversarial examples on the substitution model and adopts CIM to expand the source model so that RLI-FGSM can attack both the substitution model and the extended model at the same time. Specifically, RLI-FGSM integrates the RAdam optimization algorithm into the Iterative Fast Gradient Sign Method (I-FGSM) and makes use of the second-derivative information of the objective function to generate adv"
+  },
+  {
+   "title": "Adversarial Attacks on Audio Deepfake Detection: A Benchmark and Comparative Study",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2509.07132",
+   "id": "https://openalex.org/W4416065100",
+   "venue": "arXiv",
+   "cites": 16,
+   "abstract": "The widespread use of generative AI has shown remarkable success in producing highly realistic deepfakes, posing a serious threat to various voice biometric applications, including speaker verification, voice biometrics, audio conferencing, and criminal investigations. To counteract this, several state-of-the-art (SoTA) audio deepfake detection (ADD) methods have been proposed to identify generative AI signatures to distinguish between real and deepfake audio. However, the effectiveness of these methods is severely undermined by anti-forensic (AF) attacks that conceal generative signatures. These AF attacks span a wide range of techniques, including statistical modifications (e.g., pitch shifting, filtering, noise addition, and quantization) and optimization-based attacks (e.g., FGSM, PGD, C \\& W, and DeepFool). In this paper, we investigate the SoTA ADD methods and provide a comparative analysis to highlight their effectiveness in exposing deepfake signatures, as well as their vulnerabilities under adversarial conditions. We conducted an extensive evaluation of ADD methods on five deepfake benchmark datasets using two categories: raw and spectrogram-based approaches. This comparative analysis enables a deeper understanding of the strengths and limitations of SoTA ADD methods against diverse AF attacks. It does not only highlight vulnerabilities of ADD methods, but also informs the design of more robust and generalized detectors for real-world voice biometrics. It will furthe"
+  },
+  {
+   "title": "AdvBench: A Comprehensive Benchmark of Adversarial Attacks on Deepfake Detectors in Real-World Consumer Applications",
+   "year": 2025,
+   "doi": "https://doi.org/10.36227/techrxiv.176281226.62299206/v1",
+   "id": "https://openalex.org/W4416082871",
+   "venue": "TechRxiv",
+   "cites": 10,
+   "abstract": "The widespread use of generative AI has shown remarkable success in producing highly realistic deepfakes, particularly synthetic audio, and poses a serious threat to various AI-based voice biometrics in consumer applications, including speaker verification, voice-enabled smart devices, audio conferencing, face-voice association for person identification, and criminal investigations. To counteract this, several audio deepfake detection (ADD) methods have been proposed, which aim to identify subtle generative signatures that exist in deepfake audio. However, the effectiveness of these ADDs is severely undermined by adversarial attacks, known as anti-forensic (AF) attacks, that alter or conceal generative signatures. These AF attacks span a wide range of techniques, including statistical modifications (e.g., pitch shifting, noise addition, and quantization), optimization-based attacks (e.g., FGSM, PGD, and DeepFool), and generative. In this paper, we investigate the state-of-the-art (SoTA) ADDs and provide a comparative analysis to highlight their effectiveness in exposing generative signatures, as well as their vulnerabilities under adversarial conditions. We address three major challenges: i) generalizability, ii) robustness, and iii) explainability for real-world AI-based consumer systems. We conducted an extensive evaluation of three categories of ADDs: raw, spectrogram, and foundation model-based approaches on seven benchmark datasets. We applied three categories of AF atta"
+  },
+  {
+   "title": "Defense for Black-Box Attacks on Anti-Spoofing Models by Self-Supervised Learning",
+   "year": 2020,
+   "doi": "https://doi.org/10.21437/interspeech.2020-2026",
+   "id": "https://openalex.org/W3096171739",
+   "venue": "Interspeech (USB)",
+   "cites": 37,
+   "abstract": "High-performance anti-spoofing models for automatic speaker verification (ASV), have been widely used to protect ASV by identifying and filtering spoofing audio that is deliberately generated by text-to-speech, voice conversion, audio replay, etc. However, it has been shown that high-performance anti-spoofing models are vulnerable to adversarial attacks. Adversarial attacks, that are indistinguishable from original data but result in the incorrect predictions, are dangerous for anti-spoofing models and not in dispute we should detect them at any cost. To explore this issue, we proposed to employ Mockingjay, a self-supervised learning based model, to protect anti-spoofing models against adversarial attacks in the black-box scenario. Self-supervised learning models are effective in improving downstream task performance like phone classification or ASR. However, their effect in defense for adversarial attacks has not been explored yet. In this work, we explore the robustness of self-supervised learned high-level representations by using them in the defense against adversarial attacks. A layerwise noise-to-signal ratio (LNSR) is proposed to quantize and measure the effectiveness of deep models in countering adversarial noise. Experimental results on the ASVspoof 2019 dataset demonstrate that high-level representations extracted by Mockingjay can prevent the transferability of adversarial examples, and successfully counter black-box attacks."
+  },
+  {
+   "title": "Machine Vision, Not Human Vision, Guided Compression Towards Low-Latency and Robust Deep Learning Systems",
+   "year": 2020,
+   "doi": "https://doi.org/10.25148/etd.fidc008960",
+   "id": "https://openalex.org/W3133411993",
+   "venue": null,
+   "cites": 0,
+   "abstract": "Deep Neural Networks (DNNs) have been achieving extraordinary performance across many exciting real-world applications, including image classification, speech recognition, natural language processing, medical diagnosis, self-driving cars, drones, anomaly detection and recognition of voice commands. However, the de facto DNN technique in real life exposes to two critical issues: First, the ever-increasing amounts of data generated from mobile devices, sensors, and the Internet of Things (IoT) challenge the performance of the DNN system. there lack efficient solutions to reduce the power-hungry data offloading and storage on terminal devices like edge sensors, especially in face of the stringent constraints on communication bandwidth, energy, and hardware resources. Second, DNN models are inherently vulnerable to adversarial examples (AEs), i.e.malicious inputs crafted by adding small and human-imperceptible perturbations to normal inputs, strongly fooling the cognitive function of DNNs. Though image compression technique has been explored to mitigate the adversarial examples, however, existing solutions are unable to offer a good balance between the efficiency of removing adversarial perturbation on malicious inputs and classification accuracy on benign samples. This dissertation makes solid strides towards developing low-latency and robust deep learning systems by for the first time leveraging the deep understandings of the image perception difference between human vision and"
+  },
+  {
+   "title": "INOR—An Intelligent noise reduction method to defend against adversarial audio examples",
+   "year": 2020,
+   "doi": "https://doi.org/10.1016/j.neucom.2020.02.110",
+   "id": "https://openalex.org/W3012093053",
+   "venue": "Neurocomputing",
+   "cites": 11,
+   "abstract": ""
+  },
+  {
+   "title": "Enhancing the Security and Reliability of Deep Learning Systems under Attacks and Hardware Faults",
+   "year": 2022,
+   "doi": null,
+   "id": "https://openalex.org/W7132912984",
+   "venue": "Lehigh Preserve",
+   "cites": 0,
+   "abstract": "Deep Neural Networks (DNNs) have been widely applied in many real-world applications such as speech recognition, robotics, and self-driving vehicles. However, it also introduces the ever-increasing security and reliability concerns for these intelligent systems. From the security standpoint, input-based adversarial attacks can easily mislead DNNs' decisions by adding tiny and imperceptible perturbations into input samples. Aside from input-based attacks, adversarial weight attacks after DNNs are deployed to hardware engines, can also destroy the function of DNNs through active fault injection, e.g., flipping a minimal number of bits of model parameters stored in hardware memories via DRAM row-hammering. From the reliability standpoint, the emerging processing-in-memory (PIM) based on DNN accelerators built upon resistive random-access memory (ReRAM or memristor) offers orders of magnitude better energy efficiency than CMOS counterparts but suffers from hardware faults that can significantly degrade the inference accuracy. This dissertation proposes a series of effective techniques to address the security/reliability challenges of deep learning systems under different attacks/hardware-faults. In terms of deep learning security, this dissertation focuses on designing various defense approaches against two types of representative attacks: adversarial attacks (i.e., input-based attacks) and bit-flip attacks (i.e., model-based attacks). 1) Defending deep learning systems against a"
+  },
+  {
+   "title": "Towards adversarial and non-adversarial robustness of machine learning and signal processing: Fundamental limits and algorithms",
+   "year": 2021,
+   "doi": "https://doi.org/10.17077/etd.006230",
+   "id": "https://openalex.org/W4220795051",
+   "venue": null,
+   "cites": 2,
+   "abstract": "We are currently in a century of data where massive amount of data are collected and processed every day, and machine learning plays a critical role in automatically processing the data and mining useful information from it for making decisions. Despite the wide and successful applications of machine learning in different fields, the robustness of such systems cannot always be guaranteed in the sense that small variations in a certain aspect of them can result in completely wrong decisions. This prevents the applications of machine learning systems in many safety-critical scenarios such as autonomous driving. In this thesis, we push forward the research on the robustness of machine learning systems in both theregression and the classification tasks. In classification tasks, the research focus will be on how the adversarial perturbations can affect the decision making. These classifiers, especially deep learning based classifiers have been shown to be susceptible to adversarial attacks: minor well crafted changes to the input of classifiers can dramatically alter their outputs, while being unnoticeable to humans. Our starting point is an analogy between the communication model and the classification model which offers an information-theoretic viewpoint of the robustness of classifiers. We present a simple hypothesis about a feature compression property of these artificial intelligence (AI)classifiers and give theoretical arguments to show that the feature compression property "
+  },
+  {
+   "title": "8th International Conference on Machine Learning & Applications (CMLA 2026)",
+   "year": 2026,
+   "doi": "https://doi.org/10.5281/zenodo.20051012",
+   "id": "https://openalex.org/W7160407952",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "cites": 0,
+   "abstract": "8th International Conference on Machine Learning & Applications (CMLA 2026) July 16 ~ 17, 2026, London, United Kingdom https://cmla2026.org/index Scope & Topics The 8th International Conference on Machine Learning & Applications (CMLA 2026) provides a premier global forum for researchers, practitioners, and industry experts to share the latest advances in machine learning theory, methodologies, and real world applications. As machine learning continues to transform science, engineering, business, and society, CMLA 2026 aims to bring together a diverse community to exchange ideas, present innovative research, and explore emerging challenges and opportunities in the field. The conference welcomes high quality contributions that demonstrate significant progress in foundational machine learning, cutting edge algorithms, large scale systems, and domain specific applications. Authors are invited to submit original research articles, case studies, survey papers, and industrial experiences that highlight meaningful advances in machine learning and its rapidly expanding ecosystem. CMLA 2026 encourages submissions across a broad range of topics, including but not limited to the areas listed below. By fostering collaboration between academia, industry, and research institutions, the conference seeks to accelerate innovation, deepen scientific understanding, and support the development of next generation machine learning technologies. Topics of interest include, but are not limited to, t"
+  }
+ ],
+ "qid": "Q1c-OA",
+ "db": "openalex",
+ "q": "(\"adversarial example\" OR \"adversarial attack\" OR \"adversarial perturbation\") AND (\"speech recognition\" OR \"audio classification\" OR \"speaker verification\") AND (defense OR defence) AND (compression OR MP3 OR \"input transformation\" OR quantization)",
+ "date": "2026-12-09"
+}

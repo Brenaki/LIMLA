@@ -1,0 +1,46 @@
+{
+ "count": 6,
+ "url": "https://export.arxiv.org/api/query?search_query=%28abs%3A%22adversarial+example%22+OR+abs%3A%22adversarial+attack%22%29+AND+%28abs%3Aspeech+OR+abs%3Aaudio%29+AND+abs%3Adefense+AND+%28abs%3Acompression+OR+abs%3AMP3+OR+abs%3A%22input+transformation%22%29&max_results=40&sortBy=relevance",
+ "results": [
+  {
+   "title": "Isolated and Ensemble Audio Preprocessing Methods for Detecting Adversarial Examples against Automatic Speech Recognition",
+   "year": "2018",
+   "id": "http://arxiv.org/abs/1809.04397v1",
+   "abstract": "An adversarial attack is an exploitative process in which minute alterations are made to natural inputs, causing the inputs to be misclassified by neural models. In the field of speech recognition, this has become an issue of increasing significance. Although adversarial attacks were originally introduced in computer vision, they have since infiltrated the realm of speech recognition. In 2017, a genetic attack was shown to be quite potent against the Speech Commands Model. Limited-vocabulary speech classifiers, such as the Speech Commands Model, are used in a variety of applications, particularly in telephony; as such, adversarial examples produced by this attack pose as a major security threat. This paper explores various methods of detecting these adversarial examples with combinations of audio preprocessing. One particular combined defense incorporating compressions, speech coding, filtering, and audio panning was shown to be quite effective against the attack on the Speech Commands Model, detecting audio adversarial examples with 93.5% precision and 91.2% recall."
+  },
+  {
+   "title": "ADAGIO: Interactive Experimentation with Adversarial Attack and Defense for Audio",
+   "year": "2018",
+   "id": "http://arxiv.org/abs/1805.11852v1",
+   "abstract": "Adversarial machine learning research has recently demonstrated the feasibility to confuse automatic speech recognition (ASR) models by introducing acoustically imperceptible perturbations to audio samples. To help researchers and practitioners gain better understanding of the impact of such attacks, and to provide them with tools to help them more easily evaluate and craft strong defenses for their models, we present ADAGIO, the first tool designed to allow interactive experimentation with adversarial attacks and defenses on an ASR model in real time, both visually and aurally. ADAGIO incorporates AMR and MP3 audio compression techniques as defenses, which users can interactively apply to attacked audio samples. We show that these techniques, which are based on psychoacoustic principles, effectively eliminate targeted attacks, reducing the attack success rate from 92.5% to 0%. We will demonstrate ADAGIO and invite the audience to try it on the Mozilla Common Voice dataset."
+  },
+  {
+   "title": "Characterizing Audio Adversarial Examples Using Temporal Dependency",
+   "year": "2018",
+   "id": "http://arxiv.org/abs/1809.10875v2",
+   "abstract": "Recent studies have highlighted adversarial examples as a ubiquitous threat to different neural network models and many downstream applications. Nonetheless, as unique data properties have inspired distinct and powerful learning principles, this paper aims to explore their potentials towards mitigating adversarial inputs. In particular, our results reveal the importance of using the temporal dependency in audio data to gain discriminate power against adversarial examples. Tested on the automatic speech recognition (ASR) tasks and three recent audio adversarial attacks, we find that (i) input transformation developed from image adversarial defense provides limited robustness improvement and is subtle to advanced attacks; (ii) temporal dependency can be exploited to gain discriminative power against audio adversarial examples and is resistant to adaptive attacks considered in our experiments. Our results not only show promising means of improving the robustness of ASR systems, but also offer novel insights in exploiting domain-specific data properties to mitigate negative effects of adversarial examples."
+  },
+  {
+   "title": "Adversarial Example Devastation and Detection on Speech Recognition System by Adding Random Noise",
+   "year": "2021",
+   "id": "http://arxiv.org/abs/2108.13562v3",
+   "abstract": "An automatic speech recognition (ASR) system based on a deep neural network is vulnerable to attack by an adversarial example, especially if the command-dependent ASR fails. A defense method against adversarial examples is proposed to improve the robustness and security of the ASR system. We propose an algorithm of devastation and detection on adversarial examples that can attack current advanced ASR systems. We choose an advanced text- and command-dependent ASR system as our target, generating adversarial examples by an optimization-based attack on text-dependent ASR and the GA-based algorithm on command-dependent ASR. The method is based on input transformation of adversarial examples. Different random intensities and kinds of noise are added to adversarial examples to devastate the perturbation previously added to normal examples. Experimental results show that the method performs well. For the devastation of examples, the original speech similarity after adding noise can reach 99.68%, the similarity of adversarial examples can reach zero, and the detection rate of adversarial examples can reach 94%."
+  },
+  {
+   "title": "Towards Understanding and Mitigating Audio Adversarial Examples for Speaker Recognition",
+   "year": "2022",
+   "id": "http://arxiv.org/abs/2206.03393v1",
+   "abstract": "Speaker recognition systems (SRSs) have recently been shown to be vulnerable to adversarial attacks, raising significant security concerns. In this work, we systematically investigate transformation and adversarial training based defenses for securing SRSs. According to the characteristic of SRSs, we present 22 diverse transformations and thoroughly evaluate them using 7 recent promising adversarial attacks (4 white-box and 3 black-box) on speaker recognition. With careful regard for best practices in defense evaluations, we analyze the strength of transformations to withstand adaptive attacks. We also evaluate and understand their effectiveness against adaptive attacks when combined with adversarial training. Our study provides lots of useful insights and findings, many of them are new or inconsistent with the conclusions in the image and speech recognition domains, e.g., variable and constant bit rate speech compressions have different performance, and some non-differentiable transformations remain effective against current promising evasion techniques which often work well in the image domain. We demonstrate that the proposed novel feature-level transformation combined with adversarial training is rather effective compared to the sole adversarial training in a complete white-box setting, e.g., increasing the accuracy by 13.62% and attack cost by two orders of magnitude, while other transformations do not necessarily improve the overall defense capability. This work sheds f"
+  },
+  {
+   "title": "SteeringFrames: Innocuous Changes that Steer Multimodal Language Models",
+   "year": "2026",
+   "id": "http://arxiv.org/abs/2611.40293v1",
+   "abstract": "Content Warning: this research paper includes hostile or harmful model outputs. Multimodal Large Language Models (MLLMs) extend LLMs to vision and audio, but these continuous input channels also expose them to adversarial attacks. We show that tools from mechanistic interpretability can be used to build targeted, innocuous perturbations that steer MLLM behavior. We introduce *SteeringFrames*, which encodes steering vectors into universal picture frames that change only an image's border and into short clips prepended to audio, pushing Vision and Audio LLMs toward compliant, evil, or sycophantic personas. Once trained, a frame or clip works zero-shot on unseen images and questions, with no access to model internals at inference. We evaluate on 9 Vision LLMs and 3 Audio LLMs from five model families. Compared with four prior attacks on vision-language models, ours achieves the highest average scores on jailbreaking benchmarks across three model families while altering the image the least. SteeringFrames can be trained to survive naive defenses such as blurring and compression, so removing it costs the defender accuracy on clean inputs. Beyond safety behaviors, magnifying the refusal direction with SteeringFrames cuts accuracy on visual question answering, audio question answering, and speech transcription by 95% on average. SteeringFrames also survives fine-tuning: a sandbagging frame trained on the base model makes its math and coding checkpoints quietly underperform, lowering"
+  }
+ ],
+ "qid": "Q1c-AX",
+ "db": "arxiv",
+ "q": "(abs:\"adversarial example\" OR abs:\"adversarial attack\") AND (abs:speech OR abs:audio) AND abs:defense AND (abs:compression OR abs:MP3 OR abs:\"input transformation\")",
+ "date": "2026-12-09"
+}

@@ -1,0 +1,127 @@
+{
+ "count": 13,
+ "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3Aadversarial+AND+%28%22JPEG+2000%22+OR+JPEG2000+OR+WebP+OR+AVIF+OR+BPG+OR+%22learned+image+compression%22+OR+%22neural+image+compression%22%29+AND+%28classification+OR+classifier+OR+recognition%29%2Cpublication_year%3A2016-2026&per-page=40&sort=relevance_score%3Adesc",
+ "results": [
+  {
+   "title": "Transferable Learned Image Compression-Resistant Adversarial Perturbations",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/dcc58796.2024.00099",
+   "id": "https://openalex.org/W4398163983",
+   "venue": "DCC",
+   "cites": 5,
+   "abstract": "With the rapid evolution of advanced image compression, DNN-based learned image compression has emerged as the promising approach for transmitting images in many security-critical applications, such as cloud-based face recognition and autonomous driving, due to its superior performance over traditional compression. There is a pressing need to fully investigate the robustness of a classification system post-processed by learned image compression. To bridge this research gap, we explore the adversarial attack on Learned Image Compression Classification System (LICCS) that targets image classification models that utilize learned image compressors as preprocessing modules. To perform an adversarial attack on an image within the LICCS, the goal is to introduce the adversarial perturbation δ to the source image X that causes the reconstructed adversarial examples gs(Q(ga(X+δ))) to be misclassified by the classification model, which can be formulated as follows:\\begin{equation*}\\begin{array}{ll} {\\mathop {\\arg \\max }\\limits_i f{{\\left({{g_s}\\left({Q\\left({{g_a}\\left({{\\mathbf{X + \\delta }}}\\right)}\\right)}\\right)}\\right)}_i} \\ne y,}&{{\\text{s}}{\\text{.t}}{\\text{.}}\\parallel \\delta {\\parallel _p} \\leq \\varepsilon .} \\end{array}\\tag{1}\\end{equation*}"
+  },
+  {
+   "title": "Neural Image Compression: Lossy and Lossless Algorithms",
+   "year": 2021,
+   "doi": "https://doi.org/10.3929/ethz-b-000476480",
+   "id": "https://openalex.org/W3172217436",
+   "venue": "Repository for Publications and Research Data (ETH Zurich)",
+   "cites": 5,
+   "abstract": "Bildkomprimierung mit neuronalen Netzen wird stetig populärer. In dieser Dissertation präsentieren wir vier Algorithmen für die neuronale Bildkomprimierung, zwei für verlustfreie Komprimierung und zwei für verlustbehaftete Komprimierung. Wir beginnen mit dem ersten praxistauglichen gelernten verlustfreien Komprimierungsalgorithmus, der die populären Algorithmen PNG, WebP, und JPEG2000 übertrifft. Der Algorithmus setzt auf ein komplett parallelisierbares hierarchisches Wahrscheinlichkeitsmodell, das wir für adaptives Arithmetic Coding verwenden. Das Model ist ein \"Convolutional Neural Network\" (CNN, zu dt.etwa \"neuronales Faltungsnetzwerk\") und wird end-to-end für die Komprimierung gelernt. Wir zeigen, wie dieser Ansatz mit autoregressiven generativen Modellen in Bezug steht, wie zum Beispiel PixelCNN, und wie unser Ansatz Grössenordnungen schneller ist, weil er i) die Wahrscheinlichkeitsverteilung von Bildern zusammen mit den gelernten Repräsentationen lernt, anstatt nur die Bildverteilung im RGB-Raum zu lernen, und ii) nur drei Forwardpasses durch das CNN benötigt, um die Verteilung von jedem Pixel anzugeben, anstatt einen Forwarpass pro Pixel. Dadurch erreichen wir ein bis zu zwei Grössenordnungen schnelleres Sampling als das schnellste PixelCNN (Multiscale-PixelCNN). Der zweite verlustfreie Algorithmus, den wir zeigen, übertrifft den ersten Algorithmus, indem er auf dem leistungsfähigen verlustbehafteten Bildkomprimierungsalgorithmus BPG aufbaut. Der gezeigte Algorithmus t"
+  },
+  {
+   "title": "Control Your View: High-Resolution Global Semantic Manipulation in Learned Image Compression",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2605.08727",
+   "id": "https://openalex.org/W7160944724",
+   "venue": "arXiv",
+   "cites": 1,
+   "abstract": "Learned image compression (LIC) integrates deep neural networks (DNNs) to map high-dimensional images into compact latent representations, reducing redundancy and achieving superior rate-distortion (RD) performance in benign settings. Unfortunately, due to inherent vulnerabilities in DNNs, LIC systems are susceptible to adversarial perturbations that lead to downstream deterioration, compression rate degradation, untargeted distortion, and both local semantic manipulation (LSM) and low-resolution ($3\\times28\\times28$) global semantic manipulation (GSM). However, high-resolution GSM remains unexplored due to its intractability. Notably, the existing project gradient descent (PGD) method achieves near-perfect white-box attacks for classification, segmentation, and other tasks, yet fails to generalize to high-resolution GSM. Our theoretical and empirical analyses reveal that well-performing GSM drives adversarial examples from the Identity Region to the Amplification Region through the Lazying-Oscillating-Refining stages. General $\\ell_{\\infty}$-bounded attacks fail on high-resolution GSM because their step-size schedules cannot accommodate both the Oscillating and Refining stages. Based on this, we propose the Periodic Geometric Decay schedule that enables $\\ell_{\\infty}$-bounded high-resolution GSM. To verify our approach, we integrate it with PGD, yielding a minimal variant, PGD$^{2}$-GSM. Extensive experiments on the Kodak $(3\\times768\\times512)$ demonstrate that our PGD$^{2"
+  },
+  {
+   "title": "T-MLA: A targeted multiscale log–exponential attack framework for neural image compression",
+   "year": 2026,
+   "doi": "https://doi.org/10.1016/j.ins.2026.123143",
+   "id": "https://openalex.org/W7125527027",
+   "venue": "Information Sciences",
+   "cites": 5,
+   "abstract": ""
+  },
+  {
+   "title": "A Defense against Adversarial Examples via Image Squeezing",
+   "year": 2019,
+   "doi": "https://doi.org/10.1109/icicta49267.2019.00044",
+   "id": "https://openalex.org/W3010484564",
+   "venue": "International Conference on Intelligent Computation Technology and Automation",
+   "cites": 2,
+   "abstract": "As is known to all, deep neural networks have shown superior performance in many image classification tasks, but it is vulnerable to attack by adversarial examples, which are added tiny perturbations on the original examples to fool deep neural networks. Many previous defenses focused on mdifying model structure to enhance the robustness of the neural networks. In this paper, an image squeezing method proposed can help to classify images correctly, before inputing images to deep neural networks, image webp squeezng can destory the perturbation of adversarial examples. Firstly, it is necessary to generate corresponding adversarial examples of the neural networks, which can completely fool classifier, then apply webp squeezing to adversarial examples, and put them into the classifier to regain the correct image classification results. Our experiments on CIFAR-10 dataset demonstrated that webp image squeezing can help neural networsk classify adversarial examples correctly. And our method proposed in this paper can effectively resist FGSM, One-pixel attack and C&W attack, and its recognition accuracy is improved by more than 5% compared with the HGD method."
+  },
+  {
+   "title": "Defense against adversarial attacks by low‐level image transformations",
+   "year": 2020,
+   "doi": "https://doi.org/10.1002/int.22258",
+   "id": "https://openalex.org/W3044541995",
+   "venue": "International Journal of Intelligent Systems",
+   "cites": 29,
+   "abstract": "Deep neural networks (DNNs) are vulnerable to adversarial examples, which can fool classifiers by maliciously adding imperceptible perturbations to the original input. Currently, a large number of research on defending adversarial examples pay little attention to the real-world applications, either with high computational complexity or poor defensive effects. Motivated by this observation, we develop an efficient preprocessing module to defend adversarial attacks. Specifically, before an adversarial example is fed into the model, we perform two low-level image transformations, WebP compression and flip operation, on the picture. Then we can get a de-perturbed sample that can be correctly classified by DNNs. WebP compression is utilized to remove the small adversarial noises. Due to the introduction of loop filtering, there will be no square effect like JPEG compression, so the visual quality of the denoised image is higher. And flip operation, which flips the image once along one side of the image, destroys the specific structure of adversarial perturbations. By taking class activation mapping to localize the discriminative image regions, we show that flipping image may mitigate adversarial effects. Extensive experiments demonstrate that the proposed scheme outperforms the state-of-the-art defense methods. It can effectively defend adversarial attacks while ensuring only slight accuracy drops on normal images."
+  },
+  {
+   "title": "War: An Efficient Pre-processing Method for Defending Adversarial Attacks",
+   "year": 2020,
+   "doi": "https://doi.org/10.1007/978-3-030-62460-6_46",
+   "id": "https://openalex.org/W3105849702",
+   "venue": "Lecture notes in computer science",
+   "cites": 4,
+   "abstract": ""
+  },
+  {
+   "title": "Progressive Deep Image Compression for Hybrid Contexts of Image Classification and Reconstruction",
+   "year": 2022,
+   "doi": "https://doi.org/10.1109/jsac.2022.3221998",
+   "id": "https://openalex.org/W4312051502",
+   "venue": "IEEE Journal on Selected Areas in Communications",
+   "cites": 26,
+   "abstract": "Progressive deep image compression (DIC) with hybrid contexts is an under-investigated problem that aims to jointly maximize the utility of a compressed image for multiple contexts or tasks under variable rates. In this paper, we consider the contexts of image reconstruction and classification. We propose a DIC framework, called residual-enhanced mask-based progressive generative coding (RMPGC), designed for explicit control of the performance within the rate-distortion-classification-perception (RDCP) trade-off. Three independent mechanisms are introduced to yield a semantically structured latent representation that can support parameterized control of rate and context adaptation. Experimental results show that the proposed RMPGC outperforms a benchmark DIC scheme using the same generative adversarial nets (GANs) backbone in all six metrics related to classification, distortion, and perception. Moreover, RMPGC is a flexible framework that can be applied to different neural network backbones. Some typical implementations are given and shown to outperform the classic BPG codec and four state-of-the-art DIC schemes in classification and perception metrics, with a slight degradation in distortion metrics. Our proposal of a nonlinear-neural-coded and richly structured latent space makes the proposed DIC scheme well suited for image compression in wireless communications, multi-user broadcasting, and multi-tasking applications."
+  },
+  {
+   "title": "Learning based Facial Image Compression with semantic fidelity metric",
+   "year": 2019,
+   "doi": "https://doi.org/10.1016/j.neucom.2019.01.086",
+   "id": "https://openalex.org/W2906071635",
+   "venue": "Neurocomputing",
+   "cites": 34,
+   "abstract": ""
+  },
+  {
+   "title": "Implementation of an Efficient Image Transmission Algorithm for Unmanned Surface Vehicles Based on Semantic Communication",
+   "year": 2023,
+   "doi": "https://doi.org/10.3390/jmse11122280",
+   "id": "https://openalex.org/W4389190924",
+   "venue": "Journal of Marine Science and Engineering",
+   "cites": 7,
+   "abstract": "With the increasingly maturing technology of unmanned surface vehicles (USVs), their applications are becoming more and more widespread. In order to meet operational requirements in complex scenarios, the real-time interaction and linkage of a large amount of information is required between USVs, between USVs and mother ships, and between USVs and shore-based monitoring systems. Visual images are the main perceptual information gathered from USVs, and their efficient transmission and recognition directly affect the real-time performance of information exchange. However, poor maritime communication signals, strong channel interference, and low bandwidth pose great challenges to efficient image transmission. Traditional image transmission methods have difficulty meeting the real-time and image quality requirements of visual image transmissions from USVs. Therefore, this paper proposes an efficient method for visual image transmission from USVs based on semantic communication. A self-encoder network for semantic encoding which compresses the image into low-dimensional latent semantics through the encoding end, thereby preserving semantic information while greatly reducing the amount of data transmitted, is designed. On the other hand, a generative adversarial network is designed for semantic decoding. The decoding end decodes and reconstructs high-quality images from the semantic information transmitted through the channel, thereby improving the efficiency of image transmission."
+  },
+  {
+   "title": "Blood Group Detection using Image Processing",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/scopes64467.2024.10990936",
+   "id": "https://openalex.org/W4410428800",
+   "venue": "International Conference on Signal Processing, Communication, Power and Embedded System (SCOPES)",
+   "cites": 2,
+   "abstract": "As a diagnostic check, blood group detection is a crucial factor in ensuring the safety of medical procedures including blood transfusions, organ transplants as well as surgeries. Identification of blood group is one of the most pivotal diagnostic procedures which safeguards the operations of the clinical treatments. To enhance the results and make the visualization data clearer and of higher quality, an improved Iris dataset is first used and then the pictures are pre-processed. As part of the enhancement of the resolutions and also to keep significant features, the photos are subjected to the WebP optimization and Super-Resolution Generative Adversarial Network (SRGAN). Local Binary Patterns (LBP) which can be utilized to extract features after the enhancement of the picture, so as to get the texture and edge information required in iris pattern recognition. After that, these traits are retrieved and fed into a Convolutional Neural Network (CNN) which is used to train the deep learning model to be able to distinguish between different patterns of iris. For the evaluation of accuracy and performance of the suggested methodology a detailed analysis is conducted. The results are also indicative of the fact that recognition systems based on iris prove to be considerably better when SRGAN for super-resolution, along with LBP feature extraction, and training based on CNN are incorporated simultaneously. In practical application this method offers great solution for biometric iden"
+  },
+  {
+   "title": "Knowledge Graph-Enhanced Robust Cognitive Semantic Communication Against Semantic Impairment",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/tcomm.2025.3649647",
+   "id": "https://openalex.org/W7117530080",
+   "venue": "IEEE Transactions on Communications",
+   "cites": 4,
+   "abstract": "Semantic communication has shown exceptional performance in various tasks, such as image classification, owing to the advancements in deep learning technologies. However, due to the openness of wireless channels and the vulnerability of neural networks, semantic communication faces significant challenges from semantic impairment in the physical channel. In this paper, semantic impairment refers to the minor perturbations that cause discrepancies between the received features and the expected ones, which can lead to errors in image classification. We design four constraints from the perspectives of semantic level, concealment level and efficiency level to simulate potential malicious semantic impairment. These constraints are employed to generate adversarial perturbations specifically targeting semantic communication systems, ensuring that the perturbations can more effectively disrupt the normal function of the systems. Moreover, we innovatively propose knowledge graph enhanced anti-impairment cognitive semantic communication, which combines knowledge graph and adversarial training to boost robustness against semantic impairment. Specifically, we leverage the shared knowledge graph to transmit triplet information from the transmitter to the receiver in the form of indices and introduce the triplet information as additional information into the decoder to facilitate the decoding process. Simulation results show that our proposed knowledge graph enhanced cognitive semantic comm"
+  },
+  {
+   "title": "A Knowledge Graph Enhanced Method for Semantic Noise Resistance",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/wcsp68525.2025.1010199",
+   "id": "https://openalex.org/W7125914270",
+   "venue": "International Conference on Wireless Communications and Signal Processing (WCSP)",
+   "cites": 1,
+   "abstract": "Semantic communication has shown exceptional performance in various tasks owing to the advancements in deep learning technologies. However, due to the openness of wireless channels and the vulnerability of neural networks, semantic communication faces significant challenges from semantic noise in the physical channel. In this paper, we innovatively propose knowledge graph enhanced anti-noise cognitive semantic communication(K-SC), which combines knowledge graph and adversarial training to boost robustness against semantic noise. Specifically, we extract key textual modality information from the image modality through a text generation process at the transmitter side and convert it into triplet form using entity extraction techniques. Based on a shared knowledge graph between the transmitter and receiver, the extracted triplets are transmitted in the form of indices. At the receiver side, the corresponding triplet information is incorporated into the decoder as auxiliary knowledge to enhance the accuracy of the semantic decoding process. Simulation results show that our proposed knowledge graph enhanced cognitive semantic communication system achieves higher classification accuracy and robustness in environments with low SNR and semantic noise, compared to existing BPG and Deep JSCC schemes."
+  }
+ ],
+ "qid": "Q3a-OA",
+ "db": "openalex",
+ "q": "adversarial AND (\"JPEG 2000\" OR JPEG2000 OR WebP OR AVIF OR BPG OR \"learned image compression\" OR \"neural image compression\") AND (classification OR classifier OR recognition)",
+ "date": "2026-12-09"
+}

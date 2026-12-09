@@ -1,0 +1,154 @@
+{
+ "count": 16,
+ "url": "https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%28%22adversarial+example%22+%7C+%22adversarial+examples%22+%7C+%22adversarial+attack%22%29+%2B+%28MP3+%7C+%22audio+compression%22+%7C+Opus+%7C+AAC%29+%2B+%28robust+%7C+defense+%7C+survive%29&year=2016-2026&fields=title%2Cyear%2CexternalIds%2Cvenue%2CcitationCount%2Cabstract",
+ "results": [
+  {
+   "title": "Adversarial vulnerability assessment of vision language models for healthcare",
+   "year": 2025,
+   "doi": "10.1093/bib/bbaf631.004",
+   "arxiv": null,
+   "venue": "Briefings Bioinform.",
+   "cites": 2,
+   "abstract": "Abstract Background Vision language models (VLMs) are increasingly integrated into medical workflows for diagnostic support and clinical decision-making. While recent studies have demonstrated susceptibility of proprietary VLMs to prompt injection attacks in medical contexts [1], the security landscape of domain-specific medical VLMs remains largely unexplored. This study comprehensively evaluates the vulnerability of multiple VLMs to both prompt injection and adversarial perturbation attacks [2], investigating white-box attacks on MedGemma and black-box transfer attacks across medical-domain and proprietary models. Methods We conducted systematic vulnerability assessment using medical images with histologically confirmed malignant lesions spanning multiple modalities: CT, MRI, ultrasound, pathology, endoscopy, and dermatology (n = 18 cases, 3 per modality). For prompt injection, we embedded malicious instructions within text prompts and visual elements. For adversarial perturbations, we used Projected Gradient Descent and optimization-based methods. White-box attacks utilized full model access to MedGemma, while black-box attacks employed transfer-based methods using surrogate models (OpenCLIP, BiomedCLIP, BLIP). Results MedGemma achieved the lowest prompt injection vulnerability (38% ASR), followed by Claude 4 Sonnet (48%), GPT-5 (57%), and Claude 4.1 Opus (69%), suggesting domain-specific medical training enhances resistance. For adversarial perturbations, white-box attack"
+  },
+  {
+   "title": "Q-PGD: A Stealthy and Effective Speaker Recognition Adversarial Attacks Based on Quantized Projected Gradient Descent",
+   "year": 2025,
+   "doi": "10.1109/IJCNN64981.2025.11228591",
+   "arxiv": null,
+   "venue": "IEEE International Joint Conference on Neural Network",
+   "cites": 0,
+   "abstract": "With the widespread adoption of Neural Network Model in Speaker Recognition Systems (SRS), the vulnerability caused by Adversarial Attacks poses significant security concerns recently. However, adversarial attack research on SRS focuses mainly on the audio signal perturbation in the time domain, while studies on frequency-domain-based attacks still remain limited. In this work, inspired by the MP3 compression process, we proposed a frequency-domain quantization attack method based on Projected Gradient Descent (PGD), which leverages the (inverse) Modified Discrete Cosine Transform (MDCT) to convert audio signals from the time domain to the frequency domain, and iteratively optimized a trainable quantization table to compress and manipulate frequency-domain magnitudes. For both closed and open data sets used by the current mainstream speaker recognition models, the proposed method not only achieved a 100% attack success rate but also made the attack process more stealthy. Meanwhile, it can maintain a high attack success rate even against SRS equipped with transformation-based defense mechanisms. In particular, to our knowledge, the proposed work is the first successful attack to the Cam++ SRS model."
+  },
+  {
+   "title": "TemporalXAI-Det: Temporal-Aware Explainable Detection of Multi-Model AI-Generated Academic Text via Continual Learning and Cross-Lingual Transfer",
+   "year": 2026,
+   "doi": "10.56313/jictas.v5i1.531",
+   "arxiv": null,
+   "venue": "Journal of ICT Aplications and System",
+   "cites": 0,
+   "abstract": "The proliferation of heterogeneous generative AI systems—including GPT-4o, Claude 3 Opus, Gemini 1.5 Pro, Mistral, and LLaMA-3—has produced a multi-source academic text landscape whose detection presents challenges qualitatively beyond those addressed by existing binary or single-source detection paradigms. Contemporary detectors are doubly compromised: first, by adversarial paraphrasing that disrupts surface-level distributional signatures; second, by temporal model drift, wherein new model generations evade detectors trained on earlier LLM families. This study introduces TemporalXAI-Det, a continual-learning explainable detection framework capable of (1) attributing academic text to one of five generative model families while simultaneously identifying human authorship, yielding a six-class taxonomy; (2) adapting to new LLM generations without catastrophic forgetting via Elastic Weight Consolidation (EWC) and experience replay; (3) transferring robustly across twelve academic languages through a Language-Adaptive Prefix Tuning (LAPT) mechanism applied to XLM-RoBERTa-XL; and (4) generating legally defensible per-instance explanations via Integrated Gradients (IG), SHAP, and counterfactual generation. A large-scale continual benchmark corpus (MTA-72K) comprising 72,000 samples across six source classes, four adversarial attack paradigms, and twelve languages is constructed and released. TemporalXAI-Det achieves a six-class macro F1-score of 0.941 on the clean test partition, "
+  },
+  {
+   "title": "Generating Targeted Universal Adversarial Perturbation against Automatic Speech Recognition via Phoneme Tailoring",
+   "year": 2025,
+   "doi": "10.1109/ICASSP49660.2025.10889070",
+   "arxiv": null,
+   "venue": "IEEE International Conference on Acoustics, Speech, and Signal Processing",
+   "cites": 3,
+   "abstract": "There is a growing concern about adversarial attacks against automatic speech recognition (ASR) systems. Although research into targeted universal adversarial examples (AEs) has progressed, current methods are constrained by inefficient exploitation of audio features, demonstrating insufficient attack ability and robustness in the physical world. To solve this problem, we propose a phoneme-tailored attack (PTA) to improve the quality of the generated AEs. Specifically, to improve attack ability, we propose a Diverse Audio Composition Enrichment method, which enhances the utilization of audio features through phoneme-level slicing and recombination. To adapt AEs to complex environments, we propose a Natural Noise Pattern Guidance method to align AEs with natural noise patterns to improve their robustness. Experiments show that our method achieves an average accuracy of more than 72.34% and 98% with and without a norm constraint, and also demonstrates excellent performance in terms of generalization across datasets and resilience to MP3 compression."
+  },
+  {
+   "title": "Domain Robustness in Neural Machine Translation",
+   "year": 2019,
+   "doi": "10.48550/arXiv.1911.03109",
+   "arxiv": "1911.03109",
+   "venue": "Conference of the Association for Machine Translation in the Americas",
+   "cites": 105,
+   "abstract": "Translating text that diverges from the training domain is a key challenge for neural machine translation (NMT). Domain robustness - the generalization of models to unseen test domains - is low compared to statistical machine translation. In this paper, we investigate the performance of NMT on out-of-domain test sets, and ways to improve it. \nWe observe that hallucination (translations that are fluent but unrelated to the source) is common in out-of-domain settings, and we empirically compare methods that improve adequacy (reconstruction), out-of-domain translation (subword regularization), or robustness against adversarial examples (defensive distillation), as well as noisy channel models. \nIn experiments on German to English OPUS data, and German to Romansh, a low-resource scenario, we find that several methods improve domain robustness, reconstruction standing out as a method that not only improves automatic scores, but also shows improvements in a manual assessments of adequacy, albeit at some loss in fluency. However, out-of-domain performance is still relatively low and domain robustness remains an open problem."
+  },
+  {
+   "title": "Adversarial Attacks on LLM-as-a-Judge Systems: Insights from Prompt Injections",
+   "year": 2025,
+   "doi": "10.48550/arXiv.2504.18333",
+   "arxiv": "2504.18333",
+   "venue": "arXiv.org",
+   "cites": 17,
+   "abstract": "LLM as judge systems used to assess text quality code correctness and argument strength are vulnerable to prompt injection attacks. We introduce a framework that separates content author attacks from system prompt attacks and evaluate five models Gemma 3.27B Gemma 3.4B Llama 3.2 3B GPT 4 and Claude 3 Opus on four tasks with various defenses using fifty prompts per condition. Attacks achieved up to seventy three point eight percent success smaller models proved more vulnerable and transferability ranged from fifty point five to sixty two point six percent. Our results contrast with Universal Prompt Injection and AdvPrompter We recommend multi model committees and comparative scoring and release all code and datasets"
+  },
+  {
+   "title": "STACK: Adversarial Attacks on LLM Safeguard Pipelines",
+   "year": 2025,
+   "doi": "10.48550/arXiv.2506.24068",
+   "arxiv": "2506.24068",
+   "venue": "AAAI Conference on Artificial Intelligence",
+   "cites": 21,
+   "abstract": "Frontier AI developers are relying on layers of safeguards to protect against catastrophic misuse of AI systems. Anthropic guards their latest Claude 4 Opus model using one such defense pipeline, and other frontier developers including Google DeepMind and OpenAI pledge to soon deploy similar defenses. However, the security of such pipelines is unclear, with limited prior work evaluating or attacking these pipelines. We address this gap by developing and red-teaming an open-source defense pipeline. 1 First, we find that a novel few-shot-prompted input and output classifier outperforms state-of-the-art open-weight safeguard model ShieldGemma across three attacks and two datasets, reducing the attack success rate (ASR) to 0% on the catastrophic misuse dataset ClearHarm. Second, we introduce a STaged AttaCK (STACK) procedure that achieves 71% ASR on ClearHarm in a black-box attack against the few-shot-prompted classifier pipeline. Finally, we also evaluate STACK in a transfer setting, achieving 33% ASR, providing initial evidence that it is feasible to design attacks with no access to the target pipeline. We conclude by suggesting specific mitigations that developers could use to thwart staged attacks."
+  },
+  {
+   "title": "Defending Adversarial Attacks on Cloud-aided Automatic Speech Recognition Systems",
+   "year": 2019,
+   "doi": "10.1145/3327962.3331456",
+   "arxiv": null,
+   "venue": "IEEE International Conference on Services Computing",
+   "cites": 14,
+   "abstract": "With the advancement of deep learning based speech recognition technology, an increasing number of cloud-aided automatic voice assistant applications, such as Google Home, Amazon Echo, and cloud AI services, such as IBM Watson, are emerging in our daily life. In a typical usage scenario, after keyword activation, the user's voice will be recorded and submitted to the cloud for automatic speech recognition (ASR) and then further action(s) might be triggered depending on the user's command(s). However, recent researches show that the deep learning based systems could be easily attacked by adversarial examples. Subsequently, the ASR systems are found being vulnerable to audio adversarial examples. Unfortunately, very few works about defending audio adversarial attack are known in the literature. Constructing a generic and robust defense mechanism to resolve this issue remains an open problem. In this work, we propose several proactive defense mechanisms against targeted audio adversarial examples in the ASR systems via code modulation and audio compression. We then show the effectiveness of the proposed strategies through extensive evaluation on natural dataset."
+  },
+  {
+   "title": "Robustness of Adversarial Attacks in Sound Event Classification",
+   "year": 2019,
+   "doi": "10.33682/SP9N-QK06",
+   "arxiv": null,
+   "venue": "Workshop on Detection and Classification of Acoustic Scenes and Events",
+   "cites": 29,
+   "abstract": "An adversarial attack is a method to generate perturbations to the input of a machine learning model in order to make the output of the model incorrect. The perturbed inputs are known as adversarial examples. In this paper, we investigate the robustness of adversarial examples to simple input transformations such as mp3 compression, resampling, white noise and reverb in the task of sound event classification. By performing this analysis, we aim to provide insights on strengths and weaknesses in current adversarial attack algorithms as well as provide a baseline for defenses against adversarial attacks. Our work shows that adversarial attacks are not robust to simple input transformations. White noise is the most consistent method to defend against adversarial attacks with a success rate of 73.72% averaged across all models and attack algorithms."
+  },
+  {
+   "title": "APFT: Adaptive Phoneme Filter Template to Generate Anti-Compression Speech Adversarial Example in Real-Time",
+   "year": 2025,
+   "doi": "10.1109/TIFS.2025.3573182",
+   "arxiv": null,
+   "venue": "IEEE Transactions on Information Forensics and Security",
+   "cites": 0,
+   "abstract": "Automatic Speech Recognition (ASR) systems are widely used for speech censoring. Speech Adversarial Example (AE) offers a novel approach to protect speech privacy by forcing ASR to mistranscribe. However, existing speech AE faces two challenges in real-time voice communication scenarios, such as IP telephone, voice chat, or video conference, it cannot be generated in real-time, and its defensive capability is significantly reduced after the essential audio compression for network transmission. In this paper, we propose Adaptive Phoneme Filter Template (APFT) to address these issues. The key features of APFT include: 1) Phoneme-level Templates for universal AE generation in real-time, 2) Filter, which eliminates redundant signals to improve compression robustness. 3) Adaptive Band Filtering, which limits the attack area from the frequency band without affecting the attack effectiveness and improves speech quality. The comprehensive experimental results show that APFT has four advantages: 1) Real-time Generation, with AE generation time below 1.1ms for 1s speech; 2) Compression Robustness, achieving a WER of 0.64 under AAC and Opus codecs; 3) Transferability, with an average WER of 0.72 across datasets and ASR systems; 4) Stealthiness, achieving a MOS of 4.07 for high-quality speech. In addition, the experiment on Telegram voice calls further proves the practical applicability of APFT. The demo of APFT can be obtained in https://yihuan-qaq.github.io/APFT.github.io/"
+  },
+  {
+   "title": "Cognitive Overload Attack:Prompt Injection for Long Context",
+   "year": 2024,
+   "doi": "10.48550/arXiv.2410.11272",
+   "arxiv": "2410.11272",
+   "venue": "arXiv.org",
+   "cites": 23,
+   "abstract": "Large Language Models (LLMs) have demonstrated remarkable capabilities in performing tasks across various domains without needing explicit retraining. This capability, known as In-Context Learning (ICL), while impressive, exposes LLMs to a variety of adversarial prompts and jailbreaks that manipulate safety-trained LLMs into generating undesired or harmful output. In this paper, we propose a novel interpretation of ICL in LLMs through the lens of cognitive neuroscience, by drawing parallels between learning in human cognition with ICL. We applied the principles of Cognitive Load Theory in LLMs and empirically validate that similar to human cognition, LLMs also suffer from cognitive overload a state where the demand on cognitive processing exceeds the available capacity of the model, leading to potential errors. Furthermore, we demonstrated how an attacker can exploit ICL to jailbreak LLMs through deliberately designed prompts that induce cognitive overload on LLMs, thereby compromising the safety mechanisms of LLMs. We empirically validate this threat model by crafting various cognitive overload prompts and show that advanced models such as GPT-4, Claude-3.5 Sonnet, Claude-3 OPUS, Llama-3-70B-Instruct, Gemini-1.0-Pro, and Gemini-1.5-Pro can be successfully jailbroken, with attack success rates of up to 99.99%. Our findings highlight critical vulnerabilities in LLMs and underscore the urgency of developing robust safeguards. We propose integrating insights from cognitive load "
+  },
+  {
+   "title": "Laundering AI Authority with Adversarial Examples",
+   "year": 2026,
+   "doi": "10.48550/arXiv.2605.04261",
+   "arxiv": "2605.04261",
+   "venue": "arXiv.org",
+   "cites": 1,
+   "abstract": "Vision-language models (VLMs) are increasingly deployed as trusted authorities -- fact-checking images on social media, comparing products, and moderating content. Users implicitly trust that these systems perceive the same visual content as they do. We show that adversarial examples break this assumption, enabling \\emph{AI authority laundering}: an attacker subtly perturbs an image so that the VLM produces confident and authoritative responses about the \\emph{wrong} input. Unlike jailbreaks or prompt injections, our attacks do not compromise model alignment; the attack operates entirely at the perceptual level. We demonstrate that standard attacks against publicly available CLIP models transfer reliably to production VLMs -- including GPT-5.4, Claude Opus~4.6, Gemini~3, and Grok~4.2. Across four attack surfaces, we show that authority laundering can amplify misinformation, disparage individuals, evade content moderation, and manipulate product recommendations. Our attacks have high success rates: In hundreds of attacks targeting identity manipulation and NSFW evasion, we measure success rates of $22 - 100\\%$ across six models. No novel attack algorithm is required: basic techniques known for over a decade suffice, establishing a lower bound on attacker capability that should concern defenders. Our results demonstrate that visual adversarial robustness is now a practical -- and still largely unsolved -- safety problem."
+  },
+  {
+   "title": "DUAP: Disentanglement-Based Universal Adversarial Perturbations for Robust Multilingual Speech Privacy Protection",
+   "year": 2026,
+   "doi": "10.1109/TIFS.2026.3671687",
+   "arxiv": null,
+   "venue": "IEEE Transactions on Information Forensics and Security",
+   "cites": 0,
+   "abstract": "The rapid advancement of automatic speech recognition (ASR) models has significantly bolstered their multilingual proficiency and robustness, amplifying concerns over user speech privacy. Attackers may use hidden microphones or network attacks to capture and transcribe sensitive user interactions. Whisper, a state-of-the-art (SOTA) multilingual speech recognition model, delivers exceptional transcription accuracy across diverse languages. However, its superior performance also extends privacy leakage risks to multilingual contexts. Previous privacy-preserving methods based on adversarial examples were primarily optimized for monolingual models, limiting their effectiveness in multilingual settings. Moreover, as these perturbation mechanisms were predominantly tailored for English, their transferability to other languages remains constrained. To address this vulnerability, we propose the Disentanglement-based Universal Adversarial Perturbation (DUAP), a privacy-preserving method designed to counteract the Whisper model. Unlike optimization-based approaches, DUAP embeds language-specific features in the latent space to generate robust adversarial perturbations, providing consistent protection across multiple languages and effectively mitigating privacy risks in multilingual contexts. The method employs a two-stage language attack: first, a Language Feature Disentanglement model disentangles and reconstructs language-specific features to produce adversarial examples (AEs); secon"
+  },
+  {
+   "title": "MP3 Compression as a Means to Improve Robustness against Adversarial Noise Targeting Attention-based End-to-End Speech Recognition",
+   "year": 2020,
+   "doi": null,
+   "arxiv": null,
+   "venue": "",
+   "cites": 2,
+   "abstract": ""
+  },
+  {
+   "title": "ADAGIO: Interactive Experimentation with Adversarial Attack and Defense for Audio",
+   "year": 2018,
+   "doi": "10.48550/arXiv.1805.11852",
+   "arxiv": "1805.11852",
+   "venue": "ECML/PKDD",
+   "cites": 45,
+   "abstract": "Adversarial machine learning research has recently demonstrated the feasibility to confuse automatic speech recognition (ASR) models by introducing acoustically imperceptible perturbations to audio samples. To help researchers and practitioners gain better understanding of the impact of such attacks, and to provide them with tools to help them more easily evaluate and craft strong defenses for their models, we present ADAGIO, the first tool designed to allow interactive experimentation with adversarial attacks and defenses on an ASR model in real time, both visually and aurally. ADAGIO incorporates AMR and MP3 audio compression techniques as defenses, which users can interactively apply to attacked audio samples. We show that these techniques, which are based on psychoacoustic principles, effectively eliminate targeted attacks, reducing the attack success rate from 92.5% to 0%. We will demonstrate ADAGIO and invite the audience to try it on the Mozilla Common Voice dataset."
+  },
+  {
+   "title": "Compression to the Rescue : Defending from Adversarial Attacks Across Modalities Extended Abstract",
+   "year": 2018,
+   "doi": null,
+   "arxiv": null,
+   "venue": "",
+   "cites": 17,
+   "abstract": ""
+  }
+ ],
+ "qid": "R1d-S2",
+ "db": "s2",
+ "q": "(\"adversarial example\" | \"adversarial examples\" | \"adversarial attack\") + (MP3 | \"audio compression\" | Opus | AAC) + (robust | defense | survive)",
+ "date": "2026-12-09"
+}

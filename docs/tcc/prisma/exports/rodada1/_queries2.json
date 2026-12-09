@@ -1,0 +1,12 @@
+[
+{"id":"R1d-S2","db":"s2","q":"(\"adversarial example\" | \"adversarial examples\" | \"adversarial attack\") + (MP3 | \"audio compression\" | Opus | AAC) + (robust | defense | survive)"},
+{"id":"R1d-AX","db":"arxiv","q":"(abs:\"audio adversarial\" OR abs:\"adversarial audio\" OR abs:\"speech adversarial\") AND (abs:compression OR abs:MP3 OR abs:codec OR abs:transformation)"},
+{"id":"R1e-OA","db":"openalex","q":"(\"audio adversarial\" OR \"adversarial audio\" OR \"adversarial speech\") AND (\"input transformation\" OR \"compression\" OR MP3 OR \"adaptive attack\")"},
+{"id":"R2d-S2","db":"s2","q":"adversarial + (video | \"action recognition\") + (\"compression-resistant\" | \"robust to compression\" | \"H.264\" | \"video compression\") + (attack | defense)"},
+{"id":"R2d-AX","db":"arxiv","q":"abs:adversarial AND (abs:video OR abs:\"action recognition\") AND (abs:\"H.264\" OR abs:\"compression\" OR abs:codec) AND (abs:defense OR abs:robust OR abs:attack)"},
+{"id":"R2e-OA","db":"openalex","q":"(\"adversarial video\" OR \"video adversarial\") AND (compression OR codec OR \"H.264\" OR HEVC)"},
+{"id":"R3e-OA","db":"openalex","q":"adversarial AND (\"compression-resistant\" OR \"JPEG-resistant\" OR \"robust to JPEG\" OR \"JPEG robust\" OR \"compression resistant\")"},
+{"id":"R3e-S2","db":"s2","q":"adversarial + (\"compression-resistant\" | \"JPEG-resistant\" | \"compression resistant\" | \"robust to JPEG compression\")"},
+{"id":"R3f-OA","db":"openalex","q":"adversarial AND (WebP OR AVIF OR \"JPEG XL\" OR HEIF OR \"JPEG AI\") AND (classification OR classifier OR defense)"},
+{"id":"R3g-AX","db":"arxiv","q":"abs:adversarial AND (abs:\"image compression\" OR abs:\"JPEG\") AND abs:defense AND (abs:BPDA OR abs:adaptive OR abs:\"white-box\")"}
+]

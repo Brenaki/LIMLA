@@ -1,0 +1,145 @@
+{
+ "count": 15,
+ "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3Aadversarial+AND+%28%22compression-resistant%22+OR+%22JPEG-resistant%22+OR+%22robust+to+JPEG%22+OR+%22JPEG+robust%22+OR+%22compression+resistant%22%29%2Cpublication_year%3A2016-2026&per-page=40&sort=relevance_score%3Adesc",
+ "results": [
+  {
+   "title": "Transferable Learned Image Compression-Resistant Adversarial Perturbations",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/dcc58796.2024.00099",
+   "id": "https://openalex.org/W4398163983",
+   "venue": "DCC",
+   "cites": 5,
+   "abstract": "With the rapid evolution of advanced image compression, DNN-based learned image compression has emerged as the promising approach for transmitting images in many security-critical applications, such as cloud-based face recognition and autonomous driving, due to its superior performance over traditional compression. There is a pressing need to fully investigate the robustness of a classification system post-processed by learned image compression. To bridge this research gap, we explore the adversarial attack on Learned Image Compression Classification System (LICCS) that targets image classification models that utilize learned image compressors as preprocessing modules. To perform an adversarial attack on an image within the LICCS, the goal is to introduce the adversarial perturbation δ to the source image X that causes the reconstructed adversarial examples gs(Q(ga(X+δ))) to be misclassified by the classification model, which can be formulated as follows:\\begin{equation*}\\begin{array}{ll} {\\mathop {\\arg \\max }\\limits_i f{{\\left({{g_s}\\left({Q\\left({{g_a}\\left({{\\mathbf{X + \\delta }}}\\right)}\\right)}\\right)}\\right)}_i} \\ne y,}&{{\\text{s}}{\\text{.t}}{\\text{.}}\\parallel \\delta {\\parallel _p} \\leq \\varepsilon .} \\end{array}\\tag{1}\\end{equation*}"
+  },
+  {
+   "title": "JPEG compression-resistant adversarial attack with invisible watermark embedding",
+   "year": 2026,
+   "doi": "https://doi.org/10.1080/13682199.2026.2644653",
+   "id": "https://openalex.org/W7136060945",
+   "venue": "The Imaging Science Journal",
+   "cites": 0,
+   "abstract": "Deep neural networks have achieved impressive performance across various domains but remain highly vulnerable to adversarial attacks. Existing adversarial methods often introduce imperceptible perturbations as meaningless noise, which become ineffective after standard image compression. In this paper, we propose a novel JPEG compression-resistant adversarial attack framework that simultaneously embeds invisible watermark information and adversarial perturbations directly into the DCT domain. By introducing a simulated JPEG recompression preprocessing layer and employing a straight-through estimator, our method enables gradient backpropagation through quantized DCT coefficients. Targeted modifications are performed based on saliency maps, while the number of coefficient alterations is strictly constrained to minimize image distortion. Experimental results demonstrate that the proposed approach achieves robust adversarial attacks and accurate watermark recovery even after standard compression, outperforming traditional adversarial methods."
+  },
+  {
+   "title": "Compression-Resistant Adversarial Perturbation for Real-World Proactive Defense Against Deepfakes",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/tcsvt.2025.3626505",
+   "id": "https://openalex.org/W4415626537",
+   "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
+   "cites": 1,
+   "abstract": "The Deepfakes can generate highly realistic fake images and videos, which may be used to spread false information, manipulate public opinion, and pose serious threats to individual privacy and social stability. In recent years, researchers have proposed proactive defense methods to disrupt the output of Deepfakes by adding adversarial perturbations to the original data. However, the added perturbations are often not robust to common image compression operations, which severely limits the practical application of these proactive defense methods in the real world. In this paper, we propose a new method for adaptively adding adversarial perturbations in the discrete cosine transform (DCT) domain, which can resist various compression operations in real-world scenarios. Specifically, DCT coefficients that remain stable during the compression process and have a significant impact on the output of Deepfakes are selected to add perturbations. In addition, a new perceptual loss is introduced to enhance the visual quality of adversarial examples while preserving their robustness against lossy image compression. Extensive experimental results have shown that our method has strong robustness and effective defense capabilities against various compression operations, including Joint Photographic Experts Group (JPEG) compression and other compression operations provided by those online social networks (OSNs) in the real world. Furthermore, it can significantly improve the visual quality of "
+  },
+  {
+   "title": "Towards compression-resistant privacy-preserving photo sharing on social networks",
+   "year": 2020,
+   "doi": "https://doi.org/10.1145/3397166.3409141",
+   "id": "https://openalex.org/W3092280023",
+   "venue": "ACM International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing (MobiHoc)",
+   "cites": 25,
+   "abstract": "The massive photos shared through the social networks nowadays, e.g., Facebook and Instagram, have aided malicious entities to snoop private information, especially by utilizing deep neural networks (DNNs) to learn from those personal photos. To protect photo privacy against DNNs, recent advances adopting adversarial examples could successfully fool DNNs. However, they are sensitive to those image compression methods that are commonly used on social networks to reduce transmission bandwidth or storage space. A recent work proposed to resist JPEG compression, while the compression methods adopted in social networks are black boxes, and variation of compression methods would significantly degrade the resistance. To the best of our knowledge, this paper gives the first attempt to investigate a generic compression-resistant scheme to protect photo privacy against DNNs in the social network scenario. We propose the Compression-Resistant Adversarial framework (ComReAdv) that can achieve adversarial examples robust to an unknown compression method. To this end, we design an encoding-decoding based compression approximation model (ComModel) to approximate the unknown compression method by learning the transformation from the original-compressed pairs of images queried through the social network. In addition, we involve the pre-trained differentiable ComModel into the optimization process of adversarial example generation and adapt existing attack algorithms to generate compression-re"
+  },
+  {
+   "title": "Compression is no barrier: Dataset copyright protection with compression-resistant backdoor watermarks",
+   "year": 2025,
+   "doi": "https://doi.org/10.1016/j.ipm.2025.104260",
+   "id": "https://openalex.org/W4411553863",
+   "venue": "Information Processing & Management",
+   "cites": 7,
+   "abstract": ""
+  },
+  {
+   "title": "JPEG Robust Invertible Grayscale",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/tvcg.2021.3088531",
+   "id": "https://openalex.org/W3167132838",
+   "venue": "IEEE Transactions on Visualization and Computer Graphics",
+   "cites": 19,
+   "abstract": "Invertible grayscale is a special kind of grayscale from which the original color can be recovered. Given an input color image, this seminal work tries to hide the color information into its grayscale counterpart while making it hard to recognize any anomalies. This powerful functionality is enabled by training a hiding sub-network and restoring sub-network in an end-to-end way. Despite its expressive results, two key limitations exist: 1) The restored color image often suffers from some noticeable visual artifacts in the smooth regions. 2) It is very sensitive to JPEG compression, i.e., the original color information cannot be well recovered once the intermediate grayscale image is compressed by JPEG. To overcome these two limitations, this article introduces adversarial training and JPEG simulator respectively. Specifically, two auxiliary adversarial networks are incorporated to make the intermediate grayscale images and final restored color images indistinguishable from normal grayscale and color images. And the JPEG simulator is utilized to simulate real JPEG compression during the online training so that the hiding and restoring sub-networks can automatically learn to be JPEG robust. Extensive experiments demonstrate that the proposed method is superior to the original invertible grayscale work both qualitatively and quantitatively while ensuring the JPEG robustness. We further show that the proposed framework can be applied under different types of grayscale constraints"
+  },
+  {
+   "title": "MetaCloak-JPEG: JPEG-Robust Adversarial Perturbation for Preventing Unauthorized DreamBooth-Based Deepfake Generation",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2604.18537",
+   "id": "https://openalex.org/W7155074965",
+   "venue": "arXiv",
+   "cites": 1,
+   "abstract": "The rapid progress of subject-driven text-to-image synthesis, and in particular DreamBooth, has enabled a consent-free deepfake pipeline: an adversary needs only 4-8 publicly available face images to fine-tune a personalized diffusion model and produce photorealistic harmful content. Current adversarial face-protection systems -- PhotoGuard, Anti-DreamBooth, and MetaCloak -- perturb user images to disrupt surrogate fine-tuning, but all share a structural blindness: none backpropagates gradients through the JPEG compression pipeline that every major social-media platform applies before adversary access. Because JPEG quantization relies on round(), whose derivative is zero almost everywhere, adversarial energy concentrates in high-frequency DCT bands that JPEG discards, eliminating 60-80% of the protective signal. We introduce MetaCloak-JPEG, which closes this gap by inserting a Differentiable JPEG (DiffJPEG) layer built on the Straight-Through Estimator (STE): the forward pass applies standard JPEG compression, while the backward pass replaces round() with the identity. DiffJPEG is embedded in a JPEG-aware EOT distribution (~70% of augmentations include DiffJPEG) and a curriculum quality-factor schedule (QF: 95 to 50) inside a bilevel meta-learning loop. Under an l-inf perturbation budget of eps=8/255, MetaCloak-JPEG attains 32.7 dB PSNR, a 91.3% JPEG survival rate, and outperforms PhotoGuard on all 9 evaluated JPEG quality factors (9/9 wins, mean denoising-loss gain +0.125) w"
+  },
+  {
+   "title": "Low-mid adversarial perturbation against unauthorized face recognition system",
+   "year": 2023,
+   "doi": "https://doi.org/10.1016/j.ins.2023.119566",
+   "id": "https://openalex.org/W4386034565",
+   "venue": "Information Sciences",
+   "cites": 12,
+   "abstract": ""
+  },
+  {
+   "title": "Real image noise aware steganography with image denoising and generative adversarial network",
+   "year": 2024,
+   "doi": "https://doi.org/10.1587/nolta.15.737",
+   "id": "https://openalex.org/W4402973343",
+   "venue": "Nonlinear Theory and Its Applications IEICE",
+   "cites": 0,
+   "abstract": "Image steganography is a technique for embedding secret messages in images. SteganoGAN, one of the previous methods, uses generative adversarial networks and achieves high payload when the input is a noise-free image. However, real images contain real image noise (RIN) generated during the image acquisition process, which can degrade the performance of SteganoGAN. We propose a RIN-aware image steganography that uses a real image denoising method as preprocessing and modifies the loss function of SteganoGAN. These modifications encourage the proposed method to embed a secret message that simulates RIN into a pseudo-noise-free image obtained by denoising. Experimental results show that the proposed method improves the trade-off between image quality and payload compared to the previous method. We validate the statistical and neural steganalysis and JPEG robustness, showing that the proposed method has reasonable detection avoidance capability and higher compression tolerance than the conventional methods."
+  },
+  {
+   "title": "Robust Adversarial Privacy Protection for Face Recognition via Frequency-Constrained Gradient-Semantic Optimization",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/avss69871.2026.11815105",
+   "id": "https://openalex.org/W7242563112",
+   "venue": "IEEE International Conference on Advanced Video and Signal Based Surveillance (AVSS)",
+   "cites": 0,
+   "abstract": "Deep-learning-based face recognition systems are raising privacy concerns. As a response, adversarial perturbations are used as proactive countermeasures. Existing methods focus on the spatial domain and concentrate adversarial energy in low- to mid-level DCT frequencies that JPEG compression often removes. We identify that this weakness stems from neglecting the frequency domain. We set a design principle: robust perturbations should be semantically grounded in identity-critical, perceptually safe facial regions, and frequency-calibrated to compression-resistant sub-bands. Guided by this, we propose a unified framework. It uses a gradient-semantic cross-attention mask to direct perturbation budgets to identity-discriminative regions. It includes a differentiable DCT projection, based on the JPEG quantization table, to restrict adversarial energy to HVS-insensitive high frequencies. An in-loop degradation simulator connects optimization to real-world deployment. On LFW and CelebA-HQ, our method achieves competitive attack success rates in clean settings. It keeps 76.4% ASR under JPEG compression at$Q=70$, while$\\text{TCA}^{2}$drops by 26.8%. This sets a new robustness benchmark for deployable facial privacy protection."
+  },
+  {
+   "title": "On Attacking Deep Image Quality Evaluator Via Spatial Transform",
+   "year": 2022,
+   "doi": "https://doi.org/10.1109/smc53654.2022.9945525",
+   "id": "https://openalex.org/W4309374348",
+   "venue": "Conference proceedings/Conference proceedings - IEEE International Conference on Systems, Man, and Cybernetics",
+   "cites": 2,
+   "abstract": "Adversarial examples fool the neural networks by adding slightly-perturbed noise to the original image, which barriers the usability of deep models. Most of the works focused on the adversarial attack on the classification task. We, in this work, attempt to develop an adversarial example generation method for attacking neural-based image quality assessment (IQA). Specifically, instead of employing conventional additive adversarial noise generation methods, we propose an image content deformation approach, avoiding the loss of adversarial noise after compression. The deformation component is designed as neural layers. The given image is firstly deformed and then undergoes compression; an existing IQA evaluates the compressed image. The deformation layers are trained by back-propagating the differences between the targeted IQA score and the originally-evaluated one. Experimental results demonstrate that the proposed method can produce compression-resistant adversarial images for image quality evaluators. The generated adversarial examples could effectively attack neural-based image quality evaluators with less distortion. The data and code of this work are available at https://github.com/luning409/Attack_IQA."
+  },
+  {
+   "title": "JPEG Compression Simulation Invertible Neural Network for Robust Image Steganography",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/tcsvt.2026.3717608",
+   "id": "https://openalex.org/W7171499567",
+   "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
+   "cites": 0,
+   "abstract": "JPEG compression, a ubiquitous operation on social media platforms, disrupts the embedding distribution of stego images, impairs the extraction of secret information, and increases their detectability. Existing robust image steganographic methods typically approximate JPEG compression using differentiable noise layers, which enable gradient propagation but model compression mainly as a one-way perturbation. To address these issues, we propose a JPEG Compression Simulation Invertible Neural Network (JCS-INN). JCS-INN employs invertible encoding layers to simulate JPEG compression and transforms the lost high-frequency information into auxiliary latent variables constrained by an isotropic Gaussian distribution, thereby enabling high-quality reconstruction through invertible decoding. Based on JCS-INN, we design a dual-domain security-enhanced steganographic network (DDSESNet) that integrates both spatial-domain and JPEG-domain steganalyzers. Through joint adversarial training, the generator achieves end-to-end compression-aware optimization and learns to produce compression-resistant stego images. Furthermore, JCS-INN can serve as a plug-and-play module to replace the noise layers in other steganographic frameworks, improving both their robustness against JPEG compression and training efficiency. Extensive experimental results demonstrate that the proposed method outperforms other state-of-the-art approaches in both security and the quality of extracted secret images under com"
+  },
+  {
+   "title": "Hiding Needles in a Haystack: Towards Constructing Neural Networks that Evade Verification",
+   "year": 2022,
+   "doi": "https://doi.org/10.1145/3531536.3532966",
+   "id": "https://openalex.org/W4283375572",
+   "venue": "ACM Workshop on Information Hiding and Multimedia Security (IH&MMSec)",
+   "cites": 4,
+   "abstract": "Machine learning models are vulnerable to adversarial attacks, where a small, invisible, malicious perturbation of the input changes the predicted label. A large area of research is concerned with verification techniques that attempt to decide whether a given model has adversarial inputs close to a given benign input. Here, we show that current approaches to verification have a key vulnerability: we construct a model that is not robust but passes current verifiers. The idea is to insert artificial adversarial perturbations by adding a backdoor to a robust neural network model. In our construction, the adversarial input subspace that triggers the backdoor has a very small volume, and outside this subspace the gradient of the model is identical to that of the clean model. In other words, we seek to create a \"needle in a haystack\" search problem. For practical purposes, we also require that the adversarial samples be robust to JPEG compression. Large \"needle in the haystack\" problems are practically impossible to solve with any search algorithm. Formal verifiers can handle this in principle, but they do not scale up to real-world networks at the moment, and achieving this is a challenge because the verification problem is NP-complete. Our construction is based on training a hiding and a revealing network using deep steganography. Using the revealing network, we create a separate backdoor network and integrate it into the target network. We train our deep steganography networks o"
+  },
+  {
+   "title": "MBRS: Enhancing Robustness of DNN-based Watermarking by Mini-Batch of Real and Simulated JPEG Compression",
+   "year": 2021,
+   "doi": "https://doi.org/10.1145/3474085.3475324",
+   "id": "https://openalex.org/W3193750732",
+   "venue": "ACM International Conference on Multimedia (ACM MM)",
+   "cites": 500,
+   "abstract": "Based on the powerful feature extraction ability of deep learning architecture, recently, deep-learning based watermarking algorithms have been widely studied. The basic framework of such algorithm is the auto-encoder like end-to-end architecture with an encoder, a noise layer and a decoder. The key to guarantee robustness is the adversarial training with the differential noise layer. However, we found that none of the existing framework can well ensure the robustness against JPEG compression, which is non-differential but is an essential and important image processing operation. To address such limitations, we proposed a novel end-to-end training architecture, which utilizes Mini-Batch of Real and Simulated JPEG compression (MBRS) to enhance the JPEG robustness. Precisely, for different mini-batches, we randomly choose one of real JPEG, simulated JPEG and noise-free layer as the noise layer. Besides, we suggest to utilize the Squeeze-and-Excitation blocks which can learn better feature in embedding and extracting stage, and propose a \"message processor\" to expand the message in a more appreciate way. Meanwhile, to improve the robustness against crop attack, we propose an additive diffusion block into the network. The extensive experimental results have demonstrated the superior performance of the proposed scheme compared with the state-of-the-art algorithms. Under the JPEG compression with quality factor $Q=50$, our models achieve a bit error rate less than 0.01% for extract"
+  },
+  {
+   "title": "NAA-GAN: Noise-Aware Cross-Attention for Robust Blind Image Watermarking",
+   "year": 2026,
+   "doi": "https://doi.org/10.62411/jcta.17836",
+   "id": "https://openalex.org/W7223567670",
+   "venue": "Journal of Computing Theories and Applications",
+   "cites": 0,
+   "abstract": "Robust blind image watermarking remains challenging because embedded watermark information must remain recoverable after image processing while preserving the visual quality of the watermarked image. This paper proposes NAA-GAN, a generative adversarial watermarking framework that conditions the encoder on a six-dimensional descriptor of the anticipated distortion category. The encoder integrates dense feature aggregation, noise-aware cross-attention, and residual embedding to insert a 30-bit watermark. During training, a noise subnetwork simulates image processing attacks, while the decoder recovers the watermark from the received image without requiring the distortion descriptor. Experiments on COCO, PASCAL VOC2012, ImageNet, and EUVP assess image fidelity using peak signal-to-noise ratio (PSNR) and structural similarity index measure (SSIM), and robustness using bit accuracy (BA). NAA-GAN achieves PSNR values ranging from 36.96 to 37.79 dB and average BAs above 98% across the four datasets under the five evaluated attacks. On COCO, it achieves 99.02% BA under JPEG compression and an average BA of 92.59% across distortions not encountered during training. An ablation study shows that removing the distortion descriptor reduces COCO PSNR from 37.38 to 36.73 dB and average BA from 98.07% to 96.14%. Across all four datasets, NAA-GAN achieves higher PSNR and JPEG BA than the compared models. However, ARWGAN-CN achieves higher SSIM and average BA, indicating that the proposed met"
+  }
+ ],
+ "qid": "R3e-OA",
+ "db": "openalex",
+ "q": "adversarial AND (\"compression-resistant\" OR \"JPEG-resistant\" OR \"robust to JPEG\" OR \"JPEG robust\" OR \"compression resistant\")",
+ "date": "2026-12-09"
+}

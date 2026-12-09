@@ -1,0 +1,163 @@
+{
+ "count": 17,
+ "url": "https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=adversarial+%2B+%28video+%7C+%22action+recognition%22%29+%2B+%28%22compression-resistant%22+%7C+%22robust+to+compression%22+%7C+%22H.264%22+%7C+%22video+compression%22%29+%2B+%28attack+%7C+defense%29&year=2016-2026&fields=title%2Cyear%2CexternalIds%2Cvenue%2CcitationCount%2Cabstract",
+ "results": [
+  {
+   "title": "HEVC Video Adversarial Samples Detection via Joint Features of Compression and Pixel Domains",
+   "year": 2025,
+   "doi": "10.1109/TIFS.2024.3516569",
+   "arxiv": null,
+   "venue": "IEEE Transactions on Information Forensics and Security",
+   "cites": 2,
+   "abstract": "Deep learning models are currently under significant threat from adversarial attacks, while adversarial detection represents an effective means of countering such assaults. However, existing adversarial detection techniques are deficient in localizing video adversarial frames, leading to poor performance on sparse video adversarial attacks. This paper presents an approach for detecting adversarial perturbations in videos based on fusion features derived from the video compression and RGB domain. Our research begins by examining how the introduction of extensive non-natural noise during video adversarial attacks severely disrupts the spatial structure of individual frames and the motion information between frames. This disruption culminates in unnatural variations in the Coding Tree Units (CTU) partitioning during the HEVC video encoding process. Then meticulously mapping the positions and partitioning information of coding units (CU), predictive units (PU), and transformation units (TU) onto specific values and sizes, constituting the video’s Compression Domain Units (CDU) features. Finally, a dual-path network utilizing both the video’s CDU features and the decoded frames RGB features is employed for detecting video adversarial samples. Extensive experiments are conducted to verify the performance. The results show that the proposed scheme outperforms or rivals the state-of-the-art methods in video adversarial detection."
+  },
+  {
+   "title": "A Robust Video Watermarking Algorithm Based on GANs Integrating Spatio-Temporal Features and an Attention Mechanism",
+   "year": 2025,
+   "doi": "10.1109/ICICCS67942.2025.11382501",
+   "arxiv": null,
+   "venue": "International Conference Intelligent Computing and Control Systems",
+   "cites": 0,
+   "abstract": "A multi-task generative-adversarial-network (GAN) video watermarking scheme that synergizes spatio-temporal feature learning with an attention-driven embedding strategy is proposed. A five-level progressive 3-D convolutional backbone first extracts attack-resistant spatio-temporal representations; a multi-scale pyramidal attention module then performs content-aware watermark allocation, while an edge-frame consistency loss eliminates the quality degradation that conventionally appears at the first and last frames. A cosine-annealing adversarial-training scheduler smoothly shifts the optimization focus from fidelity to robustness. Evaluated on UCF-101, the method keeps the watermarked videos at 38.44 dB PSNR and 0.9831 SSIM on average, while the extracted watermark achieves 0.9882 NC under clean conditions and 0.9801 NC after H.264 compression (CRF 28). The results verify state-of-the-art robustness and invisibility for practical video copyright protection and content tracing."
+  },
+  {
+   "title": "Adversarial Attacks on Deep Learning-based Video Compression and Classification Systems",
+   "year": 2022,
+   "doi": "10.48550/arXiv.2203.10183",
+   "arxiv": null,
+   "venue": "arXiv.org",
+   "cites": 6,
+   "abstract": ""
+  },
+  {
+   "title": "Research on video adversarial attack with long living cycle",
+   "year": 2022,
+   "doi": null,
+   "arxiv": null,
+   "venue": "Conference on Uncertainty in Artificial Intelligence",
+   "cites": 3,
+   "abstract": ""
+  },
+  {
+   "title": "Spatiotemporal Consistency Video Watermarking Technology Based on 3D Transformer-GAN Fusion",
+   "year": 2025,
+   "doi": "10.1109/CCNS66849.2025.11338026",
+   "arxiv": null,
+   "venue": "2025 6th International Conference on Computer Communication and Network Security (CCNS)",
+   "cites": 0,
+   "abstract": "This paper proposes a video watermarking technique based on the fusion of Transformer and Generative Adversarial Networks (GAN), aiming to address the limitations of traditional video watermarking methods in maintaining spatiotemporal consistency and modeling long-range inter-frame dependencies. The method employs a 3D Transformer spatiotemporal encoder to capture global spatiotemporal correlations in video sequences through self-attention mechanisms, combined with DCT domain adaptive frequency masking for robust embedding of grayscale watermarks. The system designs a Transformer-GAN fusion architecture that optimizes watermark imperceptibility through adversarial training and introduces a temporal balancing mechanism to ensure uniform distribution of watermarks across video sequences. Experimental results show that this method achieves a watermark extraction accuracy of 0.9889 while maintaining high video quality with 44.24 dB PSNR and 0.9639 SSIM. Against H.264 compression attacks, the system demonstrates excellent robustness with an NC value decay rate of only 7.4%. Ablation experiments validate the effectiveness of each core component, providing a new technical pathway for video content copyright protection."
+  },
+  {
+   "title": "P4VC: Positive Perturbation Based Perceptual Preprocessing Framework for Video Compression",
+   "year": 2026,
+   "doi": "10.1109/TPAMI.2026.3727894",
+   "arxiv": null,
+   "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+   "cites": 0,
+   "abstract": "Recent advancements in deep learning have significantly propelled the enhancement of video compression frameworks, encompassing both encoder-side and postprocessing methods. However, these extensively explored methodologies have reached their limits, offering diminishing returns for further improvement. To overcome the constraints of the above optimization patterns, we propose to step beyond conventional frameworks and focus on preprocessing ahead of compression. For preprocessing, the closed-box nature of video codecs introduces challenges for deep learning-based optimization: 1) the absence of ground-truth preprocessed videos, and 2) the lack of end-to-end optimization mechanism. To address these challenges, we introduce P4VC, a Positive Perturbation based Perceptual Preprocessing framework that generates adaptive perturbations before compression to enhance the rate–perception trade-off. Specifically, P4VC develops an alternative updating optimization scheme with 1) individual optimization phase that employs an attack-based method to generate multiple codec-friendly positive perturbations for each training sample, directly targeting the practical codec, and 2) universal optimization phase that trains a lightweight preprocessing network to generalize across arbitrary videos, guided by the positive perturbations and developed distribution-aware adversarial learning scheme. Extensive experiments across five codecs, two datasets and six perceptual metrics, demonstrate that P4VC"
+  },
+  {
+   "title": "AI Deep Trace RealAI Deep Trace Real-Time Video Deepfake Detection in War Zones: Case Study – Sudan War(Khart oum)",
+   "year": 2026,
+   "doi": "10.53348/jsst2st8",
+   "arxiv": null,
+   "venue": "The Scholar Journal for Sciences &amp; Technology",
+   "cites": 0,
+   "abstract": "Abstract:\n This study introduces an AI-powered Deep Trace system for real-time detection of deepfake videos during the Sudan War (2023–2025), particularly the Battle of Khartoum. Using Convolutional Neural Networks (CNNs) and Multimodal fusion, Deep Trace identifies manipulated content spread through social media and messaging platforms under conflict conditions. Verified fact-checks revealed that several viral videos claiming Forgener airstrikes were actually filmed at Khartoum International Airport. Simulations achieved an AUC of 0.91 and accuracy of 91% under low-bitrate video compression, demonstrating DeepTrace’s potential to mitigate misinformation and enhance situational awareness in active war zones. Deepfake technology AI-generated synthetic video and audio has become a critical threat to information integrity, especially within volatile conflict environments. Adversaries can impersonate political leaders, military officials, or civilians in real-time streams, enabling propaganda, fraud, and psychological warfare. This paper presents a real-time deepfake detection framework inspired by DeepTrace/Sensity (Deeptrace Labs, 2019; DeepTrace AI, 2025), integrating multimodal AI analysis and deployment-ready engineering. The system combines visual forensic analysis, audio liveness and voice-clone detection (Federal Trade Commission [FTC], 2023), and challenge–response verification tests (Hegde, Mittal, & Memon, 2024), supported by an instant alerting mechanism. Algorithms a"
+  },
+  {
+   "title": "Exposing Vulnerabilities of Deepfake Detection Systems with Robust Attacks",
+   "year": 2022,
+   "doi": "10.1145/3464307",
+   "arxiv": null,
+   "venue": "DTRAP",
+   "cites": 29,
+   "abstract": "Recent advances in video manipulation techniques have made the generation of fake videos more accessible than ever before. Manipulated videos can fuel disinformation and reduce trust in media. Therefore detection of fake videos has garnered immense interest in academia and industry. Recently developed Deepfake detection methods rely on Deep Neural Networks (DNNs) to distinguish AI-generated fake videos from real videos. In this work, we demonstrate that it is possible to bypass such detectors by adversarially modifying fake videos synthesized using existing Deepfake generation methods. We further demonstrate that our adversarial perturbations are robust to image and video compression codecs, making them a real-world threat. We present pipelines in both white-box and black-box attack scenarios that can fool DNN-based Deepfake detectors into classifying fake videos as real. Finally, we study the extent to which adversarial perturbations transfer across different Deepfake detectors and create more accessible attacks using universal adversarial perturbations that pose a very feasible attack scenario since they can be easily shared amongst attackers.1"
+  },
+  {
+   "title": "Robust video steganography framework based on channel-space attention",
+   "year": 2022,
+   "doi": "10.1117/1.JEI.31.4.043041",
+   "arxiv": null,
+   "venue": "J. Electronic Imaging",
+   "cites": 2,
+   "abstract": "Abstract. In robust video steganography, a message is embedded into a video such that video distortions are avoided while producing a stego video of imperceptible difference from the cover video. Traditional techniques achieved robustness against particular distortions but are complicated in computation and design, and rely on different compression standards. Nowadays, deep-learning-based methods can achieve impressive visual quality and robustness to attacks. We propose a framework with a channel-space attention mechanism for robust video steganography. The framework is composed of depthwise separable convolution layers that can learn channel-space segments for embedding and extraction. The secret messages are distributed across channel-space scales to increase imperceptibility and robustness to distortions. This end-to-end solution is trained with the 3-player game approach to conducting robust steganography, where three networks compete. Two of these handle embedding and extraction operations, while the third network simulates attacks and detection from a steganalyst as an adversarial network. Comparative results versus recent research show that our method is more robust against compression and video distortion attacks. Peak signal-to-noise ratio and structural similarity index were used for evaluating visual quality and demonstrate the imperceptibility of our method."
+  },
+  {
+   "title": "Synthetic Media Detection as a Security Problem: A Cross-Modal Survey of Methods, Benchmarks, and Robustness Limits",
+   "year": 2025,
+   "doi": "10.64751/ajaccm.2025.v5.n3.962",
+   "arxiv": null,
+   "venue": "American Journal of AI Cyber Computing Management",
+   "cites": 0,
+   "abstract": "Generative models now produce faces, voices, video and text that people cannot reliably tell from real recordings, and the losses are no longer hypothetical: one engineering firm wired about US$25 million to criminals after a video call in which every other participant was synthetic. This paper surveys the detection side of the problem across four media types. We organize visual detectors by the signal they exploit (spatial artifacts, frequency artifacts, temporal and biological cues, and features from large pretrained vision models), trace audio detection from the ASVspoof challenges to self-supervised front-ends, and cover text and audio-visual detectors more briefly. We then collect the published numbers that matter for deployment. Detectors that reach 96 to 99.9% AUC on the dataset they were trained on fall to 65 to 74% AUC on a second deepfake dataset and to chance on images from an unseen generator family. Audio detectors at about 1% equal error rate in the lab reach 34% on in-the-wild recordings. White-box adversarial perturbations drive a 0.95AUC image detector to 0.0005, and text detectors flag 61% of essays by non-native English writers as machine-written. We close with the shift toward provenance and watermarking mandated by the EU AI Act, and list the open problems: generalization to new generators, robustness under compression and attack, localized and partial forgeries, and evaluation protocols that stop detectors from learning shortcuts."
+  },
+  {
+   "title": "Exploiting Correlation Between Facial Action Units for Detecting Deepfake Videos",
+   "year": 2024,
+   "doi": "10.1109/MIPR62202.2024.00106",
+   "arxiv": null,
+   "venue": "Conference on Multimedia Information Processing and Retrieval",
+   "cites": 2,
+   "abstract": "The potential misuse of deepfakes has led to an increase in research into deepfake detection methods. These methods employ machine learning, deep learning, and other intricate techniques to spot subtle inconsistencies in deepfake videos. However, as deepfake technology advances, the current research exposes gaps, such as inadequate performance on real-world data and susceptibility to adversarial attacks. Among various detection methodologies, the use of identity-based features like facial action units shows potential in identifying synthetic content. Given that correlations between facial features may be distinctive, they could play a crucial role in differentiating real and artificial imagery. In this study, we propose a method of high accuracy to distinguish genuine videos from deepfakes by exploiting the correlation of facial action units. Our main contributions are twofold: (1) merging identity-based techniques with traditional machine learning for deepfake detection, and (2) evaluating this approach's robustness against compression."
+  },
+  {
+   "title": "Adversarial Deepfakes: Evaluating Vulnerability of Deepfake Detectors to Adversarial Examples",
+   "year": 2020,
+   "doi": "10.1109/WACV48630.2021.00339",
+   "arxiv": "2002.12749",
+   "venue": "IEEE Workshop/Winter Conference on Applications of Computer Vision",
+   "cites": 220,
+   "abstract": "Recent advances in video manipulation techniques have made the generation of fake videos more accessible than ever before. Manipulated videos can fuel disinformation and reduce trust in media. Therefore detection of fake videos has garnered immense interest in academia and industry. Recently developed Deepfake detection methods rely on Deep Neural Networks (DNNs) to distinguish AI-generated fake videos from real videos. In this work, we demonstrate that it is possible to bypass such detectors by adversarially modifying fake videos synthesized using existing Deepfake generation methods. We further demonstrate that our adversarial perturbations are robust to image and video compression codecs, making them a real-world threat. We present pipelines in both white-box and black-box attack scenarios that can fool DNN based Deepfake detectors into classifying fake videos as real."
+  },
+  {
+   "title": "VideoFlip: Adversarial Bit Flips for Reducing Video Service Quality",
+   "year": 2023,
+   "doi": "10.1109/DAC56929.2023.10247863",
+   "arxiv": null,
+   "venue": "Design Automation Conference",
+   "cites": 5,
+   "abstract": "Video compression is a critical component in streaming applications that maximizes users’ quality of experience (QoE) while satisfying the underlying bandwidth constraints. In this paper, we demonstrate the first hardware-based fault-injection attack on video compression, dubbed VideoFlip. The attack identifies and alters a few bits inside the video compression model to achieve one or more of the following adversarial goals: (1) increasing the bitrate and (2) degrading the quality of the compressed video. Extensive evaluations show VideoFlip irresistibly downgrades video compression performance for various models and video datasets while being resilient to contemporary defenses against hardware-based bit flips."
+  },
+  {
+   "title": "Compression-Resistant Adversarial Perturbation for Real-World Proactive Defense Against Deepfakes",
+   "year": 2026,
+   "doi": "10.1109/TCSVT.2025.3626505",
+   "arxiv": null,
+   "venue": "IEEE transactions on circuits and systems for video technology (Print)",
+   "cites": 1,
+   "abstract": "The Deepfakes can generate highly realistic fake images and videos, which may be used to spread false information, manipulate public opinion, and pose serious threats to individual privacy and social stability. In recent years, researchers have proposed proactive defense methods to disrupt the output of Deepfakes by adding adversarial perturbations to the original data. However, the added perturbations are often not robust to common image compression operations, which severely limits the practical application of these proactive defense methods in the real world. In this paper, we propose a new method for adaptively adding adversarial perturbations in the discrete cosine transform (DCT) domain, which can resist various compression operations in real-world scenarios. Specifically, DCT coefficients that remain stable during the compression process and have a significant impact on the output of Deepfakes are selected to add perturbations. In addition, a new perceptual loss is introduced to enhance the visual quality of adversarial examples while preserving their robustness against lossy image compression. Extensive experimental results have shown that our method has strong robustness and effective defense capabilities against various compression operations, including Joint Photographic Experts Group (JPEG) compression and other compression operations provided by those online social networks (OSNs) in the real world. Furthermore, it can significantly improve the visual quality of "
+  },
+  {
+   "title": "DEEPFAKER: A Unified Evaluation Platform for Facial Deepfake and Detection Models",
+   "year": 2023,
+   "doi": "10.1145/3634914",
+   "arxiv": null,
+   "venue": "ACM Transactions on Privacy and Security",
+   "cites": 18,
+   "abstract": "Deepfake data contains realistically manipulated faces—its abuses pose a huge threat to the security and privacy-critical applications. Intensive research from academia and industry has produced many deepfake/detection models, leading to a constant race of attack and defense. However, due to the lack of a unified evaluation platform, many critical questions on this subject remain largely unexplored. How is the anti-detection ability of the existing deepfake models? How generalizable are existing detection models against different deepfake samples? How effective are the detection APIs provided by the cloud-based vendors? How evasive and transferable are adversarial deepfakes in the lab and real-world environment? How do various factors impact the performance of deepfake and detection models? To bridge the gap, we design and implement DEEPFAKER1 a unified and comprehensive deepfake detection evaluation platform. Specifically, DEEPFAKER has integrated 10 state-of-the-art deepfake methods and 9 representative detection methods, while providing a user-friendly interface and modular design that allows for easy integration of new methods. Leveraging DEEPFAKER, we conduct a large-scale empirical study of facial deepfake/detection models and draw a set of key findings: (i) the detection methods have poor generalization on samples generated by different deepfake methods; (ii) there is no significant correlation between anti-detection ability and visual quality of deepfake samples; (iii"
+  },
+  {
+   "title": "RoVISQ: Reduction of Video Service Quality via Adversarial Attacks on Deep Learning-based Video Compression",
+   "year": 2022,
+   "doi": "10.14722/ndss.2023.23165",
+   "arxiv": "2203.10183",
+   "venue": "Network and Distributed System Security Symposium",
+   "cites": 12,
+   "abstract": "Video compression plays a crucial role in video streaming and classification systems by maximizing the end-user quality of experience (QoE) at a given bandwidth budget. In this paper, we conduct the first systematic study for adversarial attacks on deep learning-based video compression and downstream classification systems. Our attack framework, dubbed RoVISQ, manipulates the Rate-Distortion ($\\textit{R}$-$\\textit{D}$) relationship of a video compression model to achieve one or both of the following goals: (1) increasing the network bandwidth, (2) degrading the video quality for end-users. We further devise new objectives for targeted and untargeted attacks to a downstream video classification service. Finally, we design an input-invariant perturbation that universally disrupts video compression and classification systems in real time. Unlike previously proposed attacks on video classification, our adversarial perturbations are the first to withstand compression. We empirically show the resilience of RoVISQ attacks against various defenses, i.e., adversarial training, video denoising, and JPEG compression. Our extensive experimental results on various video datasets show RoVISQ attacks deteriorate peak signal-to-noise ratio by up to 5.6dB and the bit-rate by up to $\\sim$ 2.4$\\times$ while achieving over 90$\\%$ attack success rate on a downstream classifier. Our user study further demonstrates the effect of RoVISQ attacks on users' QoE."
+  },
+  {
+   "title": "NetFlick: Adversarial Flickering Attacks on Deep Learning Based Video Compression",
+   "year": 2023,
+   "doi": "10.48550/arXiv.2304.01441",
+   "arxiv": "2304.01441",
+   "venue": "arXiv.org",
+   "cites": 3,
+   "abstract": "Video compression plays a significant role in IoT devices for the efficient transport of visual data while satisfying all underlying bandwidth constraints. Deep learning-based video compression methods are rapidly replacing traditional algorithms and providing state-of-the-art results on edge devices. However, recently developed adversarial attacks demonstrate that digitally crafted perturbations can break the Rate-Distortion relationship of video compression. In this work, we present a real-world LED attack to target video compression frameworks. Our physically realizable attack, dubbed NetFlick, can degrade the spatio-temporal correlation between successive frames by injecting flickering temporal perturbations. In addition, we propose universal perturbations that can downgrade performance of incoming video without prior knowledge of the contents. Experimental results demonstrate that NetFlick can successfully deteriorate the performance of video compression frameworks in both digital- and physical-settings and can be further extended to attack downstream video classification networks."
+  }
+ ],
+ "qid": "R2d-S2",
+ "db": "s2",
+ "q": "adversarial + (video | \"action recognition\") + (\"compression-resistant\" | \"robust to compression\" | \"H.264\" | \"video compression\") + (attack | defense)",
+ "date": "2026-12-09"
+}

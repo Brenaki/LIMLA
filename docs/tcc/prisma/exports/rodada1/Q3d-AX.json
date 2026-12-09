@@ -1,0 +1,34 @@
+{
+ "count": 4,
+ "url": "https://export.arxiv.org/api/query?search_query=abs%3Aadversarial+AND+%28abs%3A%22JPEG-resistant%22+OR+abs%3A%22compression-resistant%22+OR+abs%3A%22robust+to+JPEG%22+OR+abs%3A%22survive+JPEG%22+OR+abs%3A%22JPEG-robust%22%29&max_results=40&sortBy=relevance",
+ "results": [
+  {
+   "title": "MBRS : Enhancing Robustness of DNN-based Watermarking by Mini-Batch of Real and Simulated JPEG Compression",
+   "year": "2021",
+   "id": "http://arxiv.org/abs/2108.08211v1",
+   "abstract": "Based on the powerful feature extraction ability of deep learning architecture, recently, deep-learning based watermarking algorithms have been widely studied. The basic framework of such algorithm is the auto-encoder like end-to-end architecture with an encoder, a noise layer and a decoder. The key to guarantee robustness is the adversarial training with the differential noise layer. However, we found that none of the existing framework can well ensure the robustness against JPEG compression, which is non-differential but is an essential and important image processing operation. To address such limitations, we proposed a novel end-to-end training architecture, which utilizes Mini-Batch of Real and Simulated JPEG compression (MBRS) to enhance the JPEG robustness. Precisely, for different mini-batches, we randomly choose one of real JPEG, simulated JPEG and noise-free layer as the noise layer. Besides, we suggest to utilize the Squeeze-and-Excitation blocks which can learn better feature in embedding and extracting stage, and propose a \"message processor\" to expand the message in a more appreciate way. Meanwhile, to improve the robustness against crop attack, we propose an additive diffusion block into the network. The extensive experimental results have demonstrated the superior performance of the proposed scheme compared with the state-of-the-art algorithms. Under the JPEG compression with quality factor Q=50, our models achieve a bit error rate less than 0.01% for extracted"
+  },
+  {
+   "title": "Improving the JPEG-resistance of Adversarial Attacks on Face Recognition by Interpolation Smoothing",
+   "year": "2024",
+   "id": "http://arxiv.org/abs/2402.16586v1",
+   "abstract": "JPEG compression can significantly impair the performance of adversarial face examples, which previous adversarial attacks on face recognition (FR) have not adequately addressed. Considering this challenge, we propose a novel adversarial attack on FR that aims to improve the resistance of adversarial examples against JPEG compression. Specifically, during the iterative process of generating adversarial face examples, we interpolate the adversarial face examples into a smaller size. Then we utilize these interpolated adversarial face examples to create the adversarial examples in the next iteration. Subsequently, we restore the adversarial face examples to their original size by interpolating. Throughout the entire process, our proposed method can smooth the adversarial perturbations, effectively mitigating the presence of high-frequency signals in the crafted adversarial face examples that are typically eliminated by JPEG compression. Our experimental results demonstrate the effectiveness of our proposed method in improving the JPEG-resistance of adversarial face examples."
+  },
+  {
+   "title": "Low-Mid Adversarial Perturbation against Unauthorized Face Recognition System",
+   "year": "2022",
+   "id": "http://arxiv.org/abs/2206.09410v2",
+   "abstract": "In light of the growing concerns regarding the unauthorized use of facial recognition systems and its implications on individual privacy, the exploration of adversarial perturbations as a potential countermeasure has gained traction. However, challenges arise in effectively deploying this approach against unauthorized facial recognition systems due to the effects of JPEG compression on image distribution across the internet, which ultimately diminishes the efficacy of adversarial perturbations. Existing JPEG compression-resistant techniques struggle to strike a balance between resistance, transferability, and attack potency. To address these limitations, we propose a novel solution referred to as \\emph{low frequency adversarial perturbation} (LFAP). This method conditions the source model to leverage low-frequency characteristics through adversarial training. To further enhance the performance, we introduce an improved \\emph{low-mid frequency adversarial perturbation} (LMFAP) that incorporates mid-frequency components for an additive benefit. Our study encompasses a range of settings to replicate genuine application scenarios, including cross backbones, supervisory heads, training datasets, and testing datasets. Moreover, we evaluated our approaches on a commercial black-box API, \\texttt{Face++}. The empirical results validate the cutting-edge performance achieved by our proposed solutions."
+  },
+  {
+   "title": "FaceShield: Defending Facial Image against Deepfake Threats",
+   "year": "2024",
+   "id": "http://arxiv.org/abs/2412.09921v3",
+   "abstract": "The rising use of deepfakes in criminal activities presents a significant issue, inciting widespread controversy. While numerous studies have tackled this problem, most primarily focus on deepfake detection. These reactive solutions are insufficient as a fundamental approach for crimes where authenticity is disregarded. Existing proactive defenses also have limitations, as they are effective only for deepfake models based on specific Generative Adversarial Networks (GANs), making them less applicable in light of recent advancements in diffusion-based models. In this paper, we propose a proactive defense method named FaceShield, which introduces novel defense strategies targeting deepfakes generated by Diffusion Models (DMs) and facilitates defenses on various existing GAN-based deepfake models through facial feature extractor manipulations. Our approach consists of three main components: (i) manipulating the attention mechanism of DMs to exclude protected facial features during the denoising process, (ii) targeting prominent facial feature extraction models to enhance the robustness of our adversarial perturbation, and (iii) employing Gaussian blur and low-pass filtering techniques to improve imperceptibility while enhancing robustness against JPEG compression. Experimental results on the CelebA-HQ and VGGFace2-HQ datasets demonstrate that our method achieves state-of-the-art performance against the latest deepfake models based on DMs, while also exhibiting transferability to"
+  }
+ ],
+ "qid": "Q3d-AX",
+ "db": "arxiv",
+ "q": "abs:adversarial AND (abs:\"JPEG-resistant\" OR abs:\"compression-resistant\" OR abs:\"robust to JPEG\" OR abs:\"survive JPEG\" OR abs:\"JPEG-robust\")",
+ "date": "2026-12-09"
+}

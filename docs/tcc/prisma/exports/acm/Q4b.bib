@@ -1,0 +1,35 @@
+@inproceedings{10.1145/3746027.3755594,
+author = {Cui, Jianqiao and Yu, Bingyao and Wang, Qihao and Meng, Fei and Lu, Jiwen},
+title = {WhiADD: Semantic-Acoustic Fusion for Robust Audio Deepfake Detection},
+year = {2025},
+isbn = {9798400720352},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3746027.3755594},
+doi = {10.1145/3746027.3755594},
+abstract = {This paper addresses the critical challenge of detecting codec-based audio deepfakes in multilingual and dynamically evolving adversarial scenarios. While existing detection systems exhibit performance degradation against codec-generated forgeries and unseen linguistic environments, we propose a novel audio deepfake detection framework ''WhiADD'' enhanced by semantic-acoustic fusion and cross-modal generalization. Our methodology introduces three key innovations: (1) The Union CodecFake (UCF) dataset, synthesized by extending the CodecFake generation pipeline to the multilingual Common Voice corpus, significantly expands acoustic diversity with 1.9M samples across varied phonetic, channel, and codec manipulation patterns. (2) A semantic-prompted Whisper architecture that integrates full-transcript linguistic constraints into decoder fine-tuning, enabling detection of semantic inconsistencies. (3) A gated cross-attention mechanism that dynamically fuses multi-source audio features with the proposed model's frozen encoder outputs, enhancing artifact detection through adaptive attention to pre-trained representations. Extensive experiments demonstrate state-of-the-art performance, achieving 0.55\% EER on UCF testing data and less than 3\% EER in zero-shot cross-lingual detection (German, French, Italian). The framework reduces false negatives by up to 24\% compared to conventional models through improved semantic-acoustic alignment. These advancements establish a robust paradigm for combating evolving codec-based forgeries, bridging the critical gap between acoustic feature engineering and semantic coherence analysis in audio forensics.},
+booktitle = {Proceedings of the 33rd ACM International Conference on Multimedia},
+pages = {11610–11618},
+numpages = {9},
+keywords = {artificial intelligence, audio deepfake detection, audio signal processing},
+location = {Dublin, Ireland},
+series = {MM '25}
+}
+
+@inproceedings{10.1145/3787109.3815259,
+author = {Ardakani, Mahsa and Malekar, Jinendra and Zand, Ramtin},
+title = {PiCASO: A Real-time Pi-Integrated Conversational AI System with Optimized LLMs},
+year = {2026},
+isbn = {9798400724312},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3787109.3815259},
+doi = {10.1145/3787109.3815259},
+abstract = {Real-time conversational AI holds immense promise for applications such as social robotics and human–computer interaction; however, its deployment on edge devices is constrained by the latency and energy demands of large language models (LLMs) and speech recognition systems. This work addresses these challenges by presenting PiCASo, a three-part modular system consisting of a Whisper-based Speech-to-Text (STT) component, a quantized LLM-powered Question-Answering (QA) module, and a lightweight Text-to-Speech (TTS) module. To enable efficient deployment on resource-constrained platforms such as the Raspberry Pi 5, we apply model compression techniques including post-training quantization at 8-bit, 4-bit, and 2-bit precision, along with ternary 1.58-bit models trained using quantization-aware training. We introduce a multi-objective optimization framework that balances accuracy (semantic similarity), measured by the NUBIA score, and throughput, measured in tokens per second (TPS). Experimental evaluations on noisy and noiseless variants of the SQuAD dataset show that Phi-3 models achieve the strongest semantic accuracy, and Llama-8B with 1.58-bit precision delivers robust performance while supporting real-time inference with throughput exceeding 3 TPS on resource-constrained edge devices. Our results demonstrate that strategic compression combined with edge-aware optimization enables scalable, low-latency, and resilient conversational AI suitable for real-world, noise-prone environments.},
+booktitle = {Proceedings of the Great Lakes Symposium on VLSI 2026},
+pages = {96–102},
+numpages = {7},
+location = {Canandaigua, NY, USA},
+series = {GLSVLSI '26}
+}
+

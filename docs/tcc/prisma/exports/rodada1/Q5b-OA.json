@@ -1,0 +1,370 @@
+{
+ "count": 45,
+ "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28MP3+OR+%22audio+compression%22+OR+%22audio+codec%22+OR+%22compressed+audio%22+OR+bitrate%29+AND+%28%22speech+recognition%22+OR+%22sound+classification%22+OR+%22audio+classification%22+OR+%22speaker+verification%22+OR+%22keyword+spotting%22%29+AND+%28mismatch+OR+robustness+OR+degradation%29%2Cpublication_year%3A2016-2026&per-page=40&sort=relevance_score%3Adesc",
+ "results": [
+  {
+   "title": "Automatic Speaker Verification on Compressed Audio",
+   "year": 2022,
+   "doi": "https://doi.org/10.1109/dessert58054.2022.10018734",
+   "id": "https://openalex.org/W4318576819",
+   "venue": "International Conference on Dependable Systems, Services and Technologies (DESSERT)",
+   "cites": 2,
+   "abstract": "Voice-based phishing and wire-fraud attacks have become a topical problem in the recent years due to the emergence of advanced AI-based speech synthesis models. These models can generate realistic speech signal of a known target that is difficult to differentiate from a bonafide voice of real human. This proved to be an issue by the recent security reports related to vishing attacks on bank call centers, fraud or pranking of public figures, and spoofing of voice authentication systems. Current approaches to address voice fraud issue are based on applying an Automatic Speaker Verification (ASV) system. In most cases, these systems are tuned on datasets that consist of wideband quality bonafide and spoofed voice samples. This makes ASV systems vulnerable to speech signal degradation caused by voice encoding in cellular network and Voice over IP (VoIP). However, performance evaluation of ASV (namely Equal Error Rate (EER) estimation) is almost exclusively available only for the cellular networks. Thus, performance of ASV systems for modern VoIP applications remains unclear. In this paper, we evaluate the modern ASV systems on audio compressed with codecs used in both cellular networks (AMR and GSM codecs) and VoIP applications (G.711, G.722, AAC, Lyra and Opus codecs). In addition, ASV performance was tested using popular VoIP application (Discord). Obtained results have shown that codec application results in considerable (up to two times) EER increase compared to the baseline "
+  },
+  {
+   "title": "Analysis of Speaker Verification Performance Trade-Offs with Neural Audio Codec Transmission",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/apsipaasc65261.2025.11249281",
+   "id": "https://openalex.org/W4416798764",
+   "venue": "Asia-Pacific Signal and Information Processing Association Annual Summit and Conference (APSIPA ASC)",
+   "cites": 0,
+   "abstract": "Neural audio codecs (NACs) have made significant advancements in recent years and are rapidly being adopted in many audio processing pipelines. However, they can introduce audio distortions which degrade speaker verification (SV) performance. This study investigates the impact of both traditional and neural audio codecs at varying bitrates on three state-of-the-art SV models evaluated on the VoxCeleb1 dataset. Our findings reveal a consistent degradation in SV performance across all models and codecs as bitrates decrease. Notably, NACs do not fundamentally break SV performance when compared to traditional codecs. They outperform Opus by$\\mathbf{6-8 \\%}$at low-bitrates ($<12 \\text{kbps}$) and remain marginally behind at higher bitrates ($\\approx 24 \\text{kbps}$), with an EER increase of only$0.4-0.7 \\%$. The disparity at higher bitrates is likely due to the primary optimization of NACs for perceptual quality, which can inadvertently discard critical speaker-discriminative features, unlike Opus which was designed to preserve vocal characteristics. Our investigation suggests that NACs are a feasible alternative to traditional codecs, especially under bandwidth limitations. To bridge the gap at higher bitrates, future work should focus on developing speaker-aware NACs or retraining and adapting SV models."
+  },
+  {
+   "title": "Time-Domain Heart Sound Classification Using Neural Audio Codecs",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/icaicta63815.2024.10763239",
+   "id": "https://openalex.org/W4406265964",
+   "venue": "International Conference on Advanced Informatics: Concepts, Theory and Applications (ICAICTA)",
+   "cites": 5,
+   "abstract": "Heart auscultation remains a valuable approach for early detection of valvular heart disease, but its efficacy depends on physician skill. The rise of telehealth services necessitates consideration of heart sound transmission and classification through compressed formats. While neural audio codecs offer impressive compression rates, they may introduce distortions that could impact classification accuracy. We propose a novel approach to perform heart sound classification directly on the continuous representations of the codec, rather than on reconstructed audio. Our method demonstrates good performance on the heart sound classification task while leveraging the encoder of the audio codec, potentially improving robustness and efficiency in telehealth applications. Using the Descript Audio Codec encoder combined with a modified M5 convolutional neural network, our approach achieves a Classification Error Rate of 0.78 on the Yaseen Dataset, outperforming models trained on transmitted audio and comparing favorably with state-of-the-art methods. This performance, coupled with the method's inherent robustness to transmission artifacts, highlights its potential for improving remote cardiac diagnostics in telehealth settings."
+  },
+  {
+   "title": "Voice Anonymization : from Vocoder Drift to Neural Audio Codecs and Robust Evaluation",
+   "year": 2025,
+   "doi": "https://doi.org/10.70675/0e256a5czf589z4d5dzb6f3z955216faa57d",
+   "id": "https://openalex.org/W7155197514",
+   "venue": "theses.fr (ABES)",
+   "cites": 1,
+   "abstract": "Anonymisation vocale : de la dérive du vocoder aux codecs audio neuronaux et à l'évaluation robuste La voix est une biométrie d'une richesse singulière. Les mêmes enregistrements qui alimentent les technologies vocales exposent aussi l'identité et des attributs sensibles, exploitables pour l'usurpation et la fraude. Cette thèse s'attaque à ces risques par la voice anonymization (VA) : la vie privée du locuteur est protégée en transformant son identité vocale en celle d'un pseudo-locuteur, tout en préservant l'utilité de l'audio. Cela est typiquement réalisé au moyen de voice conversion (VC) ou de techniques analogues. Dans le cadre de la VoicePrivacy Challenge (VPC), aujourd'hui à sa troisième édition, la VA est formalisée comme la dissimulation de l'identité du locuteur tout en conservant le contenu linguistique et paralinguistique. La confidentialité est évaluée face à un attaquant tentant de ré-identifier des données anonymisées au moyen de modèles d'Automatic Speaker Verification (ASV) adaptés au domaine anonymisé. L'utilité est mesurée par le Word Error Rate (WER), complété par des métriques secondaires évaluant la prosodie, la distinctivité vocale ou l'émotion. Nous décrivons l'analyse des résultats de la deuxième édition de la VPC réalisée par le candidat en tant qu'organisateur. Nous présentons ensuite des contributions originales. Nous examinons d'abord des chaînes fondées sur les x-vector, où un x-vector est extrait d'un signal non protégé, anonymisé en pseudo-locut"
+  },
+  {
+   "title": "How Robust Are Neural Audio Codecs for African Speech? A Multi-Task Benchmark and the Limits of Perceptual Quality",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2610.00154",
+   "id": "https://openalex.org/W7216068851",
+   "venue": "arXiv",
+   "cites": 0,
+   "abstract": "Neural audio codecs enable low-bitrate speech compression and tokenization, yet their robustness on accented and multilingual speech remains under-evaluated. We benchmark seven open-source neural codecs (DAC, EnCodec, FocalCodec, LanguageCodec, SemantiCodec, UniCodec, WavTokenizer) on three African speech datasets afrinames, afrispeech dialog, afrispeech multilingual, reporting signal-level quality (NISQA, UTMOS, ViSQOL, STOI, F0-RMSE) alongside two downstream tasks: automatic speech recognition (ASR) and speaker verification (ASV). Our analysis yields four findings. First, signal metrics differ sharply in downstream validity: reference-based structural/intelligibility measures (ViSQOL, STOI) and prosodic error (F0-RMSE) track ASR and ASV degradation far more reliably than neural mean-opinion-score predictors (NISQA, UTMOS). Second, intelligibility and speaker-identity preservation diverge sharply across architectures, and the apparent identity ranking itself depends on the ASV backend. Third, degradation is strongly domain-dependent and largest for conversational dialog. Fourth, the resulting degradation is partly recoverable: parameter-efficient \\emph{codec} adaptation (LoRA, $\\sim$1--3\\% of parameters) on roughly 35 hours of African speech reduces the compression-induced word-error-rate gap, recovering recognition toward the uncompressed baseline (developed in companion work). These results motivate task-aware, domain-representative, and adaptation-aware evaluation of spee"
+  },
+  {
+   "title": "MP3 Compression as a Means to Improve Robustness against Adversarial Noise Targeting Attention-based End-to-End Speech Recognition",
+   "year": 2020,
+   "doi": null,
+   "id": "https://openalex.org/W3091780131",
+   "venue": "mediaTUM (Technical University of Munich)",
+   "cites": 2,
+   "abstract": "Adversarial Examples represent an imminent security threat to any Machine Learning system. The present thesis addresses this issue by proposing MP3-compression as a potential measure to reduce the susceptibility of Automatic Speech Recognition (ASR) systems to be mislead by Audio Adversarial Examples (AAEs). In essence, we used the Fast Gradient Sign Method (FGSM) to generate untargeted AAEs in the form of adversarial noise added to original speech samples. We used a feature inversion procedure to convert the adversarial examples from the feature into the audio domain. Different from prior work, we targeted an end-to-end, fully neural ASR system (namely ESPnet) featuring a hybrid decoder enhanced with both Connectionist Temporal Classification (CTC) and Attention mechanisms. We found that MP3 compression applied to adversarial examples indeed reduces the recognition errors when compared to raw, uncompressed adversarial inputs. This result was validated by experiments with four ASR models trained on four types of audio data (uncompressed .wav format, as well as MP3 formats at three compression bitrates - 128, 64 and 24 kbps). Additionally, when we decoded compressed adversarial examples originating from a different audio format than the training data, in a train-test mismatch scenario, we observed a further alleviation in the error rates. In a parallel series of decoding experiments, we found that MP3 compression applied to speech inputs augmented with \\textit{non-adversarial "
+  },
+  {
+   "title": "A Five-Level Mobile Speech Dataset for Evaluating Speaker Verification Under Degraded Conditions",
+   "year": 2026,
+   "doi": "https://doi.org/10.6084/m9.figshare.33094904",
+   "id": "https://openalex.org/W7171383649",
+   "venue": "Figshare",
+   "cites": 0,
+   "abstract": "Dataset DescriptionA structured five-level speech dataset was developed to represent progressively degraded audio conditions encountered in mobile speaker-verification environments. The original dataset comprised voice recordings from 50 culturally diverse speakers. The recordings were captured using Android and iOS smartphones and external microphones in environments ranging from quiet indoor locations to moderately noisy public spaces. To ensure a consistent audio format, all recordings were normalized and resampled to a sampling rate of 16 kHz. Audio segments of 3–5 seconds were used to reflect the short utterances typically employed in practical voice-authentication systems. The original recordings constituted Level 1 of the dataset. Levels 2–5 were generated by progressively applying five degradation types: additive Gaussian noise, reverberation based on Room Impulse Response modelling, codec-compression artefacts, microphone-related distortion, and automatic gain control with noise-suppression effects. The same automated degradation pipeline was applied across all speaker folders to maintain uniform processing and reproducibility. Each degradation level contained 250 test utterances. Level 1 represented minimally degraded audio, characterized by an SNR above 35 dB, an RT60 below 0.3 s, and a bitrate above 128 kbps. Level 2 represented mild degradation, with an SNR of 25–35 dB, an RT60 of 0.3–0.6 s, and a bitrate of 64–128 kbps. Level 3 represented moderate degradation, "
+  },
+  {
+   "title": "Adversarial Vulnerabilities of Neural Audio Codecs in Waveform Reconstruction and Downstream Tasks",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2612.11193",
+   "id": "https://openalex.org/W7248864920",
+   "venue": "arXiv",
+   "cites": 0,
+   "abstract": "Neural audio codecs (NACs) achieve high-quality signal reconstruction at low bitrates and provide discrete representations for downstream tasks, such as automatic speech recognition (ASR). As NACs can serve as a foundation for diverse audio-processing tasks, their adversarial robustness is crucial but remains insufficiently understood. To assess the effects of adversarial perturbations on both NAC reconstruction and token-based downstream processing, we investigate white-box attacks in two settings: signal reconstruction and token-based ASR. We generated task-specific adversarial examples using a projected gradient method and evaluated their effects. Experimental results show that these examples degrade both reconstruction quality and ASR accuracy more severely than examples by uniform noise. These findings highlight the importance of the robustness of both NACs and downstream systems using discrete representations."
+  },
+  {
+   "title": "An ASR Framework for Robust Recognition in Low-Bitrate Environments",
+   "year": 2026,
+   "doi": "https://doi.org/10.23919/icact68090.2026.11431460",
+   "id": "https://openalex.org/W7138975221",
+   "venue": "International Conference on Advanced Communications Technology (ICACT)",
+   "cites": 0,
+   "abstract": "In this paper, we propose an automatic speech recognition (ASR) framework for robust recognition in lowbitrate environments, developed within the context of machine listening. The framework integrates a pre-trained voice activity detector for silence removal, a generalized neural codec for efficient low-bitrate compression, and a neural post-enhancement module to refine the decoded signal prior to recognition by the ASR model. Unlike feature-based transmission systems tailored to specific tasks, this approach leverages generalized codecs to ensure broad applicability and compatibility with existing systems. The post-enhancement model, trained on paired clean and decoded speech, focuses on reducing spectral distortion and suppressing coding noise without relying on perceptual losses. Experiments on the LibriSpeech corpus demonstrate that the proposed framework achieves an average bitrate reduction of 12.53% while maintaining or improving recognition accuracy compared to baseline codec performance, achieving word error rates of 7.18% with Lyra and 6.65% with DAC. These results confirm the effectiveness of the proposed framework for machine-oriented speech communication under low-bitrate conditions."
+  },
+  {
+   "title": "Optimizing Speech Transcription in Neural Audio Compression:Robust Performance in Mobile Journalism Workflows underResource-Constrained Conditions",
+   "year": 2026,
+   "doi": "https://doi.org/10.2139/ssrn.7590243",
+   "id": "https://openalex.org/W7221150651",
+   "venue": "SSRN Electronic Journal",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "title": "Combining Automatic Speaker Verification and Prosody Analysis for Synthetic Speech Detection",
+   "year": 2023,
+   "doi": "https://doi.org/10.1007/978-3-031-37742-6_21",
+   "id": "https://openalex.org/W4385466335",
+   "venue": "Lecture notes in computer science",
+   "cites": 47,
+   "abstract": ""
+  },
+  {
+   "title": "Automatic speaker verification on narrowband and wideband lossy coded clean speech",
+   "year": 2017,
+   "doi": "https://doi.org/10.1049/iet-bmt.2016.0119",
+   "id": "https://openalex.org/W2616781796",
+   "venue": "IET Biometrics",
+   "cites": 15,
+   "abstract": "Substantial progress has been achieved in voice‐based biometrics in recent times but a variety of challenges still remain for speech research community. One such obstacle is reliable speaker authentication from speech signals degraded by lossy compression. Compression is commonplace in modern telecommunications, such as mobile telephony, VoIP services, teleconference, voice messaging or gaming. In this study, the authors investigate the effect of lossy speech compression on text‐independent speaker verification. Voice biometrics performance is evaluated on clean speech signals distorted by the state‐of‐the‐art narrowband (NB) as well as wideband (WB) speech codecs. The tests are performed in both channel‐matched and channel‐mismatched scenarios. The test results show that coded WB speech improves voice authentication precision by 1–3% of equal error rate over coded NB speech, even at the lowest investigated bitrates. It is also shown that the enhanced voice services codec does not provide better results than the other codecs involved in this study."
+  },
+  {
+   "title": "Audio compression-assisted feature extraction for voice replay attack detection",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2310.05813",
+   "id": "https://openalex.org/W4387560458",
+   "venue": "arXiv",
+   "cites": 2,
+   "abstract": "Replay attack is one of the most effective and simplest voice spoofing attacks. Detecting replay attacks is challenging, according to the Automatic Speaker Verification Spoofing and Countermeasures Challenge 2021 (ASVspoof 2021), because they involve a loudspeaker, a microphone, and acoustic conditions (e.g., background noise). One obstacle to detecting replay attacks is finding robust feature representations that reflect the channel noise information added to the replayed speech. This study proposes a feature extraction approach that uses audio compression for assistance. Audio compression compresses audio to preserve content and speaker information for transmission. The missed information after decompression is expected to contain content- and speaker-independent information (e.g., channel noise added during the replay process). We conducted a comprehensive experiment with a few data augmentation techniques and 3 classifiers on the ASVspoof 2021 physical access (PA) set and confirmed the effectiveness of the proposed feature extraction approach. To the best of our knowledge, the proposed approach achieves the lowest EER at 22.71% on the ASVspoof 2021 PA evaluation set."
+  },
+  {
+   "title": "Defending Adversarial Attacks on Cloud-aided Automatic Speech Recognition Systems",
+   "year": 2019,
+   "doi": "https://doi.org/10.1145/3327962.3331456",
+   "id": "https://openalex.org/W2959757889",
+   "venue": "International Workshop on Security in Cloud Computing (SCC)",
+   "cites": 20,
+   "abstract": "With the advancement of deep learning based speech recognition technology, an increasing number of cloud-aided automatic voice assistant applications, such as Google Home, Amazon Echo, and cloud AI services, such as IBM Watson, are emerging in our daily life. In a typical usage scenario, after keyword activation, the user's voice will be recorded and submitted to the cloud for automatic speech recognition (ASR) and then further action(s) might be triggered depending on the user's command(s). However, recent researches show that the deep learning based systems could be easily attacked by adversarial examples. Subsequently, the ASR systems are found being vulnerable to audio adversarial examples. Unfortunately, very few works about defending audio adversarial attack are known in the literature. Constructing a generic and robust defense mechanism to resolve this issue remains an open problem. In this work, we propose several proactive defense mechanisms against targeted audio adversarial examples in the ASR systems via code modulation and audio compression. We then show the effectiveness of the proposed strategies through extensive evaluation on natural dataset."
+  },
+  {
+   "title": "Optimized Framework for Separation of Low-bitrate Speech and Background Sound",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/wece67593.2025.11381560",
+   "id": "https://openalex.org/W7128992413",
+   "venue": "Workshop on Electronics Communication Engineering (WECE)",
+   "cites": 0,
+   "abstract": "Existing neural network speech separation models are mainly built and evaluated under high bit rate conditions, lacking adaptive processing of compressed speech features, resulting in limited practicality under low-bitrate conditions. Against this background, this paper proposes a speech and background sound separation method for low-bitrate environments, and extends the end-to-end neural audio codec framework HILCodec to the speech separation task. Not only does it retain the modeling advantages of the neural codec model under high compression ratios, but it also achieves collaborative modeling of compression and separation tasks through systematic optimization of internal modules (such as encoder architecture, discriminator design, and audio quantizer), significantly improving the separation quality and robustness under low-bitrate conditions. Compared with existing methods, this paper innovatively solves the problem of easy confusion between speech and background sound and limited feature expression under low-bitrate conditions, providing a more practical solution for application scenarios such as remote communication, speech recognition preprocessing, and hearing aid design."
+  },
+  {
+   "title": "Multi-channel Acoustic Modeling using Mixed Bitrate OPUS Compression",
+   "year": 2020,
+   "doi": "https://doi.org/10.48550/arxiv.2002.00122",
+   "id": "https://openalex.org/W3003448205",
+   "venue": "arXiv",
+   "cites": 4,
+   "abstract": "Recent literature has shown that a learned front end with multi-channel audio input can outperform traditional beam-forming algorithms for automatic speech recognition (ASR). In this paper, we present our study on multi-channel acoustic modeling using OPUS compression with different bitrates for the different channels. We analyze the degradation in word error rate (WER) as a function of the audio encoding bitrate and show that the WER degrades by 12.6% relative with 16kpbs as compared to uncompressed audio. We show that its always preferable to have a multi-channel audio input over a single channel audio input given limited bandwidth. Our results show that for the best WER, when one of the two channels can be encoded with a bitrate higher than 32kbps, its optimal to encode the other channel with the highest bitrate possible. For bitrates lower than that, its preferable to distribute the bitrate equally between the two channels. We further show that by training the acoustic model on mixed bitrate input, up to 50% of the degradation can be recovered using a single model."
+  },
+  {
+   "title": "Generating Targeted Universal Adversarial Perturbation against Automatic Speech Recognition via Phoneme Tailoring",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/icassp49660.2025.10889070",
+   "id": "https://openalex.org/W4408351845",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 3,
+   "abstract": "There is a growing concern about adversarial attacks against automatic speech recognition (ASR) systems. Although research into targeted universal adversarial examples (AEs) has progressed, current methods are constrained by inefficient exploitation of audio features, demonstrating insufficient attack ability and robustness in the physical world. To solve this problem, we propose a phoneme-tailored attack (PTA) to improve the quality of the generated AEs. Specifically, to improve attack ability, we propose a Diverse Audio Composition Enrichment method, which enhances the utilization of audio features through phoneme-level slicing and recombination. To adapt AEs to complex environments, we propose a Natural Noise Pattern Guidance method to align AEs with natural noise patterns to improve their robustness. Experiments show that our method achieves an average accuracy of more than 72.34% and 98% with and without a norm constraint, and also demonstrates excellent performance in terms of generalization across datasets and resilience to MP3 compression."
+  },
+  {
+   "title": "Do LLM Decoders Listen Fairly? Benchmarking How Language Model Priors Shape Bias in Speech Recognition",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2604.21276",
+   "id": "https://openalex.org/W7155514462",
+   "venue": "arXiv",
+   "cites": 6,
+   "abstract": "As pretrained large language models replace task-specific decoders in speech recognition, a critical question arises: do their text-derived priors make recognition fairer or more biased across demographic groups? We evaluate nine models spanning three architectural generations (CTC with no language model, encoder-decoder with an implicit LM, and LLM-based with an explicit pretrained decoder) on about 43,000 utterances across five demographic axes (ethnicity, accent, gender, age, first language) using Common Voice 24 and Meta's Fair-Speech, a controlled-prompt dataset that eliminates vocabulary confounds. On clean audio, three findings challenge assumptions: LLM decoders do not amplify racial bias (Granite-8B has the best ethnicity fairness, max/min WER = 2.28); Whisper exhibits pathological hallucination on Indian-accented speech with a non-monotonic insertion-rate spike to 9.62% at large-v3; and audio compression predicts accent fairness more than LLM scale. We then stress-test these findings under 12 acoustic degradation conditions (noise, reverberation, silence injection, chunk masking) across both datasets, totaling 216 inference runs. Severe degradation paradoxically compresses fairness gaps as all groups converge to high WER, but silence injection amplifies Whisper's accent bias up to 4.64x by triggering demographic-selective hallucination. Under masking, Whisper enters catastrophic repetition loops (86% of 51,797 insertions) while explicit-LLM decoders produce 38x fewe"
+  },
+  {
+   "title": "Evaluating Deep Speaker Embedding Robustness to Domain, Sampling Rate, and Codec Variations",
+   "year": 2025,
+   "doi": "https://doi.org/10.21437/interspeech.2025-2167",
+   "id": "https://openalex.org/W4415432881",
+   "venue": "Interspeech (USB)",
+   "cites": 6,
+   "abstract": "Speaker verification systems based on deep speaker embeddings perform well under matched training and evaluation conditions, but performance degrades under domain shifts. This work evaluates the sensitivity of four speaker embedding models—ECAPA-TDNN, TitaNet, ECAPA2, and ReDimNet—to variations in acoustic domains, sampling rates, and audio codecs. Experiments on datasets with far-field speech, noise, and music interference demonstrate that all models degrade under mismatched conditions. ReDimNet demonstrates the smallest performance degradation compared to the other models but is still affected in certain cases. Downsampling and low-bitrate compression further degrade performance, revealing the reliance of models on high-frequency information and their sensitivity to compression artifacts."
+  },
+  {
+   "title": "Dithering techniques in automatic recognition of speech corrupted by MP3 compression: Analysis, solutions and experiments",
+   "year": 2016,
+   "doi": "https://doi.org/10.1016/j.specom.2016.11.007",
+   "id": "https://openalex.org/W2551390156",
+   "venue": "Speech Communication",
+   "cites": 10,
+   "abstract": ""
+  },
+  {
+   "title": "Assessing the Impact of Codec-Induced Audio Degradation on Voice Biometric Systems",
+   "year": 2025,
+   "doi": null,
+   "id": "https://openalex.org/W7125358225",
+   "venue": "RIT Scholar Works (Rochester Institute of Technology)",
+   "cites": 0,
+   "abstract": "This study examines the robustness of voice biometrics when speech signals undergo audio codec transformations and sampling rate variations, conditions common in telecommunication networks. Speaker verification systems such as ECAPA-TDNN perform well on clean datasets, but their accuracy declines when low-bitrate codecs compress speech or when signals are resampled at reduced frequencies. In real-world deployments, systems adapt audio to bandwidth and storage limitations, often removing subtle acoustic details that support consistent speaker recognition. The research will analyse how codec settings and sampling rates, particularly those optimized for efficiency in bandwidth-limited systems, influence the stability of speaker embeddings. Instead of ranking codecs, the study will investigate how compression and resampling shape embedding quality and verification accuracy. To accomplish this, controlled experiments will be designed using a standardized speech dataset. Audio is systematically encoded, resampled, and decoded under multiple conditions, and the resulting signals are evaluated using cosine similarity based speaker embedding metrics, including Hit@k, mean comparisons-to-accept, and similarity regret. This study will contribute at both theoretical and practical levels. Theoretically, it will expand understanding of how bitrate and sampling distortions affect embedding behavior in modern verification systems. Practically, it will deliver recommendations for deploying vo"
+  },
+  {
+   "title": "DUAP: Disentanglement-Based Universal Adversarial Perturbations for Robust Multilingual Speech Privacy Protection",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/tifs.2026.3671687",
+   "id": "https://openalex.org/W7134113222",
+   "venue": "IEEE Transactions on Information Forensics and Security",
+   "cites": 0,
+   "abstract": "The rapid advancement of automatic speech recognition (ASR) models has significantly bolstered their multilingual proficiency and robustness, amplifying concerns over user speech privacy. Attackers may use hidden microphones or network attacks to capture and transcribe sensitive user interactions. Whisper, a state-of-the-art (SOTA) multilingual speech recognition model, delivers exceptional transcription accuracy across diverse languages. However, its superior performance also extends privacy leakage risks to multilingual contexts. Previous privacy-preserving methods based on adversarial examples were primarily optimized for monolingual models, limiting their effectiveness in multilingual settings. Moreover, as these perturbation mechanisms were predominantly tailored for English, their transferability to other languages remains constrained. To address this vulnerability, we propose the Disentanglement-based Universal Adversarial Perturbation (DUAP), a privacy-preserving method designed to counteract the Whisper model. Unlike optimization-based approaches, DUAP embeds language-specific features in the latent space to generate robust adversarial perturbations, providing consistent protection across multiple languages and effectively mitigating privacy risks in multilingual contexts. The method employs a two-stage language attack: first, a Language Feature Disentanglement model disentangles and reconstructs language-specific features to produce adversarial examples (AEs); secon"
+  },
+  {
+   "title": "Identity-Entangled Expectation-over-Transformation Perturbations for Purification-Robust Proactive Voice-Cloning Defense",
+   "year": 2026,
+   "doi": "https://doi.org/10.5281/zenodo.21225614",
+   "id": "https://openalex.org/W7167485364",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "cites": 0,
+   "abstract": "Zero-shot voice cloning systems can now reproduce a target speaker's timbre from a few seconds of released audio, enabling fraud, non-consensual synthetic media, and voice-biometric spoofing at scale. Proactive defenses embed an imperceptible protective perturbation in released speech so that any clone conditioned on it comes out audibly broken. The dominant weakness of prior work---AntiFake, VoiceGuard, AttackVC, and CloneShield---is fragility to adaptive purification: a two-stage diffusion-plus-phoneme purifier such as De-AntiFake/PhonePuRe largely removes the perturbation and restores the clone. We present an identity-entangled, expectation-over-transformation (EOT) protector that co-optimizes the perturbation against both a differentiable purifier and the cloner in the training loop, and binds the poison to speaker-identity latents through a mutual-information objective so that removing it necessarily destroys the clonable identity. We evaluate against XTTS-v2, YourTTS, OpenVoice, and VALL-E under a purification battery (PhonePuRe two-stage, AudioPure, DiffWave, resampling, MP3/Opus/EnCodec re-encoding, and HiFi-GAN copy-synthesis), reporting every metric as a before/after purification delta. Post-purification speaker-verification accuracy collapses to 0.12 (versus 0.968 for AntiFake), speaker-verification Equal Error Rate (EER) rises by 40.57 points, clone DNSMOS and NISQA drop by 1.70 and 1.58, and word-error-rate rises by 26.6 points, while the protected original remai"
+  },
+  {
+   "title": "Identity-Entangled Expectation-over-Transformation Perturbations for Purification-Robust Proactive Voice-Cloning Defense",
+   "year": 2026,
+   "doi": "https://doi.org/10.5281/zenodo.21216493",
+   "id": "https://openalex.org/W7167455749",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "cites": 0,
+   "abstract": "Zero-shot voice cloning systems can now reproduce a target speaker's timbre from a few seconds of released audio, enabling fraud, non-consensual synthetic media, and voice-biometric spoofing at scale. Proactive defenses embed an imperceptible protective perturbation in released speech so that any clone conditioned on it comes out audibly broken. The dominant weakness of prior work---AntiFake, VoiceGuard, AttackVC, and CloneShield---is fragility to adaptive purification: a two-stage diffusion-plus-phoneme purifier such as De-AntiFake/PhonePuRe largely removes the perturbation and restores the clone. We present an identity-entangled, expectation-over-transformation (EOT) protector that co-optimizes the perturbation against both a differentiable purifier and the cloner in the training loop, and binds the poison to speaker-identity latents through a mutual-information objective so that removing it necessarily destroys the clonable identity. We evaluate against XTTS-v2, YourTTS, OpenVoice, and VALL-E under a purification battery (PhonePuRe two-stage, AudioPure, DiffWave, resampling, MP3/Opus/EnCodec re-encoding, and HiFi-GAN copy-synthesis), reporting every metric as a before/after purification delta. Post-purification speaker-verification accuracy collapses to 0.12 (versus 0.968 for AntiFake), speaker-verification Equal Error Rate (EER) rises by 40.57 points, clone DNSMOS and NISQA drop by 1.70 and 1.58, and word-error-rate rises by 26.6 points, while the protected original remai"
+  },
+  {
+   "title": "TTS-Transducer: End-to-End Speech Synthesis with Neural Transducer",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/icassp49660.2025.10890256",
+   "id": "https://openalex.org/W4408354729",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 8,
+   "abstract": "This work introduces TTS-Transducer – a novel architecture for text-to-speech, leveraging the strengths of audio codec models and neural transducers. Transducers, renowned for their superior quality and robustness in speech recognition, are employed to learn monotonic alignments and allow for avoiding using explicit duration predictors. Neural audio codecs efficiently compress audio into discrete codes, revealing the possibility of applying text modeling approaches to speech generation. However, the complexity of predicting multiple tokens per frame from several codebooks, as necessitated by audio codec models with residual quantizers, poses a significant challenge. The proposed system first uses a transducer architecture to learn monotonic alignments between tokenized text and speech codec tokens for the first codebook. Next, a non-autoregressive Transformer predicts the remaining codes using the alignment extracted from transducer loss. The proposed system is trained end-to-end. We show that TTS-Transducer is a competitive and robust alternative to contemporary TTS systems1."
+  },
+  {
+   "title": "A Large-Scale Open-Source Acoustic Simulator for Speaker Recognition",
+   "year": 2016,
+   "doi": "https://doi.org/10.1109/lsp.2016.2537844",
+   "id": "https://openalex.org/W2311973309",
+   "venue": "IEEE Signal Processing Letters",
+   "cites": 35,
+   "abstract": "The state-of-the-art speaker-recognition systems suffer from significant performance loss on degraded speech conditions and acoustic mismatch between enrolment and test phases. Past international evaluation campaigns, such as the NIST speaker recognition evaluation (SRE), have partly addressed these challenges in some evaluation conditions. This work aims at further assessing and compensating for the effect of a wide variety of speech-degradation processes on speaker-recognition performance. We present an open-source simulator generating degraded telephone, VoIP, and interview-speech recordings using a comprehensive list of narrow-band, wide-band, and audio codecs, together with a database of over 60 h of environmental noise recordings and over 100 impulse responses collected from publicly available data. We provide speaker-verification results obtained with an i-vector-based system using either a clean or degraded PLDA back-end on a NIST SRE subset of data corrupted by the proposed simulator. While error rates increase considerably under degraded speech conditions, large relative equal error rate (EER) reductions were observed when using a PLDA model trained with a large number of degraded sessions per speaker."
+  },
+  {
+   "title": "Improvement of Speech/Music Classification for 3GPP EVS Based on LSTM",
+   "year": 2018,
+   "doi": "https://doi.org/10.3390/sym10110605",
+   "id": "https://openalex.org/W3123450434",
+   "venue": "Symmetry",
+   "cites": 7,
+   "abstract": "The competition of speech recognition technology related to smartphones is now getting into full swing with the widespread internet of thing (IoT) devices. For robust speech recognition, it is necessary to detect speech signals in various acoustic environments. Speech/music classification that facilitates optimized signal processing from classification results has been extensively adapted as an essential part of various electronics applications, such as multi-rate audio codecs, automatic speech recognition, and multimedia document indexing. In this paper, we propose a new technique to improve robustness of a speech/music classifier for an enhanced voice service (EVS) codec adopted as a voice-over-LTE (VoLTE) speech codec using long short-term memory (LSTM). For effective speech/music classification, feature vectors implemented with the LSTM are chosen from the features of the EVS. To overcome the diversity of music data, a large scale of data is used for learning. Experiments show that LSTM-based speech/music classification provides better results than the conventional EVS speech/music classification algorithm in various conditions and types of speech/music data, especially at lower signal-to-noise ratio (SNR) than conventional EVS algorithm."
+  },
+  {
+   "title": "Aucom: Extreme Compression for Real-Time Edge-to-Server Universal Audio Streaming",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/tmc.2025.3634628",
+   "id": "https://openalex.org/W4416368620",
+   "venue": "IEEE Transactions on Mobile Computing",
+   "cites": 1,
+   "abstract": "Real-time audio streaming transmission and processing play a crucial role in time-sensitive applications such as food delivery services and ride-hailing platforms, where rapid response is essential. However, existing server-based audio streaming architectures struggle to handle the high concurrency of massive mobile devices efficiently. Traditional compression methods like MP3 and AAC offer limited compression ratios, while deep learning-based approaches often fail to meet the real-time transmission demands of edge computing environments. In this paper, we propose a novel edge-to-server audio streaming architecture that leverages Mel filter bank spectral features to achieve ultra-high compression efficiency. Our system integrates audio denoising, Mel feature extraction, and quantization-based compression at the edge, effectively suppressing environmental and device-induced noise while achieving an extreme compression ratio of 0.39% relative to the original uncompressed audio. Compared to conventional methods like MP3, our approach further reduces the file size by 96.1%. The decompressed Mel features remain task-independent, enabling seamless support for various general-purpose audio processing tasks in the server. We evaluate our system across three key audio tasks: speech recognition, speech emotion recognition, and audio classification. Extensive experiments on five different mobile devices demonstrate a 93.10% reduction in transmission latency at 1 Mbps bandwidth compared "
+  },
+  {
+   "title": "Speech to Text Transcription",
+   "year": 2024,
+   "doi": "https://doi.org/10.22214/ijraset.2024.60714",
+   "id": "https://openalex.org/W4395690661",
+   "venue": "International Journal for Research in Applied Science and Engineering Technology",
+   "cites": 3,
+   "abstract": "This paper aims to enhance speech recognition and audio processing, converting spoken sentences into text and taking input from various input sources like microphones, audio, and video files. Notably, it offers robust audio conversion capabilities, supporting MP3 to WAV and other formats. To enhance the scalability and user experience, the system is implemented as a Flask-powered web application, providing users with a seamless interface accessible through a Flask-powered web browser serves to facilitate intuitive and user-friendly communication, making the application versatile, different users -and adaptable to features here the first. This comprehensive design meets the needs of users looking for efficient speech recognition and audio processing solutions, especially for web-based applications"
+  },
+  {
+   "title": "Improving intelligibility and quality of Apollo mission recordings with deep learning-based sSpeech restoration",
+   "year": 2025,
+   "doi": "https://doi.org/10.1121/10.0040400",
+   "id": "https://openalex.org/W7160930190",
+   "venue": "The Journal of the Acoustical Society of America",
+   "cites": 0,
+   "abstract": "Historical recordings from Team Communications during NASA’s Apollo missions have significant historical value but usually suffer from various distortions based on original analog audio capture, limited bandwidth, and diversity of non-stationary noise due to communication technology at the time. These distortions degrade performance of modern speech processing tasks including automatic speech recognition, speaker diarization, and team communication content analysis. To address these challenges, we propose a neural speech restoration framework that jointly performs bandwidth expansion and noise/distortion reduction to enhance intelligibility and perceptual quality. Our approach leverages a pre-trained neural audio codec model with an autoregressive model to reconstruct high-frequency speech components, enhance audio resolution, and perform robust noise suppression and speech refinement. The architecture learns contextual and temporal dependencies, enabling effective generalization to unseen and diverse noise/distortion conditions, which are typical in naturalistic Apollo recordings. This solution was applied to sample audio streams recovered by CRSS-UTDallas as part of the NSF Fearless Steps APOLLO Community Resource (e.g., 150 khrs of APOLLO communications with corresponding meta-data). Applying this approach is shown to improve downstream task performance and enhance accessibility and archival quality of Apollo audio data, enabling clearer communication analysis and better p"
+  },
+  {
+   "title": "Spatial Coding for Microphone Arrays Using Ipnlms-Based RTF Estimation",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/waspaa52581.2021.9632747",
+   "id": "https://openalex.org/W4200519813",
+   "venue": "IEEE Workshop on Applications of Signal Processing to Audio and Acoustics (WASPAA)",
+   "cites": 2,
+   "abstract": "We propose a method for encoding multichannel microphone array signals and show that our proposed algorithm can operate effectively at very low bitrates. Our approach leverages the high interchannel correlations that arise from the close proximity of microphones in an array to compactly represent the signals. An$M$channel microphone array signal is encoded as one reference signal and$M-1$Relative Transfer Functions (RTFs). When the RTFs require updating only infrequently, a significant reduction in data-rate is obtained. Applications of interest include cloud-based beamforming and End-to-End Automatic Speech Recognition (ASR) systems. The efficiency of this encoding enables multichannel audio to be transmitted to the cloud at very low bitrates. A system has been developed that estimates, and periodically updates, the RTFs between each channel of the array and a chosen reference channel using an Improved Proportionate Normalized Least Mean Squares (IPNLMS) adaptive filter. The proposed system is experimentally evaluated in comparison with the Opus codec. It achieves equal ΔPESQ performance with a data-rate reduction of up to 90% and un-degraded Word Error Rate (WER) down to bitrates as low as 3.3 kbps."
+  },
+  {
+   "title": "Factors Affecting the Accessibility of Voice Telephony for People with Hearing Loss: Audio Encoding, Network Impairments, Video and Environmental Noise",
+   "year": 2021,
+   "doi": "https://doi.org/10.1145/3479160",
+   "id": "https://openalex.org/W3206744119",
+   "venue": "ACM Transactions on Accessible Computing",
+   "cites": 1,
+   "abstract": "This paper describes four studies with a total of 114 individuals with hearing loss and 12 hearing controls that investigate the impact of audio quality parameters on voice telecommunications. These studies were first informed by a survey of 439 individuals with hearing loss on their voice telecommunications experiences. While voice telephony was very important, with high usage of wireless mobile phones, respondents reported relatively low satisfaction with their hearing devices’ performance for telephone listening, noting that improved telephone audio quality was a significant need. The studies cover three categories of audio quality parameters: (1) narrowband (NB) versus wideband (WB) audio; (2) encoding audio at varying bit rates, from typical rates used in today's mobile networks to the highest quality supported by these audio codecs; and (3) absence of packet loss to worst-case packet loss in both mobile and VoIP networks. Additionally, NB versus WB audio was tested in auditory-only and audiovisual presentation modes and in quiet and noisy environments. With WB audio in a quiet environment, individuals with hearing loss exhibited better speech recognition, expended less perceived mental effort, and rated speech quality higher than with NB audio. WB audio provided a greater benefit when listening alone than when the visual channel also was available. The noisy environment significantly degraded performance for both presentation modes, but particularly for listening alone."
+  },
+  {
+   "title": "Enhancing Vietnamese speech anti-spoofing with Audio Anti-Spoofing using Integrated Spectro-Temporal Graph Attention Networks (AASIST) and data augmentation",
+   "year": 2026,
+   "doi": "https://doi.org/10.46223/hcmcoujs.tech.en.16.3.4731.2026",
+   "id": "https://openalex.org/W7212111390",
+   "venue": "HO CHI MINH CITY OPEN UNIVERSITY JOURNAL OF SCIENCE - ENGINEERING AND TECHNOLOGY",
+   "cites": 0,
+   "abstract": "The rapid advancement of speech synthesis and spoofing technologies has increasingly challenged the security of Automatic Speaker Verification (ASV) systems. However, most existing studies focus on English, while research on Vietnamese remains limited. In this work, we apply the Audio Anti-Spoofing using Integrated Spectro-Temporal Graph Attention Networks (AASIST) model to the Vietnamese dataset for Spoofing-Aware Speaker Verification (VSASV) dataset. To improve robustness, we introduce several data augmentation techniques, including additive noise, MP3 compression, loudness normalization, and Rawboost. We further fine-tune the model by freezing lower layers and adapting higher layers to Vietnamese speech characteristics. Experimental results indicate that our retrained AASIST model improves in detecting Vietnamese audio forgeries, achieving EERs of 5.54% on the development set and 5.28% on the test set. These results demonstrate that combining AASIST with data augmentation provides an effective solution for Vietnamese speech anti-spoofing."
+  },
+  {
+   "title": "Assessing the Impact of Noise and Speech Enhancement on the Intelligibility of Speech Codecs",
+   "year": 2026,
+   "doi": "https://doi.org/10.21437/interspeech.2026-1459",
+   "id": "https://openalex.org/W7160399784",
+   "venue": "Interspeech (USB)",
+   "cites": 1,
+   "abstract": "Preserving speech intelligibility is a minimum requirement for speech codecs in communication. Recently, very low-bitrate neural codecs have gained interest for replacing classical codecs, reinforcing the need to evaluate whether intelligibility is preserved in realistic scenarios. In this paper, we evaluate the intelligibility and listening effort of classical and neural speech codecs in clean and noisy conditions. Further, we assess the impact of speech enhancement (SE) before coding, simulating a possible audio processing pipeline. The results show that classical codecs are more noise robust than neural codecs. Further, SE can lead to significant intelligibility and listening effort improvements for codecs otherwise negatively affected by noise. Listening effort reveals nuanced differences when intelligibility is saturated. Lastly, objective intelligibility based on automatic speech recognition is highly correlated with subjective intelligibility scores averaged per condition."
+  },
+  {
+   "title": "Audio surveillance for self-aware environments",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/eeite65381.2025.11166316",
+   "id": "https://openalex.org/W4414405279",
+   "venue": "International Conference in Electronic Engineering & Information Technology (EEITE)",
+   "cites": 1,
+   "abstract": "We present a state-of the art system that integrates diverse cutting-edge technologies to achieve real-time, distributed audio surveillance. The system employs a network of microphones mounted on ESP32 platforms, which transmit compressed audio chunks via MQTT protocols to Raspberry Pi devices for acoustic classification. These devices host an AST audio transformer model trained on the AudioSet dataset, enabling the real-time classification and timestamping of audio events with high accuracy. The output in JSON format is parsed into graph structures that encapsulate the annotated soundscape, providing a rich and dynamic representation of audio environments. These graphs are subsequently traversed and analyzed using Large Language Models (LLMs) and dedicated Python code, enabling the system to answer complex queries about the nature, relationships, and context of detected audio events. This approach combines the robustness of distributed sensing, the precision of transformer-based audio classification, and the interpretive power of LLMs, paving the way for advanced applications in acoustic surveillance, environmental monitoring, and beyond."
+  },
+  {
+   "title": "Joint Analysis of Latent Dimensionality and Frame Rate in Continuous Audio Encoders",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2609.29780",
+   "id": "https://openalex.org/W7214344654",
+   "venue": "arXiv",
+   "cites": 0,
+   "abstract": "Continuous audio encoders compress audio along feature and time axes through latent width and frame rate, but their joint effect on downstream performance remains unclear. We train sixteen encoders spanning four widths and four frame rates, with downstream adapters and probes, using matched training protocols. Despite generally improved reconstruction at larger widths, automatic speech recognition (ASR) and spoken question answering (SQA) favor moderate widths at higher rates, with the best observed widths shifting toward larger values under stronger temporal compression. Frozen-model PCA interventions reveal distinct reconstruction and recognition sensitivities: removing the trailing half of the components substantially degrades ASR in high-rate 512-dimensional encoders with comparatively small reconstruction penalties, whereas 1024-dimensional encoders largely preserve both. Yet the projected 1024-dimensional model underperforms unmodified narrower models on ASR at 12.5Hz. These findings identify a width--rate interaction in downstream utility and suggest that how representations are organized during training matters beyond reconstruction fidelity and compressibility."
+  },
+  {
+   "title": "\"Natural Devanagari Character Digit Audio Dataset - DEVA-AUDIO\"",
+   "year": 2026,
+   "doi": "https://doi.org/10.21227/964g-3b63",
+   "id": "https://openalex.org/W7155677747",
+   "venue": "IEEE DataPort",
+   "cites": 1,
+   "abstract": "\"This dataset presents a collection of human-recorded audio samples of Devanagari characters designed for speech processing and CAPTCHA-based security applications. The dataset consists of isolated character-level recordings, including vowels, consonants, and digits, spoken by multiple contributors under varied recording conditions. Unlike synthetic speech datasets, all recordings are natural, capturing real-world variations in pronunciation, pitch, and background noise. The dataset aims to support research in automatic speech recognition (ASR), human-computer interaction, and accessible CAPTCHA systems, particularly for Indian language users. With over 10,000 audio samples, this dataset provides a valuable resource for developing robust and inclusive speech-based systems.A Python-based processing pipeline is implemented for audio format conversion (M4A to MP3), pause-based segmentation, and systematic organization of audio samples. A total of 10,675 validated audio samples are generated, including 7,108 character samples and 3,567 digit samples.\""
+  },
+  {
+   "title": "Natural Devanagari Character Digit Audio Dataset - DEVA-AUDIO",
+   "year": 2026,
+   "doi": "https://doi.org/10.17632/cwd42xmrnp",
+   "id": "https://openalex.org/W7155803384",
+   "venue": "Mendeley Data",
+   "cites": 0,
+   "abstract": "This dataset presents a collection of human-recorded audio samples of Devanagari characters designed for speech processing and CAPTCHA-based security applications. The dataset consists of isolated character-level recordings, including vowels, consonants, and digits, spoken by multiple contributors under varied recording conditions. Unlike synthetic speech datasets, all recordings are natural, capturing real-world variations in pronunciation, pitch, and background noise. The dataset aims to support research in automatic speech recognition (ASR), human-computer interaction, and accessible CAPTCHA systems, particularly for Indian language users. With over 10,000 audio samples, this dataset provides a valuable resource for developing robust and inclusive speech-based systems.A Python-based processing pipeline is implemented for audio format conversion (M4A to MP3), pause-based segmentation, and systematic organization of audio samples. A total of 10,675 validated audio samples are generated, including 7,108 character samples and 3,567 digit samples."
+  },
+  {
+   "title": "Countering Acoustic Adversarial Attacks in Microphone-equipped Smart Home Devices",
+   "year": 2020,
+   "doi": "https://doi.org/10.1145/3397332",
+   "id": "https://openalex.org/W3028984135",
+   "venue": "Proceedings of the ACM on Interactive Mobile Wearable and Ubiquitous Technologies",
+   "cites": 22,
+   "abstract": "Deep neural networks (DNNs) continue to demonstrate superior generalization performance in an increasing range of applications, including speech recognition and image understanding. Recent innovations in compression algorithms, design of efficient architectures and hardware accelerators have prompted a rapid growth in deploying DNNs on mobile and IoT devices to redefine user experiences. Relying on the superior inference quality of DNNs, various voice-enabled devices have started to pervade our everyday lives and are increasingly used for, e.g., opening and closing doors, starting or stopping washing machines, ordering products online, and authenticating monetary transactions. As the popularity of these voice-enabled services increases, so does their risk of being attacked. Recently, DNNs have been shown to be extremely brittle under adversarial attacks and people with malicious intentions can potentially exploit this vulnerability to compromise DNN-based voice-enabled systems. Although some existing work already highlights the vulnerability of audio models, very little is known of the behaviour of compressed on-device audio models under adversarial attacks. This paper bridges this gap by investigating thoroughly the vulnerabilities of compressed audio DNNs and makes a stride towards making compressed models robust. In particular, we propose a stochastic compression technique that generates compressed models with greater robustness to adversarial attacks. We present an extens"
+  },
+  {
+   "title": "Real-Time Acoustic Detection of Critical Incidents in Smart Cities Using Artificial Intelligence and Edge Networks",
+   "year": 2025,
+   "doi": "https://doi.org/10.3390/s25082597",
+   "id": "https://openalex.org/W4409606465",
+   "venue": "Sensors",
+   "cites": 15,
+   "abstract": "We present a system that integrates diverse technologies to achieve real-time, distributed audio surveillance. The system employs a network of microphones mounted on ESP32 platforms, which transmit compressed audio chunks via an MQTT protocol to Raspberry Pi5 devices for acoustic classification. These devices host an audio transformer model trained on the AudioSet dataset, enabling the real-time classification and timestamping of audio events with high accuracy. The output of the transformer is kept in a database of events and is subsequently converted into JSON format. The latter is further parsed into a graph structure that encapsulates the annotated soundscape, providing a rich and dynamic representation of audio environments. These graphs are subsequently traversed and analyzed using dedicated Python code and large language models (LLMs), enabling the system to answer complex queries about the nature, relationships, and context of detected audio events. We introduce a novel graph parsing method that achieves low false-alarm rates. In the task of analyzing the audio from a 1 h and 40 min long movie featuring hazardous driving practices, our approach achieved an accuracy of 0.882, precision of 0.8, recall of 1.0, and an F1 score of 0.89. By combining the robustness of distributed sensing and the precision of transformer-based audio classification, our approach that treats audio as text paves the way for advanced applications in acoustic surveillance, environmental monitorin"
+  }
+ ],
+ "qid": "Q5b-OA",
+ "db": "openalex",
+ "q": "(MP3 OR \"audio compression\" OR \"audio codec\" OR \"compressed audio\" OR bitrate) AND (\"speech recognition\" OR \"sound classification\" OR \"audio classification\" OR \"speaker verification\" OR \"keyword spotting\") AND (mismatch OR robustness OR degradation)",
+ "date": "2026-12-09"
+}

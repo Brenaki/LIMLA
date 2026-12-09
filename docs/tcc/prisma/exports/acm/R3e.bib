@@ -1,0 +1,36 @@
+@inproceedings{10.1145/3397166.3409141,
+author = {Wang, Zhibo and Guo, Hengchang and Zhang, Zhifei and Song, Mengkai and Zheng, Siyan and Wang, Qian and Niu, Ben},
+title = {Towards compression-resistant privacy-preserving photo sharing on social networks},
+year = {2020},
+isbn = {9781450380157},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3397166.3409141},
+doi = {10.1145/3397166.3409141},
+abstract = {The massive photos shared through the social networks nowadays, e.g., Facebook and Instagram, have aided malicious entities to snoop private information, especially by utilizing deep neural networks (DNNs) to learn from those personal photos. To protect photo privacy against DNNs, recent advances adopting adversarial examples could successfully fool DNNs. However, they are sensitive to those image compression methods that are commonly used on social networks to reduce transmission bandwidth or storage space. A recent work proposed to resist JPEG compression, while the compression methods adopted in social networks are black boxes, and variation of compression methods would significantly degrade the resistance.To the best of our knowledge, this paper gives the first attempt to investigate a generic compression-resistant scheme to protect photo privacy against DNNs in the social network scenario. We propose the Compression-Resistant Adversarial framework (ComReAdv) that can achieve adversarial examples robust to an unknown compression method. To this end, we design an encoding-decoding based compression approximation model (ComModel) to approximate the unknown compression method by learning the transformation from the original-compressed pairs of images queried through the social network. In addition, we involve the pre-trained differentiable ComModel into the optimization process of adversarial example generation and adapt existing attack algorithms to generate compression-resistant adversarial examples. Extensive experimental results on different social networks demonstrate the effectiveness and superior resistance of the proposed ComReAdv to unknown compression as compared to the state-of-the-art methods.},
+booktitle = {Proceedings of the Twenty-First International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing},
+pages = {81–90},
+numpages = {10},
+keywords = {adversarial example, image compression, privacy, social network},
+location = {Virtual Event, USA},
+series = {Mobihoc '20}
+}
+
+@inproceedings{10.1145/3531536.3532966,
+author = {Berta, {\'A}rp{\'a}d and Danner, G{\'a}bor and Hegedus, Istv{\'a}n and Jelasity, Mark},
+title = {Hiding Needles in a Haystack: Towards Constructing Neural Networks that Evade Verification},
+year = {2022},
+isbn = {9781450393553},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3531536.3532966},
+doi = {10.1145/3531536.3532966},
+abstract = {Machine learning models are vulnerable to adversarial attacks, where a small, invisible, malicious perturbation of the input changes the predicted label. A large area of research is concerned with verification techniques that attempt to decide whether a given model has adversarial inputs close to a given benign input. Here, we show that current approaches to verification have a key vulnerability: we construct a model that is not robust but passes current verifiers. The idea is to insert artificial adversarial perturbations by adding a backdoor to a robust neural network model. In our construction, the adversarial input subspace that triggers the backdoor has a very small volume, and outside this subspace the gradient of the model is identical to that of the clean model. In other words, we seek to create a "needle in a haystack" search problem. For practical purposes, we also require that the adversarial samples be robust to JPEG compression. Large "needle in the haystack" problems are practically impossible to solve with any search algorithm. Formal verifiers can handle this in principle, but they do not scale up to real-world networks at the moment, and achieving this is a challenge because the verification problem is NP-complete. Our construction is based on training a hiding and a revealing network using deep steganography. Using the revealing network, we create a separate backdoor network and integrate it into the target network. We train our deep steganography networks over the CIFAR-10 dataset. We then evaluate our construction using state-of-the-art adversarial attacks and backdoor detectors over the CIFAR-10 and the ImageNet datasets. We made the code and models publicly available at https://github.com/szegedai/hiding-needles-in-a-haystack.},
+booktitle = {Proceedings of the 2022 ACM Workshop on Information Hiding and Multimedia Security},
+pages = {51–62},
+numpages = {12},
+keywords = {Trojan attack, adversarial robustness, backdoor attack, neural networks},
+location = {Santa Barbara, CA, USA},
+series = {IH&amp;MMSec '22}
+}
+

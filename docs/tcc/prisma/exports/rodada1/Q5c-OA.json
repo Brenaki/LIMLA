@@ -1,0 +1,307 @@
+{
+ "count": 33,
+ "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28%22video+compression%22+OR+%22H.264%22+OR+HEVC+OR+%22compressed+video%22+OR+bitrate%29+AND+%28%22action+recognition%22+OR+%22video+classification%22%29+AND+%28robustness+OR+degradation+OR+mismatch+OR+%22quality%22%29%2Cpublication_year%3A2016-2026&per-page=40&sort=relevance_score%3Adesc",
+ "results": [
+  {
+   "title": "Compressed Video Action Recognition",
+   "year": 2018,
+   "doi": "https://doi.org/10.1109/cvpr.2018.00631",
+   "id": "https://openalex.org/W2963370182",
+   "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+   "cites": 472,
+   "abstract": "Training robust deep video representations has proven to be much more challenging than learning deep image representations. This is in part due to the enormous size of raw video streams and the high temporal redundancy; the true and interesting signal is often drowned in too much irrelevant data. Motivated by that the superfluous information can be reduced by up to two orders of magnitude by video compression (using H.264, HEVC, etc.), we propose to train a deep network directly on the compressed video. This representation has a higher information density, and we found the training to be easier. In addition, the signals in a compressed video provide free, albeit noisy, motion information. We propose novel techniques to use them effectively. Our approach is about 4.6 times faster than Res3D and 2.7 times faster than ResNet-152. On the task of action recognition, our approach outperforms all the other methods on the UCF-101, HMDB-51, and Charades dataset."
+  },
+  {
+   "title": "Compressed Video Action Recognition with Refined Motion Vector",
+   "year": 2019,
+   "doi": "https://doi.org/10.48550/arxiv.1910.02533",
+   "id": "https://openalex.org/W2978412477",
+   "venue": "arXiv",
+   "cites": 18,
+   "abstract": "Although CNN has reached satisfactory performance in image-related tasks, using CNN to process videos is much more challenging due to the enormous size of raw video streams. In this work, we propose to use motion vectors and residuals from modern video compression techniques to effectively learn the representation of the raw frames and greatly remove the temporal redundancy, giving a faster video processing model. Compressed Video Action Recognition(CoViAR) has explored to directly use compressed video to train the deep neural network, where the motion vectors were utilized to present temporal information. However, motion vector is designed for minimizing video size where precise motion information is not obligatory. Compared with optical flow, motion vectors contain noisy and unreliable motion information. Inspired by the mechanism of video compression codecs, we propose an approach to refine the motion vectors where unreliable movement will be removed while temporal information is largely reserved. We prove that replacing the original motion vector with refined one and using the same network as CoViAR has achieved state-of-art performance on the UCF-101 and HMDB-51 with negligible efficiency degrades comparing with original CoViAR."
+  },
+  {
+   "title": "Hierarchical Semantics Interaction for Compressed Video Action Recognition",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/tcsvt.2026.3652634",
+   "id": "https://openalex.org/W7123339419",
+   "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
+   "cites": 1,
+   "abstract": "Directly recognizing action based on compressed video shows significant advantages, such as low storage demands, efficient decoding, and fast inference speeds. Existing methods on compressed video achieve promising performance by separately modeling spatial and motion cues and directly fusing recognition results of I-frames and P-frames. However, these approaches overlook the following inherent attributes of compressed videos: 1) Temporal misalignment between I-frames and P-frames impairs the accuracy of action recognition. 2) Spatiotemporal sparsity of compressed video frames severely hinders the semantic modeling of complex actions. 3) Semantic discrepancy between I-frames and P-frames, which capture appearance and motion information respectively, leads to suboptimal performance when they are fused directly. To address these challenges, we propose a Hierarchical Semantics Interaction Network (HSINet) that ensures refined semantic modeling of compressed video through alignment, interaction, and calibration within a hierarchical fusion framework. Specifically, to resolve temporal misalignment, we propose an efficient cross-modal temporal alignment module that fully combines the spatiotemporal information of P-frames and the spatial information of I-frames, and includes both pre-alignment and fine alignment stages. To mitigate semantic degradation caused by sparsity, we propose a cross-modal semantics interaction module to provide the multi-scale semantics interaction between "
+  },
+  {
+   "title": "Frequency Enhancement Network for Efficient Compressed Video Action Recognition",
+   "year": 2023,
+   "doi": "https://doi.org/10.1109/icip49359.2023.10222848",
+   "id": "https://openalex.org/W4386596936",
+   "venue": "Proceedings - International Conference on Image Processing",
+   "cites": 5,
+   "abstract": "The existing frequency-based action recognition methods achieve impressive performance in improving efficiency. However, they ignore the low-frequency texture and edge clues, leading to accuracy degradation. To address this problem, we propose a novel frequency enhancement (FE) block for efficient compressed video action recognition, including a temporal-channel two-heads attention (TCTHA) module and a frequency overlapping group convolution (FOGC) module. First, the TCTHA module emphasizes the inter-frame temporal context and the inner-frame informative frequency semantics by attention. Then, the FOGC module groups channels in different frequency bands with overlap, to extract low-frequency texture and edge clues, while maintaining the interaction of groups. We integrate the FE block into 2D-CNNs with frequency I-frame input, termed FENet, focusing on the pivotal low-frequency spatio-temporal semantics for action recognition. Experiments on HMDB-51, UCF-101, Kinetics-400, and Kinetics-700 verify that our FENet achieves comparable accuracy compared with RGB-based methods with high efficiency."
+  },
+  {
+   "title": "Bridging Video Compression and Action Recognition via TaskAware Progressive SPIHT",
+   "year": 2026,
+   "doi": "https://doi.org/10.25258/ijddt.16.3s.104",
+   "id": "https://openalex.org/W7148630133",
+   "venue": "International Journal of Drug Delivery Technology",
+   "cites": 9,
+   "abstract": "Human Action Recognition (HAR) systems deployed in real-time surveillance, edge computing, and bandwidthconstrained environments require efficient video compression without sacrificing recognition accuracy. Conventional compression schemes such as Set Partitioning in Hierarchical Trees (SPIHT) are optimized for pixellevel fidelity metrics like PSNR and SSIM, which do not necessarily preserve motion dynamics, spatio-temporal edges, or skeletal structures critical for action recognition. This paper proposes a Task-Aware Progressive SPIHT (TA-PSPIHT) framework that bridges video compression and action recognition by aligning encoding priorities with task relevance rather than visual reconstruction quality alone. The proposed method integrates lightweight pose estimation and optical-flow magnitude maps to generate an importance mask that identifies motion- and skeleton-dominant regions. This mask is incorporated into the SPIHT set-partitioning mechanism through Weighted Significance Testing, enabling action-relevant wavelet coefficients to be encoded earlier in the progressive bitstream. Furthermore, a 3D Temporal-Priority SPIHT structure exploits spatio-temporal dependencies across frames, while a Policy-Gradient–based Bit-Dropping strategy optimizes rate– recognition trade-offs. Experimental results demonstrate that the proposed framework significantly improves action recognition accuracy at low bitrates compared to conventional SPIHT, while maintaining computational efficiency"
+  },
+  {
+   "title": "EMM-CVT: An Efficient Multi-Modal Vision Transformer for compressed video action recognition",
+   "year": 2026,
+   "doi": "https://doi.org/10.1016/j.patcog.2026.115181",
+   "id": "https://openalex.org/W7223294147",
+   "venue": "Pattern Recognition",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "title": "FSConformer: A Frequency-Spatial-Domain CNN-Transformer Two-Stream Network for Compressed Video Action Recognition",
+   "year": 2023,
+   "doi": "https://doi.org/10.1109/swc57546.2023.10448953",
+   "id": "https://openalex.org/W4392412596",
+   "venue": "IEEE Smart World Congress (SWC)",
+   "cites": 4,
+   "abstract": "RGB-based Transformer methods for video action recognition have achieved advanced results recently. However, Transformer lacks local details, leading to the accuracy degradation of small local actions. To alleviate this problem, we propose a frequency-spatial-domain CNN-Transformer two-stream network for compressed video action recognition (FSConformer), which adds frequency-domain local clues to the spatial Transformer. FSConformer takes both frequency and compressed-domain I-frames as input, including a frequency-domain CNN stream and a spatial-domain Transformer stream which capture frequency-domain local features and spatial-domain global features respectively. In the frequency-domain CNN stream, we utilize a frequency-domain spatial-temporal decoder (FDecoder) to integrate multi-scale local features from the frequency-domain CNN backbone and enhance the temporal context. Moreover, we propose a frequency-spatial-domain attentive token fusion (FSAT-Fusion) to combine the complementary frequency-spatial-domain local-global semantics. Experiments on UCF-101, Kinetics-400, and Kinetics-700 reveal that FSConformer reaches higher accuracy compared with other compressed-domain methods. Furthermore, FSConformer achieves competitive accuracy compared with RGB-based Transformer methods in higher inference speed and is superior in small and local actions, which indicates the effectiveness of the local-global complementarity of frequency-domain CNN and spatial-domain Transformer."
+  },
+  {
+   "title": "Recognizing Compressed Videos: Challenges and Promises",
+   "year": 2019,
+   "doi": "https://doi.org/10.1109/iccvw.2019.00129",
+   "id": "https://openalex.org/W3009583591",
+   "venue": "IEEE International Conference on Computer Vision Workshops",
+   "cites": 7,
+   "abstract": "This paper studies the effect of quality degradation, caused by lossy video compression, on video recognition. We investigate how the state of the art video enhancement restores the video quality needed for an effective video recognition. Furthermore, we study the impact of various enhancement objectives, namely pixel-level, feature-level, and adversarial, on action recognition performance. Our experiments demonstrate that the models trained on pixel-level loss perform well in terms of visual quality but they hurt the accuracy of action recognition due to over smoothing discriminative features. On the other hand, models trained on perceptual and adversarial loss types not only generate better perceptual quality but also further improve the action recognition performance."
+  },
+  {
+   "title": "Performance Evaluation of Action Recognition Models on Low Quality Videos",
+   "year": 2022,
+   "doi": "https://doi.org/10.1109/access.2022.3204755",
+   "id": "https://openalex.org/W4294811292",
+   "venue": "IEEE Access",
+   "cites": 9,
+   "abstract": "In the design of action recognition models, the quality of videos is an important issue; however, the trade-off between the quality and performance is often ignored. In general, action recognition models are trained on high-quality videos, hence it is not known how the model performance degrades when tested on low-quality videos, and how much the quality of training videos affects the performance. The issue of video quality is important, however, it has not been studied so far. The goal of this study is to show the trade-off between the performance and the quality of training and test videos by quantitative performance evaluation of several action recognition models for transcoded videos in different qualities. First, we show how the video quality affects the performance of pre-trained models. We transcode the original validation videos of Kinetics400 by changing quality control parameters of JPEG (compression strength) and H.264/AVC (CRF). Then we use the transcoded videos to validate the pre-trained models. Second, we show how the models perform when trained on transcoded videos. We transcode the original training videos of Kinetics400 by changing the quality parameters of JPEG and H.264/AVC. Then we train the models on the transcoded training videos and validate them with the original and transcoded validation videos. Experimental results with JPEG transcoding show that there is no severe performance degradation (up to -1.5%) for compression strength smaller than 70 where "
+  },
+  {
+   "title": "Real-Time Action Recognition with Enhanced Motion Vector CNNs",
+   "year": 2016,
+   "doi": "https://doi.org/10.1109/cvpr.2016.297",
+   "id": "https://openalex.org/W2342776425",
+   "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+   "cites": 521,
+   "abstract": "The deep two-stream architecture [23] exhibited excellent performance on video based action recognition. The most computationally expensive step in this approach comes from the calculation of optical flow which prevents it to be real-time. This paper accelerates this architecture by replacing optical flow with motion vector which can be obtained directly from compressed videos without extra calculation. However, motion vector lacks fine structures, and contains noisy and inaccurate motion patterns, leading to the evident degradation of recognition performance. Our key insight for relieving this problem is that optical flow and motion vector are inherent correlated. Transferring the knowledge learned with optical flow CNN to motion vector CNN can significantly boost the performance of the latter. Specifically, we introduce three strategies for this, initialization transfer, supervision transfer and their combination. Experimental results show that our method achieves comparable recognition performance to the state-of-the-art, while our method can process 390.7 frames per second, which is 27 times faster than the original two-stream method."
+  },
+  {
+   "title": "Exploiting textures for better action recognition in low-quality videos",
+   "year": 2017,
+   "doi": "https://doi.org/10.1186/s13640-017-0221-2",
+   "id": "https://openalex.org/W2770930188",
+   "venue": "EURASIP Journal on Image and Video Processing",
+   "cites": 7,
+   "abstract": "Human action recognition is an increasingly matured field of study in the recent years, owing to its widespread use in various applications. A number of related research problems, such as feature representations, human pose and body parts detection, and scene/object context, are being actively studied. However, the general problem of video quality—a realistic issue in the face of low-cost surveillance infrastructure and mobile devices, has not been systematically investigated from various aspects. In this paper, we address the problem of action recognition in low-quality videos from a myriad of perspectives: spatial and temporal downsampling, video compression, and the presence of motion blurring and compression artifacts. To increase the resilience of feature representation in these type of videos, we propose to use textural features to complement classical shape and motion features. Extensive results were carried out on low-quality versions of three publicly available datasets: KTH, UCF-YouTube, HMDB. Experimental results and analysis suggest that leveraging textural features can significantly improve action recognition performance under low video quality conditions."
+  },
+  {
+   "title": "Characterizing Video Compression Using Convolutional Neural Networks",
+   "year": 2020,
+   "doi": null,
+   "id": "https://openalex.org/W3110953526",
+   "venue": "DiVA (Luleå University of Technology)",
+   "cites": 0,
+   "abstract": "Can compression parameters used in video encoding be estimated, given only the visual information of the resulting compressed video? If so, these parameters could potentially improve existing parametric video quality estimation models. Today, parametric models use information like bitrate to estimate the quality of a given video. This method is inaccurate since it does not consider the coding complexity of a video. The constant rate factor (CRF) parameter for h.264 encoding aims to keep the quality constant while varying the bitrate, if the CRF for a video is known together with bitrate, a better quality estimate could potentially be achieved. In recent years, artificial neural networks and specifically convolutional neural networks have shown great promise in the field of image processing. In this thesis, convolutional neural networks are investigated as a way of estimating the constant rate factor parameter for a degraded video by identifying the compression artifacts and their relation to the CRF used. With the use of ResNet, a model for estimating the CRF for each frame of a video can be derived, these per-frame predictions are further used in a video classification model which performs a total CRF prediction for a given video. The results show that it is possible to find a relation between the visual encoding artifacts and CRF used. The top-5 accuracy achieved for the model is at 61.9% with the use of limited training data. Given that today’s parametric bitrate based mod"
+  },
+  {
+   "title": "HMFVC: A Human–Machine Friendly Video Compression Scheme",
+   "year": 2022,
+   "doi": "https://doi.org/10.1109/tcsvt.2022.3207596",
+   "id": "https://openalex.org/W4296079484",
+   "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
+   "cites": 40,
+   "abstract": "Recent studies on Video Coding for Machine (VCM) have achieved remarkable results. However, in practical visual-analytic applications, except for transmitting the visual feature for machine analysis, video textures are also mandatory for human monitoring and decision-making. To this end, this paper proposes a human-machine friendly video compression scheme (HMFVC) which can satisfy both human viewing and machine analysis well. First, we propose a learned semantic representation (LSR) method to extract semantic information between temporal neighboring frames. LSR could be utilized in signal reconstruction for human viewing and visual analysis for machine understanding. Second, given the proposed LSR, we design an end-to-end optimized video compression framework to jointly optimize the visual quality for human perception, analysis accuracy for machines, and compression efficiency as well. Finally, an HMFVC codec is developed, which can achieve higher action recognition accuracy and better reconstruction quality than the traditional codecs and learned video compression approaches. Specifically, HMFVC saves 77% bitrate to achieve the same analysis performance with the original videos compared to x265. To our knowledge, HMFVC is the first end-to-end optimized video compression scheme to serve both humans and machines. It is a promising framework for human-machine friendly video compression approaches."
+  },
+  {
+   "title": "RoVISQ: Reduction of Video Service Quality via Adversarial Attacks on Deep Learning-based Video Compression",
+   "year": 2023,
+   "doi": "https://doi.org/10.14722/ndss.2023.23165",
+   "id": "https://openalex.org/W4311005685",
+   "venue": "Network and Distributed System Security Symposium",
+   "cites": 18,
+   "abstract": "Video compression plays a crucial role in video streaming and classification systems by maximizing the end-user quality of experience (QoE) at a given bandwidth budget. In this paper, we conduct the first systematic study for adversarial attacks on deep learning-based video compression and downstream classification systems. Our attack framework, dubbed RoVISQ, manipulates the Rate-Distortion ($\\textit{R}$-$\\textit{D}$) relationship of a video compression model to achieve one or both of the following goals: (1) increasing the network bandwidth, (2) degrading the video quality for end-users. We further devise new objectives for targeted and untargeted attacks to a downstream video classification service. Finally, we design an input-invariant perturbation that universally disrupts video compression and classification systems in real time. Unlike previously proposed attacks on video classification, our adversarial perturbations are the first to withstand compression. We empirically show the resilience of RoVISQ attacks against various defenses, i.e., adversarial training, video denoising, and JPEG compression. Our extensive experimental results on various video datasets show RoVISQ attacks deteriorate peak signal-to-noise ratio by up to 5.6dB and the bit-rate by up to $\\sim$ 2.4$\\times$ while achieving over 90$\\%$ attack success rate on a downstream classifier. Our user study further demonstrates the effect of RoVISQ attacks on users' QoE."
+  },
+  {
+   "title": "Extending Action Recognition in the Compressed Domain",
+   "year": 2023,
+   "doi": "https://doi.org/10.1109/vlsid57277.2023.00058",
+   "id": "https://openalex.org/W4364296685",
+   "venue": "International Conference on VLSI Design",
+   "cites": 1,
+   "abstract": "As the internet continues to extend its reach into every facet of society, video is becoming one of the most common mediums for the communication of ideas and information. Working with video in the compressed domain saves resources by avoiding decompression and allows for faster processing due to smaller input streams where redundancy is avoided. Most prior work on compressed video processing has focused on MPEG-4 part-2 codec which is dated in part due to its non-optimized compression ratio. For example, H.264 has a compression ratio$2\\mathrm{x}$greater than MPEG-4 part-2 codec with improved quality. Due to the increasing prevalence of the more effective H.264 codec for video content, designing a network to infer directly on H.264 compressed video is essential. Hence, we propose a new video analytics architecture that uses only two streams of data from the compressed domain as compared to the three or more generally used for compressed recognition. The proposed architecture, coined Extended Codec Recognition Network (ECRN), is the first approach to our knowledge to support action recognition on both MPEG4 part-2 and H.264 compressed video. It is computationally efficient and achieves competitive accuracy to methods performing recognition solely on MPEG-4 part-2 streams. The ability to achieve competitive accuracy using a modern video codec creates the potential to extend compressed action recognition to a wide range of applications."
+  },
+  {
+   "title": "On the Impact of Lossy Image and Video Compression on the Performance of Deep Convolutional Neural Network Architectures",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/icpr48806.2021.9412455",
+   "id": "https://openalex.org/W3045512887",
+   "venue": "Proceedings - International Conference on Pattern Recognition/Proceedings/International Conference on Pattern Recognition",
+   "cites": 60,
+   "abstract": "Recent advances in generalized image understanding have seen a surge in the use of deep convolutional neural networks (CNN) across a broad range of image-based detection, classification and prediction tasks. Whilst the reported performance of these approaches is impressive, this study investigates the hitherto unapproached question of the impact of commonplace image and video compression techniques on the performance of such deep learning architectures. Focusing on the JPEG and H.264 (MPEG-4 AVC) as a representative proxy for contemporary lossy image/video compression techniques that are in common use within network-connected image/video devices and infrastructure, we examine the impact on performance across five discrete tasks: human pose estimation, semantic segmentation, object detection, action recognition, and monocular depth estimation. As such, within this study we include a variety of network architectures and domains spanning end-to-end convolution, encoder-decoder, region-based CNN (R-CNN), dual-stream, and generative adversarial networks (GAN). Our results show a non-linear and non-uniform relationship between network performance and the level of lossy compression applied. Notably, performance decreases significantly below a JPEG quality (quantization) level of 15% and a H.264 Constant Rate Factor (CRF) of 40. However, retraining said architectures on pre-compressed imagery conversely recovers network performance by up to 78.4% in some cases. Furthermore, there is "
+  },
+  {
+   "title": "Rate-Accuracy Trade-Off in Video Classification with Deep Convolutional Neural Networks",
+   "year": 2018,
+   "doi": "https://doi.org/10.1109/icip.2018.8451666",
+   "id": "https://openalex.org/W2889666003",
+   "venue": "Proceedings - International Conference on Image Processing",
+   "cites": 3,
+   "abstract": "Advanced video classification systems decode video frames to derive the necessary texture and motion representations for ingestion and analysis by spatio-temporal deep convolutional neural networks (CNNs). However, when considering visual Internet -of- Things applications, surveillance systems and semantic crawlers of large video repositories, the compressed video content and the CNN-based semantic analysis parts do not tend to be co-located. This necessitates the transport of compressed video over networks and incurs significant overhead in bandwidth and energy consumption, thereby significantly undermining the deployment potential of such systems. In this paper, we investigate the trade-off between the encoding bitrate and the achievable accuracy of CNN-based video classification that ingests AVC/H.264 encoded videos. Instead of entire compressed video bitstreams, we only retain motion vector and selected texture information at significantly reduced bitrates. Based on two CNN architectures and two action recognition datasets, we achieve 38%-59% saving in bitrate with marginal impact in classification accuracy. A simple rate-based selection between the two CNNs shows that even further bitrate savings are possible with graceful degradation in accuracy. This may allow for rate/accuracy-optimized CNN-based video classification over networks."
+  },
+  {
+   "title": "NetFlick: Adversarial Flickering Attacks on Deep Learning Based Video Compression",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2304.01441",
+   "id": "https://openalex.org/W4362655499",
+   "venue": "arXiv",
+   "cites": 4,
+   "abstract": "Video compression plays a significant role in IoT devices for the efficient transport of visual data while satisfying all underlying bandwidth constraints. Deep learning-based video compression methods are rapidly replacing traditional algorithms and providing state-of-the-art results on edge devices. However, recently developed adversarial attacks demonstrate that digitally crafted perturbations can break the Rate-Distortion relationship of video compression. In this work, we present a real-world LED attack to target video compression frameworks. Our physically realizable attack, dubbed NetFlick, can degrade the spatio-temporal correlation between successive frames by injecting flickering temporal perturbations. In addition, we propose universal perturbations that can downgrade performance of incoming video without prior knowledge of the contents. Experimental results demonstrate that NetFlick can successfully deteriorate the performance of video compression frameworks in both digital- and physical-settings and can be further extended to attack downstream video classification networks."
+  },
+  {
+   "title": "Adaptive Reservation of Network Resources According to Video Classification Scenes",
+   "year": 2021,
+   "doi": "https://doi.org/10.3390/s21061949",
+   "id": "https://openalex.org/W3133759107",
+   "venue": "Sensors",
+   "cites": 3,
+   "abstract": "Video quality evaluation needs a combined approach that includes subjective and objective metrics, testing, and monitoring of the network. This paper deals with the novel approach of mapping quality of service (QoS) to quality of experience (QoE) using QoE metrics to determine user satisfaction limits, and applying QoS tools to provide the minimum QoE expected by users. Our aim was to connect objective estimations of video quality with the subjective estimations. A comprehensive tool for the estimation of the subjective evaluation is proposed. This new idea is based on the evaluation and marking of video sequences using the sentinel flag derived from spatial information (SI) and temporal information (TI) in individual video frames. The authors of this paper created a video database for quality evaluation, and derived SI and TI from each video sequence for classifying the scenes. Video scenes from the database were evaluated by objective and subjective assessment. Based on the results, a new model for prediction of subjective quality is defined and presented in this paper. This quality is predicted using an artificial neural network based on the objective evaluation and the type of video sequences defined by qualitative parameters such as resolution, compression standard, and bitstream. Furthermore, the authors created an optimum mapping function to define the threshold for the variable bitrate setting based on the flag in the video, determining the type of scene in the propos"
+  },
+  {
+   "title": "IF-TTN: Information Fused Temporal Transformation Network for Video Action Recognition",
+   "year": 2019,
+   "doi": "https://doi.org/10.48550/arxiv.1902.09928",
+   "id": "https://openalex.org/W2916995828",
+   "venue": "arXiv",
+   "cites": 10,
+   "abstract": "Effective spatiotemporal feature representation is crucial to the video-based action recognition task. Focusing on discriminate spatiotemporal feature learning, we propose Information Fused Temporal Transformation Network (IF-TTN) for action recognition on top of popular Temporal Segment Network (TSN) framework. In the network, Information Fusion Module (IFM) is designed to fuse the appearance and motion features at multiple ConvNet levels for each video snippet, forming a short-term video descriptor. With fused features as inputs, Temporal Transformation Networks (TTN) are employed to model middle-term temporal transformation between the neighboring snippets following a sequential order. As TSN itself depicts long-term temporal structure by segmental consensus, the proposed network comprehensively considers multiple granularity temporal features. Our IF-TTN achieves the state-of-the-art results on two most popular action recognition datasets: UCF101 and HMDB51. Empirical investigation reveals that our architecture is robust to the input motion map quality. Replacing optical flow with the motion vectors from compressed video stream, the performance is still comparable to the flow-based methods while the testing speed is 10x faster."
+  },
+  {
+   "title": "Task-Aware Progressive SPIHT Framework for Efficient Action Recognition in Video Streams",
+   "year": 2026,
+   "doi": "https://doi.org/10.25258/ijddt.16.7s.72",
+   "id": "https://openalex.org/W7154172398",
+   "venue": "International Journal of Drug Delivery Technology",
+   "cites": 10,
+   "abstract": "Human Action Recognition (HAR) from video streams has many possible uses in areas like healthcare, surveillance, and human-computer interaction. The original purpose of video compression methods like SPIHT and others was to work with pixel-level quality measurements like PSNR and SSIM. These indicators have nothing to do with how well recognition works. In this paper, we present a Task-Aware Progressive SPIHT Framework that prioritises spatio-temporal data critical to actions during compression. By combining efficient pose estimation algorithms with lightweight motion and posture cues from opticalflow magnitude maps, you can make a significance mask that shows the areas that are most important for understanding action. We present a 3D Temporal-Priority SPIHT method that utilises motion-based dependencies among video frames, alongside spatial and temporal dependencies. Additional-ly, a Policy-Gradient-based Bit-Dropping method and Weighted Significance Testing are used to dynamically give bits to coefficients that are more important for the skeleton and motion while hiding background information that isn't important. Experimental tests show that the proposed framework works well for video analytics applications that need to work in real time and have limited resources. It greatly improves action detection accuracy at low bitrates while keeping compression efficiency competitive."
+  },
+  {
+   "title": "Importance-Guided Interpretability and Pruning for Video Transformers in Driver Action Recognition",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/wacv61041.2025.00517",
+   "id": "https://openalex.org/W4409262135",
+   "venue": "IEEE Winter Conference on Applications of Computer Vision",
+   "cites": 4,
+   "abstract": "Recently, transformers have gained prominence in video action recognition due to their ability to capture spatio-temporal dependencies. Despite their effectiveness, the interpretability of their self-attention mechanisms remains limited, posing obstacles in understanding model decisions, impacting transparency and bias identification. Additionally, the computational demands of transformer architectures, particularly the self-attention mechanism, present practical difficulties. To tackle both challenges, we adapt existing interpretability techniques and introduce a layer pruning method guided by importance metrics. In the context of driver action recognition, our findings highlight the efficacy of the applied head importance metrics in pinpointing crucial attention heads and identifying key visual cues essential for recognizing driver behavior. Experimental results, conducted on three mainstream video transformers, demonstrate the effectiveness of the proposed pruning technique with significantly reduced computational costs and only slight performance degradation by removing low-relevance layers. Specifically, on our DriverActionInsight (DAI) dataset, we achieve a 23.5% FLOPs saving in compressing Video Swin with less than a 1 % decrease in Top-1 accuracy."
+  },
+  {
+   "title": "CFE-PPAR: Compression-Friendly Encryption for Privacy-Preserving Action Recognition Leveraging Video Transformers",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/icip61757.2026.11630024",
+   "id": "https://openalex.org/W7160592929",
+   "venue": "Proceedings - International Conference on Image Processing",
+   "cites": 0,
+   "abstract": "Privacy-preserving action recognition (PPAR) enables machines to understand human activities in videos without revealing sensitive visual content. Among the various strategies for PPAR, encryption-based methods achieve strong privacy protection while maintaining high recognition performance. However, these methods lead to a catastrophic decrease in recognition performance and visual quality when the encrypted videos are compressed. That is, the previous methods are not compression-friendly. To address these issues, in this paper, we propose the first compression-friendly encryption method for PPAR, called CFE-PPAR. In CFE-PPAR, videos encrypted with secret keys can be directly recognized by a video transformer, which uses parameters transformed by the same keys as those used for video encryption. In experiments, it is verified that CFE-PPAR outperforms previous methods on the UCF101 and HMDB51 datasets under Motion-JPEG and H.264 compression."
+  },
+  {
+   "title": "Research on robust semantic coding system algorithm for comprehensive video reconstruction and motion analysis",
+   "year": 2026,
+   "doi": "https://doi.org/10.1186/s13638-026-02708-4",
+   "id": "https://openalex.org/W7238833003",
+   "venue": "Journal on Wireless Communications and Networking",
+   "cites": 0,
+   "abstract": "With the proliferation of 5G/6G and artificial intelligence, video data have become the predominant component of network traffic, necessitating communication systems that satisfy both high-quality visual reconstruction for human perception (H2H) and accurate semantic understanding for machine intelligence (H2M/M2M). However, conventional paradigms rooted in Shannon’s information theory separate source and channel coding, often suffering from the \"cliff effect\" and failing to balance reconstruction quality with semantic task performance under bandwidth constraints. To address this, this paper proposes KADVR-Sem, a robust semantic coding algorithm that integrates video reconstruction and action analysis. Inspired by Keyframe-Action-Driven Video Reconstruction (KADVR), the proposed algorithm decouples the input video into sparse keyframe features and compact action semantic features. After transmission over a semantic-domain AWGN channel, video reconstruction and action recognition are performed in parallel at the receiver. To solve the joint source-task coding problem under bandwidth constraints, the algorithm employs a progressive two-stage optimization strategy: in the first stage, only the classification branch is optimized to rapidly establish a discriminative semantic space; in the second stage, the reconstruction task is introduced as a structured regularizer for joint fine-tuning. Experimental results demonstrate that KADVR-Sem achieves a superior balance between reconst"
+  },
+  {
+   "title": "Self-supervised Video Representation Learning by Context and Motion Decoupling",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/cvpr46437.2021.01367",
+   "id": "https://openalex.org/W3197113684",
+   "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+   "cites": 76,
+   "abstract": "A key challenge in self-supervised video representation learning is how to effectively capture motion information besides context bias. While most existing works implicitly achieve this with video-specific pretext tasks (e.g., predicting clip orders, time arrows, and paces), we develop a method that explicitly decouples motion supervision from context bias through a carefully designed pretext task. Specifically, we take the key frames and motion vectors in compressed videos (e.g., in H.264 format) as the supervision sources for context and motion, respectively, which can be efficiently extracted at over 500 fps on CPU. Then we design two pretext tasks that are jointly optimized: a context matching task where a pairwise contrastive loss is cast between video clip and key frame features; and a motion prediction task where clip features, passed through an encoderdecoder network, are used to estimate motion features in a near future. These two tasks use a shared video backbone and separate MLP heads. Experiments show that our approach improves the quality of the learned video representation over previous works, where we obtain absolute gains of 16.0% and 11.1% in video retrieval recall on UCF101 and HMDB51, respectively. Moreover, we find the motion prediction to be a strong regularization for video networks, where using it as an auxiliary task improves the accuracy of action recognition with a margin of 7.4% ∼ 13.8%."
+  },
+  {
+   "title": "Non-Semantics Suppressed Mask Learning for Unsupervised Video Semantic Compression",
+   "year": 2023,
+   "doi": "https://doi.org/10.1109/iccv51070.2023.01252",
+   "id": "https://openalex.org/W4390871708",
+   "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+   "cites": 49,
+   "abstract": "Most video compression methods aim to improve the decoded video visual quality, instead of particularly guaranteeing the semantic-completeness, which deteriorates downstream video analysis tasks, e.g., action recognition. In this paper, we focus on a novel unsupervised video semantic compression problem, where video semantics is compressed in a downstream task-agnostic manner. To tackle this problem, we first propose a Semantic-Mining-then-Compensation (SMC) framework to enhance the plain video codec with powerful semantic coding capability. Then, we optimize the framework with only unlabeled video data, by masking out a proportion of the compressed video and reconstructing the masked regions of the original video, which is inspired by recent masked image modeling (MIM) methods. Although the MIM scheme learns generalizable semantic features, its inner generative learning paradigm may also facilitate the coding framework memorizing non-semantic information with extra bit costs. To suppress this deficiency, we explicitly decrease the non-semantic information entropy of the decoded video features, by formulating it as a parametrized Gaussian Mixture Model conditioned on the mined video semantics. Comprehensive experimental results demonstrate the proposed approach shows remarkable superiority over previous traditional, learnable, and perceptual quality-oriented video codecs, on three video analysis tasks and seven datasets."
+  },
+  {
+   "title": "Semantic-Aware Adaptive Video Streaming for AI-Driven Video Analytics",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/infocom59046.2026.11571734",
+   "id": "https://openalex.org/W7166534734",
+   "venue": "IEEE Conference on Computer Communications (INFOCOM)",
+   "cites": 0,
+   "abstract": "AI-driven video streaming increasingly relies on automated analytics such as object detection and action recognition, where preserving task-relevant semantics is critical for reliable inference. However, conventional adaptive bitrate (ABR) algorithms focus on human-centric quality of experience (QoE) and overlook AI task performance, leading to silent accuracy degradation under bandwidth fluctuations. This paper presents MOSA, a semantic-aware adaptive bitrate streaming framework that jointly considers QoE and AI task performance. MOSA quantifies semantic importance using CLIP-based representations and incorporates it into a bitrate selection policy that adapts to both network conditions and content semantics. Experiments using real CCTV videos and realistic network traces show that MOSA outperforms QoE-driven ABR baselines by achieving higher QoE while preserving superior AI task performance."
+  },
+  {
+   "title": "Targeted Nonlinear Adversarial Perturbations in Images and Videos",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1809.00958",
+   "id": "https://openalex.org/W2889775105",
+   "venue": "arXiv",
+   "cites": 9,
+   "abstract": "We introduce a method for learning adversarial perturbations targeted to individual images or videos. The learned perturbations are found to be sparse while at the same time containing a high level of feature detail. Thus, the extracted perturbations allow a form of object or action recognition and provide insights into what features the studied deep neural network models consider important when reaching their classification decisions. From an adversarial point of view, the sparse perturbations successfully confused the models into misclassifying, although the perturbed samples still belonged to the same original class by visual examination. This is discussed in terms of a prospective data augmentation scheme. The sparse yet high-quality perturbations may also be leveraged for image or video compression."
+  },
+  {
+   "title": "An Emerging Coding Paradigm Vcm: A Scalable Coding Approach Beyond Feature And Signal",
+   "year": 2020,
+   "doi": "https://doi.org/10.1109/icme46284.2020.9102843",
+   "id": "https://openalex.org/W3035685239",
+   "venue": "IEEE International Conference on Multimedia and Expo (ICME)",
+   "cites": 32,
+   "abstract": "In this paper, we study a new problem arising from the emerging MPEG standardization effort Video Coding for Machine (VCM)1, which aims to bridge the gap between visual feature compression and classical video coding. VCM is committed to address the requirement of compact signal representation for both machine and human vision in a more or less scalable way. To this end, we make endeavors in leveraging the strength of predictive and generative models to support advanced compression techniques for both machine and human vision tasks simultaneously, in which visual features serve as a bridge to connect signal-level and task-level compact representations in a scalable manner. Specifically, we employ a conditional deep generation network to reconstruct video frames with the guidance of learned motion pattern. By learning to extract sparse motion pattern via a predictive model, the network elegantly leverages the feature representation to generate the appearance of to-be-coded frames via a generative model, relying on the appearance of the coded key frames. Meanwhile, the sparse motion pattern is compact and highly effective for high-level vision tasks, e.g. action recognition. Experimental results demonstrate that our method yields much better reconstruction quality compared with the traditional video codecs (0.0063 gain in SSIM), as well as state-of-the-art action recognition performance over highly compressed videos (9.4% gain in recognition accuracy), which showcases a promisin"
+  },
+  {
+   "title": "Bandwidth‐Efficient Cooperative Multi‐UAV Sensing and Edge Inference for Aerobics Motion Analysis",
+   "year": 2026,
+   "doi": "https://doi.org/10.1002/ett.70527",
+   "id": "https://openalex.org/W7241626563",
+   "venue": "Transactions on Emerging Telecommunications Technologies",
+   "cites": 0,
+   "abstract": "Multi‐UAV sensing provides complementary views for human motion analysis, but transmitting multiple high‐resolution video streams places a substantial burden on wireless links and edge‐processing resources. This paper presents a bandwidth‐efficient cooperative multi‐UAV sensing and edge inference framework for aerobics motion analysis. Each UAV extracts 2D poses locally and transmits timestamped joint coordinates and confidence values to a shared edge node, where the skeleton streams are temporally aligned and fused according to joint confidence before action recognition and quality assessment. Compared with the tested H.264 and H.265 video streams, the skeleton payload of joint coordinates and confidence values requires approximately 97.9 kbps per UAV for 17 joints at 60 frames per second. On the Jetson Orin Nano, the FP16 TensorRT skeleton‐temporal model runs in 22.4 ms. Under the tested wireless conditions, the measured end‐to‐end latency from acquisition of the final action frame to feedback generation is 93.6 ms, excluding the preceding 4–6 s action‐observation interval. Evaluation on 600 synchronized multi‐view sequences from 15 athletes shows improved action recognition accuracy relative to the evaluated baselines. These results indicate that skeleton‐domain transmission substantially reduces wireless traffic while supporting multi‐view motion analysis on edge hardware."
+  },
+  {
+   "title": "Joint Denoising/Compression of Image Contours via Shape Prior and Context Tree",
+   "year": 2018,
+   "doi": "https://doi.org/10.1109/tip.2018.2816818",
+   "id": "https://openalex.org/W2611816921",
+   "venue": "IEEE Transactions on Image Processing",
+   "cites": 6,
+   "abstract": "The advent of depth sensing technologies means that the extraction of object contours in images-a common and important pre-processing step for later higher level computer vision tasks like object detection and human action recognition-has become easier. However, captured depth images contain acquisition noise and the detected contours suffer from errors as a result. In this paper, we propose to jointly denoise and compress detected contours in an image for bandwidth-constrained transmission to a client, who can then carry out aforementioned application-specific tasks using the decoded contours as input. First, we prove theoretically that in general a joint denoising/compression approach can outperform a separate two-stage approach that first denoises then encodes contours lossily. Adopting a joint approach, we propose a burst error model that models typical errors encountered in an observed string of directional edges. We then formulate a rate-constrained maximum a posteriori problem that trades off the posterior probability of an estimated string given with its code rate. We design a dynamic programming algorithm that solves the posed problem optimally, and propose a compact context representation called total suffix tree that can reduce complexity of the algorithm dramatically. To the best of our knowledge, we are the first in the literature to study the problem of joint denoising/compression of image contours and offer a computation-efficient optimization algorithm. Experi"
+  },
+  {
+   "title": "Deep Learning for Action Understanding in Video",
+   "year": 2019,
+   "doi": "https://doi.org/10.7916/d8-srkz-t696",
+   "id": "https://openalex.org/W2947963855",
+   "venue": null,
+   "cites": 0,
+   "abstract": "Action understanding is key to automatically analyzing video content and thus is important for many real-world applications such as autonomous driving car, robot-assisted care, etc. Therefore, in the computer vision field, action understanding has been one of the fundamental research topics. Most conventional methods for action understanding are based on hand-crafted features. Like the recent advances seen in image classification, object detection, image captioning, etc, deep learning has become a popular approach for action understanding in video. However, there remain several important research challenges in developing deep learning based methods for understanding actions. This thesis focuses on the development of effective deep learning methods for solving three major challenges. Action detection at fine granularities in time: Previous work in deep learning based action understanding mainly focuses on exploring various backbone networks that are designed for the video-level action classification task. These did not explore the fine-grained temporal characteristics and thus failed to produce temporally precise estimation of action boundaries. In order to understand actions more comprehensively, it is important to detect actions at finer granularities in time. In Part I, we study both segment-level action detection and frame-level action detection. Segment-level action detection is usually formulated as the temporal action localization task, which requires not only recognizi"
+  },
+  {
+   "title": "Methods for Feature Selection and Appearance Model in Visual Object Tracking.",
+   "year": 2019,
+   "doi": null,
+   "id": "https://openalex.org/W2998455891",
+   "venue": null,
+   "cites": 0,
+   "abstract": "The objective of visual object tracking is to find the location, orientation and scale (size) of an object in successive video frames. There are several applications of object tracking in computer vision. Some of them include human-computer interaction (HCI), visual surveillance, action recognition, vehicle navigation, video compression and face recognition. The object tracking has been an active research area due to several challenges involved. One of the most encountered challenges is the object appearance variation which occurs from one frame to another in the form of deformation, motion blur, pose change, and illumination variation. Scale change, partial occlusion and clutter are the other challenges that an object tracking algorithm has to deal with. Therefore, the appearance model is the most important component in the visual object tracking. Based on the learning mechanism used, a tracker can be called as generative or discriminative. The generative tracking method learns an object appearance model, composed of different object variations, without considering its surrounding background. The discriminative object tracking is based of construction of discriminative classifier using both target instance as well as the instances from the surrounding background. An object tracker can use both mechanisms for better tracking performance. This research work focuses on discriminative feature selection and online appearance model construction for robust visual object tracking. A"
+  }
+ ],
+ "qid": "Q5c-OA",
+ "db": "openalex",
+ "q": "(\"video compression\" OR \"H.264\" OR HEVC OR \"compressed video\" OR bitrate) AND (\"action recognition\" OR \"video classification\") AND (robustness OR degradation OR mismatch OR \"quality\")",
+ "date": "2026-12-09"
+}

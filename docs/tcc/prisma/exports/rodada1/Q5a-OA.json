@@ -1,0 +1,370 @@
+{
+ "count": 46,
+ "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28JPEG+OR+%22image+compression%22%29+AND+%28%22training%22+OR+%22fine-tuning%22%29+AND+%28%22quality+mismatch%22+OR+%22domain+shift%22+OR+%22distribution+shift%22+OR+%22compression+level%22+OR+%22quality+factor%22%29+AND+%28classification+OR+CNN%29%2Cpublication_year%3A2016-2026&per-page=40&sort=relevance_score%3Adesc",
+ "results": [
+  {
+   "title": "Deep SELECTOR-JPEG: ADAPTIVE JPEG IMAGE COMPRESSION FOR COMPUTER VISION IN IMAGE CLASSIFICATION AND HUMAN VISION",
+   "year": 2021,
+   "doi": null,
+   "id": "https://openalex.org/W3129966280",
+   "venue": "UWSpace (University of Waterloo)",
+   "cites": 0,
+   "abstract": "Deep Neural Networks (DNNs) demonstrate excellent performance in many Computer Vision (CV) applications such as image classification. To meet storage/bandwidth requirements, the input images to these CV applications are compressed using lossy image compression standards, among which JPEG is the most common. Classical JPEG is designed to consider Human Vision (HV) and pays a little attention to CV, resulting in classification accuracy drop of DNNs, especially at high Compression Ratios (CRs). This work presents Deep Selector-JPEG, an adaptive JPEG compression method that simultaneously targets both image classification and HV. For each image, Deep Selector-JPEG selects a Quality Factor (QF) adaptively to compress the image so that a good trade-off between the Compression Ratio (CR) and DNN classifier Accuracy (Rate-Accuracy performance) can be achieved over a set of images for a variety of DNN classifiers while the PSNR of such compressed image is greater than a threshold value predetermined by HV with a high probability. Towards this end, Deep Selector-JPEG first defines a set of feasible QFs such that an image compressed at any QF within this set has PSNR greater than a predetermined threshold value with a high probability. For some images, multiple QFs within this set are suitable (ON) for compressing for a DNN classifier, which means compressing at these QFs at least maintains the ground truth rank of the original input for the DNN classifier. For a given image, Deep Selec"
+  },
+  {
+   "title": "Adversarial CNN Training Under JPEG Laundering Attacks: a Game-Theoretic Approach",
+   "year": 2019,
+   "doi": "https://doi.org/10.1109/wifs47025.2019.9035110",
+   "id": "https://openalex.org/W3012229420",
+   "venue": "IEEE International Workshop on Information Forensics and Security",
+   "cites": 2,
+   "abstract": "Detecting image manipulations in the presence of JPEG post-processing is often a challenging task. For this reason, in many cases, JPEG compression is applied as a laundering-type counter-forensic attack, to impair the performance of the detector. A possible countermeasure, for data-driven approaches, consists in building a JPEG-aware detector by training the detector on JPEG-compressed images. However, the choice of the quality factor (QF) used to compress the training images is not obvious, given that the detector does not know the QF used by the attacker. In this work, we introduce a game-theoretic framework to compare three possible approaches to make such a choice, namely: i) training on images compressed using a single QF chosen strategically by taking into account the different goals of the forensic analyst and the attacker, ii) estimation of the QF used by the attacker and subsequent use of a network trained on a matched QF, iii) training on a mixture of QFs. We exemplify the proposed framework by applying it to the detection of a specific image manipulation, namely Adaptive Histogram Equalization (AHE). The experiments show how the proposed framework allows to design a JPEG-aware AHE-detector and set the stage for the use of a similar procedure for the detection of other image manipulations in the presence of JPEG-laundering attacks."
+  },
+  {
+   "title": "CNN-based Camera Model Classification and Metric Learning Robust to JPEG Noise Contamination",
+   "year": 2020,
+   "doi": "https://doi.org/10.1109/icast51195.2020.9319471",
+   "id": "https://openalex.org/W3122290047",
+   "venue": "International Conference on Awareness Science and Technology (iCAST)",
+   "cites": 1,
+   "abstract": "Pattern noise-based source camera identification is a promising technology for preventing crimes such as illegal uploading and secret photography. In order to identify the source camera model of an input image, recently, highly accurate camera model classification methods based on convolutional neural networks (CNNs) have been proposed. However, the pattern noise in an image is typically contaminated by JPEG compression, and the degree of contamination depends on the quality factor (Q-Factor). Therefore, it could be that JPEG compression of different Q-factors from that of training samples degenerates the accuracy for CNN-based camera model classification. In this paper, we propose a CNN-based camera model classification and metric learning trained with the JPEG-base a noise suppression technique. In the experiments, we evaluate camera model classification accuracy and metric learning performance for various Q-Factors. We demonstrate that JPEG-based noise suppression improves camera model classification accuracy from 87.25% to 99.89% on average. We also demonstrate JPEG-based noise suppression improves the robustness of metric learning to JPEG contamination."
+  },
+  {
+   "title": "JPEG2000-Based Semantic Image Compression using CNN",
+   "year": 2023,
+   "doi": "https://doi.org/10.32985/ijeces.14.5.4",
+   "id": "https://openalex.org/W4379537959",
+   "venue": "International journal of electrical and computer engineering systems",
+   "cites": 4,
+   "abstract": "Some of the computer vision applications such as understanding, recognition as well as image processing are some areas where AI techniques like convolutional neural network (CNN) have attained great success. AI techniques are not very frequently used in applications like image compression which are a part of low-level vision applications. Intensifying the visual quality of the lossy video/image compression has been a huge obstacle for a very long time. Image processing tasks and image recognition can be addressed with the application of deep learning CNNs as a result of the availability of large training datasets and the recent advances in computing power. This paper consists of a CNN-based novel compression framework comprising of Compact CNN (ComCNN) and Reconstruction CNN (RecCNN) where they are trained concurrently and ideally consolidated into a compression framework, along with MS-ROI (Multi Structure-Region of Interest) mapping which highlights the semiotically notable portions of the image. The framework attains a mean PSNR value of 32.9dB, achieving a gain of 3.52dB and attains mean SSIM value of 0.9262, achieving a gain of 0.0723dB over the other methods when compared using the 6 main test images. Experimental results in the proposed study validate that the architecture substantially surpasses image compression frameworks, that utilized deblocking or denoising post- processing techniques, classified utilizing Peak Signal to Noise Ratio (PSNR) and Structural Similari"
+  },
+  {
+   "title": "Cnn-Based Detection of Generic Contrast Adjustment with Jpeg Post-Processing",
+   "year": 2018,
+   "doi": "https://doi.org/10.1109/icip.2018.8451698",
+   "id": "https://openalex.org/W2806156052",
+   "venue": "Proceedings - International Conference on Image Processing",
+   "cites": 62,
+   "abstract": "Detection of contrast adjustments in the presence of JPEG post processing is known to be a challenging task. JPEG post processing is often applied innocently, as JPEG is the most common image format, or it may correspond to a laundering attack, when it is purposely applied to erase the traces of manipulation. In this paper, we propose a CNN-based detector for generic contrast adjustment, which is robust to JPEG compression. The proposed system relies on a patch-based Convolutional Neural Network (CNN), trained to distinguish pristine images from contrast adjusted images, for some selected adjustment operators of different nature. Robustness to JPEG compression is achieved by training the CNN with JPEG examples, compressed over a range of Quality Factors (QFs). Experimental results show that the detector works very well and scales well with respect to the adjustment type, yielding very good performance under a large variety of unseen tonal adjustments."
+  },
+  {
+   "title": "Learning a Single Model With a Wide Range of Quality Factors for JPEG Image Artifacts Removal",
+   "year": 2020,
+   "doi": "https://doi.org/10.1109/tip.2020.3020389",
+   "id": "https://openalex.org/W3083244333",
+   "venue": "IEEE Transactions on Image Processing",
+   "cites": 66,
+   "abstract": "Lossy compression brings artifacts into the compressed image and degrades the visual quality. In recent years, many compression artifacts removal methods based on convolutional neural network (CNN) have been developed with great success. However, these methods usually train a model based on one specific value or a small range of quality factors. Obviously, if the test images quality factor does not match to the assumed value range, then degraded performance will be resulted. With this motivation and further consideration of practical usage, a highly robust compression artifacts removal network is proposed in this paper. Our proposed network is a single model approach that can be trained for handling a wide range of quality factors while consistently delivering superior or comparable image artifacts removal performance. To demonstrate, we focus on the JPEG compression with quality factors, ranging from 1 to 60. Note that a turnkey success of our proposed network lies in the novel utilization of the quantization tables as part of the training data. Furthermore, it has two branches in parallel-i.e., the restoration branch and the global branch. The former effectively removes the local artifacts, such as ringing artifacts removal. On the other hand, the latter extracts the global features of the entire image that provides highly instrumental image quality improvement, especially effective on dealing with the global artifacts, such as blocking, color shifting. Extensive experiment"
+  },
+  {
+   "title": "Training Machine Learning on JPEG Compressed Images",
+   "year": 2020,
+   "doi": "https://doi.org/10.1109/dcc47342.2020.00070",
+   "id": "https://openalex.org/W3014073609",
+   "venue": "DCC",
+   "cites": 6,
+   "abstract": "In this paper, we study the possibility to feed machine learning models with JPEG compressed images during their training phase. The underlying objective is to evaluate if JPEG decompression can be avoided so as to gain in computation time and, if yes, at what price in terms of model accuracy. To do so, we trained two well-known machine learning models: Neural Networks (NN) and Convolutional Neural Network (CNN), with pieces of data issued from different steps of the partial JPEG decompression of images. We analyze how such partially decompressed JPEG data influence machine learning model accuracy. We also study the impact of the JPEG quality factor. Experiments conducted on two image databases, MNIST database and CIFAR-10 database, show that the learning task complexity of NN models can be reduced working with partially decompressed images with a low model accuracy loss, while for CNN model's accuracy loss depends on the JPEG data. A trade-off has to be found. With a quality factor of 80, the decompression computation complexity gain is of 45% for an accuracy loss of 13%. This work also point out the need for model adapted to compressed data."
+  },
+  {
+   "title": "CNN-Based Detection of Generic Constrast Adjustment with JPEG Post-processing",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1805.11318",
+   "id": "https://openalex.org/W2949988396",
+   "venue": "arXiv",
+   "cites": 0,
+   "abstract": "Detection of contrast adjustments in the presence of JPEG postprocessing is known to be a challenging task. JPEG post processing is often applied innocently, as JPEG is the most common image format, or it may correspond to a laundering attack, when it is purposely applied to erase the traces of manipulation. In this paper, we propose a CNN-based detector for generic contrast adjustment, which is robust to JPEG compression. The proposed system relies on a patch-based Convolutional Neural Network (CNN), trained to distinguish pristine images from contrast adjusted images, for some selected adjustment operators of different nature. Robustness to JPEG compression is achieved by training the CNN with JPEG examples, compressed over a range of Quality Factors (QFs). Experimental results show that the detector works very well and scales well with respect to the adjustment type, yielding very good performance under a large variety of unseen tonal adjustments."
+  },
+  {
+   "title": "A customized CNN architecture for detecting double and multiple JPEG compression in small blocks",
+   "year": 2025,
+   "doi": "https://doi.org/10.1016/j.enganabound.2025.106290",
+   "id": "https://openalex.org/W4410542899",
+   "venue": "Engineering Analysis with Boundary Elements",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "title": "YOLO-Based Object Localization and Classification in UAV Images Compressed by JPEG",
+   "year": 2026,
+   "doi": "https://doi.org/10.3390/computation14090206",
+   "id": "https://openalex.org/W7211880937",
+   "venue": "Computation",
+   "cites": 0,
+   "abstract": "Methods for object localization and classification in images acquired from unmanned aerial vehicles (UAVs) quickly develop and find new applications. Pre-trained convolutional neural networks (CNNs) play the key role in solving these tasks. However, there are many factors that degrade the quality of acquired images and make the performance of methods intended for object detection and classification worse. One such factor is lossy compression of acquired images or video data widely used to pass them from on-board sensors and devices of preliminary data processing to on-land centers that perform further data processing for retrieval of valuable information. Both CNNs applied for localization and classification, and lossy compression techniques used to reduce the transferred data size have an impact on final results. To study this impact, we analyze the performance of several modifications of YOLO (You Only Look Once) CNNs applied to color images compressed by JPEG, which continues to be one of the basic compression tools. The quality factor is varied within wide limits to detect the situation when distortions due to lossy compression start to become too large and have a considerable negative effect on the localization and classification of objects of different types and sizes. Analysis is carried out using several traditional criteria, including Intersection over Union, F1, and mAP metrics, as well as some others. Dependence of localization and classification characteristics on"
+  },
+  {
+   "title": "Analysis of SVD-Based Image Compression for Efficient Deep Learning in Face Mask Classification",
+   "year": 2026,
+   "doi": null,
+   "id": "https://openalex.org/W7171416721",
+   "venue": "Emitor Jurnal Teknik Elektro",
+   "cites": 0,
+   "abstract": "This study investigates the use of Singular Value Decomposition (SVD) as an image compression technique to improve the efficiency of deep learning models for face mask detection. The proposed approach applies SVD-based compression with different values of k (k = 10, 30, 50) prior to training a MobileNetV2 model. Experimental results show that SVD-based compression can significantly reduce computational cost while maintaining high classification performance. The model trained with k = 50 achieves the highest accuracy of 99.43%, slightly outperforming the model trained on the original dataset. In addition, compressed datasets require less training time, with the fastest configuration (k = 30) achieving a substantial reduction in training duration. The results also indicate that moderate compression levels provide an optimal balance between efficiency and accuracy, while excessive compression leads to performance degradation due to loss of important image features. Furthermore, the training process demonstrates faster convergence for compressed datasets, indicating improved learning efficiency. Overall, this study confirms that SVD-based image compression is an effective preprocessing technique for improving deep learning efficiency without significantly compromising classification accuracy."
+  },
+  {
+   "title": "Adaptively Lossy Image Compression for Onboard Processing",
+   "year": 2020,
+   "doi": "https://doi.org/10.1109/aero47225.2020.9172536",
+   "id": "https://openalex.org/W3080423254",
+   "venue": "IEEE Aerospace Conference (AERO)",
+   "cites": 11,
+   "abstract": "More efficient image-compression codecs are an emerging requirement for spacecraft because increasingly complex, onboard image sensors can rapidly saturate downlink bandwidth of communication transceivers. While these codecs reduce transmitted data volume, many are compute-intensive and require rapid processing to sustain sensor data rates. Emerging next-generation small satellite (SmallSat) computers provide compelling computational capability to enable more onboard processing and compression than previously considered. For this research, we apply two compression algorithms for deployment on modern flight hardware: (1) end-to-end, neural-network-based, image compression (CNN-JPEG); and (2) adaptive image compression through feature-point detection (FPD-JPEG). These algorithms rely on intelligent data-processing pipelines that adapt to sensor data to compress it more effectively, ensuring efficient use of limited downlink bandwidths. The first algorithm, CNN-JPEG, employs a hybrid approach adapted from literature combining convolutional neural networks (CNNs) and JPEG; however, we modify and tune the training scheme for satellite imagery to account for observed training instabilities. This hybrid CNN-JPEG approach shows 23.5% better average peak signal-to-noise ratio (PSNR) and 33.5% better average structural similarity index (SSIM) versus standard JPEG on a dataset collected on the Space Test Program – Houston 5 (STP-H5-CSP) mission onboard the International Space Station (I"
+  },
+  {
+   "title": "Pathology Image Compression with Pre-trained Autoencoders",
+   "year": 2025,
+   "doi": "https://doi.org/10.1007/978-3-032-04937-7_42",
+   "id": "https://openalex.org/W4414364083",
+   "venue": "Lecture notes in computer science",
+   "cites": 7,
+   "abstract": ""
+  },
+  {
+   "title": "CNN-Based Classification of Degraded Images Without Sacrificing Clean Images",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/access.2021.3105957",
+   "id": "https://openalex.org/W3195025636",
+   "venue": "IEEE Access",
+   "cites": 13,
+   "abstract": "Image classification needs to consider image degradations in practice because an image classification network trained with clean images works poorly for degraded images while digital images usually include some degradations such as JPEG compression. To tackle this problem, a common approach is training classification networks on degraded images with various levels of degradation, e.g. various quality factors for JPEG compression. However, the classification networks do not usually have enough accuracy for clean images because the classification networks have been averagely trained for various levels of degradation. This paper aims to construct a classification network of degraded images without sacrificing the performance of clean images. This paper proposes a network to learn the classification of degraded images and degradation levels of degraded images as multi-task learning. Learning the classification of degraded images is the main task of multi-task learning. On the other hand, learning degradation levels is a sub-task of multi-task learning and reinforces the classification ability. In the proposed network, a feature extractor of the classification is trained with image features acquired from a classification network of clean images by using consistency regularization with the cosine similarity loss. The experimental results using different types of degradations, including JPEG compression, Gaussian blur, Gaussian noise, and salt-and-pepper noise, show that our propose"
+  },
+  {
+   "title": "Risk-Aware Fruit Ripeness Recognition under Synthetic Distribution Shift via Selective Classification and Conformal Prediction Sets",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/dipca70202.2026.11565935",
+   "id": "https://openalex.org/W7165611498",
+   "venue": "International Conference on Digital Image Processing and Computer Applications (DIPCA)",
+   "cites": 0,
+   "abstract": "Deep image classifiers can reach high accuracy on curated test sets, yet their reliability can degrade under distribution shift and when decisions are made at scale. This paper studies risk-aware fruit ripeness recognition from RGB images by combining (i) selective classification-a reject option that trades coverage for reduced error-and (ii) conformal prediction sets that provide distribution-free guarantees on set coverage. Using a nine-class fruit ripeness dataset, we train three ImageNet-pretrained backbones (MobileNetV3-Large [1], ConvNeXt-Tiny [2], EfficientNetV2-S [3]) with a unified twostage fine-tuning recipe and evaluate robustness under four synthetic shifts (lighting, noise, blur, JPEG compression). We report standard accuracy metrics together with calibration (ECE), risk-coverage curves (AURC and risk at fixed coverages), conformal coverage and set sizes for APS/RAPS, and end-to-end inference latency with and without test-time augmentation (TTA). Across backbones, in-domain Top-1 accuracy exceeds 99% while selective classification sharply reduces retained-set error at high confidence. Under shift, accuracy degrades most under additive noise, yet conformal sets maintain at least nominal coverage with compact average set sizes. Our findings highlight practical tradeoffs among accuracy, calibration, abstention, prediction-set size, and latency for deploying ripeness recognition in the wild."
+  },
+  {
+   "title": "Are Visual Recognition Models Robust to Image Compression?",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2304.04518",
+   "id": "https://openalex.org/W4364386126",
+   "venue": "arXiv",
+   "cites": 9,
+   "abstract": "Reducing the data footprint of visual content via image compression is essential to reduce storage requirements, but also to reduce the bandwidth and latency requirements for transmission. In particular, the use of compressed images allows for faster transfer of data, and faster response times for visual recognition in edge devices that rely on cloud-based services. In this paper, we first analyze the impact of image compression using traditional codecs, as well as recent state-of-the-art neural compression approaches, on three visual recognition tasks: image classification, object detection, and semantic segmentation. We consider a wide range of compression levels, ranging from 0.1 to 2 bits-per-pixel (bpp). We find that for all three tasks, the recognition ability is significantly impacted when using strong compression. For example, for segmentation mIoU is reduced from 44.5 to 30.5 mIoU when compressing to 0.1 bpp using the best compression model we evaluated. Second, we test to what extent this performance drop can be ascribed to a loss of relevant information in the compressed image, or to a lack of generalization of visual recognition models to images with compression artefacts. We find that to a large extent the performance loss is due to the latter: by finetuning the recognition models on compressed training images, most of the performance loss is recovered. For example, bringing segmentation accuracy back up to 42 mIoU, i.e. recovering 82% of the original drop in acc"
+  },
+  {
+   "title": "Probing Image Compression for Class-Incremental Learning",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/pcs60826.2024.10566365",
+   "id": "https://openalex.org/W4400034409",
+   "venue": "Picture Coding Symposium",
+   "cites": 4,
+   "abstract": "Image compression emerges as a pivotal tool in the efficient handling and transmission of digital images. Its ability to substantially reduce file size not only facilitates enhanced data storage capacity but also potentially brings advantages to the development of continual machine learning (ML) systems, which learn new knowledge incrementally from sequential data. Continual ML systems often rely on storing representative samples, also known as exemplars, within a limited memory constraint to maintain the performance on previously learned data. These methods are known as memory replay-based algorithms and have proven effective at mitigating the detrimental effects of catastrophic forgetting. Nonetheless, the limited memory buffer size often falls short of adequately representing the entire data distribution. In this paper, we explore the use of image compression as a strategy to enhance the buffer's capacity, thereby increasing exemplar diversity. However, directly using compressed exemplars introduces domain shift during continual ML, marked by a discrepancy between compressed training data and uncompressed testing data. Additionally, it is essential to determine the appropriate compression algorithm and select the most effective rate for continual ML systems to balance the trade-off between exemplar quality and quantity. To this end, we introduce a new framework to incorporate image compression for continual ML including a pre-processing data compression step and an efficie"
+  },
+  {
+   "title": "Lost in Compression: the Impact of Lossy Image Compression on Variable Size Object Detection within Infrared Imagery",
+   "year": 2022,
+   "doi": "https://doi.org/10.1109/cvprw56347.2022.00052",
+   "id": "https://openalex.org/W4292794790",
+   "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)",
+   "cites": 40,
+   "abstract": "Lossy image compression strategies allow for more efficient storage and transmission of data by encoding data to a reduced form. This is essential enable training with larger datasets on less storage-equipped environments. However, such compression can cause severe decline in performance of deep Convolution Neural Network (CNN) architectures even when mild compression is applied and the resulting compressed imagery is visually identical. In this work, we apply the lossy JPEG compression method with six discrete levels of increasing compression {95, 75, 50, 15, 10, 5} to infrared band (thermal) imagery. Our study quantitatively evaluates the affect that increasing levels of lossy compression has upon the performance of characteristically diverse object detection architectures (Cascade-RCNN, FSAF and Deformable DETR) with respect to varying sizes of objects present in the dataset. When training and evaluating on uncompressed data as a baseline, we achieve maximal mean Average Precision (mAP) of 0.823 with Cascade R-CNN across the FLIR dataset, outperforming prior work. The impact of the lossy compression is more extreme at higher compression levels (15, 10, 5) across all three CNN architectures. However, re-training models on lossy compressed imagery notably ameliorated performances for all three CNN models with an average increment of ∼ 76% (at higher compression level 5). Additionally, we demonstrate the relative sensitivity of differing object areas {tiny, small, medium, lar"
+  },
+  {
+   "title": "Retraction Notice: Deep Learning-Based Approaches for Enhanced Image Compression in Computer Vision Applications",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/icdscnc62492.2024.11752701",
+   "id": "https://openalex.org/W7223699562",
+   "venue": "International Conference on Distributed Systems, Computer Networks and Cybersecurity (ICDSCNC)",
+   "cites": 0,
+   "abstract": "Image compression is required for many computer vision applications, but traditional methods like JPEG and PNG have trouble preserving image quality at high compression levels. The study suggests a deep learning-based method for efficiently compressing images while maintaining visual information, utilizing convolutional neural networks (CNNs). Preparing the dataset, choosing CNN architectures (such as autoencoders and GANs), training with loss functions like MSE, and assessing using PSNR and SSIM metrics are all part of the process. According to the results, the deep learning approach outperforms JPEG (18:1) and PNG (6:1) in terms of compression ratios for complicated textures, reaching up to 25:1. The deep learning approach's PSNR values are 35.2 dB, while its SSIM scores are 0.92 in contrast to JPEG's (0.87) and PNG's (0.84) values. The process preserves visual quality while offering increased storage and transmission efficiency."
+  },
+  {
+   "title": "Statistical Detection of JPEG Traces in Digital Images in Uncompressed Formats",
+   "year": 2017,
+   "doi": "https://doi.org/10.1109/tifs.2017.2725201",
+   "id": "https://openalex.org/W2734722035",
+   "venue": "IEEE Transactions on Information Forensics and Security",
+   "cites": 51,
+   "abstract": "Intrinsic statistical properties of natural uncompressed images are used in image forensics for detecting the traces of previous processing operations. In this paper, we propose novel forensic detectors of JPEG compression traces in images stored in uncompressed formats, based on a theoretical analysis of Benford-Fourier coefficients computed on the 8 × 8 block-Discrete Cosine Transform (DCT) domain. In fact, the distribution of such coefficients is derived theoretically both under the hypotheses of no compression and previous compression with a certain quality factor, allowing for the computation of the respective likelihood functions. Then, two classification tests based on different statistics are proposed, both relying on a discriminative threshold that can be determined without the need of any training phase. The statistical analysis is based on the only assumptions of generalized Gaussian distribution of DCT coefficients and independence among DCT frequencies, thus resulting in robust detectors applying to any uncompressed image. In fact, experiments on different datasets show that the proposed models are suitable for the images of different sizes and source cameras, thus overcoming dataset-dependence issues that typically affect the state-of-art techniques."
+  },
+  {
+   "title": "JPEG Image Steganography With Automatic Embedding Cost Learning",
+   "year": 2025,
+   "doi": "https://doi.org/10.1155/int/5309734",
+   "id": "https://openalex.org/W4407613912",
+   "venue": "International Journal of Intelligent Systems",
+   "cites": 7,
+   "abstract": "A great challenge to steganography has arisen with the wide application of steganalysis methods based on convolutional neural networks (CNNs). To this end, embedding cost learning frameworks based on generative adversarial networks (GANs) has been proposed and achieved success for spatial image steganography. However, the application of GAN to JPEG steganography is still in the prototype stage; its antidetectability and training efficiency should be improved. In conventional steganography, research has shown that the side information calculated from the precover can be used to enhance security. However, it is hard to calculate the side information without the spatial domain image. In this work, an embedding cost learning framework for JPEG image steganography via a GAN (JS–GAN) has been proposed, the learned embedding cost can be further adjusted asymmetrically according to the estimated side information (ESI). Experimental results have demonstrated that the proposed method can automatically learn a content‐adaptive embedding cost function, and using the ESI properly can effectively improve the security performance. For example, under the attack of a classic steganalyzer GFR with a quality factor of 75 and 0.4 bpnzAC, the proposed JS–GAN can increase the detection error by 2.58% over J‐UNIWARD, and the ESI–aided version JS–GAN (ESI) can further increase the security performance by 11.25% over JS–GAN."
+  },
+  {
+   "title": "JPEG Steganography with Embedding Cost Learning and Side-Information Estimation",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2107.13151",
+   "id": "https://openalex.org/W3186790707",
+   "venue": "arXiv",
+   "cites": 3,
+   "abstract": "A great challenge to steganography has arisen with the wide application of steganalysis methods based on convolutional neural networks (CNNs). To this end, embedding cost learning frameworks based on generative adversarial networks (GANs) have been proposed and achieved success for spatial steganography. However, the application of GAN to JPEG steganography is still in the prototype stage; its anti-detectability and training efficiency should be improved. In conventional steganography, research has shown that the side-information calculated from the precover can be used to enhance security. However, it is hard to calculate the side-information without the spatial domain image. In this work, an embedding cost learning framework for JPEG Steganography via a Generative Adversarial Network (JS-GAN) has been proposed, the learned embedding cost can be further adjusted asymmetrically according to the estimated side-information. Experimental results have demonstrated that the proposed method can automatically learn a content-adaptive embedding cost function, and use the estimated side-information properly can effectively improve the security performance. For example, under the attack of a classic steganalyzer GFR with quality factor 75 and 0.4 bpnzAC, the proposed JS-GAN can increase the detection error 2.58% over J-UNIWARD, and the estimated side-information aided version JS-GAN(ESI) can further increase the security performance by 11.25% over JS-GAN."
+  },
+  {
+   "title": "A Lightweight Multi-Branch Network for Double JPEG Compression Detection",
+   "year": 2026,
+   "doi": "https://doi.org/10.3390/s26227117",
+   "id": "https://openalex.org/W7225787241",
+   "venue": "Sensors",
+   "cites": 0,
+   "abstract": "Double JPEG compression detection is a key forensic tool for identifying image tampering, yet existing convolutional architectures often achieve robustness to real-world quantization-table diversity at the cost of increased model size. Recent approaches improve robustness by providing the quantization table as an additional network input, while multi-branch architectures that allocate an independent convolutional branch to each of the first 27 AC frequency bands achieve high detection performance at the cost of increased model complexity. This paper proposes a lightweight variant of this multi-branch architecture that replaces the per-band branches with a single weight-shared encoder, a learnable band embedding, and multi-query attention pooling, reducing the number of encoder parameters 27-fold and the total parameter count to 9.85M while retaining the inter-branch DenseNet-121 backbone and the quantization-table injection strategy. Using 1095 real-world quantization tables grouped into five equivalent quality-factor pools, the proposed model is evaluated for aligned double compression with different quantization tables, for both patch-level classification and pixel-level manipulation localization on the McGill and JPEG AI CTTC datasets. An additional variant without quantization-table input is trained to examine the contribution of quantization-table information to detection performance. On test images independent of the training data, the proposed method achieves the highe"
+  },
+  {
+   "title": "MSERNet: a multi-scale edge-guided network for JPEG compression artifact restoration in retrospective ovarian ultrasound images",
+   "year": 2026,
+   "doi": "https://doi.org/10.3389/frai.2026.1964967",
+   "id": "https://openalex.org/W7224962267",
+   "venue": "Frontiers in Artificial Intelligence",
+   "cites": 0,
+   "abstract": "Introduction: JPEG compression is widely used to store and transmit medical ultrasound images but can introduce artifacts that affect image quality and subsequent image analysis. This study proposes a Multi-Scale Edge Guided Restoration Network (MSERNet) for reducing JPEG compression artifacts while preserving tissue textures and anatomical boundaries in ultrasound images. Methods: An ethically approved, anonymized private ovarian ultrasound dataset was curated and used to generate JPEG-compressed and recompressed images at multiple quality levels. MSERNet integrates multi-scale feature extraction, adaptive feature fusion, and edge refinement within a residual learning framework. The model was evaluated on the private dataset and an independent public ultrasound dataset using the Structural Similarity Index (SSIM), Peak Signal-to-Noise Ratio (PSNR), and Visual Information Fidelity (VIF). Comparative experiments with existing restoration methods, ablation analysis, repeated-run evaluation, statistical analysis, and computational analysis were performed. Cross-dataset evaluation assessed generalization without additional fine-tuning. A downstream binary classification experiment using a transfer learning-based ResNet50 classifier was conducted on restored images, with performance assessed using accuracy, precision, sensitivity, specificity, F1-score, and area under the curve (AUC). Results: MSERNet reduced JPEG compression artifacts and improved image quality across the evaluat"
+  },
+  {
+   "title": "Colon Cancer Code-CNN, ResNet50, VGG19, EfficientNet, and Bayesian",
+   "year": 2025,
+   "doi": "https://doi.org/10.5281/zenodo.17827944",
+   "id": "https://openalex.org/W7108954747",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "cites": 0,
+   "abstract": "Recommended public datasets (what they are & why they matter) 1. Optimized CNN Colon Cancer Histopathological — 100,000 H&E histology image patches (224×224 px, 9 tissue classes: tumor, stroma, normal mucosa, lymphocytes, mucus, muscle, adipose, debris, background). Excellent for training CNNs on patch-level adenocarcinoma vs non-cancer tasks and for transfer learning. **2. CRC-VAL-HE-7K **— independent validation set of ~7,180 patches from 50 patients (same tile size / source as above). Use as a held-out validation/test benchmark to check generalization. 3. LC25000 (Lung & Colon Histopathology) — 25,000 histological images (5 classes including colon adenocarcinoma and benign colon). Useful if you need more labeled colon/benign samples and larger class-balanced training. Image sizes are larger (e.g., 768×768) which allows multi-scale training. 4. TCGA-COAD (TCGA Colon Adenocarcinoma WSIs) — whole-slide images (WSIs) with clinical metadata (many slides; enables patch extraction across many patients). Good for WSI-based pipelines and for testing slide-level aggregation methods (tile → slide inference). Note: WSIs often require more preprocessing and storage. **5. Kvasir / HyperKvasir (endoscopy images/video) **— if your “early detection” angle is colonoscopy-based (polyp/lesion detection rather than histology), HyperKvasir is large (110k images, many labeled) and contains segmentation masks for some classes. Useful for training models for in-vivo detection rather than histopath"
+  },
+  {
+   "title": "Countering Adversarial Examples: Combining Input Transformation and Noisy Training",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/iccvw54120.2021.00017",
+   "id": "https://openalex.org/W3210567658",
+   "venue": "IEEE International Conference on Computer Vision Workshops",
+   "cites": 17,
+   "abstract": "Recent studies have shown that neural network (NN) based image classifiers are highly vulnerable to adversarial examples, which poses a threat to security-sensitive image recognition task. Prior work has shown that JPEG compression can combat the drop in classification accuracy on adversarial examples to some extent. But, as the compression ratio increases, traditional JPEG compression is insufficient to defend those attacks but can cause an abrupt accuracy decline to the benign images. In this paper, with the aim of fully filtering the adversarial perturbations, we firstly make modifications to traditional JPEG compression algorithm which becomes more favorable for NN. Specifically, based on an analysis of the frequency coefficient, we design a NN-favored quantization table for compression. Considering compression as a data augmentation strategy, we then combine our model-agnostic preprocess with noisy training. We fine-tune the pre-trained model by training with images encoded at different compression levels, thus generating multiple classifiers. Finally, since lower (higher) compression ratio can remove both perturbations and original features slightly (aggressively), we use these trained multiple models for model ensemble. The majority vote of the ensemble of models is adopted as final predictions. Experiments results show our method can improve defense efficiency while maintaining original accuracy."
+  },
+  {
+   "title": "Development and validation of ultrasound radiomic models based on simulated JPEG images, compared with DICOM ‐derived models, for predicting adnexal mass histology: retrospective single‐center study",
+   "year": 2026,
+   "doi": "https://doi.org/10.1002/uog.70402",
+   "id": "https://openalex.org/W7240947647",
+   "venue": "Ultrasound in Obstetrics and Gynecology",
+   "cites": 0,
+   "abstract": "OBJECTIVE: To compare the classification performance of ultrasound-based radiomics models developed using simulated JPEG-compressed images with those previously developed and validated using DICOM images for predicting adnexal mass histology. METHODS: This was a retrospective, single-center observational study including patients with an adnexal mass evaluated using ultrasound between January 2012 and December 2023 at Fondazione Policlinico Universitario 'A. Gemelli' IRCCS, Rome, Italy, with surgical histological confirmation. JPEG images were generated from DICOM files using two high-quality compression levels (quality factor 95% (JPEG95) and 100% (JPEG100)), simulating variability across ultrasound systems. To assess image compression effects, DICOM and JPEG images (JPEG95 and JPEG100) were compared visually by studying pixel-level differences, and quantitatively using maximum intensity difference, mean squared error and structural similarity index (SSIM). Radiomic features were extracted. Feature agreement was assessed using intraclass correlation coefficients (ICC). Principal component analysis (PCA) and t-distributed stochastic neighbor embedding (t-SNE) were applied to explore global feature distributions. The cohort was split into training and hold-out validation sets. Malignancy prediction models were developed using eXtreme Gradient Boosting (XGBoost) on mixed datasets simulating heterogeneity across image formats and JPEG compression levels, using full-pipeline devel"
+  },
+  {
+   "title": "(Compress and Restore) N: A Robust Defense Against Adversarial Attacks on Image Classification",
+   "year": 2023,
+   "doi": "https://doi.org/10.1145/3524619",
+   "id": "https://openalex.org/W4220981308",
+   "venue": "ACM Transactions on Multimedia Computing Communications and Applications",
+   "cites": 25,
+   "abstract": "Modern image classification approaches often rely on deep neural networks, which have shown pronounced weakness to adversarial examples: images corrupted with specifically designed yet imperceptible noise that causes the network to misclassify. In this article, we propose a conceptually simple yet robust solution to tackle adversarial attacks on image classification. Our defense works by first applying a JPEG compression with a random quality factor; compression artifacts are subsequently removed by means of a generative model Artifact Restoration GAN. The process can be iterated ensuring the image is not degraded and hence the classification not compromised. We train different AR-GANs for different compression factors, so that we can change its parameters dynamically at each iteration depending on the current compression, making the gradient approximation difficult. We experiment with our defense against three white-box and two black-box attacks, with a particular focus on the state-of-the-art BPDA attack. Our method does not require any adversarial training, and is independent of both the classifier and the attack. Experiments demonstrate that dynamically changing the AR-GAN parameters is of fundamental importance to obtain significant robustness."
+  },
+  {
+   "title": "Explainable Deep Learning for Multi-Crop Disease Classification with Grad-CAM-Based Visual Interpretation",
+   "year": 2026,
+   "doi": "https://doi.org/10.5281/zenodo.22160933",
+   "id": "https://openalex.org/W7204644194",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "cites": 0,
+   "abstract": "Reliable plant-disease diagnosis on resource-constrained devices requires computational efficiency, calibratedconfidence and interpretable predictions. This study fine-tunes three ImageNet-pretrained backbones—MobileNetV3-Small,MobileNetV2 and EfficientNet-B0—end to end on PlantVillage (54,305 images; 38 classes) under a fixed stratified split, each withthree random seeds. All three exceed 99.7% test accuracy; EfficientNet-B0 is significantly the most accurate at 0.9984 ± 0.0002, yet its margin over MobileNetV3-Small is 0.10 percentage points against 2.6 times the parameters and 6.8 times the floating-point cost, so accuracy no longer discriminates usefully and the deployment choice rests on cost. Temperature scaling leaves accuracy untouched while reducing expected calibration error from 0.0193 to 0.0009, and a calibrated three-seed ensemble lowers it further to 0.0005 while making 11 errors in 8,146 images. The models are near-insensitive to blur, sensor noise, JPEG compression and brightness shifts, the worst costing 0.14 percentage points. Grad-CAM attribution inside the leaf (0.513) is well above a random heatmap (0.379) and somewhat below a centre-weighted Gaussian (0.548), indicating that part of the localisation follows the centred framing of the dataset. Applied to PlantDoc field photographs without adaptation, accuracy is 15-20%, which marks domain adaptation as the main remaining step toward deployment. MobileNetV3-Small offers the best accuracy-to-cost balance for"
+  },
+  {
+   "title": "Operationalizing Convolutional Neural Network Architectures for Prohibited Object Detection in X-Ray Imagery",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/icmla52953.2021.00102",
+   "id": "https://openalex.org/W3205642474",
+   "venue": "International Conference on Machine Learning and Applications",
+   "cites": 29,
+   "abstract": "The recent advancement in deep Convolutional Neural Network (CNN) has brought insight into the automation of X-ray security screening for aviation security and beyond. Here, we explore the viability of two recent end-to-end object detection CNN architectures, Cascade R-CNN and FreeAnchor, for prohibited item detection by balancing processing time and the impact of image data compression from an operational viewpoint. Overall, we achieve maximal detection performance using a FreeAnchor architecture with a ResNet50backbone, obtaining mean Average Precision (mAP) of 87.7 and 85.8 for using the OPIXray and SIXray benchmark datasets, showing superior performance over prior work on both. With fewer parameters and less training time, FreeAnchor achieves the highest detection inference speed of $\\sim 13$ fps (3.9 ms per image). Furthermore, we evaluate the impact of lossy image compression upon detector performance. The CNN models display substantial resilience to the lossy compression, resulting in only a 1.1% decrease in mAP at the JPEG compression level of 50. Additionally, a thorough evaluation of data augmentation techniques is provided, including adaptions of MixUp and CutMix strategy as well as other standard transformations, further improving the detection accuracy."
+  },
+  {
+   "title": "Deep Learning on Lossily Compressed Pathology Images: Adverse Effects for ImageNet Pre-trained Models",
+   "year": 2022,
+   "doi": "https://doi.org/10.1007/978-3-031-16961-8_8",
+   "id": "https://openalex.org/W4296051372",
+   "venue": "Lecture notes in computer science",
+   "cites": 4,
+   "abstract": ""
+  },
+  {
+   "title": "Abstract: Deep-learning on Lossily Compressed Pathology Images",
+   "year": 2023,
+   "doi": "https://doi.org/10.1007/978-3-658-41657-7_53",
+   "id": "https://openalex.org/W4379031933",
+   "venue": "Informatik aktuell",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "title": "Development of cyber–crime detection software for Re–compression based Multimedia Forensics",
+   "year": 2018,
+   "doi": null,
+   "id": "https://openalex.org/W2938371284",
+   "venue": null,
+   "cites": 0,
+   "abstract": "With the availability of immoderate and powerful editing software, re–compression based artifacts gaining high popularity in image manipulation where the quality factor is different between forged and unforged regions. This difference in compression factor can be exploited to detect and localize the tampering. We present a forensic technique to detect inconsistencies in JPEG compression ratios over different regions of an image. Re–compression based forgeries can be detected by analyzing the proper artifacts introduced while manipulating the image. \r\n\r\nClassification of an image into forged and unforged class require training with appropriate features. As the feature selection and extraction contribute high complexity. We achieve this is performing a JPEG block–wise Convolution Neural Network (CNN) classification, applied to our test images. CNN is a biologically inspired feed forward neural network which segments the whole image into patches/ blocks and efficiently learn those patches. These overlapping blocks are considered one–by–one using movement of stride. The performance of the proposed forgery localization method has been maximized, by considering vertical and horizontal strides of magnitude, as low as eight pixels. This helped us achieve extremely minute forgery localization units, hence increasing the detection accuracy highly. \r\n\r\nTo automate the detection of re–compression based forgery in JPEG, we aim to develop a software tool in which the image analysis take pl"
+  },
+  {
+   "title": "Learning to Decipher License Plates in Severely Degraded Images",
+   "year": 2021,
+   "doi": "https://doi.org/10.1007/978-3-030-68780-9_43",
+   "id": "https://openalex.org/W3132063824",
+   "venue": "Lecture notes in computer science",
+   "cites": 10,
+   "abstract": ""
+  },
+  {
+   "title": "AdaCompress: Adaptive Compression for Online Computer Vision Services",
+   "year": 2019,
+   "doi": "https://doi.org/10.1145/3343031.3350874",
+   "id": "https://openalex.org/W4288092016",
+   "venue": "ACM International Conference on Multimedia (ACM MM)",
+   "cites": 15,
+   "abstract": "With the growth of computer vision based applications and services, an explosive amount of images have been uploaded to cloud servers which host such computer vision algorithms, usually in the form of deep learning models. JPEG has been used as the \\em de facto compression and encapsulation method before one uploads the images, due to its wide adaptation. However, standard JPEG configuration does not always perform well for compressing images that are to be processed by a deep learning model, e.g., the standard quality level of JPEG leads to 50% of size overhead (compared with the best quality level selection) on ImageNet under the same inference accuracy in popular computer vision models including InceptionNet, ResNet, etc. Knowing this, designing a better JPEG configuration for online computer vision services is still extremely challenging: 1) Cloud-based computer vision models are usually a black box to end-users; thus it is difficult to design JPEG configuration without knowing their model structures. 2) JPEG configuration has to change when different users use it. In this paper, we propose a reinforcement learning based JPEG configuration framework. In particular, we design an agent that adaptively chooses the compression level according to the input image's features and backend deep learning models. Then we train the agent in a reinforcement learning way to adapt it for different deep learning cloud services that act as the \\em interactive training environment and feedi"
+  },
+  {
+   "title": "Integrating Quantized Edge AI and LoRaWAN for Visual-Based Wildlife Detection in Connectivity-Limited Regions",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/ficloud70576.2026.00037",
+   "id": "https://openalex.org/W7204234048",
+   "venue": "International Conference on Future Internet of Things and Cloud (FiCloud)",
+   "cites": 0,
+   "abstract": "This work investigates an end-to-end Edge-AI deployment pipeline tailored for connectivity-limited environments, addressing both model-centric and data-centric design considerations. On the modelling side, we adopt the nano variant of the YOLOv26 architecture to fine-tune a region-specific endangeredspecies detector, and evaluate multiple quantization strategies to characterize the trade-offs between predictive performance, latency, and memory usage. On the data-transfer side, we emulate a LoRaWAN to assess its suitability for daily image transmission, examining the behavior of its Adaptive Data Rate mechanism under varying compression levels and spreading factors. Experimental results show that dynamic quantization provides an effective balance of efficiency and accuracy, delivering a latency of 27 ms per image classification and a compact model size of 1.57 Mb, whilst still achieving F1-scores of up to 97%. Furthermore, our LoRaWAN simulations indicate that, with image compression ratios between 30% and 90% and transmission distances up to 750 m, reliable daily data transfer is feasible."
+  },
+  {
+   "title": "HENet: A Heterogeneous Encoding Network for General and Robust Adversarial Example Generation",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/tifs.2026.3683276",
+   "id": "https://openalex.org/W7154179977",
+   "venue": "IEEE Transactions on Information Forensics and Security",
+   "cites": 2,
+   "abstract": "Generator-based adversarial attack methods aim to fool deep neural networks (DNNs) by training a generator for crafting adversarial examples (AEs). However, as DNNs evolve from Convolutional Neural Networks (CNNs) to Transformers, the existing generator-based methods can hardly achieve satisfactory attack performance against different target model architectures in semi-whitebox attack scenarios. In addition, the generated AEs are susceptible to various distortions (especially for JPEG compression with low quality factors), which deteriorate the attack ability and increase the unreliability. To address these issues, we propose a dual-branch guided generative model called Heterogeneous Encoding Network (HENet) to form a robust generator-based adversarial attack framework. Specifically, our HENet introduces an Adaptive Feature Fusion Module (AFFM) to solve the dimensions and representativeness contradictions between CNNs and Transformers, which steers the perturbation generation based on a richer latent space and achieves better general attack ability. To further improve the robustness against JPEG compression, we design and integrate a Dynamic Differentiable JPEG Simulator (DDJS), which introduces an adaptive quantization mask to determine the flow of the gradient backpropagation in each frequency position. Extensive experiments prove the proposed method achieves a better attack success rate, lower perturbation magnitude, and higher robustness for various target network archite"
+  },
+  {
+   "title": "Prior-Adaptive and Conditional Convolutional Neural Network for Image Restoration",
+   "year": 2020,
+   "doi": null,
+   "id": "https://openalex.org/W3120201903",
+   "venue": "Seoul National University Open Repository (Seoul National University)",
+   "cites": 0,
+   "abstract": "Image restoration is a process of recovering a clean image from a degraded image. Image restoration is an important process to upgrade the image visual quality and also be applied to the other computer vision tasks as a preprocessing. Unfortunately, image restoration is an uneasy task due to the ill-posed problem. Plenty of convolutional neural network (CNN) based researches have been developed in order to find a mapping function from a degraded image to the clean one by the data-driven method. While the conventional CNN-based restorers considerably alleviate the quantitative and qualitative performance, they still have problems with processing the multiple degradation levels. In order to cope with the multiple degradation levels, CNNs have to be specifically (non-blindly) trained according to degraded levels with lots of resources. Although there are blind training methods that deal with multiple degradation levels with a single network, their performance gain is generally lower than the non-blind ones, especially at low noise levels. To address these problems, this dissertation presents a new CNN restoration scheme that the reconstruction network takes degradation prior as a conditional input and adaptively restores multiple degraded level images with a single model providing better performance than the blind-model. In detail, the proposed scheme is applied to three topics: additive white Gaussian noise (AWGN) denoising, real-noise denoising, and JPEG artifacts removal. Fir"
+  },
+  {
+   "title": "Classificação de imagens com artefatos de compressão : uma abordagem fim-a-fim",
+   "year": 2024,
+   "doi": "https://doi.org/10.26512/2024.05.d.50925",
+   "id": "https://openalex.org/W7213785837",
+   "venue": "RIUnB Institutional Repository (University of Brasília)",
+   "cites": 0,
+   "abstract": "Fine-grained image classification is a very important category of classification in computer vision due to its usefulness in tackling problems with a large number of classes. As well as requiring models with greater learning capacity, the datasets used for training must contain a large number of good quality samples. However, lossy compression can drastically hinder the classifier’s task by degrading the signal quality. Compression and its impact on this type of application cannot be ignored, since it is something that even enables building the training datasets for the models. In this work, we propose a Neural Network (NN) architecture capable of mitigating the damage caused by JPEG compression. To do so, it relies on a double branch structure that is trained together. The two branches, one for Compression Artifacts Reduction (CAR) and the other for classification, are connected in such a way that the output of the first is the input of the second. The CAR branch consists of an image generation NN responsible for reducing the distortion effects in the compressed signal. In turn, the classification branch uses a pre-trained NN to receive these reconstructed images as input and perform the classification. In this way, end-to-end training is able to improve both the signal quality by prioritizing important features for classification and to adapt to receiving restored images with a certain amount of degradation in order to carry out inference. In the two datasets we used, Calte"
+  },
+  {
+   "title": "A Robust Deep Learning Framework for Automated Digital Image Forgery Detection Under Real-World Post-Processing Attacks",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/icicv68925.2026.11554610",
+   "id": "https://openalex.org/W7164557918",
+   "venue": "International Conference on Intelligent Communication Technologies and Virtual Mobile Networks (ICICV)",
+   "cites": 0,
+   "abstract": "The active development of image editing software and social media has contributed to the threat of image manipulation in a greater way, and trustworthy forgery detection is one of the key tasks of multimedia forensic research. Although deep learning techniques have enhanced detection accuracy, most of the currently existing methods solve the problem based only on spatial features and do not perform well in images subjected to real-world post-processes which affect the observable information as compression, blurring, and noise additions. To solve such shortcomings, the present study develops a powerful two-domain deep learning framework, which incorporates both spatial and frequency domain features to understand automated image forgery. It is represented as the spatial branch using ResNet50v2 with an augmented attention mechanism to highlight manipulation done, and the frequency branch using Discrete Cosine Transform (DCT) coefficients to help identify compression artifacts. The combination of complementary cues when switching between domains (via a feature fusion strategy) and the simulation of typical distortions introduced by post-processing training (robustness-based training) is simulated. Test on CASIA v1, CASIA v2, and Columbia datasets reveal that the proposed approach has an accuracy of 98.9 percent on CASIA v2 that is more than 2.5 percent higher than single-branch CNN baselines. With extremely strong JPEG compression (quality factor 50), the suggested model will fal"
+  }
+ ],
+ "qid": "Q5a-OA",
+ "db": "openalex",
+ "q": "(JPEG OR \"image compression\") AND (\"training\" OR \"fine-tuning\") AND (\"quality mismatch\" OR \"domain shift\" OR \"distribution shift\" OR \"compression level\" OR \"quality factor\") AND (classification OR CNN)",
+ "date": "2026-12-09"
+}

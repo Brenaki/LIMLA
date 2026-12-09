@@ -1,0 +1,34 @@
+@article{10.1109/TASLP.2021.3129994,
+author = {Zeghidour, Neil and Luebs, Alejandro and Omran, Ahmed and Skoglund, Jan and Tagliasacchi, Marco},
+title = {SoundStream: An End-to-End Neural Audio Codec},
+year = {2021},
+issue_date = {2022},
+publisher = {IEEE Press},
+volume = {30},
+issn = {2329-9290},
+url = {https://doi.org/10.1109/TASLP.2021.3129994},
+doi = {10.1109/TASLP.2021.3129994},
+abstract = {We present &lt;italic&gt;SoundStream&lt;/italic&gt;, a novel neural audio codec that can efficiently compress speech, music and general audio at bitrates normally targeted by speech-tailored codecs. &lt;italic&gt;SoundStream&lt;/italic&gt; relies on a model architecture composed by a fully convolutional encoder/decoder network and a residual vector quantizer, which are trained jointly end-to-end. Training leverages recent advances in text-to-speech and speech enhancement, which combine adversarial and reconstruction losses to allow the generation of high-quality audio content from quantized embeddings. By training with structured dropout applied to quantizer layers, a single model can operate across variable bitrates from 3 kbps to 18 kbps, with a negligible quality loss when compared with models trained at fixed bitrates. In addition, the model is amenable to a low latency implementation, which supports streamable inference and runs in real time on a smartphone CPU. In subjective evaluations using audio at 24 kHz sampling rate, &lt;italic&gt;SoundStream&lt;/italic&gt; at 3 kbps outperforms Opus at 12 kbps and approaches EVS at 9.6 kbps. Moreover, we are able to perform joint compression and enhancement either at the encoder or at the decoder side with no additional latency, which we demonstrate through background noise suppression for speech.},
+journal = {IEEE/ACM Trans. Audio, Speech and Lang. Proc.},
+month = nov,
+pages = {495–507},
+numpages = {13}
+}
+
+@article{10.1109/TASLP.2024.3417347,
+author = {Ai, Yang and Jiang, Xiao-Hang and Lu, Ye-Xin and Du, Hui-Peng and Ling, Zhen-Hua},
+title = {APCodec: A Neural Audio Codec With Parallel Amplitude and Phase Spectrum Encoding and Decoding},
+year = {2024},
+issue_date = {2024},
+publisher = {IEEE Press},
+volume = {32},
+issn = {2329-9290},
+url = {https://doi.org/10.1109/TASLP.2024.3417347},
+doi = {10.1109/TASLP.2024.3417347},
+abstract = {This paper introduces a novel neural audio codec targeting high waveform sampling rates and low bitrates named APCodec, which seamlessly integrates the strengths of parametric codecs and waveform codecs. The APCodec revolutionizes the process of audio encoding and decoding by concurrently handling the amplitude and phase spectra as audio parametric characteristics like parametric codecs. It is composed of an encoder and a decoder with the modified ConvNeXt v2 network as the backbone, connected by a quantizer based on the residual vector quantization (RVQ) mechanism. The encoder compresses the audio amplitude and phase spectra in parallel, amalgamating them into a continuous latent code at a reduced temporal resolution. This code is subsequently quantized by the quantizer. Ultimately, the decoder reconstructs the audio amplitude and phase spectra in parallel, and the decoded waveform is obtained by inverse short-time Fourier transform. To ensure the fidelity of decoded audio like waveform codecs, spectral-level loss, quantization loss, and generative adversarial network (GAN) based loss are collectively employed for training the APCodec. To support low-latency streamable inference, we employ feed-forward layers and causal deconvolutional layers in APCodec, incorporating a knowledge distillation training strategy to enhance the quality of decoded audio. Experimental results confirm that our proposed APCodec can encode 48 kHz audio at bitrate of just 6 kbps, with no significant degradation in the quality of the decoded audio. At the same bitrate, our proposed APCodec also demonstrates superior decoded audio quality and faster generation speed compared to well-known codecs, such as Encodec, AudioDec and DAC.},
+journal = {IEEE/ACM Trans. Audio, Speech and Lang. Proc.},
+month = jun,
+pages = {3256–3269},
+numpages = {14}
+}
+

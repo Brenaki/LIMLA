@@ -1,0 +1,154 @@
+{
+ "count": 16,
+ "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3Aadversarial+AND+%28%22action+recognition%22+OR+%22video+classification%22+OR+%22video+recognition%22%29+AND+%28compression+OR+codec+OR+compressed%29%2Cpublication_year%3A2016-2026&per-page=40&sort=relevance_score%3Adesc",
+ "results": [
+  {
+   "title": "DMC-Net: Generating Discriminative Motion Cues for Fast Compressed Video Action Recognition",
+   "year": 2019,
+   "doi": "https://doi.org/10.1109/cvpr.2019.00136",
+   "id": "https://openalex.org/W2963901365",
+   "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+   "cites": 190,
+   "abstract": "Motion has shown to be useful for video understanding, where motion is typically represented by optical flow. However, computing flow from video frames is very timeconsuming. Recent works directly leverage the motion vectors and residuals readily available in the compressed video to represent motion at no cost. While this avoids flow computation, it also hurts accuracy since the motion vector is noisy and has substantially reduced resolution, which makes it a less discriminative motion representation. To remedy these issues, we propose a lightweight generator network, which reduces noises in motion vectors and captures fine motion details, achieving a more Discriminative Motion Cue (DMC) representation. Since optical flow is a more accurate motion representation, we train the DMC generator to approximate flow using a reconstruction loss and a generative adversarial loss, jointly with the downstream action classification task. Extensive evaluations on three action recognition benchmarks (HMDB-51, UCF-101, and a subset of Kinetics) confirm the effectiveness of our method. Our full system, consisting of the generator and the classifier, is coined as DMC-Net which obtains high accuracy close to that of using flow and runs two orders of magnitude faster than using optical flow at inference time."
+  },
+  {
+   "title": "Human Action Recognition Using ConvLSTM with Adversarial Noise and Compressive-Sensing-Based Dimensionality Reduction, Concise and Informative",
+   "year": 2023,
+   "doi": "https://doi.org/10.1201/9781032646268-9",
+   "id": "https://openalex.org/W4389887524",
+   "venue": "CRC Press eBooks",
+   "cites": 0,
+   "abstract": "Dimensionality reduction is an emerging field predicted up on the fact that machine learning requires a huge amount of data to train models, but a signal can be exactly reconstructed from very limited arbitrary dimensions only if it has a sparse representation on some basis. This chapter proposes a novel dimensionality reduction method as compressive sensing with a Gaussian random matrix mixture (CS-GRMM) using the Gaussian mixture distribution satisfying the restricted isometry property. The idea of CS-GRMM is to project high-dimensional into low-dimensional vector spaces using single matrix multiplication, which eliminates the need for training. This chapter applies CS-GRMM to human action recognitions problem using classic KTH and UCF-101 data sets, comparing various classification and dimensionality reduction techniques with the proposed method. Research proves that the proposed method is highly effective for the HAR problem and surpasses the conventional dimensionality reduction methods."
+  },
+  {
+   "title": "Interactive and Balanced Multimodal Learning via Cross Attention and Gradient Modulation for Compressed Video Action Recognition",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/icassp49660.2025.10888127",
+   "id": "https://openalex.org/W4408353060",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 8,
+   "abstract": "Compressed video action recognition is a crucial task in video processing. Compared with traditional methods, it directly processes RGB (I-frames) and motion (motion vectors and residuals) modalities, which effectively alleviates computational burdens. However, this task suffers from dynamic noise and insufficient interaction between modalities. To address these issues, we propose the Cross-Modal Fusion Modulation Network (CFM-Net), which consists of an RGB stream and a motion stream. The motion stream incorporates a Pseudo Optical Flow Generator (POFG) that reduces motion noise through adversarial learning and optical flow supervision. The interaction between streams is strengthened by the Lightweight Cross-Modal Fusion (LCF) block and the Adaptive Dynamic Gradient Modulation (ADGM) strategy. The LCF facilitates the fusion of RGB and motion modalities through cross-attention, while the ADGM enhances their interaction by balancing multimodal optimization. We evaluate the performance of CFM-Net on the UCF-101 and HMDB-51 benchmarks, demonstrating the effectiveness and accuracy of our approach."
+  },
+  {
+   "title": "LG-AKD: Application of a lightweight GCN model based on adversarial knowledge distillation to skeleton action recognition",
+   "year": 2024,
+   "doi": "https://doi.org/10.1016/j.jvcir.2024.104286",
+   "id": "https://openalex.org/W4402492901",
+   "venue": "Journal of Visual Communication and Image Representation",
+   "cites": 3,
+   "abstract": ""
+  },
+  {
+   "title": "NetFlick: Adversarial Flickering Attacks on Deep Learning Based Video Compression",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2304.01441",
+   "id": "https://openalex.org/W4362655499",
+   "venue": "arXiv",
+   "cites": 4,
+   "abstract": "Video compression plays a significant role in IoT devices for the efficient transport of visual data while satisfying all underlying bandwidth constraints. Deep learning-based video compression methods are rapidly replacing traditional algorithms and providing state-of-the-art results on edge devices. However, recently developed adversarial attacks demonstrate that digitally crafted perturbations can break the Rate-Distortion relationship of video compression. In this work, we present a real-world LED attack to target video compression frameworks. Our physically realizable attack, dubbed NetFlick, can degrade the spatio-temporal correlation between successive frames by injecting flickering temporal perturbations. In addition, we propose universal perturbations that can downgrade performance of incoming video without prior knowledge of the contents. Experimental results demonstrate that NetFlick can successfully deteriorate the performance of video compression frameworks in both digital- and physical-settings and can be further extended to attack downstream video classification networks."
+  },
+  {
+   "title": "RoVISQ: Reduction of Video Service Quality via Adversarial Attacks on Deep Learning-based Video Compression",
+   "year": 2023,
+   "doi": "https://doi.org/10.14722/ndss.2023.23165",
+   "id": "https://openalex.org/W4311005685",
+   "venue": "Network and Distributed System Security Symposium",
+   "cites": 18,
+   "abstract": "Video compression plays a crucial role in video streaming and classification systems by maximizing the end-user quality of experience (QoE) at a given bandwidth budget. In this paper, we conduct the first systematic study for adversarial attacks on deep learning-based video compression and downstream classification systems. Our attack framework, dubbed RoVISQ, manipulates the Rate-Distortion ($\\textit{R}$-$\\textit{D}$) relationship of a video compression model to achieve one or both of the following goals: (1) increasing the network bandwidth, (2) degrading the video quality for end-users. We further devise new objectives for targeted and untargeted attacks to a downstream video classification service. Finally, we design an input-invariant perturbation that universally disrupts video compression and classification systems in real time. Unlike previously proposed attacks on video classification, our adversarial perturbations are the first to withstand compression. We empirically show the resilience of RoVISQ attacks against various defenses, i.e., adversarial training, video denoising, and JPEG compression. Our extensive experimental results on various video datasets show RoVISQ attacks deteriorate peak signal-to-noise ratio by up to 5.6dB and the bit-rate by up to $\\sim$ 2.4$\\times$ while achieving over 90$\\%$ attack success rate on a downstream classifier. Our user study further demonstrates the effect of RoVISQ attacks on users' QoE."
+  },
+  {
+   "title": "Correction-based Defense Against Adversarial Video Attacks via Discretization-Enhanced Video Compressive Sensing",
+   "year": 2024,
+   "doi": null,
+   "id": "https://openalex.org/W7242739880",
+   "venue": "USENIX Security Symposium",
+   "cites": 1,
+   "abstract": "We introduce SECVID, a correction-based framework that defends video recognition systems against adversarial attacks without prior adversarial knowledge. It uses discretization-enhanced video compressive sensing in a black-box preprocessing module, transforming videos into a sparse domain to disperse and neutralize perturbations. While SECVID's discretized compression disrupts perturbation continuity, its reconstruction process minimizes adversarial elements, causing only minor distortions to the original videos. Though not completely restoring adversarial videos, SECVID significantly enhances their quality, enabling accurate classification by SECVID-enhanced video classifiers and preventing adversarial attacks. Tested on C3D and I3D with the UCF-101 and HMDB-51 datasets against five types of advanced video attacks, SECVID outperforms existing defenses, improving detection accuracy by 38.5% to 866.2%. Specifically designed for high-risk environments, SECVID addresses trade-offs like minor accuracy reduction, additional pre-processing training, and longer inference times, with potential optimization through selective security impacting strategies."
+  },
+  {
+   "title": "Research on Human Action Recognition Based on Convolutional Neural Network",
+   "year": 2019,
+   "doi": "https://doi.org/10.1109/wocc.2019.8770575",
+   "id": "https://openalex.org/W2965803933",
+   "venue": "Wireless and Optical Communications Conference",
+   "cites": 4,
+   "abstract": "This paper proposes a human action recognition (HAR) algorithm based on convolutional neural network, which is used for human semaphore motion recognition. First, collecting datas in three scenarios and Deep Convolution Generative Adversarial Networks (DCGAN) is used to implement data enhancement to generate the dataset (DataSR). Then, the 1*1 and 3*3 convolution kernels are used to design the full convolution network and the model is further compressed using the group convolution to obtain the new model HARNET. Experiments show that the mAP of HARNET on the DataSR dataset is 94.36%, and the model size is 76M, which is 30% of the size of the YOLOv3 model."
+  },
+  {
+   "title": "Recognizing Compressed Videos: Challenges and Promises",
+   "year": 2019,
+   "doi": "https://doi.org/10.1109/iccvw.2019.00129",
+   "id": "https://openalex.org/W3009583591",
+   "venue": "IEEE International Conference on Computer Vision Workshops",
+   "cites": 7,
+   "abstract": "This paper studies the effect of quality degradation, caused by lossy video compression, on video recognition. We investigate how the state of the art video enhancement restores the video quality needed for an effective video recognition. Furthermore, we study the impact of various enhancement objectives, namely pixel-level, feature-level, and adversarial, on action recognition performance. Our experiments demonstrate that the models trained on pixel-level loss perform well in terms of visual quality but they hurt the accuracy of action recognition due to over smoothing discriminative features. On the other hand, models trained on perceptual and adversarial loss types not only generate better perceptual quality but also further improve the action recognition performance."
+  },
+  {
+   "title": "AVD: Adversarial Video Distillation",
+   "year": 2019,
+   "doi": "https://doi.org/10.48550/arxiv.1907.05640",
+   "id": "https://openalex.org/W2959455979",
+   "venue": "arXiv",
+   "cites": 8,
+   "abstract": "In this paper, we present a simple yet efficient approach for video representation, called Adversarial Video Distillation (AVD). The key idea is to represent videos by compressing them in the form of realistic images, which can be used in a variety of video-based scene analysis applications. Representing a video as a single image enables us to address the problem of video analysis by image analysis techniques. To this end, we exploit a 3D convolutional encoder-decoder network to encode the input video as an image by minimizing the reconstruction error. Furthermore, weak supervision by an adversarial training procedure is imposed on the output of the encoder to generate semantically realistic images. The encoder learns to extract semantically meaningful representations from a given input video by mapping the 3D input into a 2D latent representation. The obtained representation can be simply used as the input of deep models pre-trained on images for video classification. We evaluated the effectiveness of our proposed method for video-based activity recognition on three standard and challenging benchmark datasets, i.e. UCF101, HMDB51, and Kinetics. The experimental results demonstrate that AVD achieves interesting performance, outperforming the state-of-the-art methods for video classification."
+  },
+  {
+   "title": "Targeted Nonlinear Adversarial Perturbations in Images and Videos",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1809.00958",
+   "id": "https://openalex.org/W2889775105",
+   "venue": "arXiv",
+   "cites": 9,
+   "abstract": "We introduce a method for learning adversarial perturbations targeted to individual images or videos. The learned perturbations are found to be sparse while at the same time containing a high level of feature detail. Thus, the extracted perturbations allow a form of object or action recognition and provide insights into what features the studied deep neural network models consider important when reaching their classification decisions. From an adversarial point of view, the sparse perturbations successfully confused the models into misclassifying, although the perturbed samples still belonged to the same original class by visual examination. This is discussed in terms of a prospective data augmentation scheme. The sparse yet high-quality perturbations may also be leveraged for image or video compression."
+  },
+  {
+   "title": "Adversarial attacks and defenses for visual signals",
+   "year": 2023,
+   "doi": "https://doi.org/10.32657/10356/164772",
+   "id": "https://openalex.org/W4323270380",
+   "venue": "DR-NTU (Nanyang Technological University)",
+   "cites": 0,
+   "abstract": "Since AlexNet won the 2012 ILSVRC championship, deep neural networks (DNNs) play an increasingly important role in many fields of computer vision research, such as image and video classification and salient object detection (SOD). However, in recent work, it was shown that a small purposeful perturbation of the input can lead to a significant classification error of DNN models. Such perturbed inputs are called \"adversarial examples\", and the corresponding generation methods are termed \"adversarial attacks\". The risk of DNNs is particularly surprising, as these modifications are usually imperceptible. Since then, great effort has been made to study the methods of achieving powerful attacks and the corresponding defense. In this thesis, we explore potential threats and defense methods in different applications of DNNs. Specifically, we choose four research directions. As the adversarial attack against natural image classification task is the classic topic in this field, we choose it as our first research direction. In this part, we post and solve a brand new problem, i.e., how to simultaneously remove the noise of the input images while fooling the DNNs. After we complete the exploration on natural image classification area, the medical image classification task draws our attention. As a result, we pick \"adversarial attack against medical image grading model\" as our second research direction. In this work, we study the inﬂuence of camera exposure from the viewpoint of adversari"
+  },
+  {
+   "title": "Self-Paced Video Data Augmentation by Generative Adversarial Networks with Insufficient Samples",
+   "year": 2020,
+   "doi": "https://doi.org/10.1145/3394171.3414003",
+   "id": "https://openalex.org/W3093099460",
+   "venue": "ACM International Conference on Multimedia (ACM MM)",
+   "cites": 28,
+   "abstract": "An effective video classification method by means of a small number of samples is urgently needed. The deficiency of samples could be alleviated by generating samples through generative adversarial networks (GANs). However, the generation of videos in a typical category remains underexplored because the complex actions and the changeable viewpoints are difficult to simulate. Thus, applying GANs to perform video augmentation is difficult. In this study, we propose a generative data augmentation method for video classification using dynamic images. The dynamic image compresses the motion information of a video into a still image, removing the interference factors such as the background. Thus, utilizing the GANs to augment dynamic images can keep the categorical motion information and save memory compared with generating videos. To deal with the uneven quality of generated images, we propose a self-paced selection method to automatically select high-quality generated samples for training. These selected dynamic images are used to enhance the features, attain regularization, and finally achieve video augmentation. Our method is verified on two benchmark datasets, namely, HMDB51 and UCF101. Experimental results show that the method remarkably improves the accuracy of video classification under the circumstance of sample insufficiency and sample imbalance."
+  },
+  {
+   "title": "On the Impact of Lossy Image and Video Compression on the Performance of Deep Convolutional Neural Network Architectures",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/icpr48806.2021.9412455",
+   "id": "https://openalex.org/W3045512887",
+   "venue": "Proceedings - International Conference on Pattern Recognition/Proceedings/International Conference on Pattern Recognition",
+   "cites": 60,
+   "abstract": "Recent advances in generalized image understanding have seen a surge in the use of deep convolutional neural networks (CNN) across a broad range of image-based detection, classification and prediction tasks. Whilst the reported performance of these approaches is impressive, this study investigates the hitherto unapproached question of the impact of commonplace image and video compression techniques on the performance of such deep learning architectures. Focusing on the JPEG and H.264 (MPEG-4 AVC) as a representative proxy for contemporary lossy image/video compression techniques that are in common use within network-connected image/video devices and infrastructure, we examine the impact on performance across five discrete tasks: human pose estimation, semantic segmentation, object detection, action recognition, and monocular depth estimation. As such, within this study we include a variety of network architectures and domains spanning end-to-end convolution, encoder-decoder, region-based CNN (R-CNN), dual-stream, and generative adversarial networks (GAN). Our results show a non-linear and non-uniform relationship between network performance and the level of lossy compression applied. Notably, performance decreases significantly below a JPEG quality (quantization) level of 15% and a H.264 Constant Rate Factor (CRF) of 40. However, retraining said architectures on pre-compressed imagery conversely recovers network performance by up to 78.4% in some cases. Furthermore, there is "
+  },
+  {
+   "title": "Video Steganography with Deep Learning",
+   "year": 2024,
+   "doi": "https://doi.org/10.2139/ssrn.4814247",
+   "id": "https://openalex.org/W4398243270",
+   "venue": "SSRN Electronic Journal",
+   "cites": 4,
+   "abstract": ""
+  },
+  {
+   "title": "Deep Learning for Action Understanding in Video",
+   "year": 2019,
+   "doi": "https://doi.org/10.7916/d8-srkz-t696",
+   "id": "https://openalex.org/W2947963855",
+   "venue": null,
+   "cites": 0,
+   "abstract": "Action understanding is key to automatically analyzing video content and thus is important for many real-world applications such as autonomous driving car, robot-assisted care, etc. Therefore, in the computer vision field, action understanding has been one of the fundamental research topics. Most conventional methods for action understanding are based on hand-crafted features. Like the recent advances seen in image classification, object detection, image captioning, etc, deep learning has become a popular approach for action understanding in video. However, there remain several important research challenges in developing deep learning based methods for understanding actions. This thesis focuses on the development of effective deep learning methods for solving three major challenges. Action detection at fine granularities in time: Previous work in deep learning based action understanding mainly focuses on exploring various backbone networks that are designed for the video-level action classification task. These did not explore the fine-grained temporal characteristics and thus failed to produce temporally precise estimation of action boundaries. In order to understand actions more comprehensively, it is important to detect actions at finer granularities in time. In Part I, we study both segment-level action detection and frame-level action detection. Segment-level action detection is usually formulated as the temporal action localization task, which requires not only recognizi"
+  }
+ ],
+ "qid": "Q2b-OA",
+ "db": "openalex",
+ "q": "adversarial AND (\"action recognition\" OR \"video classification\" OR \"video recognition\") AND (compression OR codec OR compressed)",
+ "date": "2026-12-09"
+}

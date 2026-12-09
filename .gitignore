@@ -17,3 +17,6 @@ outs/
 # MemPalace per-project files (issue #185)
 mempalace.yaml
 entities.json
+
+# Playwright MCP snapshots/logs
+.playwright-mcp/

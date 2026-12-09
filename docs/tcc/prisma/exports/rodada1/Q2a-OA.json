@@ -1,0 +1,370 @@
+{
+ "count": 128,
+ "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3Aadversarial+AND+video+AND+%28%22H.264%22+OR+%22H.265%22+OR+HEVC+OR+AV1+OR+VP9+OR+%22video+compression%22+OR+%22video+codec%22%29%2Cpublication_year%3A2016-2026&per-page=40&sort=relevance_score%3Adesc",
+ "results": [
+  {
+   "title": "Adversarial Distortion for Learned Video Compression",
+   "year": 2020,
+   "doi": "https://doi.org/10.1109/cvprw50498.2020.00092",
+   "id": "https://openalex.org/W3019170276",
+   "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)",
+   "cites": 23,
+   "abstract": "In this paper, we present a novel adversarial lossy video compression model. At extremely low bit-rates, standard video coding schemes suffer from unpleasant reconstruction artifacts such as blocking, ringing etc. Existing learned neural approaches to video compression have achieved reasonable success on reducing the bit-rate for efficient transmission and reduce the impact of artifacts to an extent. However, they still tend to produce blurred results under extreme compression. In this paper, we present a deep adversarial learned video compression model that minimizes an auxiliary adversarial distortion objective. We find this adversarial objective to correlate better with human perceptual quality judgement relative to traditional quality metrics such as MS-SSIM and PSNR. Our experiments using a state-of-the-art learned video compression system demonstrate a reduction of perceptual artifacts and reconstruction of detail lost especially under extremely high compression."
+  },
+  {
+   "title": "Adversarial Video Compression Guided by Soft Edge Detection",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1811.10673",
+   "id": "https://openalex.org/W2902305396",
+   "venue": "arXiv",
+   "cites": 14,
+   "abstract": "We propose a video compression framework using conditional Generative Adversarial Networks (GANs). We rely on two encoders: one that deploys a standard video codec and another which generates low-level maps via a pipeline of down-sampling, a newly devised soft edge detector, and a novel lossless compression scheme. For decoding, we use a standard video decoder as well as a neural network based one, which is trained using a conditional GAN. Recent \"deep\" approaches to video compression require multiple videos to pre-train generative networks to conduct interpolation. In contrast to this prior work, our scheme trains a generative decoder on pairs of a very limited number of key frames taken from a single video and corresponding low-level maps. The trained decoder produces reconstructed frames relying on a guidance of low-level maps, without any interpolation. Experiments on a diverse set of 131 videos demonstrate that our proposed GAN-based compression engine achieves much higher quality reconstructions at very low bitrates than prevailing standard codecs such as H.264 or HEVC."
+  },
+  {
+   "title": "A generative adversarial network for video compression",
+   "year": 2022,
+   "doi": "https://doi.org/10.1117/12.2618714",
+   "id": "https://openalex.org/W4281772919",
+   "venue": "Big Data: Learning, Analytics, and Applications",
+   "cites": 6,
+   "abstract": "Video data has occupied people’s daily professional and entertainment activities. It imposes a big pressure on the Internet bandwidth. Hence, it is important to develop effective video coding techniques to compress video data as much as possible and save the transmission bandwidth, while still providing visually pleasing decoded videos. In conventional video coding such as the high efficiency video coding (HEVC) and the versatile video coding (VVC), signal processing and information theory-based techniques are mainstream. In recent years, thanks to the advances in deep learning, a lot of deep learning-based approaches have emerged for image and video compression. In particular, the generative adversarial networks (GAN) have shown superior performance for image compression. The decoded images are usually sharper and present more details than pure convolutional neural network (CNN)-based image compression and are more consistent with human visual system (HVS). Nevertheless, most existing GAN-based methods are for still image compression, and truly little research investigates the potential of GAN for video compression. In this work, we propose a novel inter-frame video coding scheme that compresses both reference frames and target (residue) frames by GAN. Since residue signals contain less energy, the proposed method effectively reduces the bit rates. Meanwhile, since we adopt adversarial learning, the perceptual quality of decoded target frames is well-preserved. The effective"
+  },
+  {
+   "title": "Optimizing Video Compression Quality Using AI-Boosted HEVC",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/icds62089.2024.10756295",
+   "id": "https://openalex.org/W4404688860",
+   "venue": "International Conference on Intelligent Computing in Data Sciences (ICDS)",
+   "cites": 1,
+   "abstract": "There has been increased demand for more immersive video content to enhance the Quality of Service. This prompted the need for newer compression algorithms which would retain or even improve the original video quality. This research specifically delves into the implementation of a lossless Generative Adversarial Network (GAN)-based H.265 video compression. The main employed methods and applied treatments are briefly described. Subsequently, this work's findings are presented in the results sections. The conclusion indicates the effectiveness of (GAN)-based algorithm utilized in the video compression process."
+  },
+  {
+   "title": "Adversarial Video Compression Guided by Soft Edge Detection",
+   "year": 2020,
+   "doi": "https://doi.org/10.1109/icassp40776.2020.9054165",
+   "id": "https://openalex.org/W3015735582",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 8,
+   "abstract": "We propose a video compression framework using conditional Generative Adversarial Networks (GANs). We rely on two encoders: one that deploys a standard video codec and another one which generates low-level soft edge maps. For decoding, we use a standard video decoder as well as a decoder that is trained using a conditional GAN. Recent \"deep\" approaches to video compression require multiple videos to pre-train generative networks that conduct interpolation. By contrast, our scheme trains a generative decoder that requires only a small number of key frames and edge maps taken from a single video, without any interpolation. Experiments on two video datasets demonstrate that the proposed GAN-based compression engine is a promising alternative to traditional video codec approaches that can achieve higher quality reconstructions for very low bitrates."
+  },
+  {
+   "title": "Edge-Based Video Compression Texture Synthesis Using Generative Adversarial Network",
+   "year": 2022,
+   "doi": "https://doi.org/10.1109/tcsvt.2022.3169951",
+   "id": "https://openalex.org/W4226146419",
+   "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
+   "cites": 16,
+   "abstract": "It has been recognized that texture patterns with abundant high-frequency components, such as grass and water, produce visual masking effects, and the distortion in textures is hard to be perceived by human eyes than structure regions. However, modern video codecs in a rate-distortion optimized manner usually consume a lot of bits to encode textures, leading to the insufficiency in perceptual coding performance. Nowadays, with the rapid development of deep learning, learning based texture synthesis methods have been proposed to replace the coding process of prediction residuals to reduce the rate cost. In this paper, we present a deep texture synthesizer named edge-based texture synthesis framework (ETSF). At encoder side, the framework detects texture regions by semantic and fidelity classification criteria, and the detected regions are quantized coarsely by the hybrid coding framework. In texture characterization, ETSF extracts low-level edge features representing pixel intensity variation. Feature processing tools are developed to remove the spatiotemporal redundancy of edges. The processed edge information is compressed and transmitted. To effectively recover textures, we design an edge-based texture synthesis generative adversarial network (ETSGAN) at the decoder of ETSF, which can incorporate edge information into convolutional layers and generate realistic textures. Experimental results on a collected texture dataset show that the proposed ETSF can achieve an average o"
+  },
+  {
+   "title": "Perceptual Learned Video Compression with Recurrent Conditional GAN",
+   "year": 2022,
+   "doi": "https://doi.org/10.24963/ijcai.2022/214",
+   "id": "https://openalex.org/W4285604424",
+   "venue": "International Joint Conference on Artificial Intelligence",
+   "cites": 95,
+   "abstract": "This paper proposes a Perceptual Learned Video Compression (PLVC) approach with recurrent conditional GAN. We employ the recurrent auto-encoder-based compression network as the generator, and most importantly, we propose a recurrent conditional discriminator, which judges raw vs. compressed video conditioned on both spatial and temporal features, including the latent representation, temporal motion and hidden states in recurrent cells. This way, the adversarial training pushes the generated video to be not only spatially photo-realistic but also temporally consistent with the groundtruth and coherent among video frames. The experimental results show that the learned PLVC model compresses video with good perceptual quality at low bit-rate, and that it outperforms the official HEVC test model (HM 16.20) and the existing learned video compression approaches for several perceptual quality metrics and user studies. The project page is available at https://github.com/RenYang-home/PLVC."
+  },
+  {
+   "title": "Enhancing Energy Efficiency in GAN-based HEVC Video Compression Using Knowledge Distillation",
+   "year": 2025,
+   "doi": "https://doi.org/10.32985/ijeces.16.4.4",
+   "id": "https://openalex.org/W4409269555",
+   "venue": "International journal of electrical and computer engineering systems",
+   "cites": 0,
+   "abstract": "High-efficiency Video Coding (HEVC) is a widely used video coding standard, and it has recently gained widespread adoption in various applications, such as video streaming, broadcasting, real-time conferencing, and storage. The adoption of Generative Adversarial Networks (GANs) into HEVC compression has shown significant improvements in compression performance by reducing the video size while maintaining the original quality. In this work, we explore the application of Knowledge Distillation to reduce the energy consumption associated with GAN-based HEVC. By training a smaller student model that imitates the larger teacher model's behavior, we significantly improved energy efficiency. In this paper, we provide a detailed study comparing the traditional HEVC algorithm, GAN-based HEVC, and GAN-based HEVC with Knowledge Distillation. The experimental results demonstrate a reduction in energy consumption of up to 30% while preserving video quality, making it an effective solution for video streaming platforms and energy-constrained devices and a sustainable solution for video compression without diminishing video quality."
+  },
+  {
+   "title": "NetFlick: Adversarial Flickering Attacks on Deep Learning Based Video Compression",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2304.01441",
+   "id": "https://openalex.org/W4362655499",
+   "venue": "arXiv",
+   "cites": 4,
+   "abstract": "Video compression plays a significant role in IoT devices for the efficient transport of visual data while satisfying all underlying bandwidth constraints. Deep learning-based video compression methods are rapidly replacing traditional algorithms and providing state-of-the-art results on edge devices. However, recently developed adversarial attacks demonstrate that digitally crafted perturbations can break the Rate-Distortion relationship of video compression. In this work, we present a real-world LED attack to target video compression frameworks. Our physically realizable attack, dubbed NetFlick, can degrade the spatio-temporal correlation between successive frames by injecting flickering temporal perturbations. In addition, we propose universal perturbations that can downgrade performance of incoming video without prior knowledge of the contents. Experimental results demonstrate that NetFlick can successfully deteriorate the performance of video compression frameworks in both digital- and physical-settings and can be further extended to attack downstream video classification networks."
+  },
+  {
+   "title": "Video Compression Coding via Colorization: A Generative Adversarial Network (GAN)-Based Approach",
+   "year": 2019,
+   "doi": "https://doi.org/10.48550/arxiv.1912.10653",
+   "id": "https://openalex.org/W2995414193",
+   "venue": "arXiv",
+   "cites": 4,
+   "abstract": "Under the limited storage, computing and network bandwidth resources, the video compression coding technology plays an important role for visual communication. To efficiently compress raw video data, a colorization-based video compression coding method is proposed in this paper. In the proposed encoder, only the video luminance components are encoded and transmitted. To restore the video chrominance information, a generative adversarial network (GAN) model is adopted in the proposed decoder. In order to make the GAN work efficiently for video colorization, the generator of the proposed GAN model adopts an optimized MultiResUNet, an attention module, and a mixed loss function. Experimental results show that when compared with the H.265/HEVC video compression coding standard using all-intra coding structure, the proposed video compression coding method achieves an average of 72.05% BDBR reduction, and an average of 4.758 dB BDPSNR increase. Moreover, to our knowledge, this is the first work which compresses videos by using GAN-based colorization, and it provides a new way for addressing the video compression coding problems."
+  },
+  {
+   "title": "RoVISQ: Reduction of Video Service Quality via Adversarial Attacks on Deep Learning-based Video Compression",
+   "year": 2023,
+   "doi": "https://doi.org/10.14722/ndss.2023.23165",
+   "id": "https://openalex.org/W4311005685",
+   "venue": "Network and Distributed System Security Symposium",
+   "cites": 18,
+   "abstract": "Video compression plays a crucial role in video streaming and classification systems by maximizing the end-user quality of experience (QoE) at a given bandwidth budget. In this paper, we conduct the first systematic study for adversarial attacks on deep learning-based video compression and downstream classification systems. Our attack framework, dubbed RoVISQ, manipulates the Rate-Distortion ($\\textit{R}$-$\\textit{D}$) relationship of a video compression model to achieve one or both of the following goals: (1) increasing the network bandwidth, (2) degrading the video quality for end-users. We further devise new objectives for targeted and untargeted attacks to a downstream video classification service. Finally, we design an input-invariant perturbation that universally disrupts video compression and classification systems in real time. Unlike previously proposed attacks on video classification, our adversarial perturbations are the first to withstand compression. We empirically show the resilience of RoVISQ attacks against various defenses, i.e., adversarial training, video denoising, and JPEG compression. Our extensive experimental results on various video datasets show RoVISQ attacks deteriorate peak signal-to-noise ratio by up to 5.6dB and the bit-rate by up to $\\sim$ 2.4$\\times$ while achieving over 90$\\%$ attack success rate on a downstream classifier. Our user study further demonstrates the effect of RoVISQ attacks on users' QoE."
+  },
+  {
+   "title": "Deep Learning Approaches for Video Compression: A Bibliometric Analysis",
+   "year": 2022,
+   "doi": "https://doi.org/10.3390/bdcc6020044",
+   "id": "https://openalex.org/W4224246713",
+   "venue": "Big Data and Cognitive Computing",
+   "cites": 92,
+   "abstract": "Every data and kind of data need a physical drive to store it. There has been an explosion in the volume of images, video, and other similar data types circulated over the internet. Users using the internet expect intelligible data, even under the pressure of multiple resource constraints such as bandwidth bottleneck and noisy channels. Therefore, data compression is becoming a fundamental problem in wider engineering communities. There has been some related work on data compression using neural networks. Various machine learning approaches are currently applied in data compression techniques and tested to obtain better lossy and lossless compression results. A very efficient and variety of research is already available for image compression. However, this is not the case for video compression. Because of the explosion of big data and the excess use of cameras in various places globally, around 82% of the data generated involve videos. Proposed approaches have used Deep Neural Networks (DNNs), Recurrent Neural Networks (RNNs), and Generative Adversarial Networks (GANs), and various variants of Autoencoders (AEs) are used in their approaches. All newly proposed methods aim to increase performance (reducing bitrate up to 50% at the same data quality and complexity). This paper presents a bibliometric analysis and literature survey of all Deep Learning (DL) methods used in video compression in recent years. Scopus and Web of Science are well-known research databases. The results"
+  },
+  {
+   "title": "Uncertainty-Aware Deep Video Compression With Ensembles",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/tmm.2024.3372352",
+   "id": "https://openalex.org/W4392523458",
+   "venue": "IEEE Transactions on Multimedia",
+   "cites": 23,
+   "abstract": "Deep learning-based video compression is a challenging task, and many previous state-of-the-art learning-based video codecs use optical flows to exploit the temporal correlation between successive frames and then compress the residual error. Although these two-stage models are end-to-end optimized, the epistemic uncertainty in the motion estimation and the aleatoric uncertainty from the quantization operation lead to errors in the intermediate representations and introduce artifacts in the reconstructed frames. This inherent flaw limits the potential for higher bit rate savings. To address this issue, we propose an uncertainty-aware video compression model that can effectively capture the predictive uncertainty with deep ensembles. Additionally, we introduce an ensemble-aware loss to encourage the diversity among ensemble members and investigate the benefits of incorporating adversarial training in the video compression task. Experimental results on 1080p sequences show that our model can effectively save bits by more than 20% compared to DVC Pro."
+  },
+  {
+   "title": "CGVC-T: Contextual Generative Video Compression With Transformers",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/jetcas.2024.3387301",
+   "id": "https://openalex.org/W4394698780",
+   "venue": "IEEE Journal on Emerging and Selected Topics in Circuits and Systems",
+   "cites": 24,
+   "abstract": "With the high demands for video streaming, recent years have witnessed a growing interest in utilizing deep learning for video compression. Most existing neural video compression approaches adopt the predictive residue coding framework, which is sub-optimal in removing redundancy across frames. In addition, purely minimizing the pixel-wise differences between the raw frame and the decompressed frame is ineffective in improving the perceptual quality of videos. In this paper, we propose a contextual generative video compression method with transformers (CGVC-T), which adopts generative adversarial networks (GAN) for perceptual quality enhancement and applies contextual coding to improve coding efficiency. Besides, we employ a hybrid transformer-convolution structure in the auto-encoders of the CGVC-T, which learns both global and local features within video frames to remove temporal and spatial redundancy. Furthermore, we introduce novel entropy models to estimate the probability distributions of the compressed latent representations, so that the bit rates required for transmitting the compressed video are decreased. The experiments on HEVC, UVG, and MCL-JCV datasets demonstrate that the perceptual quality of our CGVC-T in terms of FID, KID, and LPIPS scores surpasses state-of-the-art learned video codecs, the industrial video codecs x264 and x265, as well as the official reference software JM, HM, and VTM. Our CGVC-T also offers superior DISTS scores among all compared learne"
+  },
+  {
+   "title": "DeepFovea: neural reconstruction for foveated rendering and video compression using learned statistics of natural videos",
+   "year": 2019,
+   "doi": "https://doi.org/10.1145/3355089.3356557",
+   "id": "https://openalex.org/W2983810994",
+   "venue": "ACM Transactions on Graphics",
+   "cites": 180,
+   "abstract": "In order to provide an immersive visual experience, modern displays require head mounting, high image resolution, low latency, as well as high refresh rate. This poses a challenging computational problem. On the other hand, the human visual system can consume only a tiny fraction of this video stream due to the drastic acuity loss in the peripheral vision. Foveated rendering and compression can save computations by reducing the image quality in the peripheral vision. However, this can cause noticeable artifacts in the periphery, or, if done conservatively, would provide only modest savings. In this work, we explore a novel foveated reconstruction method that employs the recent advances in generative adversarial neural networks. We reconstruct a plausible peripheral video from a small fraction of pixels provided every frame. The reconstruction is done by finding the closest matching video to this sparse input stream of pixels on the learned manifold of natural videos. Our method is more efficient than the state-of-the-art foveated rendering, while providing the visual experience with no noticeable quality degradation. We conducted a user study to validate our reconstruction method and compare it against existing foveated rendering and video compression techniques. Our method is fast enough to drive gaze-contingent head-mounted displays in real time on modern hardware. We plan to publish the trained network to establish a new quality bar for foveated rendering and compression a"
+  },
+  {
+   "title": "Adaptive and Efficient Hybrid In-loop Filter Based on Enhanced Generative Adversarial Networks with Sample Adaptive Offset Filter for HEVC/H-265",
+   "year": 2023,
+   "doi": "https://doi.org/10.3311/ppee.20881",
+   "id": "https://openalex.org/W4327586547",
+   "venue": "Periodica Polytechnica Electrical Engineering and Computer Science",
+   "cites": 2,
+   "abstract": "In this manuscript, an Adaptive and Efficient Hybrid In-loop Filter based on Enhanced Generative Adversarial Network Deblocking Filter (EGANDF) with Sample Adaptive Offset filter (EGANDF-SAO-HEVC) is proposed for High Efficiency Video Coding (HEVC)/H-265. In this, the proposed hybrid in-loop filter involves EGANDF and Sample Adaptive Offset (SAO) filter that lessens the blocking artifacts caused by block-wise processing for coding unit (CU), which is mainly used for improving the video quality. Initially, EGANDF is proposed for HEVC/H-265 for removing blocking artifacts along low computation. Here, the output of EGANDF is given to the SAO filter for reducing ringing artifacts by diminishing high-frequency components during quantization. Thus, the proposed method efficiently reduces artifacts for improving video quality performance. The proposed EGANDF-SAO-HEVC method is implemented in the working platform of HEVC reference software with MATLAB. Finally, the proposed EGANDF-SAO-HEVC model has attained 27.26%, 29.65%, 12.45% higher accuracy, 33.56%, 31.8%, 28.7% higher sensitivity, 34.7%, 33.5%, 32.6% higher specificity, 46.92%, 35.7%, 41.3% lower MSE, 25.7%, 29.7%, 35.6% higher PSNR, and 25.6%, 28.9%, 13.6% higher SSIM for using basketball video sequence when compared to the existing methods."
+  },
+  {
+   "title": "Neural Video Compression Using GANs for Detail Synthesis and Propagation",
+   "year": 2022,
+   "doi": "https://doi.org/10.1007/978-3-031-19809-0_32",
+   "id": "https://openalex.org/W3216456501",
+   "venue": "Lecture notes in computer science",
+   "cites": 82,
+   "abstract": ""
+  },
+  {
+   "title": "Generative Video Compression with a Transformer-Based Discriminator",
+   "year": 2022,
+   "doi": "https://doi.org/10.1109/pcs56426.2022.10018030",
+   "id": "https://openalex.org/W4317555285",
+   "venue": "Picture Coding Symposium",
+   "cites": 8,
+   "abstract": "Deep learning has been successfully applied to image and video compression. Specifically, generative adversarial network (GAN) can compress images at low bit rates with sharp details and high perceptual quality. In this work, we propose a novel generative video compression (GVC) model with a transformer-based discriminator (TD), which learns non-local correlations within video frames to improve adversarial training. Besides, our GVC model incorporates a new loss to train the generator, which combines a base loss, a discriminator-dependent feature loss, and a perceptual loss. Experiments on HEVC test sequences demonstrate that the proposed GVC model provides superior performance at extremely low bit rates, compared to existing learned and traditional video coding schemes."
+  },
+  {
+   "title": "Deep Learned Frame Prediction for Video Compression",
+   "year": 2018,
+   "doi": "https://doi.org/10.13140/rg.2.2.28590.54085",
+   "id": "https://openalex.org/W2902991992",
+   "venue": "arXiv",
+   "cites": 7,
+   "abstract": "Motion compensation is one of the most essential methods for any video compression algorithm. Video frame prediction is a task analogous to motion compensation. In recent years, the task of frame prediction is undertaken by deep neural networks (DNNs). In this thesis we create a DNN to perform learned frame prediction and additionally implement a codec that contains our DNN. We train our network using two methods for two different goals. Firstly we train our network based on mean square error (MSE) only, aiming to obtain highest PSNR values at frame prediction and video compression. Secondly we use adversarial training to produce visually more realistic frame predictions. For frame prediction, we compare our method with the baseline methods of frame difference and 16x16 block motion compensation. For video compression we further include x264 video codec in the comparison. We show that in frame prediction, adversarial training produces frames that look sharper and more realistic, compared MSE based training, but in video compression it consistently performs worse. This proves that even though adversarial training is useful for generating video frames that are more pleasing to the human eye, they should not be employed for video compression. Moreover, our network trained with MSE produces accurate frame predictions, and in quantitative results, for both tasks, it produces comparable results in all videos and outperforms other methods on average. More specifically, learned frame"
+  },
+  {
+   "title": "Perceptual in-Loop Filter for Image and Video Compression",
+   "year": 2022,
+   "doi": "https://doi.org/10.1109/cvprw56347.2022.00188",
+   "id": "https://openalex.org/W4292828953",
+   "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)",
+   "cites": 5,
+   "abstract": "In this paper, we introduce our hybrid image and video compression scheme enhanced by CNN-optimized in-loop filter. Specifically, a Structure Preserving in-Loop Filter (SPiLF) is incorporated in the hybrid video codec Enhanced Compression Model (ECM), where two branches, i.e., gradient branch and pixel branch, are developed based on the dense residual unit (DRU). To provide pleasant visual quality, the Generative adversarial networks (GAN) loss and LPIPS loss are further considered. Therefore, the proposal is mainly focusing on perceptual-friendly image compression for human vision, whilst video compression could be further investigated. The experiments show that the proposed method achieves advanced visual quality when compared to the traditional methods."
+  },
+  {
+   "title": "Visual Perception Enhancement for HEVC Compressed Video Using a Generative Adversarial Network",
+   "year": 2020,
+   "doi": "https://doi.org/10.1109/ucet51115.2020.9205459",
+   "id": "https://openalex.org/W3091587500",
+   "venue": "International Conference on UK-China Emerging Technologies (UCET)",
+   "cites": 11,
+   "abstract": "The emergence of generative adversarial network (GAN) promotes the great progress of deep learning generation model. In this paper, generative adversarial network is used to remove the visual artifact of compressed video, and a visual perception enhancement algorithm for HEVC compressed video is proposed. Specifically, after HEVC compression, the reconstructed image is output by GAN generator. The output image can effectively guide the discriminator of GAN to approximate the mapping between the encoded frame and the original frame. The adversarial loss of the generator to keep learning this mapping, which not only improves the visual perception quality of compressed video, but also removes the artifact. Experimental results demonstrate the superiority of our GAN network over other methods in terms of both Perceptual Index and visual quality."
+  },
+  {
+   "title": "HEVC Video Adversarial Samples Detection via Joint Features of Compression and Pixel Domains",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/tifs.2024.3516569",
+   "id": "https://openalex.org/W4405304786",
+   "venue": "IEEE Transactions on Information Forensics and Security",
+   "cites": 4,
+   "abstract": "Deep learning models are currently under significant threat from adversarial attacks, while adversarial detection represents an effective means of countering such assaults. However, existing adversarial detection techniques are deficient in localizing video adversarial frames, leading to poor performance on sparse video adversarial attacks. This paper presents an approach for detecting adversarial perturbations in videos based on fusion features derived from the video compression and RGB domain. Our research begins by examining how the introduction of extensive non-natural noise during video adversarial attacks severely disrupts the spatial structure of individual frames and the motion information between frames. This disruption culminates in unnatural variations in the Coding Tree Units (CTU) partitioning during the HEVC video encoding process. Then meticulously mapping the positions and partitioning information of coding units (CU), predictive units (PU), and transformation units (TU) onto specific values and sizes, constituting the video’s Compression Domain Units (CDU) features. Finally, a dual-path network utilizing both the video’s CDU features and the decoded frames RGB features is employed for detecting video adversarial samples. Extensive experiments are conducted to verify the performance. The results show that the proposed scheme outperforms or rivals the state-of-the-art methods in video adversarial detection."
+  },
+  {
+   "title": "Enhanced Surveillance Video Compression With Dual Reference Frames Generation",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/tcsvt.2021.3073114",
+   "id": "https://openalex.org/W3152846589",
+   "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
+   "cites": 47,
+   "abstract": "In this paper, we improve the inter coding performance of surveillance videos by simultaneously investigating the distinct characteristics of background and foreground redundancy, and introduce two novel reference frames in a complementary manner. On one hand, a block level background reference frame (BRF) is proposed to reduce the background redundancy. The proposed scheme incorporates semantic information into the compression process, and makes use of instance segmentation to facilitate the background block decision, making the generated BRF free from foreground pollution. On the other hand, in order to handle foreground redundancy, a foreground reference frame (FRF) is generated based on Surveillance Prediction Generative Adversarial Network (SP-GAN), which utilizes previous reconstructed frames, optical flow based prediction, as well as BRF to infer the foreground objects of the to-be-coded frame. We integrate the proposed scheme into HM-16.6 software and append BRF and FRF to the reference pictures list (RPS). Simulation results demonstrate considerable superiority of the proposed scheme. In particular, by adding the proposed BRF to RPS, 3% coding gains are observed compared with the state-of-the-art BRF method. When both BRF and FRF are incorporated into RPS, 5.8% gains are achieved for surveillance video coding."
+  },
+  {
+   "title": "On the Impact of Lossy Image and Video Compression on the Performance of Deep Convolutional Neural Network Architectures",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/icpr48806.2021.9412455",
+   "id": "https://openalex.org/W3045512887",
+   "venue": "Proceedings - International Conference on Pattern Recognition/Proceedings/International Conference on Pattern Recognition",
+   "cites": 60,
+   "abstract": "Recent advances in generalized image understanding have seen a surge in the use of deep convolutional neural networks (CNN) across a broad range of image-based detection, classification and prediction tasks. Whilst the reported performance of these approaches is impressive, this study investigates the hitherto unapproached question of the impact of commonplace image and video compression techniques on the performance of such deep learning architectures. Focusing on the JPEG and H.264 (MPEG-4 AVC) as a representative proxy for contemporary lossy image/video compression techniques that are in common use within network-connected image/video devices and infrastructure, we examine the impact on performance across five discrete tasks: human pose estimation, semantic segmentation, object detection, action recognition, and monocular depth estimation. As such, within this study we include a variety of network architectures and domains spanning end-to-end convolution, encoder-decoder, region-based CNN (R-CNN), dual-stream, and generative adversarial networks (GAN). Our results show a non-linear and non-uniform relationship between network performance and the level of lossy compression applied. Notably, performance decreases significantly below a JPEG quality (quantization) level of 15% and a H.264 Constant Rate Factor (CRF) of 40. However, retraining said architectures on pre-compressed imagery conversely recovers network performance by up to 78.4% in some cases. Furthermore, there is "
+  },
+  {
+   "title": "HEVC Compression Artifact Reduction with Generative Adversarial Networks",
+   "year": 2019,
+   "doi": "https://doi.org/10.1109/wcsp.2019.8927915",
+   "id": "https://openalex.org/W2995844175",
+   "venue": "International Conference on Wireless Communications and Signal Processing (WCSP)",
+   "cites": 6,
+   "abstract": "Video compression technology is significant to video transmission and storage. However, compression artifacts arise in videos. Specifically, coarse quantization eliminates video details and degrades visual quality. Most of artifact reduction methods use filter processing or Mean Square Error (MSE)loss that leads to over-smoothing results. Moreover, most of the methods target to reduce single image compression artifact instead of video artifact. In this paper, we present an adversarial learning method with recurrent framework called Video Artifact Reduction Generative Adversarial Network (VRGAN). Our network contains a generator with recurrent framework that improves video consistency, a dense block that enhances receptive field for large transform unit, and a relativistic discriminator that evaluates the relationship between the generated frames and the original high-quality frames. Our VRGAN is able to generate more realistic videos. The effectiveness in reducing video compression artifacts of the method has been demonstrated qualitatively and quantitatively. The performance comparison with previous works shows the superiority of the proposed method."
+  },
+  {
+   "title": "Effective and Efficient Video Compression by the Deep Learning Techniques",
+   "year": 2022,
+   "doi": "https://doi.org/10.32604/csse.2023.030513",
+   "id": "https://openalex.org/W4308419359",
+   "venue": "Computer Systems Science and Engineering",
+   "cites": 15,
+   "abstract": "Deep learning has reached many successes in Video Processing. Video has become a growing important part of our daily digital interactions. The advancement of better resolution content and the large volume offers serious challenges to the goal of receiving, distributing, compressing and revealing high-quality video content. In this paper we propose a novel Effective and Efficient video compression by the Deep Learning framework based on the flask, which creatively combines the Deep Learning Techniques on Convolutional Neural Networks (CNN) and Generative Adversarial Networks (GAN). The video compression method involves the layers are divided into different groups for data processing, using CNN to remove the duplicate frames, repeating the single image instead of the duplicate images by recognizing and detecting minute changes using GAN and recorded with Long Short-Term Memory (LSTM). Instead of the complete image, the small changes generated using GAN are substituted, which helps with frame-level compression. Pixel wise comparison is performed using K-nearest Neighbours (KNN) over the frame, clustered with K-means and Singular Value Decomposition (SVD) is applied for every frame in the video for all three colour channels [Red, Green, Blue] to decrease the dimension of the utility matrix [R, G, B] by extracting its latent factors. Video frames are packed with parameters with the aid of a codec and converted to video format and the results are compared with the original video. R"
+  },
+  {
+   "title": "Generative Adversarial Network based CNN model for artifact reduction on HEVC-encoded video",
+   "year": 2017,
+   "doi": null,
+   "id": "https://openalex.org/W3015839412",
+   "venue": "Proceedings of the Korean Society of Broadcast Engineers Conference",
+   "cites": 1,
+   "abstract": ""
+  },
+  {
+   "title": "Gan-Based Effective Bit Depth Adaptation for Perceptual Video Compression",
+   "year": 2020,
+   "doi": "https://doi.org/10.1109/icme46284.2020.9102865",
+   "id": "https://openalex.org/W3023823650",
+   "venue": "IEEE International Conference on Multimedia and Expo (ICME)",
+   "cites": 18,
+   "abstract": "Resolution and effective bit depth (EBD) adaptation have been recently utilised in video compression to improve coding efficiency. This type of approach dynamically reduces spatial/temporal resolutions and effective bit depth at the encoder and restores the original video formats during decoding. In this paper, a convolutional neural networks (CNN) based EBD adaptation method is presented for perceptual video compression, in which the employed CNN models are trained using a generative adversarial network (GAN), with perception-based loss functions. This method was integrated into the HEVC HM 16.20 reference software and fully evaluated on test sequences from the JVET Common Test Conditions using the Random Access configuration. The results show significant coding gains achieved on all test sequences with an overall bit rate saving of 24.8% (Bjøntegaard Delta measurement) based on a perceptual quality metric, VMAF."
+  },
+  {
+   "title": "Video compression by hybrid neural networks (CNN+RNN(LSTM)) algorithm and generative adversarial network (GAN) algorithm",
+   "year": 2025,
+   "doi": "https://doi.org/10.71229/sqe4h444",
+   "id": "https://openalex.org/W4413914852",
+   "venue": "Al-Noor Journal of Engineering Management and Computer Science",
+   "cites": 0,
+   "abstract": "As the need for high-quality video increases it has become necessary to develop smarter compression methods. Artificial neural networks (ANNs) have emerged as an effective tool in this field enabling them to extract the most important features from video and minimize temporal and spatial redundancy resulting in an efficient and high-quality compressed representation. Some of the most prominent models used are: Hybrid neural networks (CNN+RNN(LSTM)) Hybrid neural networks combine convolutional neural networks (CNNs), recurrent neural networks (RNNs), and especially long short-term memory (LSTM) units to extract spatial and temporal features from data, GAN, GANs compress video files while maintaining high perceptual quality. They encode each frame into a compressed latent representation, allowing for realistic reconstruction. This method is efficient, making it ideal for video transmission applications where perceptual accuracy is more important than perfect pixel accuracy. These techniques enable efficient compression without significant quality loss, representing a paradigm shift in modern video compression techniques. After analyzing the results the highest compression ratio (94.75) was achieved by compressing using the GAN algorithm. The highest PSNR (36.08) was achieved by CNN+RNN(LSTM) compression."
+  },
+  {
+   "title": "Generative Face Video Compression Extension of the Versatile Video Coding Standard",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/dcc66757.2026.00079",
+   "id": "https://openalex.org/W7161126419",
+   "venue": "DCC",
+   "cites": 0,
+   "abstract": "In this paper, we propose a Generative Face Video Compression (GFVC) extension of the Versatile Video Coding (VVC) standard, called VVC-GFVC. Unlike existing GFVC models that transmit face representations of key points and compact features for inter-frames via the Supplemental Enhancement Information (SEI) messages, the proposed VVC-GFVC framework employs a generic video coding standard for face video compression and does not require any additional SEI messages during transmission. As shown in Fig. 1, VVC-GFVC utilizes VVC to compress face videos at an ultra-low bitrate and employs intra-frame guided face generation on the decoder side to reconstruct the face videos. The intra-frame guided face generation is based on a generative model that uses the intra-frame compressed at a low QP (QP 22) as guidance and the interframes compressed at a high QP (QP 52) as the target for face generation. In the generative model, we propose a multi-step asymmetric Cycle Generative Adversarial Network (GAN) that performs high-fidelity reconstruction on severely degraded face videos while achieving remarkable compression efficiency. The multi-step asymmetric Cycle GAN ensures training stability and efficiency in face generation by reducing the randomness in the generation process. The encoder of VVC-GFVC is based on the VVC encoder, which encodes intra-frame at QP 22 and inter-frames at QP 52 under the LDB configuration. The decoder of VVC-GFVC combines the VVC decoder with intra-frame guided f"
+  },
+  {
+   "title": "Generative Video Compression: Achieving High Perceptual Quality at Low Bitrates",
+   "year": 2024,
+   "doi": null,
+   "id": "https://openalex.org/W7110523635",
+   "venue": "Scholar Commons (Santa Clara University)",
+   "cites": 0,
+   "abstract": "Video data now fills people’s daily routines, both in their professional endeavors and leisure pursuits. These activities impose significant pressure on the Internet bandwidth. It is essential to develop efficient video coding techniques that compress video data at a low bit rate, while decoding visually appealing frames and saving transmission bandwidth. In traditional video codecs, like Advanced Video Coding (AVC), High Efficiency Video Coding (HEVC), and Versatile Video Coding (VVC), techniques rooted in signal processing and information theory have long been dominant. Recent years have witnessed a surge in deep learning-based approaches for image and video compression. Among these methods, Generative Adversarial Network (GAN) has shown remarkable efficiency in compressing images at low bit rates while preserving high perceptual quality. This characteristic renders GAN an excellent choice for applications requiring low bit rates, such as video conferencing. The decoded images produced by GAN-based methods typically exhibit finer details, compared to non-GAN-based methods. Furthermore, through adversarial training, GAN-based approaches yield decoded frames that better align with the characteristics of the Human Visual System (HVS) compared to methods focused solely on minimizing pixel-wise differences between raw and decompressed frames. Currently, GAN-based techniques are being successfully deployed in video compression to enhance perceptual quality at low bit rates. This "
+  },
+  {
+   "title": "Attention-Guided neural video compression for wireless capsule endoscopy",
+   "year": 2026,
+   "doi": "https://doi.org/10.1016/j.bspc.2026.111245",
+   "id": "https://openalex.org/W7202286450",
+   "venue": "Biomedical Signal Processing and Control",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "title": "HACL-GAN: Asymmetric Steganographic Cost Learning for HEVC Video via Generative Adversarial Networks",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/tcsvt.2026.3749659",
+   "id": "https://openalex.org/W7225107084",
+   "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
+   "cites": 0,
+   "abstract": "The rapid advancement of Convolutional Neural Network (CNN)-based steganalysis techniques poses severe challenges to video steganography. To resist such detection, existing High Efficiency Video Coding (HEVC) inter-prediction steganographic methods typically enhance security by avoiding sensitive prediction modes, such as the 2N×2N mode. However, this strategy not only leads to a significant decrease in cover utilization but also degrades visual quality and bitrate controlling due to deviations from the optimal rate distortion performance. To address this limitation, an HEVC Asymmetric Cost Learning framework using Generative Adversarial Networks (HACL-GAN) is proposed in this paper. Through an adversarial mechanism, this framework integrates video coding syntax features to automatically learn the asymmetric embedding costs for different prediction unit partition modes (PUPMs). Unlike existing methods, the proposed model adaptively adjusts the embedding strategy according to the varied impacts of positive and negative steganographic modifications on steganalysis features, thereby achieving the effective utilization of the 2N×2N mode without compromising security. Experimental results demonstrate that the proposed method significantly enhances the embedding capacity while maintaining high steganographic security, and achieves excellent performance in terms of visual quality and bitrate controlling."
+  },
+  {
+   "title": "Innovative Insights: A Review of Deep Learning Methods for Enhanced Video Compression",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/access.2024.3450814",
+   "id": "https://openalex.org/W4401906098",
+   "venue": "IEEE Access",
+   "cites": 18,
+   "abstract": "Video Compression (VC) is a significant aspect of multimedia technology, in which the goal to minimize the size of video data, while also preserving its perceptual quality, for effective transmission and storage. Traditional approaches such as transform coding, predictive coding, and entropy coding are some of the much earlier discovered approaches in this area. VC is a challenging concept which plays a significant role in the effective transmission of data with low storage and minimum bandwidth requirements. However, the limited processing power, storage, memory, lower compression rate and lower resolution are some factors that impact the functionality and performance of VC. This survey aims to encompass a comprehensive review of present DL approaches for VC, especially the application of advanced DL-based Neural Network (NN) algorithms that are developed for solving the aforementioned challenges of VC. Adaptability of DL algorithms is exploited to enhance the potential quality of compressed videos and to positively influence lossless video compression outcomes. The DL approaches include Deep Neural Networks (DNN) methods such as Convolutional Neural Networks (CNN), Generative Adversarial Networks (GAN), Recurrent Neural Networks (RNN), Deep Recurrent Auto-Encoder (DRAE), etc. This survey examines the relationships, strengths as well as problem statements of DL-based compression approaches of VC. Furthermore, this survey also deliberates on datasets, hardware specifications,"
+  },
+  {
+   "title": "P4VC: Positive Perturbation Based Perceptual Preprocessing Framework for Video Compression",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/tpami.2026.3727894",
+   "id": "https://openalex.org/W7204279715",
+   "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+   "cites": 0,
+   "abstract": "Recent advancements in deep learning have significantly propelled the enhancement of video compression frameworks, encompassing both encoder-side and postprocessing methods. However, these extensively explored methodologies have reached their limits, offering diminishing returns for further improvement. To overcome the constraints of the above optimization patterns, we propose to step beyond conventional frameworks and focus on preprocessing ahead of compression. For preprocessing, the closed-box nature of video codecs introduces challenges for deep learning-based optimization: 1) the absence of ground-truth preprocessed videos, and 2) the lack of end-to-end optimization mechanism. To address these challenges, we introduce P4VC, a Positive Perturbation based Perceptual Preprocessing framework that generates adaptive perturbations before compression to enhance the rate-perception trade-off. Specifically, P4VC develops an alternative updating optimization scheme with 1) individual optimization phase that employs an attack-based method to generate multiple codec-friendly positive perturbations for each training sample, directly targeting the practical codec, and 2) universal optimization phase that trains a lightweight preprocessing network to generalize across arbitrary videos, guided by the positive perturbations and developed distribution-aware adversarial learning scheme. Extensive experiments across five codecs, two datasets and six perceptual metrics, demonstrate that P4VC"
+  },
+  {
+   "title": "Memorize, Then Recall: A Generative Framework for Low Bit-Rate Surveillance Video Compression",
+   "year": 2020,
+   "doi": "https://doi.org/10.1109/iscas45731.2020.9180753",
+   "id": "https://openalex.org/W3021857767",
+   "venue": "IEEE International Symposium on Circuits and Systems proceedings",
+   "cites": 8,
+   "abstract": "Surveillance video applications grow dramatically in public safety and daily life, which often detect and recognize moving objects inside video signals. Existing surveillance video compression schemes are still based on traditional hybrid coding frameworks handling temporal redundancy by block-wise motion compensation mechanism, lacking the extraction and utilization of inherent structure information. In this paper, we alleviate this issue by decomposing surveillance video signals into the structure of a global spatio-temporal feature (memory) and skeleton for each frame (clue). The memory is abstracted by a recurrent neural network across Group of Pictures (GoP) inside one video sequence, representing appearance for elements that appeared inside GoP. While the skeleton is obtained by the specific pose estimator, it served as a clue for recalling memory. In addition, we introduce an attention mechanism to learn the relationships between appearance and skeletons. And we reconstruct each frame with an adversarial training process. Experimental results demonstrate that our approach can effectively generate realistic frames from appearance and skeleton accordingly. Compared with the latest video compression standard H.265, it shows much higher compression performance on surveillance video."
+  },
+  {
+   "title": "Generalization of Machine Learning-Based Image Compression Methods for Video Compression",
+   "year": 2023,
+   "doi": "https://doi.org/10.1109/itnt57377.2023.10139119",
+   "id": "https://openalex.org/W4379381694",
+   "venue": "International Conference on Information Technology and Nanotechnology (ITNT)",
+   "cites": 1,
+   "abstract": "The article explores the adaptation of digital image compression methods based on machine learning to the case of video data compression. The generalized image compression method applies digital image generation and segmentation, pyramid-based digital image coding, and interpolation on hierarchically organized arrays of pixels based on machine learning. Image compression uses artificial convolutional neural networks and generative adversarial neural networks, super-resolution artificial neural network algorithms and autoencoders to implement the basic steps. The proposed generalization approach uses interframe dependencies to reduce information redundancy through a video frame approximator based on machine learning. Approximation can significantly reduce the entropy and variance of the encoded data, which results in a reduction in the size of data. The results of computational experiments on real video sequences prove the high efficiency of the approach proposed in this paper to generalize digital image coding methods based on machine learning for the case of video compression."
+  },
+  {
+   "title": "Generative Memorize-Then-Recall framework for low bit-rate Surveillance Video Compression",
+   "year": 2019,
+   "doi": "https://doi.org/10.48550/arxiv.1912.12847",
+   "id": "https://openalex.org/W2996766457",
+   "venue": "arXiv",
+   "cites": 0,
+   "abstract": "Applications of surveillance video have developed rapidly in recent years to protect public safety and daily life, which often detect and recognize objects in video sequences. Traditional coding frameworks remove temporal redundancy in surveillance video by block-wise motion compensation, lacking the extraction and utilization of inherent structure information. In this paper, we figure out this issue by disentangling surveillance video into the structure of a global spatio-temporal feature (memory) for Group of Picture (GoP) and skeleton for each frame (clue). The memory is obtained by sequentially feeding frame inside GoP into a recurrent neural network, describing appearance for objects that appeared inside GoP. While the skeleton is calculated by a pose estimator, it is regarded as a clue to recall memory. Furthermore, an attention mechanism is introduced to obtain the relation between appearance and skeletons. Finally, we employ generative adversarial network to reconstruct each frame. Experimental results indicate that our method effectively generates realistic reconstruction based on appearance and skeleton, which show much higher compression performance on surveillance video compared with the latest video compression standard H.265."
+  },
+  {
+   "title": "Personalized Semantic Feature Reconstruction Based Generative Portrait Video Compression",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/ainit65432.2025.11035698",
+   "id": "https://openalex.org/W4411551894",
+   "venue": "International Seminar on Artificial Intelligence, Networking and Information Technology (AINIT)",
+   "cites": 0,
+   "abstract": "Traditional visual data (e.g., images and videos) compression focuses on signal fidelity to remove redundancy, while reducing semantic redundancy offers further potential to improve video compression performance. To this end, we propose a novel generative approach for portrait video compression using personalized semantic feature reconstruction. Specifically, we represent the semantic feature in portrait videos with personalized and common features. To achieve efficient feature extraction, we design a personalized feature extraction network that infers edge details, serving as a critical condition for generation. For realistic reconstruction, we introduce a two-stage feature fusion generative adversarial network (GAN). This network utilizes decoded personalized features for conditional generation while integrating common information like texture and color. Both qualitative and quantitative experimental results demonstrate that our method can achieve perceptually pleasing results at ultra-low bitrates with higher semantic fidelity."
+  },
+  {
+   "title": "Deep Learning Empowers Next-Gen Video Compression: Bridging Quality and Efficiency",
+   "year": 2023,
+   "doi": "https://doi.org/10.1109/acit58888.2023.10453895",
+   "id": "https://openalex.org/W4392905435",
+   "venue": "International Arab Conference on Information Technology (ACIT)",
+   "cites": 3,
+   "abstract": "Deep learning accelerates video processing. Our digital exchanges increasingly use video. Technology has raised video resolutions and volumes, making collection, distribution, compression, and display tougher. This paper introduces flask-based Deep Learning video compression. Good treatment results. This technique expertly blends Deep Learning's adversarial generative and convolutional neural networks. Convolutional and adversarial generating networks are CNN and GAN. GAN detects minute changes, LSTM captures them, and image repetition reduces video. Reduces files. Steps after layer grouping. GAN's incremental updates compress frames better than the original image. This reduces compressed videos. SVD finds latent components in video frames. This reduces R, G, B utility matrix dimension. KNN calculates each frame image's neighbor connection. Comparison results are classified by K-means. Codecs compare frames to their original video formats. Comparison follows video translation. Resampling rates were statistically significant in many experiments with movies of different lengths, resolutions, FPS, and quality. 10% lower quality and 50% smaller than the original video."
+  }
+ ],
+ "qid": "Q2a-OA",
+ "db": "openalex",
+ "q": "adversarial AND video AND (\"H.264\" OR \"H.265\" OR HEVC OR AV1 OR VP9 OR \"video compression\" OR \"video codec\")",
+ "date": "2026-12-09"
+}

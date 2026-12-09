@@ -1,0 +1,298 @@
+{
+ "count": 32,
+ "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3Aadversarial+AND+%28%22neural+audio+codec%22+OR+EnCodec+OR+SoundStream+OR+%22Descript+audio+codec%22%29%2Cpublication_year%3A2016-2026&per-page=40&sort=relevance_score%3Adesc",
+ "results": [
+  {
+   "title": "SoundStream: An End-to-End Neural Audio Codec",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/taslp.2021.3129994",
+   "id": "https://openalex.org/W3178321840",
+   "venue": "IEEE/ACM Transactions on Audio Speech and Language Processing",
+   "cites": 1902,
+   "abstract": "We presentSoundStream, a novel neural audio codec that can efficiently compress speech, music and general audio at bitrates normally targeted by speech-tailored codecs. SoundStreamrelies on a model architecture composed by a fully convolutional encoder/decoder network and a residual vector quantizer, which are trained jointly end-to-end. Training leverages recent advances in text-to-speech and speech enhancement, which combine adversarial and reconstruction losses to allow the generation of high-quality audio content from quantized embeddings. By training with structured dropout applied to quantizer layers, a single model can operate across variable bitrates from 3 kbps to 18 kbps, with a negligible quality loss when compared with models trained at fixed bitrates. In addition, the model is amenable to a low latency implementation, which supports streamable inference and runs in real time on a smartphone CPU. In subjective evaluations using audio at 24 kHz sampling rate,SoundStreamat 3 kbps outperforms Opus at 12 kbps and approaches EVS at 9.6 kbps. Moreover, we are able to perform joint compression and enhancement either at the encoder or at the decoder side with no additional latency, which we demonstrate through background noise suppression for speech."
+  },
+  {
+   "title": "Exploiting Neural Audio Codec Latents for Adversarial Audio Attacks",
+   "year": 2026,
+   "doi": "https://doi.org/10.21437/interspeech.2026-3055",
+   "id": "https://openalex.org/W7165675366",
+   "venue": "Interspeech (USB)",
+   "cites": 0,
+   "abstract": "Deep learning–based audio classification systems, including automatic speaker verification, are vulnerable to adversarial attacks. Realistic real-time threat assessment remains difficult because optimization-based methods, such as projected gradient descent (PGD) and Carlini–Wagner, require costly iterative updates in the high-dimensional waveform domain. Generative attacks allow single-shot synthesis but often introduce perceptible artifacts or depend on computationally intensive architectures, while diffusion and autoregressive approaches incur high inference latency. To address this gap, we propose a generative attack framework operating in the continuous latent space of a neural audio codec. A conditional generator synthesizes class-specific perturbations in a single forward pass and decodes them into adversarial waveforms. Our method achieves targeted attack success rates up to 99% with sub-7 ms inference, outperforming generative baselines while reducing latency by 24×."
+  },
+  {
+   "title": "Attack-Dependent Robustness of Neural Audio Codecs for Adversarial ASR",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2603.09034",
+   "id": "https://openalex.org/W7134965210",
+   "venue": "arXiv",
+   "cites": 0,
+   "abstract": "Neural audio codecs impose a discrete bottleneck through residual vector quantization (RVQ), making them a useful class of inference-time transformations for reducing adversarial perturbations before ASR inference. We study how codec quantization depth affects defended ASR under non-adaptive, standard adaptive, and quantization-aware adaptive untargeted $\\ell_\\infty$ attacks. Under non-adaptive attacks, intermediate RVQ depths yield the lowest word error rates and outperform traditional compression at comparable bitrates. However, this apparent optimum is not stable under adaptive evaluation. The standard identity-gradient adaptive baseline (BPDA+EOT) can overestimate robustness, while an implementation of an RVQ-relaxed adaptive attack (SoftVQ-PGD) substantially changes the observed depth trend and largely removes the intermediate-depth advantage. Overall, neural codecs can improve defended ASR under specific threat models. However, the relationship between robustness and RVQ depth depends on the attack used for evaluation, rather than on the codec architecture alone."
+  },
+  {
+   "title": "Adversarial Vulnerabilities of Neural Audio Codecs in Waveform Reconstruction and Downstream Tasks",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2612.11193",
+   "id": "https://openalex.org/W7248864920",
+   "venue": "arXiv",
+   "cites": 0,
+   "abstract": "Neural audio codecs (NACs) achieve high-quality signal reconstruction at low bitrates and provide discrete representations for downstream tasks, such as automatic speech recognition (ASR). As NACs can serve as a foundation for diverse audio-processing tasks, their adversarial robustness is crucial but remains insufficiently understood. To assess the effects of adversarial perturbations on both NAC reconstruction and token-based downstream processing, we investigate white-box attacks in two settings: signal reconstruction and token-based ASR. We generated task-specific adversarial examples using a projected gradient method and evaluated their effects. Experimental results show that these examples degrade both reconstruction quality and ASR accuracy more severely than examples by uniform noise. These findings highlight the importance of the robustness of both NACs and downstream systems using discrete representations."
+  },
+  {
+   "title": "APCodec: A Neural Audio Codec With Parallel Amplitude and Phase Spectrum Encoding and Decoding",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/taslp.2024.3417347",
+   "id": "https://openalex.org/W4399875170",
+   "venue": "IEEE/ACM Transactions on Audio Speech and Language Processing",
+   "cites": 88,
+   "abstract": "This paper introduces a novel neural audio codec targeting high waveform sampling rates and low bitrates named APCodec, which seamlessly integrates the strengths of parametric codecs and waveform codecs. The APCodec revolutionizes the process of audio encoding and decoding by concurrently handling the amplitude and phase spectra as audio parametric characteristics like parametric codecs. It is composed of an encoder and a decoder with the modified ConvNeXt v2 network as the backbone, connected by a quantizer based on the residual vector quantization (RVQ) mechanism. The encoder compresses the audio amplitude and phase spectra in parallel, amalgamating them into a continuous latent code at a reduced temporal resolution. This code is subsequently quantized by the quantizer. Ultimately, the decoder reconstructs the audio amplitude and phase spectra in parallel, and the decoded waveform is obtained by inverse short-time Fourier transform. To ensure the fidelity of decoded audio like waveform codecs, spectral-level loss, quantization loss, and generative adversarial network (GAN) based loss are collectively employed for training the APCodec. To support low-latency streamable inference, we employ feed-forward layers and causal deconvolutional layers in APCodec, incorporating a knowledge distillation training strategy to enhance the quality of decoded audio. Experimental results confirm that our proposed APCodec can encode 48 kHz audio at bitrate of just 6 kbps, with no significant "
+  },
+  {
+   "title": "High-Fidelity Music Vocoder using Neural Audio Codecs",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/icassp49660.2025.10890252",
+   "id": "https://openalex.org/W4408354268",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 8,
+   "abstract": "While neural vocoders have made significant progress in high-fidelity speech synthesis, their application on polyphonic music has remained underexplored. In this work, we propose DisCoder, a neural vocoder that leverages a generative adversarial encoder-decoder architecture informed by a neural audio codec to reconstruct high-fidelity 44.1 kHz audio from mel spectrograms. Our approach first transforms the mel spectrogram into a lower-dimensional representation aligned with the Descript Audio Codec (DAC) latent space before reconstructing it to an audio signal using a fine-tuned DAC decoder. DisCoder achieves state-of-the-art performance in music synthesis on several objective metrics and in a MUSHRA listening study. Our approach also shows competitive performance in speech synthesis, highlighting its potential as a universal vocoder."
+  },
+  {
+   "title": "Design of Medium to Low Bitrate Neural Audio Codec",
+   "year": 2023,
+   "doi": "https://doi.org/10.1109/i2ct57861.2023.10126323",
+   "id": "https://openalex.org/W4377699820",
+   "venue": "IEEE International Conference for Convergence in Technology (I2CT)",
+   "cites": 6,
+   "abstract": "Neural audio codecs are the most recent development in the field of audio compression. Traditional audio codecs rely on fixed signal processing pipelines and require domain-specific expertise to produce high-quality audio at low to high bit rates. However, the performance of conventional audio codecs usually degrades at low bit rates. Neural audio codecs perform enhancement and compression with no added latency. This paper further enhances the quality of neural audio codecs by integrating a psychoacoustic model with the existing structure that contains a convolutional encoder, decoder, and a residual vector quantizer. It used a combination of reconstruction and adversarial loss to train the model to generate high-quality audio content. Audio quality measures like PEAQ and MUSHRA are conducted to illustrate that the proposed model performs better than the existing model of neural audio codec."
+  },
+  {
+   "title": "Neural Audio Codec Bottlenecks and Perceptual Quality in GAN Vocoders for Polyphonic Music",
+   "year": 2026,
+   "doi": "https://doi.org/10.5281/zenodo.20670949",
+   "id": "https://openalex.org/W7164525457",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "cites": 0,
+   "abstract": "While neural vocoders have made significant progress in high-fidelity speech synthesis, their application on polyphonic music has remained underexplored. In this work, we propose DisCoder, a neural vocoder that leverages a generative adversarial encoder-decoder architecture informed by a neural audio codec to reconstruct high-fidelity 44.1 kHz audio from mel spectrograms. Our approach first transforms the mel spectrogram into a lower-dimensional representation aligned with the Descript Audio Codec (DAC) latent space before reconstructing it to an audio signal using a fine-tuned DAC decoder. Di Research goal: What is the effect of neural audio codec bottlenecks on the perceptual quality scores of generative adversarial vocoders trained on polyphonic music spectrograms? Autonomous synthesis report generated by SOVEREIGN Research Kernel. Tribunal consensus score: 8.2/10."
+  },
+  {
+   "title": "Hierarchical Representation Alignment Learning of Diffusion Transformers for Neural Audio Codec",
+   "year": 2026,
+   "doi": "https://doi.org/10.18653/v1/2026.findings-acl.1622",
+   "id": "https://openalex.org/W7166850311",
+   "venue": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+   "cites": 1,
+   "abstract": "Despite recent progress in diffusion and conditional flow matching (CFM) models for low-resolution domains such as latent representations, their application to high-resolution data like raw waveform signals remains underexplored. Generative adversarial networks (GANs) have been the dominant approach in neural vocoder and neural audio codecs for realistic waveform generation. However, under low-bitrate conditions, these models suffer from degraded performance due to information loss caused by heavy compression and quantization, often resulting in mispronunciations. To address the aforementioned problem, we first leverage CFM to iteratively generate raw waveform in an extremely low-bitrate scenario. We then introduce hierarchical representation alignment learning (REPA-H) to enable efficient and robust CFM training. Furthermore, we propose dense vector quantization (DVQ), a novel factorized quantization method using a single quantizer. Our model, FlowTokenizer, outperforms state-of-the-art neural audio codecs in audio quality and semantic intelligibility under low-bitrate conditions, using only 25 tokens per second for 24 kHz waveform generation."
+  },
+  {
+   "title": "MDCTCodec: A Lightweight MDCT-Based Neural Audio Codec Towards High Sampling Rate and Low Bitrate Scenarios",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/slt61566.2024.10832214",
+   "id": "https://openalex.org/W4406461725",
+   "venue": "IEEE Spoken Language Technology Workshop (SLT)",
+   "cites": 34,
+   "abstract": "In this paper, we propose MDCTCodec, an efficient lightweight end-to-end neural audio codec based on the modified discrete cosine transform (MDCT). The encoder takes the MDCT spectrum of audio as input, encoding it into a continuous latent code which is then discretized by a residual vector quantizer (RVQ). Subsequently, the decoder decodes the MDCT spectrum from the quantized latent code and reconstructs audio via inverse MDCT. During the training phase, a novel multi-resolution MDCT-based discriminator (MR-MDCTD) is adopted to discriminate the natural or decoded MDCT spectrum for adversarial training. Experimental results confirm that, in scenarios with high sampling rates and low bitrates, the MDCTCodec exhibited high decoded audio quality, improved training and generation efficiency, and compact model size compared to baseline codecs. Specifically, the MDCTCodec achieved a ViSQOL score of 4.18 at a sampling rate of 48 kHz and a bitrate of 6 kbps on the public VCTK corpus."
+  },
+  {
+   "title": "APCodec+: A Spectrum-Coding-Based High-Fidelity and High-Compression-Rate Neural Audio Codec with Staged Training Paradigm",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/iscslp63861.2024.10800013",
+   "id": "https://openalex.org/W4405709614",
+   "venue": "International Symposium on Chinese Spoken Language Processing (ISCSLP)",
+   "cites": 8,
+   "abstract": "This paper proposes a novel neural audio codec, named AP-Codec+, which is an improved version of APCodec. The AP-Codec+ takes the audio amplitude and phase spectra as the coding object, and employs an adversarial training strategy. Innovatively, we propose a two-stage joint-individual training paradigm for APCodec+. In the joint training stage, the encoder, quantizer, decoder and discriminator are jointly trained with complete spectral loss, quantization loss, and adversarial loss. In the individual training stage, the encoder and quantizer fix their parameters and provide high-quality training data for the decoder and discriminator. The decoder and discriminator are individually trained from scratch without the quantization loss. The purpose of introducing individual training is to reduce the learning difficulty of the decoder, thereby further improving the fidelity of the decoded audio. Experimental results confirm that our proposed APCodec+ at low bitrates achieves comparable performance with baseline codecs at higher bitrates, thanks to the proposed staged training paradigm."
+  },
+  {
+   "title": "Neural Codec-based Adversarial Sample Detection for Speaker Verification",
+   "year": 2024,
+   "doi": "https://doi.org/10.21437/interspeech.2024-1191",
+   "id": "https://openalex.org/W4402111541",
+   "venue": "Interspeech (USB)",
+   "cites": 13,
+   "abstract": "Automatic Speaker Verification (ASV), increasingly used in security-critical applications, faces vulnerabilities from rising adversarial attacks, with few effective defenses available. In this paper, we propose a neural codec-based adversarial sample detection method for ASV. The approach leverages the codec's ability to discard redundant perturbations and retain essential information. Specifically, we distinguish between genuine and adversarial samples by comparing ASV score differences between original and re-synthesized audio (by codec models). This comprehensive study explores all open-source neural codecs and their variant models for experiments. The Descript-audio-codec model stands out by delivering the highest detection rate among 15 neural codecs and surpassing seven prior state-of-the-art (SOTA) detection methods. Note that, our single-model method even outperforms a SOTA ensemble method by a large margin."
+  },
+  {
+   "title": "GAGE: Generative Adversarial Enhancement for High-Fidelity Audio Watermark Removal",
+   "year": 2026,
+   "doi": "https://doi.org/10.1007/978-981-92-2859-1_6",
+   "id": "https://openalex.org/W7168020278",
+   "venue": "Lecture notes in computer science",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "title": "LM-AdvVC: Localized Multi-Granularity Targeted Adversarial Attacks on Voice Conversion",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/ijcnn69854.2026.11730007",
+   "id": "https://openalex.org/W7222961520",
+   "venue": "International Joint Conference on Neural Networks (IJCNN)",
+   "cites": 0,
+   "abstract": "Despite recent progress in generating natural and personalized speech, voice conversion (VC) systems that aim to modify speaker identity while preserving linguistic content remain vulnerable to degraded inputs, where even minor adversarial perturbations cause severe performance drops. Prior studies mainly focused on perturbations that affect speaker identity in classic encoder-decoder models (e.g., AdaIN-VC, AutoVC), while the impact of linguistic-targeted perturbations, especially on modern neural audio codecs, remains unexplored. To address this gap, we propose LM-AdvVC, a two-stage localized adversarial attack framework that applies speaker-guided perturbations directly to content embeddings. Firstly, a critical-segment localization with phoneme- and word-level analysis adaptively identifies and perturbs vulnerable regions. Secondly, the waveform perturbations are refined using CMA-ES optimization under a teacher-forcing cross-entropy objective, yielding transfer-able adversarial attacks across gray-box scenarios. Experimental results demonstrate that LM-AdvVC successfully manipulates linguistic content under both white and gray-box settings and reveal the content vulnerability of VC systems. To ensure reproducibility, the code and supplementary materials are available at https://github.com/windforestfiremountain/LM-AdvVC."
+  },
+  {
+   "title": "Can Offline-Optimized Latent Adversarial Perturbations Be Amortized? A Study of Teacher–Student Distillation for Real-Time Speech Protection",
+   "year": 2026,
+   "doi": "https://doi.org/10.5281/zenodo.22847288",
+   "id": "https://openalex.org/W7213674767",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "cites": 0,
+   "abstract": "Real-time adversarial speech protection requires feed-forward inference, whereas the highest-quality adversarial perturbations are typically obtained through expensive per-utterance optimization. We investigate whether these optimized perturbations can be amortized into a lightweight feed-forward generator without sacrificing intelligibility or attack effectiveness. Operating in the latent space of a neural audio codec (EnCodec), we present three experiments. (1) Offline per-utterance latent optimization, regularized for smoothness, produces perturbations that are both effective (WER gain 60 ± 13 pp) and of high measured intelligibility and signal quality (STOI ≈ 0.97, SNR ≈ 18 dB). (2) A directly trained feed-forward universal generator transfers across unseen speakers and an unseen (though same-family) architecture (wav2vec2-Conformer: 65.8 ± 2.1 pp WER gain over 3 seeds) but at a perceptual cost (STOI ≈ 0.77). (3) We attempt to obtain a clean feed-forward generator by distilling the offline teacher into a lightweight student. Across a dataset-size sweep and a per-clip norm-projection diagnostic that fixes the student's budget to the teacher's own, the student fails to transfer the attack (WER gain ≤ 2 pp vs +75 pp for the teacher on the same held-out set). A target-stability test shows the teacher is not a stable, uniquely selected regression target: a 0.1%-of-norm change to the optimizer initialization already yields a comparably effective but substantially different solu"
+  },
+  {
+   "title": "Codec-Invariant Audio Watermarking via Hierarchical Residual Injection (Extended Abstract)",
+   "year": 2026,
+   "doi": "https://doi.org/10.5281/zenodo.22917885",
+   "id": "https://openalex.org/W7214076078",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "cites": 0,
+   "abstract": "The rapid adoption of discrete neural audio codecs (e.g., EnCodec) in large language models necessitates codec-invariant speech watermarking to track synthetic data provenance. However, current continuous-domain paradigms inject payloads as surface-level waveform perturbations, which are systematically destroyed by non-linear quantization bottlenecks. This extended abstract presents an empirical structural autopsy of joint codec-watermark optimization. We demonstrate that traditional approaches result in a catastrophic trade-off: either adversarial representation collapse or complete acoustic destruction (PESQ < 1.6). We mathematically prove that the continuous base latent space of these codecs is too densely packed with semantic information to harbor hidden data, even when constrained by orthogonal psychoacoustic projections. To resolve this, we introduce Hierarchical Residual Injection. By mathematically bypassing the primary semantic codebooks and explicitly targeting the mid-level residual error (Codebook 4), we decouple the payload from the speech formants. Evaluations on EnCodec-24kHz demonstrate that this targeted injection achieves a 0.0% Bit Error Rate (BER) under complete re-synthesis attacks while restoring speech intelligibility and perceptual quality."
+  },
+  {
+   "title": "Text-Free Streaming Speech to Speech Translation with Voice Preservation via Semantic Tokens and Speaker-Conditioned Acoustic Models",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/icsit70359.2026.11765977",
+   "id": "https://openalex.org/W7226016550",
+   "venue": "International Conference on Sustainability, Innovation & Technology (ICSIT)",
+   "cites": 0,
+   "abstract": "Traditional speech-to-speech translation (S2ST) systems chain automatic speech recognition (ASR), machine translation (MT), and text-to-speech (TTS). This multi-stage design accumulates errors, increases latency, and discards the speaker's vocal traits. We present a unified, text-free streaming S2ST framework that converts source speech directly into target-language speech while preserving the speaker's voice identity. The architecture combines an RNN-Transducer with an Emformer encoder for streaming semantic token prediction and a speaker-conditioned Acoustic Language Model (AcousticLM) that captures speaker style from the input audio through a Perceiver encoder and crossattention. Semantic tokens are produced by a random-projection quantizer that needs no labeled data, and a Descript Audio Codec (DAC) reconstructs the waveform from predicted residual vector quantization (RVQ) acoustic tokens, with an adversarial discriminator refining quality during training. By removing intermediate text, the approach also applies to languages without standardized writing systems."
+  },
+  {
+   "title": "Low Frame-rate Speech Codec: a Codec Designed for Fast High-quality Speech LLM Training and Inference",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/icassp49660.2025.10888202",
+   "id": "https://openalex.org/W4408352440",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 30,
+   "abstract": "Large language models (LLMs) have significantly advanced audio processing through audio codecs that convert audio into discrete tokens, enabling the application of language modeling techniques to audio data. However, audio codecs often operate at high frame rates, resulting in slow training and inference, especially for autoregressive models. To address this challenge, we present the Low Frame-rate Speech Codec (LFSC): a neural audio codec that leverages finite scalar quantization and adversarial training with large speech language models to achieve high-quality audio compression with a 1.89 kbps bitrate and 21.5 frames per second. We demonstrate that our novel codec can make the inference of LLM-based text-to-speech models around three times faster while improving intelligibility and producing quality comparable to previous models."
+  },
+  {
+   "title": "ScoreDec: A Phase-Preserving High-Fidelity Audio Codec with a Generalized Score-Based Diffusion Post-Filter",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/icassp48485.2024.10448371",
+   "id": "https://openalex.org/W4392909975",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 20,
+   "abstract": "Although recent mainstream waveform-domain end-to-end (E2E) neural audio codecs achieve impressive coded audio quality with a very low bitrate, the quality gap between the coded and natural audio is still significant. A generative adversarial network (GAN) training is usually required for these E2E neural codecs because of the difficulty of direct phase modeling. However, such adversarial learning hinders these codecs from preserving the original phase information. To achieve human-level naturalness with a reasonable bitrate, preserve the original phase, and get rid of the tricky and opaque GAN training, we develop a score-based diffusion post-filter (SPF) in the complex spectral domain and combine our previous AudioDec with the SPF to propose ScoreDec, which can be trained using only spectral and score-matching losses. Both the objective and subjective experimental results show that ScoreDec with a 24 kbps bitrate encodes and decodes full-band 48 kHz speech with human-level naturalness and well-preserved phase information."
+  },
+  {
+   "title": "NAC: Neural Action Codec for Vision-Language-Action Models",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2606.21372",
+   "id": "https://openalex.org/W7165618836",
+   "venue": "arXiv",
+   "cites": 3,
+   "abstract": "Vision-language-action (VLA) models rely on discrete action tokenizers to bridge continuous robot control and autoregressive sequence modeling, yet existing tokenizers often trade off between compression, latency, and downstream performance. We revisit this design through the lens of neural audio codecs - convolutional encoder-decoder architectures with residual vector quantization that serve as the standard front end for audio foundation models. Motivated by their success, we introduce the Neural Action Codec (NAC), which treats short robot action trajectories as multi-channel 1D signals and compresses them using a multi-scale RVQGAN architecture. With adaptations to the action representation, compression rate, and reconstruction objective, audio-codec-style models can autoencode actions with high fidelity without substantial architectural changes. NAC provides a compact, ordered token space via offset codebooks, enabling standard autoregressive policies to operate over short, structured sequences. Meanwhile, a Vocos-style decoder with an ISTFT head and adversarial discriminators recovers action trajectories. Across LIBERO-10, RoboMimic, and a suite of real-world manipulation tasks, NAC achieves high reconstruction fidelity and higher average success rates than binning, FAST, and prior VQ-based tokenizers at comparable or better compression rates. These results demonstrate that repurposed neural audio codecs offer a strong, practical backbone for learned action tokenization "
+  },
+  {
+   "title": "From Data to Generation: Methods in Deep Learning for Audio",
+   "year": 2026,
+   "doi": "https://doi.org/10.3929/ethz-c-000807618",
+   "id": "https://openalex.org/W7221520521",
+   "venue": "Repository for Publications and Research Data (ETH Zurich)",
+   "cites": 0,
+   "abstract": "The ability of machines to understand, manipulate, and generate audio is an important challenge in deep learning. In this thesis, we contribute to several stages of the audio deep learning pipeline: dataset construction, captioning, generation, reconstruction, and restoration, using music as the primary domain to advance machine learning for audio more broadly. We introduce a music dataset containing more than 15 million entries, allowing users to analyze and leverage data at a previously unavailable scale. Building on this foundation, we propose a music captioning model that generates natural-language descriptions of music clips, achieving state-of-the-art captioning performance using six times less data compared to previous models. For music generation, we introduce a 44.1\\,kHz text-to-music coarse-to-fine latent diffusion model, exploiting the hierarchical structure of a neural audio codec. Turning to audio representations and manipulation, we present a neural vocoder that reconstructs 44.1\\,kHz audio from mel spectrograms using a generative adversarial encoder-decoder architecture informed by recent advances in neural audio codecs, achieving state-of-the-art performance in polyphonic music synthesis. We further address source separation by adapting SepReformer, a recent speaker-separation architecture, for a cappella music, achieving state-of-the-art performance in both full-ensemble and subset singer separation. Finally, we introduce a single-stage autoregressive languag"
+  },
+  {
+   "title": "MixGAN-based Non-blind Bandwidth Extension for Audio Codec",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/icassp55912.2026.11463670",
+   "id": "https://openalex.org/W7155049483",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 0,
+   "abstract": "Bandwidth extension (BWE) enhances audio quality by reconstructing high-frequency (HF) band from the low-frequency (LF) band. Despite the proliferation of AI-based BWE methods, a solution designed for integration into audio codecs remains unexplored. To bridge this gap, we propose the MixGAN-based BWE scheme that addresses practical codec constraints including quantization, delay, and decoding distortion. The integrated MixGAN framework stabilizes adversarial training and improves reconstruction fidelity. This work presents the first AI-based non-blind BWE method that extracts a few bits of side information from the encoder to guide HF reconstruction. Experiments demonstrate superior perceptual quality for diverse audio content, alongside lower computational cost and inherent robustness to quantization artifacts against state-of-the-art methods, paving the way for high-quality, low-bitrate neural audio codecs."
+  },
+  {
+   "title": "A Neural Speech Codec for Noise Robust Speech Coding",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2309.04132",
+   "id": "https://openalex.org/W4386614506",
+   "venue": "arXiv",
+   "cites": 2,
+   "abstract": "This paper considers the joint compression and enhancement problem for speech signal in the presence of noise. Recently, the SoundStream codec, which relies on end-to-end joint training of an encoder-decoder pair and a residual vector quantizer by a combination of adversarial and reconstruction losses,has shown very promising performance, especially in subjective perception quality. In this work, we provide a theoretical result to show that, to simultaneously achieve low distortion and high perception in the presence of noise, there exist an optimal two-stage optimization procedure for the joint compression and enhancement problem. This procedure firstly optimizes an encoder-decoder pair using only distortion loss and then fixes the encoder to optimize a perceptual decoder using perception loss. Based on this result, we construct a two-stage training framework for joint compression and enhancement of noisy speech signal. Unlike existing training methods which are heuristic, the proposed two-stage training method has a theoretical foundation. Finally, experimental results for various noise and bit-rate conditions are provided. The results demonstrate that a codec trained by the proposed framework can outperform SoundStream and other representative codecs in terms of both objective and subjective evaluation metrics. Code is available at \\textit{https://github.com/jscscloris/SEStream}."
+  },
+  {
+   "title": "Codec-Robust Attacks on Audio LLMs",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2605.20519",
+   "id": "https://openalex.org/W7161982096",
+   "venue": "arXiv",
+   "cites": 1,
+   "abstract": "Prior attacks on Audio Large Language Models (Audio LLMs) demonstrated that carefully crafted waveform-domain perturbations can force targeted adversarial outputs. As a defense mechanism against these attacks, real-world codec compression preprocessing has been studied to both detect and remove the perturbations. Yet no existing attack has demonstrated robustness against these compressions. We introduce CodecAttack, which optimizes a perturbation in a neural audio codec's continuous latent space rather than directly perturbing the audio waveform. We show that the codec's compression channel, which discards waveform perturbations, transmits perturbations crafted in its own latent space. To further harden the attack across real-world compression channels, we apply multi-bitrate straight-through Expectation-over-Transformation (EoT), all without modifying the target model. Across three realistic Audio LLM deployment scenarios and three target models, CodecAttack achieves an average 85.5% target-substring attack success rate (ASR) on Opus at moderate bitrates, while the waveform baseline trained with identical EoT hardening does not exceed 26% at any bitrate. The attack transfers to held-out codecs, reaching up to 100% ASR on MP3 and 84% on AAC-LC without retraining. A per-band energy analysis shows that the latent perturbation concentrates below 4kHz, exactly where codecs allocate the most bits, while the waveform baseline spreads into higher frequencies that codecs discard. The"
+  },
+  {
+   "title": "FoundationTTS: Text-to-Speech for ASR Customization with Generative Language Model",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2303.02939",
+   "id": "https://openalex.org/W4323697273",
+   "venue": "arXiv",
+   "cites": 12,
+   "abstract": "Neural text-to-speech (TTS) generally consists of cascaded architecture with separately optimized acoustic model and vocoder, or end-to-end architecture with continuous mel-spectrograms or self-extracted speech frames as the intermediate representations to bridge acoustic model and vocoder, which suffers from two limitations: 1) the continuous acoustic frames are hard to predict with phoneme only, and acoustic information like duration or pitch is also needed to solve the one-to-many problem, which is not easy to scale on large scale and noise datasets; 2) to achieve diverse speech output based on continuous speech features, complex VAE or flow-based models are usually required. In this paper, we propose FoundationTTS, a new speech synthesis system with a neural audio codec for discrete speech token extraction and waveform reconstruction and a large language model for discrete token generation from linguistic (phoneme) tokens. Specifically, 1) we propose a hierarchical codec network based on vector-quantized auto-encoders with adversarial training (VQ-GAN), which first extracts continuous frame-level speech representations with fine-grained codec, and extracts a discrete token from each continuous speech frame with coarse-grained codec; 2) we jointly optimize speech token, linguistic tokens, speaker token together with a large language model and predict the discrete speech tokens autoregressively. Experiments show that FoundationTTS achieves a MOS gain of +0.14 compared to th"
+  },
+  {
+   "title": "NeuroCodec: EEG-Guided Latent-Domain Generative Model for High-Fidelity Target Speaker Extraction",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2610.29815",
+   "id": "https://openalex.org/W7223249658",
+   "venue": "arXiv",
+   "cites": 0,
+   "abstract": "Driven by recent advancements in hearing assistive devices, target speaker extraction (TSE) in multi-talker environments has drawn significant attention. To address this, hearing technologies identify attention using neural signals recorded via electroencephalography (EEG) to guide TSE, enabling neuro-steered auditory attention decoding. However, most existing techniques rely on time-frequency masking, which suffers from low fidelity in spectro-temporally overlapping regions and is often restricted to narrowband audio. In contrast, we introduce NeuroCodec, which, to the best of our knowledge, is the first generative EEG-guided TSE framework operating in the latent space of a neural audio codec. Specifically, NeuroCodec models spatial EEG dependencies via graph convolutions and fuses cross-modal EEG and speech representations through attention mechanisms and Mamba-based temporal modeling. We further introduce a six-phase training curriculum that progressively incorporates latent reconstruction, multi-scale spectral, and adversarial objectives to ensure stable, high-fidelity speech generation. Experiments on the public Cocktail Party and KUL datasets show NeuroCodec outperforms baselines, across several perceptual metrics. A listening experiment with 20 participants validated that NeuroCodec offers greater perceptual accuracy, achieving a mean score of 82.24 compared with 49.63 for M3ANet. Additionally, the proposed method is seen to enable 44.1 kHz reconstruction with spectral"
+  },
+  {
+   "title": "Real-time Speech-to-Speech Translation System for Cross-lingual Communication",
+   "year": 2026,
+   "doi": "https://doi.org/10.5281/zenodo.23509529",
+   "id": "https://openalex.org/W7223009602",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "cites": 0,
+   "abstract": "Seamless cross-lingual communication is vital in our globalized society, yet real-time translation remains a significant technical challenge. Traditionalreal-time voice translation systems rely on a cascaded architecture of Automatic Speech Recognition (ASR), Machine Translation (MT), and Textto-Speech (TTS). This multi-stage pipeline is prone to compounding errors, introduces substantial end-to-end latency, and discards speaker-specific paralinguistic features such as identity, pitch, and emotion. This thesis details the design, implementation, and analysis of direct, end-to-end Speech-toSpeech Translation (S2ST) models. We document a structured exploration across four primary model architectures: (1) a baseline ASR-MT-TTS cascade system, (2) a spatial convolutional U-Net spectrogram-to-spectrogrammodel, (3) a sequential hybrid SpeechT5 model bridged with pre-computed WavLM features, and (4) an end-to-end Large Language Model-based S2ST system (OmniPhi) combining Phi-4-multimodal-instruct with a frozen VQGAN (EnCodec) target vocoder. Our findings demonstrate the limitations of spatial image-translation architectures for acoustic modeling, highlighting the failures of U-Net configurations (numeric explosion, mean-prediction collapse, and adversarial mode collapse). We show that sequential architectures (SpeechT5+WavLM) and autoregressive multimodal language models (OmniPhi) offer a superior pathway for capturing linguistic structure and voice characteristics. Finally, we prov"
+  },
+  {
+   "title": "An Extreme 0.15 kbps Speech Compression Model for Direct to Cell",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/taslpro.2026.3714191",
+   "id": "https://openalex.org/W7168704508",
+   "venue": "IEEE Transactions on Audio Speech and Language Processing",
+   "cites": 0,
+   "abstract": "Although the architectures of end-to-end speech codec models (e.g., Encodec) perform well in speech compression coding, they all face issues such as memory constraints and gradient vanishing in long sequence timing modeling. In contrast, the recently proposed extended Long Short-Term Memory (xLSTM) architecture overcomes the limitations of LSTM by introducing exponential gating and parallel matrix computation. However, due to the proposed focus language modeling of xLSTM, it is not applied to speech compression. This paper presents SCodec, a high-fidelity end-to-end speech compression codec model. The model achieves 0.15 kbps extreme speech compression for the first time through codebook perplexity and segmented adversarial training strategies. Experimental results show that the average virtual speech quality object listener (VISQOL) score of the reconstructed speech of the proposed model is 3.75 at 0.15 kbps. Compression with the current mainstream model, it achieves better performance at lower bitrate. The VISQOL score of the SemantiCodec with 0.36 kbps is 3.18, and the VISQOL score of the FocalCodec model with 0.16 kbps is only 3.29. The parameters of the model do not exceed 60MB, and the real-time factor (RTF>1 means faster than real-time) is greater than 4. It can be deployed on terminals such as mobile phones, and is expected to provide a feasible solution for mobile Phone Direct Satellite."
+  },
+  {
+   "title": "Language as the Domain: Testing Aggregation–Separation Domain Generalization for Audio Deepfake Detection in Four Indian Languages",
+   "year": 2026,
+   "doi": "https://doi.org/10.5281/zenodo.23096915",
+   "id": "https://openalex.org/W7216326897",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "cites": 0,
+   "abstract": "Audio deepfake detectors degrade on conditions unseen in training. Aggregation–separationdomain generalization (ASDG) was proposed to make detectors robust to an unseen generator;we ask whether the same mechanism transfers to a different axis, the language of the speech. We formalize language-as-domain ASDG, with real-only adversarial aggregation and a tripletseparation loss anchored on the real-speech centroid, and evaluate it on four Indian languagesfrom two families (Hindi and Marathi, Indo-Aryan; Kannada and Telugu, Dravidian), usinga CNN–Transformer classifier over frozen XLSR-53 features and a 51,075-clip corpus inwhich every fake is a paired neural re-synthesis of a real utterance (EnCodec, Vocos, DAC). Single-language baselines lose up to 3.9 EER points on a new language, but the loss doesnot follow language family (mean gap 0.0016 within family vs. 0.0039 across), and poolingall four languages is by far the strongest baseline (0.0325 EER). ASDG does not beat amatched empirical-risk-minimization (ERM) control (target-language EER 0.0728±0.0078 vs.0.0713±0.0044 for Hindi→Kannada; 0.0684±0.0058 vs. 0.0649±0.0046 for Hindi→Marathi),and a mechanism ablation over four transfer directions separates no variant from the others. When an unseen generator is added, ASDG is worse than ERM (0.330 vs. 0.284 and 0.402vs. 0.326 EER). Augmentation recovers 2–5 EER points under codec and noise degradation,including held-out types, while a contrastive term adds nothing measurable, and I"
+  },
+  {
+   "title": "Channel-Invariant Physics-Verified Event Tokenization, Polyphonic Bioacoustic Scaling Laws, and Grounded Sequence Audits Across Marine and Avian Taxa",
+   "year": 2026,
+   "doi": "https://doi.org/10.5281/zenodo.24582866",
+   "id": "https://openalex.org/W7240210438",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "cites": 0,
+   "abstract": "Raw-audio self-supervised encoders and frame-level neural audio codecs leak hydrophone recording-site identity at near-ceiling accuracy across nine bottlenose dolphin (Tursiops truncatus) deployments (AVES-bio: 98.73%; OpenWhistle-Wav2Vec2.0: 95.24%; Perch: 86.98%; trained Raw RVQ: 86.03%; chance: 19.68%), causing a raw-audio sequence Transformer to underperform a latent-state Hidden Markov Model (HMM) under Leave-One-Site-Out (LOSO) ocean transfer (-0.1712 nats). This paper introduces WAVE-Token v2 / v2_poly—a deterministic, physics-verified event tokenizer built atop three-way waveform subtraction (tonal, periodic_pulse, impulse, plus click-train/buzz tracking), Finite Scalar Quantization (FSQ) over orthonormal Legendre contour modes, harmonic richness bins, and 4-voice polyphonic slot assignment—coupled with WaveGPT, a causal RoPE Transformer with continuous log(delta_t) inter-call gap bias. Evaluated across six pre-registered adversarial falsification gates, WAVE-Token v2 cuts 9-site hydrophone leakage to 51.43% (v2b Clean-Wave RVQ: 26.03%) while improving 6-class OpenWhistle biological utility (53.75% linear / 55.00% MLP), retains 95.97% (v2) and 94.84% (v2_poly) nearest-FSQ stability under +3 dB real reef-and-boat clutter, and reverses the matched 4-way LOSO Transformer outcome to a +0.4866-nat win. Scaling v2_poly across 213,327 verified marine events yields a monotonic scaling law on sealed Mediterranean Tursiops (Garraf_2024), reaching +1.8297 nats (v8_open 14.42M, A"
+  },
+  {
+   "title": "VocalBridge: Latent Diffusion-Bridge Purification for Defeating Perturbation-Based Voiceprint Defenses",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2601.02444",
+   "id": "https://openalex.org/W7118331081",
+   "venue": "arXiv",
+   "cites": 0,
+   "abstract": "The rapid advancement of speech synthesis technologies, including text-to-speech (TTS) and voice conversion (VC), has intensified security and privacy concerns related to voice cloning. Recent defenses attempt to prevent unauthorized cloning by embedding protective perturbations into speech to obscure speaker identity while maintaining intelligibility. However, adversaries can apply advanced purification techniques to remove these perturbations, recover authentic acoustic characteristics, and regenerate cloneable voices. Despite the growing realism of such attacks, the robustness of existing defenses under adaptive purification remains insufficiently studied. Most existing purification methods are designed to counter adversarial noise in automatic speech recognition (ASR) systems rather than speaker verification or voice cloning pipelines. As a result, they fail to suppress the fine-grained acoustic cues that define speaker identity and are often ineffective against speaker verification attacks (SVA). To address these limitations, we propose Diffusion-Bridge (VocalBridge), a purification framework that learns a latent mapping from perturbed to clean speech in the EnCodec latent space. Using a time-conditioned 1D U-Net with a cosine noise schedule, the model enables efficient, transcript-free purification while preserving speaker-discriminative structure. We further introduce a Whisper-guided phoneme variant that incorporates lightweight temporal guidance without requiring gro"
+  },
+  {
+   "title": "Scalable Speech Synthesis: Pushing the Boundary of Computing Budget and Performance",
+   "year": 2026,
+   "doi": "https://doi.org/10.14711/thesis-hdl174525",
+   "id": "https://openalex.org/W7213497331",
+   "venue": null,
+   "cites": 0,
+   "abstract": "Text-to-speech (TTS) synthesis aims to generate natural-sounding speech from text input. Modern TTS systems can be broadly categorized by their generative paradigm: diffusion-based systems produce high-fidelity audio through iterative denoising but incur substantial inference cost, while autoregressive (AR) language-model-based systems offer scalable, expressive generation through sequential token prediction but depend critically on the quality of the underlying speech representation. Three fundamental questions arise from this landscape. First, given that diffusion-based systems have converged in perceptual quality, can their inference cost be reduced to real-time or faster without sacrificing output quality? Second, when shifting to the AR paradigm, what semantic properties must a speech tokenizer satisfy to support effective language-model generation, and how can existing codecs—designed primarily for compression—be enriched to provide these properties? Third, once an adequate tokenizer is available, does scaling data, model size, and inference-time compute within a unified AR framework yield consistent improvements in speech quality, speaker similarity, and expressiveness? This thesis addresses these three questions through four systems that collectively trace an evolution from accelerating diffusion-based synthesis to scaling AR-based synthesis. Firstly, we propose CoMoSpeech, a consistency model-based acoustic generator that compresses diffusion inference to a single st"
+  }
+ ],
+ "qid": "Q1b-OA",
+ "db": "openalex",
+ "q": "adversarial AND (\"neural audio codec\" OR EnCodec OR SoundStream OR \"Descript audio codec\")",
+ "date": "2026-12-09"
+}

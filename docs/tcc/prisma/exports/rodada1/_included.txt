@@ -1,0 +1,60 @@
+chen2022speakerguard|towards understanding and mitigating audio adversarial examples for speaker
+prescott2026attackdependent|robustness of neural audio codecs for adversarial|trade-offs between capacity and robustness in neural audio codecs
+roh2026codecattack|codec-robust attacks on audio llms
+andronic2020mp3|mp3 compression to diminish adversarial noise
+das2018adagio|adagio
+das2018rescue|compression to the rescue
+subramanian2019robustness|robustness of adversarial attacks in sound event classification
+rajaratnam2018isolated|isolated and ensemble audio preprocessing
+carlini2018audio|audio adversarial examples: targeted attacks on speech-to-text
+huang2025apft|anti-compression speech adversarial example
+wang2025qpgd|quantized projected gradient descent|quantized pgd
+wang2023antiforensics|robust anti-forensics on audio forensics
+chen2024ncdetection|neural codec-based adversarial sample detection
+tanaka2026nacvuln|adversarial vulnerabilities of neural audio codecs
+bhattacharya2026naclatents|exploiting neural audio codec latents
+olivier2023whisper|fooling whisper with adversarial examples
+sokol2022asvcompressed|automatic speaker verification on compressed audio
+thakur2025nacsv|speaker verification performance trade-offs with neural audio codec
+ferrofilho2025speaker|deep speaker embedding robustness to domain
+khare2020opus|mixed bitrate opus compression
+borsky2016dithering|dithering techniques in automatic recognition of speech
+okocha2026african|how robust are neural audio codecs for african speech
+zhao2022longliving|video adversarial attack with long living cycle
+chang2023rovisq|rovisq
+zhao2024hevcdetection|hevc video adversarial samples detection
+cheng2021selfadaptivejpeg|self-adaptive jpeg compression and optical texture
+mu2023deepsava|sparse adversarial attacks and beyond
+cakiroglu2026phantom|phantom robustness
+schiappa2023largescale|large-scale robustness analysis of video action recognition
+yi2021benchmarking|robustness of spatial-temporal models against corruptions
+otani2022lowquality|action recognition models on low quality videos
+poyser2021impact|impact of lossy image and video compression on the performance of deep
+pourreza2019compressed|recognizing compressed videos
+jubran2019rateaccuracy|rate-accuracy trade-off in video classification
+dziugaite2016jpg|effect of jpg compression on adversarial images
+das2017keeping|keeping the bad guys out
+das2018shield|shield: fast, practical defense
+cornelius2019shield|efficacy of shield under different threat models
+guo2018countering|countering adversarial images using input transformations
+shin2017jpegresistant|jpeg-resistant adversarial images
+athalye2018obfuscated|obfuscated gradients give a false sense
+athalye2018synthesizing|synthesizing robust adversarial examples
+liu2019featuredistillation|feature distillation: dnn-oriented jpeg
+jia2019comdefend|comdefend
+tramer2020adaptive|on adaptive attacks to adversarial example defenses
+aydemir2018jpeg2000|effects of jpeg and jpeg2000 compression on attacks
+raber2025humanaligned|human aligned compression for robust models
+raber2025keepitreal|keep it real: challenges in attacking compression
+evans2026amplifier|compression as an adversarial amplifier
+sui2024transferable|transferable learned image compression-resistant
+wang2020photosharing|compression-resistant privacy-preserving photo sharing
+bhojanapalli2021understanding|understanding robustness of transformers for image classification
+mahmood2021robustness|on the robustness of vision transformers to adversarial examples
+paul2022vit|vision transformers are robust learners
+bai2021transformers|are transformers more robust than cnns
+ali2024vitcnn|adversarial robustness of vision transformers versus convolutional
+janeiro2023compression|are visual recognition models robust to image compression
+hendrycks2019imagenetc|benchmarking neural network robustness to common corruptions
+dodge2016quality|understanding how image quality affects deep neural networks
+pistono2020training|training machine learning on jpeg compressed images

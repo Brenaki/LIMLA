@@ -1,0 +1,370 @@
+{
+ "count": 688,
+ "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28%22vision+transformer%22+OR+ViT+OR+ConvNeXt%29+AND+%28CNN+OR+convolutional%29+AND+robustness+AND+%28JPEG+OR+compression+OR+corruption+OR+adversarial%29%2Cpublication_year%3A2016-2026&per-page=40&sort=relevance_score%3Adesc",
+ "results": [
+  {
+   "title": "On the Adversarial Robustness of Vision Transformers",
+   "year": 2022,
+   "doi": "https://doi.org/10.48550/arxiv.2103.15670",
+   "id": "https://openalex.org/W4308245819",
+   "venue": "Transactions on machine learning research",
+   "cites": 290,
+   "abstract": "Following the success in advancing natural language processing and understanding, transformers are expected to bring revolutionary changes to computer vision. This work provides a comprehensive study on the robustness of vision transformers (ViTs) against adversarial perturbations. Tested on various white-box and transfer attack settings, we find that ViTs possess better adversarial robustness when compared with MLP-Mixer and convolutional neural networks (CNNs) including ConvNeXt, and this observation also holds for certified robustness. Through frequency analysis and feature visualization, we summarize the following main observations contributing to the improved robustness of ViTs: 1) Features learned by ViTs contain less high-frequency patterns that have spurious correlation, which helps explain why ViTs are less sensitive to high-frequency perturbations than CNNs and MLP-Mixer, and there is a high correlation between how much the model learns high-frequency features and its robustness against different frequency-based perturbations. 2) Introducing convolutional or tokens-to-token blocks for learning high-frequency features in ViTs can improve classification accuracy but at the cost of adversarial robustness. 3) Modern CNN designs that borrow techniques from ViTs including activation function, layer norm, larger kernel size to imitate the global attention, and patchify the images as inputs, etc., could help bridge the performance gap between ViTs and CNNs not only in terms"
+  },
+  {
+   "title": "Adversarial Robustness Comparison of Vision Transformer and MLP-Mixer to CNNs",
+   "year": 2021,
+   "doi": "https://doi.org/10.5244/c.35.68",
+   "id": "https://openalex.org/W3204773485",
+   "venue": "British Machine Vision Conference (BMVC)",
+   "cites": 112,
+   "abstract": "Convolutional Neural Networks (CNNs) have become the de facto gold standard in computer vision applications in the past years. Recently, however, new model architectures have been proposed challenging the status quo. The Vision Transformer (ViT) relies solely on attention modules, while the MLP-Mixer architecture substitutes the self-attention modules with Multi-Layer Perceptrons (MLPs). Despite their great success, CNNs have been widely known to be vulnerable to adversarial attacks, causing serious concerns for security-sensitive applications. Thus, it is critical for the community to know whether the newly proposed ViT and MLP-Mixer are also vulnerable to adversarial attacks. To this end, we empirically evaluate their adversarial robustness under several adversarial attack setups and benchmark them against the widely used CNNs. Overall, we find that the two architectures, especially ViT, are more robust than their CNN models. Using a toy example, we also provide empirical evidence that the lower adversarial robustness of CNNs can be partially attributed to their shift-invariant property. Our frequency analysis suggests that the most robust ViT architectures tend to rely more on low-frequency features compared with CNNs. Additionally, we have an intriguing finding that MLP-Mixer is extremely vulnerable to universal adversarial perturbations."
+  },
+  {
+   "title": "On the Robustness of Vision Transformers to Adversarial Examples",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/iccv48922.2021.00774",
+   "id": "https://openalex.org/W3143373604",
+   "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+   "cites": 318,
+   "abstract": "Recent advances in attention-based networks have shown that Vision Transformers can achieve state-of-the-art or near state-of-the-art results on many image classification tasks. This puts transformers in the unique position of being a promising alternative to traditional convolutional neural networks (CNNs). While CNNs have been carefully studied with respect to adversarial attacks, the same cannot be said of Vision Transformers. In this paper, we study the robustness of Vision Transformers to adversarial examples. Our analyses of transformer security is divided into three parts. First, we test the transformer under standard white-box and black-box attacks. Second, we study the transfer-ability of adversarial examples between CNNs and trans-formers. We show that adversarial examples do not readily transfer between CNNs and transformers. Based on this finding, we analyze the security of a simple ensemble defense of CNNs and transformers. By creating a new attack, the self-attention blended gradient attack, we show that such an ensemble is not secure under a white-box adversary. However, under a black-box adversary, we show that an ensemble can achieve unprecedented robustness without sacrificing clean accuracy. Our analysis for this work is done using six types of white-box attacks and two types of black-box attacks. Our study encompasses multiple Vision Transformers, Big Transfer Models and CNN architectures trained on CIFAR-10, CIFAR-100 and ImageNet."
+  },
+  {
+   "title": "Adversarial Robustness of Vision Transformers Versus Convolutional Neural Networks",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/access.2024.3435347",
+   "id": "https://openalex.org/W4401070010",
+   "venue": "IEEE Access",
+   "cites": 15,
+   "abstract": "Vision Transformers (ViTs) have proved to be a more powerful substitute for Convolutional Neural Networks (CNNs) in various computer vision tasks, using the self-attention approach to gain remarkable results and observations. However, the adversarial robustness of ViTs against adversarial attack methods raises critical questions, and the issues of using these models in security-related applications remain under discussion. This paper presents a novel and systematic approach to evaluate and compare the adversarial robustness of ViTs with CNNs, explicitly concentrating on the image classification problem. We have performed extensive experiments using state-of-the-art adversarial example attacks, such as the Fast Gradient Sign Method (FGSM), Projected Gradient Descent (PGD), and DeepFool Attack (DFA). The findings of this research study represent that CNNs are more robust against more straightforward attacks such as FGSM. Still, ViTs show excellent resistance against more dangerous attacks like PGD and DFA attack methods. This work provides useful outcomes revealing the advantages and limitations of CNNs and ViTs, which are helpful for further study and applications regarding safer and more effective use of deep learning models of CNNs and ViTs."
+  },
+  {
+   "title": "On the Robustness of Vision Transformers to Adversarial Examples",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2104.02610",
+   "id": "https://openalex.org/W3204214143",
+   "venue": "arXiv",
+   "cites": 52,
+   "abstract": "Recent advances in attention-based networks have shown that Vision Transformers can achieve state-of-the-art or near state-of-the-art results on many image classification tasks. This puts transformers in the unique position of being a promising alternative to traditional convolutional neural networks (CNNs). While CNNs have been carefully studied with respect to adversarial attacks, the same cannot be said of Vision Transformers. In this paper, we study the robustness of Vision Transformers to adversarial examples. Our analyses of transformer security is divided into three parts. First, we test the transformer under standard white-box and black-box attacks. Second, we study the transferability of adversarial examples between CNNs and transformers. We show that adversarial examples do not readily transfer between CNNs and transformers. Based on this finding, we analyze the security of a simple ensemble defense of CNNs and transformers. By creating a new attack, the self-attention blended gradient attack, we show that such an ensemble is not secure under a white-box adversary. However, under a black-box adversary, we show that an ensemble can achieve unprecedented robustness without sacrificing clean accuracy. Our analysis for this work is done using six types of white-box attacks and two types of black-box attacks. Our study encompasses multiple Vision Transformers, Big Transfer Models and CNN architectures trained on CIFAR-10, CIFAR-100 and ImageNet."
+  },
+  {
+   "title": "Towards Robust Vision Transformer",
+   "year": 2022,
+   "doi": "https://doi.org/10.1109/cvpr52688.2022.01173",
+   "id": "https://openalex.org/W4312957757",
+   "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+   "cites": 361,
+   "abstract": "Recent advances on Vision Transformer (ViT) and its improved variants have shown that self-attention-based networks surpass traditional Convolutional Neural Networks (CNNs) in most vision tasks. However, existing ViTs focus on the standard accuracy and computation cost, lacking the investigation of the intrinsic influence on model robustness and generalization. In this work, we conduct systematic evaluation on components of ViTs in terms of their impact on robustness to adversarial examples, common corruptions and distribution shifts. We find some components can be harmful to robustness. By leveraging robust components as building blocks of ViTs, we propose Robust Vision Transformer (RVT), which is a new vision transformer and has superior performance with strong robustness. Inspired by the findings during the evaluation, we further propose two new plug-and-play techniques called position-aware attention scaling and patch-wise augmentation to augment our RVT, which we abbreviate as RVT*. The experimental results of RVT on ImageNet and six robustness benchmarks demonstrate its advanced robustness and generalization ability compared with previous ViTs and state-of-the-art CNNs. Furthermore, RVT-S* achieves Top-1 rank on multiple robustness leaderboards including ImageNet-C, ImageNet-Sketch and ImageNet-R."
+  },
+  {
+   "title": "Vision Transformers Are Robust Learners",
+   "year": 2022,
+   "doi": "https://doi.org/10.1609/aaai.v36i2.20103",
+   "id": "https://openalex.org/W3161120562",
+   "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+   "cites": 374,
+   "abstract": "Transformers, composed of multiple self-attention layers, hold strong promises toward a generic learning primitive applicable to different data modalities, including the recent breakthroughs in computer vision achieving state-of-the-art (SOTA) standard accuracy. What remains largely unexplored is their robustness evaluation and attribution. In this work, we study the robustness of the Vision Transformer (ViT) (Dosovitskiy et al. 2021) against common corruptions and perturbations, distribution shifts, and natural adversarial examples. We use six different diverse ImageNet datasets concerning robust classification to conduct a comprehensive performance comparison of ViT(Dosovitskiy et al. 2021) models and SOTA convolutional neural networks (CNNs), Big-Transfer (Kolesnikov et al. 2020). Through a series of six systematically designed experiments, we then present analyses that provide both quantitative andqualitative indications to explain why ViTs are indeed more robust learners. For example, with fewer parameters and similar dataset and pre-training combinations, ViT gives a top-1accuracy of 28.10% on ImageNet-A which is 4.3x higher than a comparable variant of BiT. Our analyses on image masking, Fourier spectrum sensitivity, and spread on discrete cosine energy spectrum reveal intriguing properties of ViT attributing to improved robustness. Code for reproducing our experiments is available at https://git.io/J3VO0."
+  },
+  {
+   "title": "Adversarial threats to vision transformers: evaluating robustness beyond CNNs",
+   "year": 2026,
+   "doi": "https://doi.org/10.1007/s00521-025-11734-0",
+   "id": "https://openalex.org/W7132820385",
+   "venue": "Neural Computing and Applications",
+   "cites": 4,
+   "abstract": ""
+  },
+  {
+   "title": "Reveal of Vision Transformers Robustness against Adversarial Attacks",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2106.03734",
+   "id": "https://openalex.org/W3171408944",
+   "venue": "arXiv",
+   "cites": 79,
+   "abstract": "The major part of the vanilla vision transformer (ViT) is the attention block that brings the power of mimicking the global context of the input image. For better performance, ViT needs large-scale training data. To overcome this data hunger limitation, many ViT-based networks, or hybrid-ViT, have been proposed to include local context during the training. The robustness of ViTs and its variants against adversarial attacks has not been widely investigated in the literature like CNNs. This work studies the robustness of ViT variants 1) against different Lp-based adversarial attacks in comparison with CNNs, 2) under adversarial examples (AEs) after applying preprocessing defense methods and 3) under the adaptive attacks using expectation over transformation (EOT) framework. To that end, we run a set of experiments on 1000 images from ImageNet-1k and then provide an analysis that reveals that vanilla ViT or hybrid-ViT are more robust than CNNs. For instance, we found that 1) Vanilla ViTs or hybrid-ViTs are more robust than CNNs under Lp-based attacks and under adaptive attacks. 2) Unlike hybrid-ViTs, Vanilla ViTs are not responding to preprocessing defenses that mainly reduce the high frequency components. Furthermore, feature maps, attention maps, and Grad-CAM visualization jointly with image quality measures, and perturbations' energy spectrum are provided for an insight understanding of attention-based models."
+  },
+  {
+   "title": "Patch-Fool: Are Vision Transformers Always Robust Against Adversarial Perturbations?",
+   "year": 2022,
+   "doi": "https://doi.org/10.48550/arxiv.2203.08392",
+   "id": "https://openalex.org/W4221158218",
+   "venue": "International Conference on Learning Representations",
+   "cites": 112,
+   "abstract": "Vision transformers (ViTs) have recently set off a new wave in neural architecture design thanks to their record-breaking performance in various vision tasks. In parallel, to fulfill the goal of deploying ViTs into real-world vision applications, their robustness against potential malicious attacks has gained increasing attention. In particular, recent works show that ViTs are more robust against adversarial attacks as compared with convolutional neural networks (CNNs), and conjecture that this is because ViTs focus more on capturing global interactions among different input/feature patches, leading to their improved robustness to local perturbations imposed by adversarial attacks. In this work, we ask an intriguing question: \"Under what kinds of perturbations do ViTs become more vulnerable learners compared to CNNs?\" Driven by this question, we first conduct a comprehensive experiment regarding the robustness of both ViTs and CNNs under various existing adversarial attacks to understand the underlying reason favoring their robustness. Based on the drawn insights, we then propose a dedicated attack framework, dubbed Patch-Fool, that fools the self-attention mechanism by attacking its basic component (i.e., a single patch) with a series of attention-aware optimization techniques. Interestingly, our Patch-Fool framework shows for the first time that ViTs are not necessarily more robust than CNNs against adversarial perturbations. In particular, we find that ViTs are more vulner"
+  },
+  {
+   "title": "Vision Transformers are Robust Learners",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2105.07581",
+   "id": "https://openalex.org/W4287181170",
+   "venue": "arXiv",
+   "cites": 162,
+   "abstract": "Transformers, composed of multiple self-attention layers, hold strong promises toward a generic learning primitive applicable to different data modalities, including the recent breakthroughs in computer vision achieving state-of-the-art (SOTA) standard accuracy. What remains largely unexplored is their robustness evaluation and attribution. In this work, we study the robustness of the Vision Transformer (ViT) against common corruptions and perturbations, distribution shifts, and natural adversarial examples. We use six different diverse ImageNet datasets concerning robust classification to conduct a comprehensive performance comparison of ViT models and SOTA convolutional neural networks (CNNs), Big-Transfer. Through a series of six systematically designed experiments, we then present analyses that provide both quantitative and qualitative indications to explain why ViTs are indeed more robust learners. For example, with fewer parameters and similar dataset and pre-training combinations, ViT gives a top-1 accuracy of 28.10% on ImageNet-A which is 4.3x higher than a comparable variant of BiT. Our analyses on image masking, Fourier spectrum sensitivity, and spread on discrete cosine energy spectrum reveal intriguing properties of ViT attributing to improved robustness. Code for reproducing our experiments is available at https://git.io/J3VO0."
+  },
+  {
+   "title": "Towards Understanding and Improving Adversarial Robustness of Vision Transformers",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/cvpr52733.2024.02336",
+   "id": "https://openalex.org/W4402753640",
+   "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+   "cites": 41,
+   "abstract": "Recent literature has demonstrated that vision transformers (VITs) exhibit superior performance compared to convolutional neural networks (CNNs). The majority of recent research on adversarial robustness, however, has predomi-nantly focused on CNNs. In this work, we bridge this gap by analyzing the effectiveness of existing attacks on VITs. We demonstrate that due to the softmax computations in every attention block in VITs, they are inherently vulnerable to floating point underflow errors. This can lead to a gradient masking effect resulting in suboptimal attack strength of well-known attacks, like PGD, Carlini and Wagner (CW) and GAMA. Motivated by this, we propose Adaptive Attention Scaling (AAS) attack that can automatically find the optimal scaling factors of pre-softmax outputs using gradient-based optimization. We show that the proposed simple strategy can be incorporated with any existing adversarial attacks as well as adversarial training methods and achieved improved performance. On VIT-B16, we demonstrate an improved attack strength of up to 2.2% on CIFAR10 and upto 2.9% on CIFAR100 by incorporating the proposed AAS attack with state-of-the-art single attack methods like GAMA attack. Further, we utilise the proposed AAS attack for every few epochs in existing adversarial training methods, which is termed as Adaptive Attention Scaling Adversarial Training (AAS-AT). On incorporating AAS-AT with existing methods, we outperform them on VITs over 1.3-3.5% on CIFAR10. We"
+  },
+  {
+   "title": "Adversarial Robustness of Vision Transformers, MLP-Mixer, and CNNs on ImageNet-1K",
+   "year": 2026,
+   "doi": "https://doi.org/10.5281/zenodo.20482599",
+   "id": "https://openalex.org/W7163011878",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "cites": 0,
+   "abstract": "This report synthesises findings from 14 peer-reviewed papers addressing the following research question: How does the adversarial robustness of Multi-Head Self-Attention (MHSA) in Vision Transformers compare to that of MLP-Mixer and CNNs when evaluated under targeted perturbations on ImageNet-1K. In this paper, we ask whether Vision Transformers (ViTs) can serve as an underlying architecture for improving the adversarial robustness of machine learning models against evasion attacks. While earlier works have focused on improving Convolutional Neural Networks, we show that. 8 claims were extracted from source literature; 8 were independently verified against retrieved documents. An automated multi-reviewer quality assessment produced a score of 8.3/10. This report is a machine-generated literature synthesis and does not constitute original research. Research goal: How does the adversarial robustness of Multi-Head Self-Attention (MHSA) in Vision Transformers compare to that of MLP-Mixer and CNNs when evaluated under targeted perturbations on ImageNet-1K? Autonomous literature synthesis. Automated review score: 8.3/10. Full text and citation available at Assignee Research."
+  },
+  {
+   "title": "Towards Transferable Adversarial Attacks on Vision Transformers",
+   "year": 2022,
+   "doi": "https://doi.org/10.1609/aaai.v36i3.20169",
+   "id": "https://openalex.org/W3196621661",
+   "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+   "cites": 196,
+   "abstract": "Vision transformers (ViTs) have demonstrated impressive performance on a series of computer vision tasks, yet they still suffer from adversarial examples. In this paper, we posit that adversarial attacks on transformers should be specially tailored for their architecture, jointly considering both patches and self-attention, in order to achieve high transferability. More specifically, we introduce a dual attack framework, which contains a Pay No Attention (PNA) attack and a PatchOut attack, to improve the transferability of adversarial samples across different ViTs. We show that skipping the gradients of attention during backpropagation can generate adversarial examples with high transferability. In addition, adversarial perturbations generated by optimizing randomly sampled subsets of patches at each iteration achieve higher attack success rates than attacks using all patches. We evaluate the transferability of attacks on state-of-the-art ViTs, CNNs and robustly trained CNNs. The results of these experiments demonstrate that the proposed dual attack can greatly boost transferability between ViTs and from ViTs to CNNs. In addition, the proposed method can easily be combined with existing transfer methods to boost performance."
+  },
+  {
+   "title": "Are Vision Transformers Robust to Patch Perturbations?",
+   "year": 2022,
+   "doi": "https://doi.org/10.1007/978-3-031-19775-8_24",
+   "id": "https://openalex.org/W3217804443",
+   "venue": "Lecture notes in computer science",
+   "cites": 121,
+   "abstract": ""
+  },
+  {
+   "title": "Intriguing Frequency Interpretation of Adversarial Robustness for CNNs and ViTs",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2506.12875",
+   "id": "https://openalex.org/W4415114325",
+   "venue": "arXiv",
+   "cites": 3,
+   "abstract": "Adversarial examples have attracted significant attention over the years, yet understanding their frequency-based characteristics remains insufficient. In this paper, we investigate the intriguing properties of adversarial examples in the frequency domain for the image classification task, with the following key findings. (1) As the high-frequency components increase, the performance gap between adversarial and natural examples becomes increasingly pronounced. (2) The model performance against filtered adversarial examples initially increases to a peak and declines to its inherent robustness. (3) In Convolutional Neural Networks, mid- and high-frequency components of adversarial examples exhibit their attack capabilities, while in Transformers, low- and mid-frequency components of adversarial examples are particularly effective. These results suggest that different network architectures have different frequency preferences and that differences in frequency components between adversarial and natural examples may directly influence model robustness. Based on our findings, we further conclude with three useful proposals that serve as a valuable reference to the AI model security community."
+  },
+  {
+   "title": "Random Entangled Tokens for Adversarially Robust Vision Transformer",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/cvpr52733.2024.02318",
+   "id": "https://openalex.org/W4402753982",
+   "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+   "cites": 16,
+   "abstract": "Vision Transformers (ViTs) have emerged as a compelling alternative to Convolutional Neural Networks (CNNs) in the realm of computer vision, showcasing tremendous potential. However, recent research has un-veiled a susceptibility of ViTs to adversarial attacks, akin to their CNN counterparts. Adversarial training and randomization are two representative effective defenses for CNNs. Some researchers have attempted to apply adversarial training to ViTs and achieved comparable robustness to CNNs, while it is not easy to directly apply randomization to ViTs because of the architecture difference between CNNs and ViTs. In this paper, we delve into the structural intricacies of ViTs and propose a novel defense mechanism termed Random entangled image Transformer (ReiT), which seamlessly integrates adversarial training and randomization to bolster the adversarial robustness of ViTs. Recognizing the challenge posed by the structural disparities between ViTs and CNNs, we introduce a novel module, input-independent random entangled self-attention (II-ReSA). This module op-timizes random entangled tokens that lead to “dissimilar” self-attention outputs by leveraging model parameters and the sampled random tokens, thereby synthesizing the self-attention module outputs and random entangled tokens to diminish adversarial similarity. ReiT incorporates two distinct random entangled tokens and employs dual randomization, offering an effective countermeasure against adversarial examples while e"
+  },
+  {
+   "title": "Exploring Adversarial Robustness of Vision Transformers in the Spectral Perspective",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/wacv57701.2024.00393",
+   "id": "https://openalex.org/W4394625547",
+   "venue": "IEEE Winter Conference on Applications of Computer Vision",
+   "cites": 28,
+   "abstract": "The Vision Transformer has emerged as a powerful tool for image classification tasks, surpassing the performance of convolutional neural networks (CNNs). Recently, many researchers have attempted to understand the robustness of Transformers against adversarial attacks. However, previous researches have focused solely on perturbations in the spatial domain. This paper proposes an additional perspective that explores the adversarial robustness of Transformers against frequency-selective perturbations in the spectral domain. To facilitate comparison between these two domains, an attack framework is formulated as a flexible tool for implementing attacks on images in the spatial and spectral domains. The experiments reveal that Transformers rely more on phase and low frequency information, which can render them more vulnerable to frequency-selective attacks than CNNs. This work offers new insights into the properties and adversarial robustness of Transformers."
+  },
+  {
+   "title": "Comparative Robustness of CNNs, ViTs, and MLLMs Under Image Corruption",
+   "year": 2026,
+   "doi": "https://doi.org/10.1007/978-981-95-6950-2_15",
+   "id": "https://openalex.org/W7129028813",
+   "venue": "Lecture notes in computer science",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "title": "Transferable Adversarial Attack for Both Vision Transformers and Convolutional Networks via Momentum Integrated Gradients",
+   "year": 2023,
+   "doi": "https://doi.org/10.1109/iccv51070.2023.00427",
+   "id": "https://openalex.org/W4390871747",
+   "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+   "cites": 103,
+   "abstract": "Visual Transformers (ViTs) and Convolutional Neural Networks (CNNs) are the two primary backbone structures extensively used in various vision tasks. Generating transferable adversarial examples for ViTs is difficult due to ViTs’ superior robustness, while transferring adversarial examples across ViTs and CNNs is even harder, since their structures and mechanisms for processing images are fundamentally distinct. In this work, we propose a novel attack method named Momentum Integrated Gradients (MIG), which not only attacks ViTs with high success rate, but also exhibits impressive transferability across ViTs and CNNs. Specifically, we use integrated gradients rather than gradients to steer the generation of adversarial perturbations, inspired by the observation that integrated gradients of images demonstrate higher similarity across models in comparison to regular gradients. Then we acquire the accumulated gradients by combining the integrated gradients from previous iterations with the current ones in a momentum manner and use their sign to modify the perturbations iteratively. We conduct extensive experiments to demonstrate that adversarial examples obtained using MIG show stronger transferability, resulting in significant improvements over state-of-the-art methods for both CNN and ViT models."
+  },
+  {
+   "title": "Understanding Adversarial Robustness of Vision Transformers via Cauchy Problem",
+   "year": 2023,
+   "doi": "https://doi.org/10.1007/978-3-031-26409-2_34",
+   "id": "https://openalex.org/W4327653025",
+   "venue": "Lecture notes in computer science",
+   "cites": 16,
+   "abstract": ""
+  },
+  {
+   "title": "Understanding and improving adversarial transferability of vision transformers and convolutional neural networks",
+   "year": 2023,
+   "doi": "https://doi.org/10.1016/j.ins.2023.119474",
+   "id": "https://openalex.org/W4385740938",
+   "venue": "Information Sciences",
+   "cites": 17,
+   "abstract": ""
+  },
+  {
+   "title": "Comparative Study of Adversarial Defenses: Adversarial Training and Regularization in Vision Transformers and CNNs",
+   "year": 2024,
+   "doi": "https://doi.org/10.3390/electronics13132534",
+   "id": "https://openalex.org/W4400127384",
+   "venue": "Electronics",
+   "cites": 6,
+   "abstract": "Transformer-based models are driving a significant revolution in the field of machine learning at the moment. Among these innovations, vision transformers (ViTs) stand out for their application of transformer architectures to vision-related tasks. By demonstrating performance as good, if not better, than traditional convolutional neural networks (CNNs), ViTs have managed to capture considerable interest in the field. This study focuses on the resilience of ViTs and CNNs in the face of adversarial attacks. Such attacks, which introduce noise into the input of machine learning models to produce incorrect outputs, pose significant challenges to the reliability of machine learning models. Our analysis evaluated the adversarial robustness of CNNs and ViTs by using regularization techniques and adversarial training methods. Adversarial training, in particular, represents a traditional approach to boosting defenses against these attacks. Despite its prominent use, our findings reveal that regularization techniques enable vision transformers and, in most cases, CNNs to enhance adversarial defenses more effectively. Through testing datasets like CIFAR-10 and CIFAR-100, we demonstrate that vision transformers, especially when combined with effective regularization strategies, demonstrate adversarial robustness, even without adversarial training. Two main inferences can be drawn from our findings. Firstly, it emphasizes how effectively vision transformers could strengthen artificial int"
+  },
+  {
+   "title": "Rect-ViT: Rectified attention via feature attribution can improve the adversarial robustness of Vision Transformers",
+   "year": 2025,
+   "doi": "https://doi.org/10.1016/j.neunet.2025.107666",
+   "id": "https://openalex.org/W4411104628",
+   "venue": "Neural Networks",
+   "cites": 5,
+   "abstract": ""
+  },
+  {
+   "title": "Towards Efficient Adversarial Training on Vision Transformers",
+   "year": 2022,
+   "doi": "https://doi.org/10.1007/978-3-031-19778-9_18",
+   "id": "https://openalex.org/W4313182999",
+   "venue": "Lecture notes in computer science",
+   "cites": 65,
+   "abstract": ""
+  },
+  {
+   "title": "Jigsaw-ViT: Learning jigsaw puzzles in vision transformer",
+   "year": 2022,
+   "doi": "https://doi.org/10.1016/j.patrec.2022.12.023",
+   "id": "https://openalex.org/W4313252151",
+   "venue": "Pattern Recognition Letters",
+   "cites": 59,
+   "abstract": "The success of Vision Transformer (ViT) in various computer vision tasks has promoted the ever-increasing prevalence of this convolution-free network. The fact that ViT works on image patches makes it potentially relevant to the problem of jigsaw puzzle solving, which is a classical self-supervised task aiming at reordering shuffled sequential image patches back to their original form. Solving jigsaw puzzle has been demonstrated to be helpful for diverse tasks using Convolutional Neural Networks (CNNs), such as feature representation learning, domain generalization and fine-grained classification. In this paper, we explore solving jigsaw puzzle as a self-supervised auxiliary loss in ViT for image classification, named Jigsaw-ViT. We show two modifications that can make Jigsaw-ViT superior to standard ViT: discarding positional embeddings and masking patches randomly. Yet simple, we find that the proposed Jigsaw-ViT is able to improve on both generalization and robustness over the standard ViT, which is usually rather a trade-off. Numerical experiments verify that adding the jigsaw puzzle branch provides better generalization to ViT on large-scale image classification on ImageNet. Moreover, such auxiliary loss also improves robustness against noisy labels on Animal-10N, Food-101N, and Clothing1M, as well as adversarial examples. Our implementation is available at https://yingyichen-cyy.github.io/Jigsaw-ViT."
+  },
+  {
+   "title": "MedViT: A robust vision transformer for generalized medical image classification",
+   "year": 2023,
+   "doi": "https://doi.org/10.1016/j.compbiomed.2023.106791",
+   "id": "https://openalex.org/W4324144441",
+   "venue": "Computers in Biology and Medicine",
+   "cites": 720,
+   "abstract": ""
+  },
+  {
+   "title": "ODE4ViTRobustness: A tool for understanding adversarial robustness of Vision Transformers",
+   "year": 2022,
+   "doi": "https://doi.org/10.1016/j.simpa.2022.100449",
+   "id": "https://openalex.org/W4311106646",
+   "venue": "Software Impacts",
+   "cites": 7,
+   "abstract": "Understanding the adversarial robustness of Vision Transformers (ViTs) has long been needed since the vulnerability of neural networks hinders their use of it. We present an approach that decomposes the network into submodules and calculates the maximal singular value for each module w.r.t. input, which is a good indication of adversarial robustness. To understand whether Multi-head Self-Attention (MSA) in ViTs contributes to its adversarial robustness, we replace the module with convolutional layers with our decomposing method and conclude that MSA has limited power to defend against adversarial attacks."
+  },
+  {
+   "title": "Exploring the differences in adversarial robustness between ViT- and CNN-based models using novel metrics",
+   "year": 2023,
+   "doi": "https://doi.org/10.1016/j.cviu.2023.103800",
+   "id": "https://openalex.org/W4385359060",
+   "venue": "Computer Vision and Image Understanding",
+   "cites": 28,
+   "abstract": ""
+  },
+  {
+   "title": "Hyper adversarial tuning for boosting adversarial robustness of pretrained large vision transformers",
+   "year": 2025,
+   "doi": "https://doi.org/10.1016/j.patcog.2025.112158",
+   "id": "https://openalex.org/W4412650739",
+   "venue": "Pattern Recognition",
+   "cites": 11,
+   "abstract": ""
+  },
+  {
+   "title": "A Light Recipe to Train Robust Vision Transformers",
+   "year": 2023,
+   "doi": "https://doi.org/10.1109/satml54575.2023.00024",
+   "id": "https://openalex.org/W4378976853",
+   "venue": "IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)",
+   "cites": 101,
+   "abstract": "In this paper, we ask whether Vision Transformers (ViTs) can serve as an underlying architecture for improving the adversarial robustness of machine learning models against evasion attacks. While earlier works have focused on improving Convolutional Neural Networks, we show that also ViTs are highly suitable for adversarial training to achieve competitive performance. We achieve this objective using a custom adversarial training recipe, discovered using rigorous ablation studies on a subset of the ImageNet dataset. The canonical training recipe for ViTs recommends strong data augmentation, in part to compensate for the lack of vision inductive bias of attention modules, when compared to convolutions. We show that this recipe achieves suboptimal performance when used for adversarial training. In contrast, we find that omitting all heavy data augmentation, and adding some additional bag-of-tricks$(\\varepsilon-\\mathbf{warmup}$and larger weight decay), significantly boosts the performance of robust ViTs. We show that our recipe generalizes to different classes of ViT architectures and large-scale models on full ImageNet-1k. Additionally, investigating the reasons for the robustness of our models, we show that it is easier to generate strong attacks during training when using our recipe and that this leads to better robustness at test time. Finally, we further study one consequence of adversarial training by proposing a way to quantify the semantic nature of adversarial perturbati"
+  },
+  {
+   "title": "Mixup Virtual Adversarial Training for Robust Vision Transformers",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/tbdata.2024.3453754",
+   "id": "https://openalex.org/W4402187042",
+   "venue": "IEEE Transactions on Big Data",
+   "cites": 3,
+   "abstract": "Inspired by the success of transformers in natural language processing, vision transformers have been proposed to address a wide range of computer vision tasks, such as image classification, object detection and image segmentation, and they have achieved very promising performance. However, the robustness of vision transformers has been relatively under-explored. Recent studies have revealed that pre-trained vision transformers are also vulnerable to white-box adversarial attacks on the downstream image classification tasks. The adversarial attacks (e.g., FGSM and PGD) designed for convolutional neural networks (CNNs) can also cause severe performance drop for vision transformers. In this paper, we evaluate the robustness of vision transformers fine-tuned with the off-the-shelf methods under adversarial attacks on CIFAR-10 and CIFAR-100 and further propose a data-augmented virtual adversarial training approach called MixVAT, which is able to enhance the robustness of pre-trained vision transformers against adversarial attacks on the downstream tasks with the unlabelled data. Extensive results on multiple datasets demonstrate the superiority of our approach over baselines on adversarial robustness, without compromising generalization ability of the model."
+  },
+  {
+   "title": "Deeper Insights into the Robustness of ViTs towards Common Corruptions",
+   "year": 2022,
+   "doi": "https://doi.org/10.48550/arxiv.2204.12143",
+   "id": "https://openalex.org/W4292720242",
+   "venue": "arXiv",
+   "cites": 18,
+   "abstract": "With Vision Transformers (ViTs) making great advances in a variety of computer vision tasks, recent literature have proposed various variants of vanilla ViTs to achieve better efficiency and efficacy. However, it remains unclear how their unique architecture impact robustness towards common corruptions. In this paper, we make the first attempt to probe into the robustness gap among ViT variants and explore underlying designs that are essential for robustness. Through an extensive and rigorous benchmarking, we demonstrate that simple architecture designs such as overlapping patch embedding and convolutional feed-forward network (FFN) can promote the robustness of ViTs. Moreover, since training ViTs relies heavily on data augmentation, whether previous CNN-based augmentation strategies that are targeted at robustness purposes can still be useful is worth investigating. We explore different data augmentation on ViTs and verify that adversarial noise training is powerful while fourier-domain augmentation is inferior. Based on these findings, we introduce a novel conditional method of generating dynamic augmentation parameters conditioned on input images, offering state-of-the-art robustness towards common corruptions."
+  },
+  {
+   "title": "Exploring Corruption Robustness: Inductive Biases in Vision Transformers and MLP-Mixers",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2106.13122",
+   "id": "https://openalex.org/W3173494152",
+   "venue": "arXiv",
+   "cites": 25,
+   "abstract": "Recently, vision transformers and MLP-based models have been developed in order to address some of the prevalent weaknesses in convolutional neural networks. Due to the novelty of transformers being used in this domain along with the self-attention mechanism, it remains unclear to what degree these architectures are robust to corruptions. Despite some works proposing that data augmentation remains essential for a model to be robust against corruptions, we propose to explore the impact that the architecture has on corruption robustness. We find that vision transformer architectures are inherently more robust to corruptions than the ResNet-50 and MLP-Mixers. We also find that vision transformers with 5 times fewer parameters than a ResNet-50 have more shape bias. Our code is available to reproduce."
+  },
+  {
+   "title": "Evaluating and enhancing the robustness of vision transformers against adversarial attacks in medical imaging",
+   "year": 2024,
+   "doi": "https://doi.org/10.1007/s11517-024-03226-5",
+   "id": "https://openalex.org/W4403764249",
+   "venue": "Medical & Biological Engineering & Computing",
+   "cites": 22,
+   "abstract": ""
+  },
+  {
+   "title": "Adversarial Token Attacks on Vision Transformers",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2110.04337",
+   "id": "https://openalex.org/W3207101810",
+   "venue": "arXiv",
+   "cites": 30,
+   "abstract": "Vision transformers rely on a patch token based self attention mechanism, in contrast to convolutional networks. We investigate fundamental differences between these two families of models, by designing a block sparsity based adversarial token attack. We probe and analyze transformer as well as convolutional models with token attacks of varying patch sizes. We infer that transformer models are more sensitive to token attacks than convolutional models, with ResNets outperforming Transformer models by up to $\\sim30\\%$ in robust accuracy for single token attacks."
+  },
+  {
+   "title": "Adversarial attacks and adversarial robustness in computational pathology",
+   "year": 2022,
+   "doi": "https://doi.org/10.1038/s41467-022-33266-0",
+   "id": "https://openalex.org/W4298001211",
+   "venue": "Nature Communications",
+   "cites": 179,
+   "abstract": "Artificial Intelligence (AI) can support diagnostic workflows in oncology by aiding diagnosis and providing biomarkers directly from routine pathology slides. However, AI applications are vulnerable to adversarial attacks. Hence, it is essential to quantify and mitigate this risk before widespread clinical use. Here, we show that convolutional neural networks (CNNs) are highly susceptible to white- and black-box adversarial attacks in clinically relevant weakly-supervised classification tasks. Adversarially robust training and dual batch normalization (DBN) are possible mitigation strategies but require precise knowledge of the type of attack used in the inference. We demonstrate that vision transformers (ViTs) perform equally well compared to CNNs at baseline, but are orders of magnitude more robust to white- and black-box attacks. At a mechanistic level, we show that this is associated with a more robust latent representation of clinically relevant categories in ViTs compared to CNNs. Our results are in line with previous theoretical studies and provide empirical evidence that ViTs are robust learners in computational pathology. This implies that large-scale rollout of AI models in computational pathology should rely on ViTs rather than CNN-based classifiers to provide inherent protection against perturbation of the input data, especially adversarial attacks."
+  },
+  {
+   "title": "Comparative Analysis of Adversarial Robustness Across CNN, VGG19, and Vision Transformer Architectures Using Multiple Defense Strategies",
+   "year": 2026,
+   "doi": "https://doi.org/10.30812/matrik.v25i3.6433",
+   "id": "https://openalex.org/W7171982966",
+   "venue": "Matrik Jurnal Manajemen Teknik Informatika dan Rekayasa Komputer",
+   "cites": 0,
+   "abstract": "This study aims to systematically evaluate the adversarial robustness of Convolutional Neural Network (CNN), VGG19, and Vision Transformer (ViT) architectures for chest X-ray classification. Specifically,this study aims to determine the relative influence of model architectures and defense strategies under identical experimental conditions The research method: All three architectures were evaluated using a chest X-ray dataset under white-box attacks using the Fast Gradient Sign Method (FGSM) and the Iterative Fast Gradient Sign Method (IFGSM), with perturbation levels ranging from ε = 0.00 to 0.30. Five defense strategies-Adversarial Training, Adversarial Distillation, TRADES, MART, and Adversarial Weight Perturbation (AWP)-were compared to a baseline without defenses within a unified experimental framework. Differences between defense methods were assessed using the Friedman test. The results showed that without defenses, all models experienced substantial performance degradation, with IFGSM causing a more severe degradation than FGSM. Under FGSM attacks, VGG19 demonstrated the most consistent resilience across defense strategies. Under IFGSM attacks, ViT combined with Adversarial Training achieved the strongest resilience. Defense effectiveness varied across architectures, and no single defense consistently performed best. Friedman’s test identified significant differences between defense methods for FGSM and IFGSM attacks across all architectures (p < 0.001). The study con"
+  },
+  {
+   "title": "Patch Group-based Hide-and-Seek for Corruption Robustness of Vision Transformer",
+   "year": 2025,
+   "doi": "https://doi.org/10.9717/kmms.2025.28.8.913",
+   "id": "https://openalex.org/W4414309052",
+   "venue": "Journal of Korea Multimedia Society",
+   "cites": 0,
+   "abstract": "Various data augmentation techniques have been proposed in Convolutional Neural Networks (CNNs) to enhance their generalization ability. However, it remains unclear whether these techniques are equally beneficial in Vision Transformer (ViT). In this paper, we 1) identify the limitations that three augmentation methods−Random Erasing, Random Erasing in the Frequency domain (REF), and Hide-and-Seek−which have been proven effective in CNNs, fail to yield meaningful performance gains in ViT, and 2) propose a novel augmentation method, Patch Group-based Hide-and-Seek, which aligns with the architectural characteristics of ViT and improves robustness against corrupted input images. The main idea is to leverage the patch-based image processing of ViT by grouping spatially adjacent nx n patches within the image and randomly hiding each group. Experimental results using the ViT-B/16 model on CIFAR-10 and CIFAR-100 demonstrate that applying 3x3 patch grouping reduces corruption error by up to 0.335% and 0.220%, respectively, compared to the baseline. These findings highlight the effectiveness of patch-based data augmentation strategies in ViT and their contribution to improving robustness against corrupted datasets."
+  },
+  {
+   "title": "Intriguing Properties of Vision Transformers",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2105.10497",
+   "id": "https://openalex.org/W3164024107",
+   "venue": "Monash University Research Portal (Monash University)",
+   "cites": 943,
+   "abstract": "Vision transformers (ViT) have demonstrated impressive performance across various machine vision problems. These models are based on multi-head self-attention mechanisms that can flexibly attend to a sequence of image patches to encode contextual cues. An important question is how such flexibility in attending image-wide context conditioned on a given patch can facilitate handling nuisances in natural images e.g., severe occlusions, domain shifts, spatial permutations, adversarial and natural perturbations. We systematically study this question via an extensive set of experiments encompassing three ViT families and comparisons with a high-performing convolutional neural network (CNN). We show and analyze the following intriguing properties of ViT: (a) Transformers are highly robust to severe occlusions, perturbations and domain shifts, e.g., retain as high as 60% top-1 accuracy on ImageNet even after randomly occluding 80% of the image content. (b) The robust performance to occlusions is not due to a bias towards local textures, and ViTs are significantly less biased towards textures compared to CNNs. When properly trained to encode shape-based features, ViTs demonstrate shape recognition capability comparable to that of human visual system, previously unmatched in the literature. (c) Using ViTs to encode shape representation leads to an interesting consequence of accurate semantic segmentation without pixel-level supervision. (d) Off-the-shelf features from a single ViT mode"
+  }
+ ],
+ "qid": "Q4a-OA",
+ "db": "openalex",
+ "q": "(\"vision transformer\" OR ViT OR ConvNeXt) AND (CNN OR convolutional) AND robustness AND (JPEG OR compression OR corruption OR adversarial)",
+ "date": "2026-12-09"
+}

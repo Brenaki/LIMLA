@@ -1,0 +1,370 @@
+{
+ "count": 326,
+ "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28%22audio+spectrogram+transformer%22+OR+Whisper+OR+PANNs+OR+CNN14%29+AND+%28robustness+OR+adversarial%29+AND+%28compression+OR+codec+OR+MP3+OR+noise%29%2Cpublication_year%3A2016-2026&per-page=40&sort=relevance_score%3Adesc",
+ "results": [
+  {
+   "title": "A Lightweight Audio Spectrogram Transformer for Robust Pump Anomaly Detection",
+   "year": 2026,
+   "doi": "https://doi.org/10.3390/machines14010114",
+   "id": "https://openalex.org/W7124827483",
+   "venue": "Machines",
+   "cites": 6,
+   "abstract": "Industrial pumps are critical components in manufacturing and process plants, where early acoustic anomaly detection is essential for preventing unplanned downtime and reducing maintenance costs. In practice, however, strong background noise, severe class imbalance between rare faults and abundant normal data, and the limited computing resources of edge devices make reliable deployment challenging. In this work, a lightweight Audio Spectrogram Transformer (Tiny-AST) is proposed for robust pump anomaly detection under imbalanced supervision. Building on the Audio Spectrogram Transformer, the internal Transformer encoder is redesigned by jointly reducing the embedding dimension, depth, and number of attention heads, and combined with a class frequency-based balanced sampling strategy and time–frequency masking augmentation. Experiments on the pump subset of the MIMII dataset across three SNR levels (−6 dB, 0 dB, 6 dB) demonstrate that Tiny-AST achieves an effective trade-off between computational efficiency and noise robustness. With 1.01 M parameters and 1.68 GFLOPs, it maintains superior performance under heavy noise (−6 dB) compared to ultra-lightweight CNNs (MobileNetV3) and offers significantly lower computational cost than standard compact baselines (ResNet18, EfficientNet-B0). Furthermore, comparisons highlight the performance gains of this lightweight supervised approach over traditional unsupervised benchmarks (e.g., autoencoders, GANs) by effectively leveraging scarce"
+  },
+  {
+   "title": "Contrastive Audio Spectrogram Transformer for Robust Recognition of Environmental Acoustic Signals",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/icmnwc66779.2025.11354432",
+   "id": "https://openalex.org/W7125955605",
+   "venue": "International Conference on Mobile Networks and Wireless Communications (ICMNWC)",
+   "cites": 1,
+   "abstract": "In recent years, environmental sound classification has become an essential component in intelligent urban monitoring systems, smart infrastructure, and public noise analysis. However, this task remains difficult due to temporal fluctuations, spectral similarity across classes and background noise interference which lead to reduced model consistency. To overcome these challenges, this research proposes Contrastive-Audio-Spectrogram-Transformer (CAST) framework designed for robust acoustic signal recognition. Initially, data is collected from UrbanSound8K dataset and preprocessed by using normalization and Short Time Fourier Transform (STFT) which converts time-domain audio into time-frequency representation by enabling clearer spectral pattern recognition and superior noise-robust feature extraction. Then, features are extracted by using Mel-Frequency Cepstral Coefficients (MFCC) which models human auditory perception by emphasizing perceptually important frequencies, enabling compact, discriminative feature representation for acoustic signals. Finally, the recognition is done by using C-AST which applies attention-based spectrogram modeling with contrastive learning to align temporal-frequency patterns by enhancing class separability and improving recognition performance. The proposed C-AST achieved better results in terms of accuracy (97%), precision (98%), recall (97%) and F1-score (97%) when compared with existing models."
+  },
+  {
+   "title": "Robust Audio Spectrogram Transformer for Sound Source Localization in Noisy Environments",
+   "year": 2025,
+   "doi": "https://doi.org/10.9708/jksci.2025.30.10.033",
+   "id": "https://openalex.org/W4415977781",
+   "venue": "Journal of the Korea Society of Computer and Information",
+   "cites": 0,
+   "abstract": "Conventional sound source localization methods suffer from significant accuracy degradation in low SNR (Signal-to-Noise Ratio) environments. In this paper, we propose a sound source localization model based on an audio spectrogram transformer, which takes GCC (Generalized Cross Correlation) features extracted from multichannel audio signals as input. The proposed model was evaluated under various indoor environments and SNR conditions, and its performance was compared with conventional GCC-PHAT (Generalized Cross Correlation – Phase Transform) and MUSIC (MUltiple SIgnal Classification) algorithms. Experimental results show that the proposed model achieves superior performance, with a mean angular error of 10.0163°, a mean distance error of 0.1626, and a RMSE (Root Mean Square Error) of 0.89 in a 5 m × 5 m × 5 m environment, even at 0 dB SNR. Additionally, the model demonstrates robust performance under changes in room size and noise conditions. This study demonstrates that transformer-based models can be effectively applied to achieve reliable sound source localization in noisy environments."
+  },
+  {
+   "title": "Synthetic speech attribution using self supervised audio spectrogram transformer",
+   "year": 2023,
+   "doi": "https://doi.org/10.2352/ei.2023.35.4.mwsf-372",
+   "id": "https://openalex.org/W4362684594",
+   "venue": "Electronic Imaging",
+   "cites": 21,
+   "abstract": "The ability to synthesize convincing human speech has become easier due to the availability of speech generation tools. This necessitates the development of forensics methods that can authenticate and attribute speech signals. In this paper, we examine a speech attribution task, which identifies the origin of a speech signal. Our proposed method known as Synthetic Speech Attribution Transformer (SSAT) converts speech signals into mel spectrograms and uses a self-supervised pretrained transformer for attribution. This transformer is pretrained on two large publicly available audio datasets: Audio Set and LibriSpeech. We finetune the pretrained transformer on three speech attribution datasets: the DARPA SemaFor Audio Attribution dataset, the ASVspoof2019 dataset, and the 2022 IEEE SP Cup dataset. SSAT achieves high closed-set accuracy on all datasets (99.8% on ASVspoof2019 dataset, 96.3% on SP Cup dataset, and 93.4% on DARPA SemaFor Audio Attribution dataset). We also investigate the method’s ability to generalize to unknown speech generation methods (open-set scenario). SSAT has high performance, achieving an open-set accuracy of 90.2% on the ASVspoof2019 dataset and 88.45% on DARPA SemaFor Audio Attribution dataset. Finally, we show that our approach is robust to typical compression rates used by YouTube for speech signals."
+  },
+  {
+   "title": "There is more than one kind of robustness: Fooling Whisper with adversarial examples",
+   "year": 2023,
+   "doi": "https://doi.org/10.21437/interspeech.2023-1105",
+   "id": "https://openalex.org/W4385822685",
+   "venue": "Interspeech (USB)",
+   "cites": 32,
+   "abstract": "Whisper is a recent Automatic Speech Recognition (ASR) model displaying impressive robustness to both out-of-distribution inputs and random noise. In this work, we show that this robustness does not carry over to adversarial noise. We generate very small input perturbations with Signal Noise Ratio of up to 45dB, with which we can degrade Whisper performance dramatically, or even transcribe a target sentence of our choice. We also show that by fooling the Whisper language detector we can very easily degrade the performance of multilingual models. These vulnerabilities of a widely popular open-source model have practical security implications, and emphasize the need for adversarially robust ASR."
+  },
+  {
+   "title": "MR-CA-AST: A Multi-Resolution ChannelAttention Audio Spectrogram Transformer for Robust Drone Acoustic Detection",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/iciip68302.2025.11346177",
+   "id": "https://openalex.org/W7125578068",
+   "venue": "International Conference on Image Information Processing (ICIIP)",
+   "cites": 0,
+   "abstract": "The rapid proliferation of unmanned aerial vehicles has created new challenges in surveillance, defence, and air-traffic safety. Conventional radar or vision-based systems fall short under poor lighting, occlusion, or low radar cross-section, hence motivating the need for acoustic detection. Drone rotors generate unique harmonic and broadband signatures that can be captured through microphones, but these signals are easily masked by ambient environmental noise. We propose MR-CA-AST, a Multi-Resolution Channel-Attention Audio Spectrogram Transformer that effectively combines local convolutional denoising and global Transformer-based temporal modelling. The model employs two convolutional branches running on high and low-resolution Melspectrograms, further empowered by a channel-attention mechanism suppressing irrelevant frequency bands. The combined embeddings are then tokenised using patch embedding and processed by a Transformer encoder to learn from long-range temporal correlations. Experimental results on the Drone Audio Detection Samples dataset (DADS) with 180,320 samples show that the proposed architecture attained a test accuracy of 99.57%, F1-score of 0.995, and ROC-AUC of 0.998, outperforming existing CNN, CRNN, and AST baselines. This method exhibits strong robustness under conditions with heterogeneous noise and forms a promising basis for further integration with distributed acoustic sensing systems in covert drone tracking."
+  },
+  {
+   "title": "Whisper-AT: Noise-Robust Automatic Speech Recognizers are Also Strong General Audio Event Taggers",
+   "year": 2023,
+   "doi": "https://doi.org/10.21437/interspeech.2023-2193",
+   "id": "https://openalex.org/W4385807453",
+   "venue": "Interspeech (USB)",
+   "cites": 178,
+   "abstract": "In this paper, we focus on Whisper, a recent automatic speech recognition model trained with a massive 680k hour labeled speech corpus recorded in diverse conditions. We first show an interesting finding that while Whisper is very robust against real-world background sounds (e.g., music), its audio representation is actually not noise-invariant, but is instead highly correlated to non-speech sounds, indicating that Whisper recognizes speech conditioned on the noise type. With this finding, we build a unified audio tagging and speech recognition model Whisper-AT by freezing the backbone of Whisper, and training a lightweight audio tagging model on top of it. With <1% extra computational cost, Whisper-AT can recognize audio events, in addition to spoken text, in a single forward pass."
+  },
+  {
+   "title": "Noise Robust Whisper Features for Dysarthric Severity-Level Classification",
+   "year": 2023,
+   "doi": "https://doi.org/10.1007/978-3-031-45170-6_74",
+   "id": "https://openalex.org/W4388677733",
+   "venue": "Lecture notes in computer science",
+   "cites": 15,
+   "abstract": ""
+  },
+  {
+   "title": "Analisis Ketahanan Lightweight Audio Spectrogram Transformer pada Identifikasi Pembicara Kondisi Berderau",
+   "year": 2026,
+   "doi": "https://doi.org/10.14421/jiska.6170",
+   "id": "https://openalex.org/W7163393739",
+   "venue": "JISKA (Jurnal Informatika Sunan Kalijaga)",
+   "cites": 0,
+   "abstract": "The use of deep learning models for speaker identification on devices with limited computational resources requires significant architectural optimization. This study evaluates the performance and robustness of the Lightweight Audio Spectrogram Transformer (AST) architecture, which has been extremely compressed to 570,536 parameters. The proposed method uses low-resolution Mel-Spectrogram representations (64x64 pixels) as input for a global self-attention mechanism. Testing was conducted using a 5-Fold Cross Validation scheme on a dataset injected with non-stationary environmental noise from the ESC-50 corpus at various Signal-to-Noise Ratio (SNR) levels. Experimental results show that under ideal conditions, the model achieves a solid average validation accuracy of 70.86% ± 2.69% with a Macro Average F1-score of 0.68 ± 0.03. However, the model’s performance degrades sharply to 17.61% at an SNR of 5 dB and drops to 9.21% under extreme conditions at an SNR of 0 dB. These findings reveal a critical trade-off where radical parameter compression leads to the loss of spectral feature redundancy that acts as an implicit noise filter. This study concludes that while lightweight Transformer mechanisms are highly efficient for Edge AI, the integration of pre-processing modules or noise-robust training strategies is an absolute necessity to maintain identification integrity in noisy real-world environments."
+  },
+  {
+   "title": "Noise Robust Whisper Features for Dysarthric Automatic Speech Recognition",
+   "year": 2024,
+   "doi": "https://doi.org/10.21437/odyssey.2024-31",
+   "id": "https://openalex.org/W4400615995",
+   "venue": "The Speaker and Language Recognition Workshop (Odyssey)",
+   "cites": 7,
+   "abstract": "Dysarthria, a speech disorder stemming from difficulties in controlling the relevant muscles, presents formidable challenges to effective communication. This study proposes an Automatic Speech Recognition (ASR) system that uses the encoder of Whisper model to extract features from audio files containing a single utterance of word and passes it to the classifier model for identification. This transfer learning approach builds a speaker-independent dysarthric ASR system by employing features obtained from the Whisper encoder module into three classifier models - LSTM, Bi-LSTM, and Bi-GRU. The whisper feature set achieved high accuracy of 71.55% when used with BiGRU model, surpassing relatively the best average accuracy achieved by speaker-adaptive ASR system of Speech Vision. Robustness of these models was analyzed against AWGN and babble noise at various SNR levels. The performance degradation is significantly less for proposed Whisper features than state-of-the-art wav2vec2.0 model."
+  },
+  {
+   "title": "Geometry-Aware Optimization for Respiratory Sound Classification: Enhancing Sensitivity with SAM-Optimized Audio Spectrogram Transformers",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2512.22564",
+   "id": "https://openalex.org/W7117655182",
+   "venue": "arXiv",
+   "cites": 2,
+   "abstract": "Respiratory sound classification is hindered by the limited size, high noise levels, and severe class imbalance of benchmark datasets like ICBHI 2017. While Transformer-based models offer powerful feature extraction capabilities, they are prone to overfitting and often converge to sharp minima in the loss landscape when trained on such constrained medical data. To address this, we introduce a framework that enhances the Audio Spectrogram Transformer (AST) using Sharpness-Aware Minimization (SAM). Instead of merely minimizing the training loss, our approach optimizes the geometry of the loss surface, guiding the model toward flatter minima that generalize better to unseen patients. We also implement a weighted sampling strategy to handle class imbalance effectively. Our method achieves a state-of-the-art score of 68.10% on the ICBHI 2017 dataset, outperforming existing CNN and hybrid baselines. More importantly, it reaches a sensitivity of 68.31%, a crucial improvement for reliable clinical screening. Further analysis using t-SNE and attention maps confirms that the model learns robust, discriminative features rather than memorizing background noise."
+  },
+  {
+   "title": "A Study On Incorporating Whisper For Robust Speech Assessment",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/icme57554.2024.10688047",
+   "id": "https://openalex.org/W4402981815",
+   "venue": "IEEE International Conference on Multimedia and Expo (ICME)",
+   "cites": 52,
+   "abstract": "This research introduces an enhanced version of the multi-objective speech assessment model–MOSA-Net+, by leveraging the acoustic features from Whisper, a large-scaled weakly supervised model. We first investigate the effectiveness of Whisper in deploying a more robust speech assessment model. After that, we explore combining representations from Whisper and SSL models. The experimental results reveal that Whisper’s embedding features can contribute to more accurate prediction performance. Moreover, combining the embedding features from Whisper and SSL models only leads to marginal improvement. As compared to intrusive methods, MOSA-Net, and other SSL-based speech assessment models, MOSA-Net+ yields notable improvements in estimating subjective quality and intelligibility scores across all evaluation metrics in Taiwan Mandarin Hearing In Noise test - Quality & Intelligibility (TMHINT-QI) dataset. To further validate its robustness, MOSA-Net+ was tested in the noisy-and-enhanced track of the VoiceMOS Challenge 2023, where it obtained the top-ranked performance among nine systems."
+  },
+  {
+   "title": "Noise-robust detection of whispering in telephone calls using deep neural networks",
+   "year": 2016,
+   "doi": "https://doi.org/10.1109/eusipco.2016.7760661",
+   "id": "https://openalex.org/W2561149261",
+   "venue": "European Signal Processing Conference (EUSIPCO)",
+   "cites": 2,
+   "abstract": "Detection of whispered speech in the presence of high levels of background noise has applications in fraudulent behaviour recognition. For instance, it can serve as an indicator of possible insider trading. We propose a deep neural network (DNN)-based whispering detection system, which operates on both magnitude and phase features, including the group delay feature from all-pole models (APGD). We show that the APGD feature outperforms the conventional ones. Trained and evaluated on the collected diverse dataset of whispered and normal speech with emulated phone line distortions and significant amounts of added background noise, the proposed system performs with accuracies as high as 91.8%."
+  },
+  {
+   "title": "Toward noise-robust whisper keyword spotting on headphones with in-earcup microphone and curriculum learning",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/icassp49660.2025.10890176",
+   "id": "https://openalex.org/W4408355212",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 1,
+   "abstract": "The expanding feature set of modern headphones puts a challenge on the design of their control interface. Users may want to separately control each feature or quickly switch between modes that activate different features. Traditional approach of physical buttons may no longer be feasible when the feature set is large. Keyword spotting with voice commands is a promising solution to the issue. Most existing methods of keyword spotting only support commands spoken in a regular voice. However, regular voice may not be desirable in quiet places or public settings. In this paper, we investigate the problem of on-device keyword spotting in whisper voice and explore approaches to improve noise robustness. We leverage the inner microphone on noise-cancellation headphones as an additional source of voice input. We also design a curriculum learning strategy that gradually increases the proportion of whisper keywords during training. We demonstrate through experiments that the combination of multi-microphone processing and curriculum learning could improve F1 score of whisper keyword spotting by up to 15% in noisy conditions."
+  },
+  {
+   "title": "Noise-Robust AV-ASR Using Visual Features both in the Whisper Encoder and Decoder",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/icassp55912.2026.11463167",
+   "id": "https://openalex.org/W7155065514",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 3,
+   "abstract": "In audiovisual automatic speech recognition (AV-ASR) systems, information fusion of visual features in a pre-trained ASR has been proven as a promising method to improve noise robustness. In this work, based on the prominent Whisper ASR, first, we propose a simple and effective visual fusion method—use of visual features both in encoder and decoder (dual-use)—to learn the audiovisual interactions in the encoder and to weigh modalities in the decoder. Second, we compare visual fusion methods in Whisper models of various sizes. Our proposed dual-use method shows consistent noise robustness improvement, e.g., a 35% relative improvement (WER: 4.41% vs. 6.83%) based on Whisper small, and a 57% relative improvement (WER: 4.07% vs. 9.53%) based on Whisper medium, compared to typical reference middle fusion in babble noise with a signal-to-noise ratio (SNR) of 0dB. Third, we conduct ablation studies examining the impact of various module designs and fusion options. Fine-tuned on 1929 hours of audiovisual data, our dual-use method using Whisper medium achieves 4.08% (MUSAN babble noise) and 4.43% (NoiseX babble noise) average WER across various SNRs, thereby establishing a new state-of-the-art in noisy conditions on the LRS3 AV-ASR benchmark. Our code is at GitHub1."
+  },
+  {
+   "title": "Utilizing Reinforcement Learning for Noise-Robust Fine-Tuning of Whisper for Automatic Speech Recognition",
+   "year": 2026,
+   "doi": "https://doi.org/10.1007/978-3-032-27563-9_31",
+   "id": "https://openalex.org/W7167817174",
+   "venue": "Lecture notes in networks and systems",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "title": "Injecting Visual Features into Whisper for Parameter-Efficient Noise-Robust Audio-Visual Speech Recognition",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/icassp49660.2025.10888331",
+   "id": "https://openalex.org/W4408355499",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 5,
+   "abstract": "Audio-visual speech recognition (AVSR) aims to enhance the robustness of an automatic speech recognition (ASR) systems by incorporating visual information from lip movements, especially in challenging noisy environments. Nevertheless, most current approaches either involve training from scratch or fully finetuning a pre-trained model, both of which incur significant computational costs and are often impractical for large-scale speech foundation models. This gap highlights the need for more efficient methods to leverage visual and acoustic information in AVSR tasks. To address this challenge, we propose AVWhisper, a parameter-efficient model that integrates visual and acoustic representations by injecting visual features from the AV-HuBERT encoder into the pre-trained Whisper model. Our approach leverages the existing attention mechanisms in Whisper to facilitate cross-modal interaction and integrates auxiliary visual information through lightweight adapters based on Low-Rank Adaptation (LoRA) and prompt-based techniques. Furthermore, a two-phase training strategy is adopted to effectively handle cross-domain differences and visual information injection problems respectively. Extensive experiments on the LRS3-TED dataset demonstrate that AVWhisper consistently outperforms state-of-the-art methods across various noise conditions, offering a more efficient and scalable solution for audio-visual speech recognition."
+  },
+  {
+   "title": "WhisperVC-AV: Audio-Visual Content Restoration for Noise-Robust Whisper-to-Normal Voice Conversion",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2609.32843",
+   "id": "https://openalex.org/W7214764988",
+   "venue": "arXiv",
+   "cites": 0,
+   "abstract": "Environmental noise obscures the content cues needed for whisper-to-normal conversion. We propose WhisperVC-AV, which restores acoustic content features while leaving the original WhisperVC conversion module unchanged. Its context-guided restoration module combines temporal acoustic context with synchronized lip features through attention and gated residual correction. Experiments on AISHELL6-Whisper show lower character error rates (CERs) than WhisperVC across three ASR systems, on clean speech and under all six signal-to-noise ratio (SNR) conditions with MUSAN noise. The largest gains occur at 0 dB SNR, where Qwen3-ASR CER falls from 36.29% to 28.88%. WhisperVC-AV also improves predicted speech quality while maintaining speaker similarity. The CER gains extend to unseen background noise without retraining, while visual controls support the use of utterance-specific lip cues. Audio examples are available on our demo page."
+  },
+  {
+   "title": "AMGAN: Adversarial Distribution Alignment of Acoustic Posteriors for Noise-Robust Automatic Speech Recognition",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/access.2026.3713469",
+   "id": "https://openalex.org/W7168337748",
+   "venue": "IEEE Access",
+   "cites": 0,
+   "abstract": "Automatic speech recognition (ASR) systems trained on clean speech often experience significant performance degradation when deployed in noisy acoustic environments. Existing approaches to improving robustness, such as speech enhancement and feature normalization, mainly operate at the signal or feature level and do not directly address the sensitivity of the acoustic model itself to noise. In this paper, we introduce AMGAN, a generative adversarial acoustic modeling framework designed to improve noise robustness at the acoustic model level. In the proposed approach, a clean-trained acoustic model is used as the generator to produce phoneme posterior distributions from noisy speech, while a discriminator encourages these outputs to align with oracle posteriors obtained from clean speech. In contrast to conventional GAN-based enhancement methods and teacher–student approaches that typically rely on point-wise supervision, AMGAN performs alignment at the distribution level in the posterior-probability space, allowing the model to learn representations that are more stable under noisy conditions. Experimental results on the TIMIT dataset show consistent improvements across MLP, RNN, and LSTM acoustic models, with the LSTM achieving absolute WER reductions of 3.4% and 2.7% under white and babble noise, respectively. On the larger LibriSpeech corpus, AMGAN outperforms both clean-only and multi-condition training baselines while maintaining competitive performance on clean speech. "
+  },
+  {
+   "title": "Robustness of Whisper Features for Infant Cry Classification",
+   "year": 2023,
+   "doi": "https://doi.org/10.1007/978-3-031-48312-7_34",
+   "id": "https://openalex.org/W4388878570",
+   "venue": "Lecture notes in computer science",
+   "cites": 4,
+   "abstract": ""
+  },
+  {
+   "title": "A Robust System for Distinguishing Natural and Whispered Speech",
+   "year": 2025,
+   "doi": "https://doi.org/10.1007/978-3-031-94280-8_14",
+   "id": "https://openalex.org/W4413281212",
+   "venue": "Lecture notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "title": "Generative adversarial networks for whispered to voiced speech conversion: a comparative study",
+   "year": 2024,
+   "doi": "https://doi.org/10.1007/s10772-024-10161-1",
+   "id": "https://openalex.org/W4403656700",
+   "venue": "International Journal of Speech Technology",
+   "cites": 8,
+   "abstract": "Generative Adversarial Networks (GANs) have demonstrated promising results as end-to-end models for whispered to voiced speech conversion. Leveraging non-autoregressive systems like GANs capable of performing conditional waveform generation eliminates the need for separate models to estimate voiced speech features, and leads to faster inference compared to autoregressive methods. This study aims to identify the optimal GAN architecture for the whispered to voiced speech conversion task by comparing six state-of-the-art models. Furthermore, we present a method for evaluating the preservation of speaker identity and local accent, using embeddings obtained from speaker- and language identification systems. Our experimental results show that building the speech conversion system based on the HiFi-GAN architecture yields the best objective evaluation scores, outperforming the baseline by $$\\sim$$ ∼ 9% relative using frequency-weighted Signal-to-Noise Ratio and Log Likelihood Ratio, as well as by $$\\sim$$ ∼ 29% relative using Root Mean Squared Error. In subjective tests, HiFi-GAN yielded a mean opinion score of 2.9, significantly outperforming the baseline with a score of 1.4. Furthermore, HiFi-GAN enhanced ASR performance and preserved speaker identity and accent, with correct language detection rates of up to $$\\sim$$ ∼ 98%."
+  },
+  {
+   "title": "Whisper-Aware LLM: Self-Supervised Uncertainty Learning for Robust Whispered Speech Recognition",
+   "year": 2026,
+   "doi": "https://doi.org/10.21437/interspeech.2026-879",
+   "id": "https://openalex.org/W7202295867",
+   "venue": "Interspeech (USB)",
+   "cites": 0,
+   "abstract": "The signal ambiguity of whispered speech drives ASR systems toward two opposing failure modes: failing to capture whispered speech or hallucinatory transcription of noise. This paper introduces the Whisper-Aware LLM, a framework that teaches an Audio-LLM to perceive and react to this uncertainty. Our model develops an intrinsic self-awareness by learning to quantify the physical deficiencies of acoustic signals through targeted self-supervised tasks. This learned uncertainty is then operationalized via a novel Confidence-Fused Decoding mechanism, which provides both high-level instructions and frame-level attention modulation to the LLM decoder. Our experiments confirm the effectiveness of this approach. The model sets a new state-of-the-art on whispered speech with a 17% relative CER reduction on AISHELL6-Whisper. At the same time, it directly addresses the reliability trade-off, with hallucination rates dropping from over 25% to 4.5%."
+  },
+  {
+   "title": "Automated Speech-To-Text Captioning for Videos and Noise Robustness Analysis Using OpenAI Whisper: A Performance and Enhancement Study",
+   "year": 2026,
+   "doi": "https://doi.org/10.1007/978-3-032-00972-2_31",
+   "id": "https://openalex.org/W7117967290",
+   "venue": "Lecture notes in networks and systems",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "title": "LyricWhiz: Robust Multilingual Zero-shot Lyrics Transcription by Whispering to ChatGPT",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2306.17103",
+   "id": "https://openalex.org/W4382766521",
+   "venue": "arXiv",
+   "cites": 24,
+   "abstract": "We introduce LyricWhiz, a robust, multilingual, and zero-shot automatic lyrics transcription method achieving state-of-the-art performance on various lyrics transcription datasets, even in challenging genres such as rock and metal. Our novel, training-free approach utilizes Whisper, a weakly supervised robust speech recognition model, and GPT-4, today's most performant chat-based large language model. In the proposed method, Whisper functions as the \"ear\" by transcribing the audio, while GPT-4 serves as the \"brain,\" acting as an annotator with a strong performance for contextualized output selection and correction. Our experiments show that LyricWhiz significantly reduces Word Error Rate compared to existing methods in English and can effectively transcribe lyrics across multiple languages. Furthermore, we use LyricWhiz to create the first publicly available, large-scale, multilingual lyrics transcription dataset with a CC-BY-NC-SA copyright license, based on MTG-Jamendo, and offer a human-annotated subset for noise level estimation and evaluation. We anticipate that our proposed method and dataset will advance the development of multilingual lyrics transcription, a challenging and emerging task."
+  },
+  {
+   "title": "Exceptional-surface-enhanced rotation sensing with robustness in a whispering-gallery-mode microresonator",
+   "year": 2021,
+   "doi": "https://doi.org/10.1103/physreva.104.033505",
+   "id": "https://openalex.org/W3198340158",
+   "venue": "Physical Review A",
+   "cites": 35,
+   "abstract": "Traditional optical gyroscopes rely on the Sagnac effect that the resonant frequency shift is linear with the rotation rate. Recently, optical gyroscopes operating near an exceptional point (EP) have been extensively investigated to improve the response to rotation. However, the high-performance implementation of this kind of gyroscope requires strict conditions, which restrict the practical application of these devices. In this paper, a non-Hermitian photonic configuration based on a single resonator is proposed to establish an exceptional surface (EP surface) constructed of numerous EPs. It is demonstrated theoretically that rotation-induced frequency splitting in our configuration is four orders of magnitude higher than that in the traditional gyroscope. We also investigate the shot-noise-limited minimum detectable rotation rate compared to the conventional gyroscope with the same radius and intrinsic loss, when the system is tuned around the EP. This proposed approach attempts to combine robustness with high sensitivity detection of the rotation."
+  },
+  {
+   "title": "A Robust Voiced/Unvoiced Phoneme Classification from Whispered Speech Using the ‘Color’ of Whispered Phonemes and Deep Neural Network",
+   "year": 2017,
+   "doi": "https://doi.org/10.21437/interspeech.2017-1388",
+   "id": "https://openalex.org/W2746097745",
+   "venue": "Interspeech (USB)",
+   "cites": 5,
+   "abstract": "In this work, we propose a robust method to perform frame-level classification of voiced (V) and unvoiced (UV) phonemes from whispered speech, a challenging task due to its voiceless and noise-like nature. We hypothesize that a whispered speech spectrum can be represented as a linear combination of a set of colored noise spectra. A five-dimensional (5D) feature is computed by employing non-negative matrix factorization with a fixed basis dictionary, constructed using spectra of five colored noises. Deep Neural Network (DNN) is used as the classifier. We consider two baseline features-1) Mel Frequency Cepstral Coefficients (MFCC), 2) features computed from a data driven dictionary. Experiments reveal that the features from the colored noise dictionary perform better (on average) than that using the data driven dictionary, with a relative improvement in the average V/UV accuracy of 10.30%, within, and 10.41%, across, data from seven subjects. We also find that the MFCCs and 5D features carry complementary information regarding the nature of voicing decisions in whispered speech. Hence, across all subjects, we obtain a balanced frame-level V/UV classification performance, when MFCC and 5D features are combined, compared to a skewed performance when they are considered separately."
+  },
+  {
+   "title": "Beyond Waveform Robustness: Robust Feature-Vocoder Adversarial Attacks on Automatic Speech Recognition",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2606.05678",
+   "id": "https://openalex.org/W7163667849",
+   "venue": "arXiv",
+   "cites": 1,
+   "abstract": "Automatic speech recognition (ASR) systems have become widely used for multilingual speech-to-text transcription. Their robustness to adversarial attacks has become an important topic for the community. Existing adversarial attacks directly add adversarial noise to the speech audio. However, prior work has shown that existing adversarial attacks face two limitations: they often transfer poorly to black-box ASR systems and are increasingly mitigated by defenses tailored to input-space perturbations. In this work, we propose a Clean-Referenced Feature-Vocoder Attack, a surrogate-based black-box attack that moves the adversarial search space from raw waveforms to self-supervised learning (SSL) representations. To address the transferability limitation, we perturb more generalizable acoustic-phonetic representations rather than low-level waveform samples, reducing dependence on surrogate-specific waveform gradients and encouraging adversarial perturbations that generalize across ASR systems. To bypass different defenses, we shift the adversarial signal from explicit additive waveform noise to SSL feature-space perturbations and reconstruct them through a vocoder into speech-like waveform adversarial signals, making the resulting samples less aligned with waveform-bounded defenses. Extensive experiments show that, when optimized only on raw Whisper-small as a public surrogate model, our attack transfers effectively to black-box ASR models with a +26.6 WER improvement over the SOTA"
+  },
+  {
+   "title": "Speech recognition model robust to battlefield noise",
+   "year": 2024,
+   "doi": "https://doi.org/10.6109/jkiice.2024.28.6.677",
+   "id": "https://openalex.org/W4400264888",
+   "venue": "The Journal of the Korean Institute of Information and Communication Engineering",
+   "cites": 2,
+   "abstract": "Transformer-based speech recognition models have significantly improved speech recognition performance in various environments. These models generally train some data with background noise, enabling them to exhibit superior performance even in a noisy environment. However, their performance noticeably degrades under extreme conditions, such as in battlefield noise environments, where the overwhelming sound of gunfire and explosions vastly overshadows human speech. In this study, we examined the impact of battlefield noise on the performance of OpenAI\"s Whisper models and enhanced them the robustness of against battlefield noise with a denoising model and fine-tuning. By fine-tuning the models, we successfully achieved significant reductions in the Character Error Rate (CER): 35% for Medium model and 40% for Small model. This substantial improvement demonstrates that the enhanced Whisper models are robust enough to be effectively utilized in real-world battlefield environments, where noise levels are exceptionally high."
+  },
+  {
+   "title": "XGBoost and Pretrained PANN Embeddings on Strong Environmental Sound Event Classification",
+   "year": 2025,
+   "doi": "https://doi.org/10.22214/ijraset.2025.76532",
+   "id": "https://openalex.org/W7117296489",
+   "venue": "International Journal for Research in Applied Science and Engineering Technology",
+   "cites": 0,
+   "abstract": "Sound Event Classification (SEC) is concerned with automatic recognition and classification of sounds in the environment which include alarms, animal sounds, human activities and machine sounds. SEC finds its applications in the real world in smart surveillance, urban sound, healthcare support system, and intelligent multimedia analysis. Nevertheless, traditional SEC methods using handcrafted features or convolutional neural networks (trained in their entirety) tend to be limited in the generalization ability as well as being highly sensitive to noise and overfit since labeled audio datasets are relatively small. To eliminate these constraints, the present work suggests a hybrid structure of sound event classification that gathers pretrained deep acoustic features extraction with ensemble learning. To produce deep acoustic embeddings with audio signals, a Pretrained Audio Neural Network (PANN) using CNN14 architecture trained on large-scale AudioSet is used as a fixed feature extractor to make robust deep acoustic representations of 2048 dimensions. These embeddings are then categorized into groups by an XGBoost classifier which is more adept at dealing with complicated decision boundaries and is more robust on small datasets. This workflow avoids the training deep networks entirely and overfitting is also drastically reduced. The suggested model is tested on ESC-50 environmental sound dataset, which is composed of 2000 audio samples divided into 50 sound classes and tested o"
+  },
+  {
+   "title": "ASR Under Noise: Exploring Robustness for Sundanese and Javanese",
+   "year": 2025,
+   "doi": "https://doi.org/10.18653/v1/2025.winlp-main.16",
+   "id": "https://openalex.org/W4416033610",
+   "venue": "Widening NLP Workshop (WiNLP)",
+   "cites": 7,
+   "abstract": "We investigate the robustness of Whisper-based automatic speech recognition (ASR) models for two major Indonesian regional languages: Javanese and Sundanese. While recent work has demonstrated strong ASR performance under clean conditions, their effectiveness in noisy environments remains unclear. To address this, we experiment with multiple training strategies, including synthetic noise augmentation and SpecAugment, and evaluate performance across a range of signal-to-noise ratios (SNRs). Our results show that noise-aware training substantially improves robustness, particularly for larger Whisper models. A detailed error analysis further reveals language-specific challenges, highlighting avenues for future improvements."
+  },
+  {
+   "title": "DUAP: Disentanglement-Based Universal Adversarial Perturbations for Robust Multilingual Speech Privacy Protection",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/tifs.2026.3671687",
+   "id": "https://openalex.org/W7134113222",
+   "venue": "IEEE Transactions on Information Forensics and Security",
+   "cites": 0,
+   "abstract": "The rapid advancement of automatic speech recognition (ASR) models has significantly bolstered their multilingual proficiency and robustness, amplifying concerns over user speech privacy. Attackers may use hidden microphones or network attacks to capture and transcribe sensitive user interactions. Whisper, a state-of-the-art (SOTA) multilingual speech recognition model, delivers exceptional transcription accuracy across diverse languages. However, its superior performance also extends privacy leakage risks to multilingual contexts. Previous privacy-preserving methods based on adversarial examples were primarily optimized for monolingual models, limiting their effectiveness in multilingual settings. Moreover, as these perturbation mechanisms were predominantly tailored for English, their transferability to other languages remains constrained. To address this vulnerability, we propose the Disentanglement-based Universal Adversarial Perturbation (DUAP), a privacy-preserving method designed to counteract the Whisper model. Unlike optimization-based approaches, DUAP embeds language-specific features in the latent space to generate robust adversarial perturbations, providing consistent protection across multiple languages and effectively mitigating privacy risks in multilingual contexts. The method employs a two-stage language attack: first, a Language Feature Disentanglement model disentangles and reconstructs language-specific features to produce adversarial examples (AEs); secon"
+  },
+  {
+   "title": "Noise-Robust Multilingual Speech Recognition and the Tatar Speech Corpus",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/icaiic60209.2024.10463419",
+   "id": "https://openalex.org/W4392981865",
+   "venue": "International Conference on Artificial Intelligence in Information and Communication (ICAIIC)",
+   "cites": 11,
+   "abstract": "After focusing on individual languages for a long time, multilingual automatic speech recognition has recently become an active area of research. For instance, Whisper by OpenAI is capable of recognizing speech in 99 languages. However, the performance of Whisper is significantly lower for low-resource languages than for high-resource ones. In this work, we aim to address this and present a fine-tuning strategy for the pre-trained Whisper model so that its performance is improved for a low - resource language family while maintaining performance for a set of high-resource languages. Specifically, our Soyle model exhibited high performance for both the Turkic language family (11 languages) and the official languages of the United Nations. Our work also presents the first large open-source speech corpus for the Tatar language. We demonstrate that speech recognition performance for Tatar improves with the model trained using the new Tatar Speech Corpus (TatSC). Our model is also trained to be noise-robust. We open-source our model and TatSC to encourage further research. We envision that our fine-tuning approach will guide the creation multilingual speech recognition models for other low-resource language families."
+  },
+  {
+   "title": "ASR Under Noise: Exploring Robustness for Sundanese and Javanese",
+   "year": 2025,
+   "doi": "https://doi.org/10.48448/5r3y-gp89",
+   "id": "https://openalex.org/W7106827229",
+   "venue": "Underline Science Inc.",
+   "cites": 0,
+   "abstract": "We investigate the robustness of Whisper-based automatic speech recognition (ASR) models for two major Indonesian regional languages: Javanese and Sundanese. While recent work has demonstrated strong ASR performance under clean conditions, their effectiveness in noisy environments remains unclear. To address this, we experiment with multiple training strategies, including synthetic noise augmentation and SpecAugment, and evaluate performance across a range of signal-to-noise ratios (SNRs). Our results show that noise-aware training substantially improves robustness, particularly for larger Whisper models. A detailed error analysis further reveals language-specific challenges, highlighting avenues for future improvements."
+  },
+  {
+   "title": "Noise-Agnostic Multitask Whisper Training for Reducing False Alarm Errors in Call-for-Help Detection",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/icassp49660.2025.10890654",
+   "id": "https://openalex.org/W4408353832",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 5,
+   "abstract": "Keyword spotting is often implemented by keyword classifier to the encoder in acoustic models, enabling the classification of predefined or open vocabulary keywords. Although keyword spotting is a crucial task in various applications and can be extended to call-for-help detection in emergencies, however, the previous method often suffers from scalability limitations due to retraining required to introduce new keywords or adapt to changing contexts. We explore a simple yet effective approach that leverages off-the-shelf pretrained ASR models to address these challenges, especially in call-for-help detection scenarios. Furthermore, we observed a substantial increase in false alarms when deploying call-for-help detection system in real-world scenarios due to noise introduced by microphones or different environments. To address this, we propose a novel noise-agnostic multitask learning approach that integrates a noise classification head into the ASR encoder. Our method enhances the model’s robustness to noisy environments, leading to a significant reduction in false alarms and improved overall call-for-help performance. Despite the added complexity of multitask learning, our approach is computationally efficient and provides a promising solution for call-for-help detection in real-world scenarios."
+  },
+  {
+   "title": "Robustness of exceptional-point-based sensors against parametric noise: The role of Hamiltonian and Liouvillian degeneracies",
+   "year": 2020,
+   "doi": "https://doi.org/10.1103/physreva.101.053846",
+   "id": "https://openalex.org/W3009636131",
+   "venue": "Physical Review A",
+   "cites": 78,
+   "abstract": "Recent experiments have demonstrated the feasibility of exploiting spectral singularities in open quantum and wave systems, so-called exceptional points, for sensors with strongly enhanced response. Here, we study theoretically the influence of classical parametric noise on the performance of such sensors. Within a Lindblad-type formalism for stochastic Hamiltonians we discuss the resolvability of frequency splittings and the dynamical stability of the sensor, and show that these properties are interrelated. Of central importance are the different features of exceptional points in the spectra of the Hamiltonian and the corresponding Liouvillian. Two realistic examples, a parity-time-symmetric dimer and a whispering-gallery microcavity with asymmetric backscattering, illustrate the findings."
+  },
+  {
+   "title": "mWhisper-Flamingo for Multilingual Audio-Visual Noise-Robust Speech Recognition",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/lsp.2025.3569210",
+   "id": "https://openalex.org/W4410294990",
+   "venue": "IEEE Signal Processing Letters",
+   "cites": 14,
+   "abstract": "Audio-Visual Speech Recognition (AVSR) combines lip-based video with audio and can improve performance in noise, but most methods are trained only on English data. One limitation is the lack of large-scale multilingual video data, which makes it hard to train models from scratch. In this work, we propose mWhisper-Flamingo for multilingual AVSR which combines the strengths of a pre-trained audio model (Whisper) and video model (AV-HuBERT). To enable better multi-modal integration and improve the noisy multilingual performance, we introduce decoder modality dropout where the model is trained both on paired audio-visual inputs and separate audio/visual inputs. mWhisper-Flamingo achieves state-of-the-art WER on MuAViC, an AVSR dataset of 9 languages. Audio-visual mWhisper-Flamingo consistently outperforms audio-only Whisper on all languages in noisy conditions."
+  },
+  {
+   "title": "Explainable Disentanglement on Discrete Speech Representations for Noise-Robust ASR",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/apsipaasc65261.2025.11249036",
+   "id": "https://openalex.org/W4416799863",
+   "venue": "Asia-Pacific Signal and Information Processing Association Annual Summit and Conference (APSIPA ASC)",
+   "cites": 1,
+   "abstract": "Discrete audio representations are gaining traction in speech modeling due to their interpretability and compatibility with large language models, but are not always optimized for noisy or real-world environments. Building on existing works that quantize Whisper embeddings for speech-to-unit modeling, we propose disentangling semantic speech content from background noise in the latent space. Our end-to-end model separates clean speech in the form of codebook tokens, while extracting interpretable noise vectors as quantization residue which are supervised via a lightweight classifier. We show that our approach improves alignment between clean/noisy speech and text, producing speech tokens that display a high degree of noiseinvariance, and improves ASR performance. Keeping Whisper frozen, we show an 82% reduction in error rate compared to Whisper, and 35% improvement over baseline methods on the VBDemand test set. Further analyses show that the learned token space generalizes well to both seen and unseen acoustic conditions."
+  },
+  {
+   "title": "Robust Multimodal Speech Recovery for Ambient Noise Environments",
+   "year": 2026,
+   "doi": "https://doi.org/10.20944/preprints202610.2252.v1",
+   "id": "https://openalex.org/W7223562612",
+   "venue": "Preprints.org",
+   "cites": 0,
+   "abstract": "This paper proposes a tri-modal speech reconstruction method that synergistically fuses laser speckle vibrometry, depth-camera articulatory capture, and ultra-wideband (UWB) radar. By exploiting the RVTALL multimodal dataset, the method extracts highly complementary physical information: laser signals capture physiological vibrations homologous to voice sources, depth cameras record articulatory geometry, and UWB radar detects radio-frequency micro-motions. To maximize the utility of these heterogeneous data streams, the framework adopts a two-stage training paradigm, where modality-specific encoders are pretrained with an auxiliary classification objective and then frozen for label-free log-mel spectrogram regression. A hybrid loss combining global spectral consistency and local dynamic constraints is designed to optimize fine-grained formant transitions and energy onsets. The proposed method demonstrates significant superiority over single-modality approaches without requiring any textual or phonetic supervision. Experimental results under a strict leave-two-subjects-out protocol show that the full tri-modal system achieves an 81.7% word-level Whisper accuracy, a 16.3% absolute improvement over the single laser modality (65.4%). Furthermore, the wav2vec 2.0 sentence-level cosine similarity reaches 0.932 (compared to 0.799 for laser only), and the word and sentence mean opinion scores (MOS) reach 3.08 and 2.67, respectively. These results confirm that the rich physical compl"
+  },
+  {
+   "title": "Noise-Robust Automatic Speech Recognition for Industrial and Urban Environments",
+   "year": 2023,
+   "doi": "https://doi.org/10.1109/iecon51785.2023.10312708",
+   "id": "https://openalex.org/W4388721354",
+   "venue": "Annual Conference of the IEEE Industrial Electronics Society (IECON)",
+   "cites": 8,
+   "abstract": "Automatic Speech Recognition (ASR) models can achieve human parity, but their performance degrades significantly when used in noisy industrial and urban environments. In this paper, we present monolingual and multilingual ASR models, which can perform effectively even in extreme noise conditions. Specifically, we first generated a large synthetic noise-augmented dataset for Kazakh and English speech, and then used this data to train mono- and multilingual ASR models using state-of-the-art deep learning architectures. To evaluate our models, we have compared them to models trained on original data. The results showed that our models outperform the original ones in terms of word error rate (WER). For the monolingual case, the average WER of our model is 25.1%, while the original model yields 39.9% WER. For the multilingual case, we created a noise-robust customization of the Whisper model, which has a significantly improved performance on Kazakh (for both original and noisy data) and resulted on average 10% performance improvement on noisy English audios. Finally, we tested our models in an industrial setting, which has proven that our models are robust to unseen types of noise and can be used for real-life applications."
+  }
+ ],
+ "qid": "Q4b-OA",
+ "db": "openalex",
+ "q": "(\"audio spectrogram transformer\" OR Whisper OR PANNs OR CNN14) AND (robustness OR adversarial) AND (compression OR codec OR MP3 OR noise)",
+ "date": "2026-12-09"
+}

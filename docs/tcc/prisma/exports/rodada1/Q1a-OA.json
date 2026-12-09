@@ -1,0 +1,370 @@
+{
+ "count": 80,
+ "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3Aadversarial+AND+%28MP3+OR+Opus+OR+AAC+OR+Vorbis+OR+%22audio+compression%22+OR+%22audio+codec%22+OR+%22lossy+codec%22%29+AND+%28speech+OR+audio+OR+speaker+OR+%22keyword+spotting%22+OR+sound%29%2Cpublication_year%3A2016-2026&per-page=40&sort=relevance_score%3Adesc",
+ "results": [
+  {
+   "title": "Audio Codec Enhancement with Generative Adversarial Networks",
+   "year": 2020,
+   "doi": "https://doi.org/10.1109/icassp40776.2020.9053113",
+   "id": "https://openalex.org/W3015780049",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 68,
+   "abstract": "Audio codecs are typically transform-domain based and efficiently code stationary audio signals, but they struggle with speech and signals containing dense transient events such as applause. Specifically, with these two classes of signals as examples, we demonstrate a technique for restoring audio from coding noise based on generative adversarial networks (GAN). A primary advantage of the proposed GAN-based coded audio enhancer is that the method operates end-to-end directly on decoded audio samples, eliminating the need to design any manually-crafted frontend. Furthermore, the enhancement approach described in this paper can improve the sound quality of low-bit rate coded audio without any modifications to the existent standard-compliant encoders. Subjective tests illustrate that the proposed enhancer improves the quality of speech and difficult to code applause excerpts significantly."
+  },
+  {
+   "title": "SoundStream: An End-to-End Neural Audio Codec",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/taslp.2021.3129994",
+   "id": "https://openalex.org/W3178321840",
+   "venue": "IEEE/ACM Transactions on Audio Speech and Language Processing",
+   "cites": 1902,
+   "abstract": "We presentSoundStream, a novel neural audio codec that can efficiently compress speech, music and general audio at bitrates normally targeted by speech-tailored codecs. SoundStreamrelies on a model architecture composed by a fully convolutional encoder/decoder network and a residual vector quantizer, which are trained jointly end-to-end. Training leverages recent advances in text-to-speech and speech enhancement, which combine adversarial and reconstruction losses to allow the generation of high-quality audio content from quantized embeddings. By training with structured dropout applied to quantizer layers, a single model can operate across variable bitrates from 3 kbps to 18 kbps, with a negligible quality loss when compared with models trained at fixed bitrates. In addition, the model is amenable to a low latency implementation, which supports streamable inference and runs in real time on a smartphone CPU. In subjective evaluations using audio at 24 kHz sampling rate,SoundStreamat 3 kbps outperforms Opus at 12 kbps and approaches EVS at 9.6 kbps. Moreover, we are able to perform joint compression and enhancement either at the encoder or at the decoder side with no additional latency, which we demonstrate through background noise suppression for speech."
+  },
+  {
+   "title": "High-Fidelity Audio Compression with Improved RVQGAN",
+   "year": 2023,
+   "doi": "https://doi.org/10.52202/075280-1214",
+   "id": "https://openalex.org/W7133219565",
+   "venue": "neural information processing systems",
+   "cites": 1069,
+   "abstract": "Language models have been successfully used to model natural signals, such as images, speech, and music. A key component of these models is a high quality neural compression model that can compress high-dimensional natural signals into lower dimensional discrete tokens. To that end, we introduce a high-fidelity universal neural audio compression algorithm that achieves ~90x compression of 44.1 KHz audio into tokens at just 8kbps bandwidth. We achieve this by combining advances in high-fidelity audio generation with better vector quantization techniques from the image domain, along with improved adversarial and reconstruction losses. We compress all domains (speech, environment, music, etc.) with a single universal model, making it widely applicable to generative modeling of all audio. We compare with competing audio compression algorithms, and find our method outperforms them significantly. We provide thorough ablations for every design choice, as well as open-source code and trained model weights. We hope our work can lay the foundation for the next generation of high-fidelity audio modeling."
+  },
+  {
+   "title": "Designing an Audio CODEC with Synthesizing Generative Adversarial Networks",
+   "year": 2025,
+   "doi": "https://doi.org/10.1007/978-981-96-5822-0_3",
+   "id": "https://openalex.org/W4413850380",
+   "venue": "Lecture notes in networks and systems",
+   "cites": 1,
+   "abstract": ""
+  },
+  {
+   "title": "Exploiting Neural Audio Codec Latents for Adversarial Audio Attacks",
+   "year": 2026,
+   "doi": "https://doi.org/10.21437/interspeech.2026-3055",
+   "id": "https://openalex.org/W7165675366",
+   "venue": "Interspeech (USB)",
+   "cites": 0,
+   "abstract": "Deep learning–based audio classification systems, including automatic speaker verification, are vulnerable to adversarial attacks. Realistic real-time threat assessment remains difficult because optimization-based methods, such as projected gradient descent (PGD) and Carlini–Wagner, require costly iterative updates in the high-dimensional waveform domain. Generative attacks allow single-shot synthesis but often introduce perceptible artifacts or depend on computationally intensive architectures, while diffusion and autoregressive approaches incur high inference latency. To address this gap, we propose a generative attack framework operating in the continuous latent space of a neural audio codec. A conditional generator synthesizes class-specific perturbations in a single forward pass and decodes them into adversarial waveforms. Our method achieves targeted attack success rates up to 99% with sub-7 ms inference, outperforming generative baselines while reducing latency by 24×."
+  },
+  {
+   "title": "Attack-Dependent Robustness of Neural Audio Codecs for Adversarial ASR",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2603.09034",
+   "id": "https://openalex.org/W7134965210",
+   "venue": "arXiv",
+   "cites": 0,
+   "abstract": "Neural audio codecs impose a discrete bottleneck through residual vector quantization (RVQ), making them a useful class of inference-time transformations for reducing adversarial perturbations before ASR inference. We study how codec quantization depth affects defended ASR under non-adaptive, standard adaptive, and quantization-aware adaptive untargeted $\\ell_\\infty$ attacks. Under non-adaptive attacks, intermediate RVQ depths yield the lowest word error rates and outperform traditional compression at comparable bitrates. However, this apparent optimum is not stable under adaptive evaluation. The standard identity-gradient adaptive baseline (BPDA+EOT) can overestimate robustness, while an implementation of an RVQ-relaxed adaptive attack (SoftVQ-PGD) substantially changes the observed depth trend and largely removes the intermediate-depth advantage. Overall, neural codecs can improve defended ASR under specific threat models. However, the relationship between robustness and RVQ depth depends on the attack used for evaluation, rather than on the codec architecture alone."
+  },
+  {
+   "title": "Adversarial Vulnerabilities of Neural Audio Codecs in Waveform Reconstruction and Downstream Tasks",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2612.11193",
+   "id": "https://openalex.org/W7248864920",
+   "venue": "arXiv",
+   "cites": 0,
+   "abstract": "Neural audio codecs (NACs) achieve high-quality signal reconstruction at low bitrates and provide discrete representations for downstream tasks, such as automatic speech recognition (ASR). As NACs can serve as a foundation for diverse audio-processing tasks, their adversarial robustness is crucial but remains insufficiently understood. To assess the effects of adversarial perturbations on both NAC reconstruction and token-based downstream processing, we investigate white-box attacks in two settings: signal reconstruction and token-based ASR. We generated task-specific adversarial examples using a projected gradient method and evaluated their effects. Experimental results show that these examples degrade both reconstruction quality and ASR accuracy more severely than examples by uniform noise. These findings highlight the importance of the robustness of both NACs and downstream systems using discrete representations."
+  },
+  {
+   "title": "A Generative Adversarial Net-Based Bandwidth Extension Method for Audio Compression",
+   "year": 2019,
+   "doi": "https://doi.org/10.17743/jaes.2019.0047",
+   "id": "https://openalex.org/W2998490407",
+   "venue": "Journal of the Audio Engineering Society",
+   "cites": 5,
+   "abstract": "The high frequency components of the audio signal are often truncated during the encoding processing by a lossy codec. To avoid the sound quality degradation, the high frequency components are reconstructed during the decoding processing. This paper presents a new bandwidth extension method for audio compression. Frequency components of 6.9 -13.8 kHz are added using side information at 2 kbps. A generative neural network in the GAN is used to estimate relationship between the MDCT spectrum in the high frequency part and the low frequency part, and it is evaluated by a discriminant network in the GAN to get a more natural result. On this basis, a codec system is built up. The MUSHRA experiments show that the proposed method is comparable with SBR in HE-AAC."
+  },
+  {
+   "title": "APCodec: A Neural Audio Codec With Parallel Amplitude and Phase Spectrum Encoding and Decoding",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/taslp.2024.3417347",
+   "id": "https://openalex.org/W4399875170",
+   "venue": "IEEE/ACM Transactions on Audio Speech and Language Processing",
+   "cites": 88,
+   "abstract": "This paper introduces a novel neural audio codec targeting high waveform sampling rates and low bitrates named APCodec, which seamlessly integrates the strengths of parametric codecs and waveform codecs. The APCodec revolutionizes the process of audio encoding and decoding by concurrently handling the amplitude and phase spectra as audio parametric characteristics like parametric codecs. It is composed of an encoder and a decoder with the modified ConvNeXt v2 network as the backbone, connected by a quantizer based on the residual vector quantization (RVQ) mechanism. The encoder compresses the audio amplitude and phase spectra in parallel, amalgamating them into a continuous latent code at a reduced temporal resolution. This code is subsequently quantized by the quantizer. Ultimately, the decoder reconstructs the audio amplitude and phase spectra in parallel, and the decoded waveform is obtained by inverse short-time Fourier transform. To ensure the fidelity of decoded audio like waveform codecs, spectral-level loss, quantization loss, and generative adversarial network (GAN) based loss are collectively employed for training the APCodec. To support low-latency streamable inference, we employ feed-forward layers and causal deconvolutional layers in APCodec, incorporating a knowledge distillation training strategy to enhance the quality of decoded audio. Experimental results confirm that our proposed APCodec can encode 48 kHz audio at bitrate of just 6 kbps, with no significant "
+  },
+  {
+   "title": "Design of Medium to Low Bitrate Neural Audio Codec",
+   "year": 2023,
+   "doi": "https://doi.org/10.1109/i2ct57861.2023.10126323",
+   "id": "https://openalex.org/W4377699820",
+   "venue": "IEEE International Conference for Convergence in Technology (I2CT)",
+   "cites": 6,
+   "abstract": "Neural audio codecs are the most recent development in the field of audio compression. Traditional audio codecs rely on fixed signal processing pipelines and require domain-specific expertise to produce high-quality audio at low to high bit rates. However, the performance of conventional audio codecs usually degrades at low bit rates. Neural audio codecs perform enhancement and compression with no added latency. This paper further enhances the quality of neural audio codecs by integrating a psychoacoustic model with the existing structure that contains a convolutional encoder, decoder, and a residual vector quantizer. It used a combination of reconstruction and adversarial loss to train the model to generate high-quality audio content. Audio quality measures like PEAQ and MUSHRA are conducted to illustrate that the proposed model performs better than the existing model of neural audio codec."
+  },
+  {
+   "title": "Bandwidth Extension Method Based on Generative Adversarial Nets for Audio Compression",
+   "year": 2018,
+   "doi": null,
+   "id": "https://openalex.org/W2803112028",
+   "venue": "Journal of the Audio Engineering Society",
+   "cites": 1,
+   "abstract": ""
+  },
+  {
+   "title": "High-Fidelity Music Vocoder using Neural Audio Codecs",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/icassp49660.2025.10890252",
+   "id": "https://openalex.org/W4408354268",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 8,
+   "abstract": "While neural vocoders have made significant progress in high-fidelity speech synthesis, their application on polyphonic music has remained underexplored. In this work, we propose DisCoder, a neural vocoder that leverages a generative adversarial encoder-decoder architecture informed by a neural audio codec to reconstruct high-fidelity 44.1 kHz audio from mel spectrograms. Our approach first transforms the mel spectrogram into a lower-dimensional representation aligned with the Descript Audio Codec (DAC) latent space before reconstructing it to an audio signal using a fine-tuned DAC decoder. DisCoder achieves state-of-the-art performance in music synthesis on several objective metrics and in a MUSHRA listening study. Our approach also shows competitive performance in speech synthesis, highlighting its potential as a universal vocoder."
+  },
+  {
+   "title": "FlowDec: A flow-based full-band general audio codec with high perceptual quality",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2503.01485",
+   "id": "https://openalex.org/W4415084822",
+   "venue": "International Conference on Learning Representations",
+   "cites": 43,
+   "abstract": "We propose FlowDec, a neural full-band audio codec for general audio sampled at 48 kHz that combines non-adversarial codec training with a stochastic postfilter based on a novel conditional flow matching method. Compared to the prior work ScoreDec which is based on score matching, we generalize from speech to general audio and move from 24 kbit/s to as low as 4 kbit/s, while improving output quality and reducing the required postfilter DNN evaluations from 60 to 6 without any fine-tuning or distillation techniques. We provide theoretical insights and geometric intuitions for our approach in comparison to ScoreDec as well as another recent work that uses flow matching, and conduct ablation studies on our proposed components. We show that FlowDec is a competitive alternative to the recent GAN-dominated stream of neural codecs, achieving FAD scores better than those of the established GAN-based codec DAC and listening test scores that are on par, and producing qualitatively more natural reconstructions for speech and harmonic structures in music."
+  },
+  {
+   "title": "Baseline Systems For The 2025 Low-Resource Audio Codec Challenge",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2510.00264",
+   "id": "https://openalex.org/W4414805709",
+   "venue": "arXiv",
+   "cites": 2,
+   "abstract": "The Low-Resource Audio Codec (LRAC) Challenge aims to advance neural audio coding for deployment in resource-constrained environments. The first edition focuses on low-resource neural speech codecs that must operate reliably under everyday noise and reverberation, while satisfying strict constraints on computational complexity, latency, and bitrate. Track 1 targets transparency codecs, which aim to preserve the perceptual transparency of input speech under mild noise and reverberation. Track 2 addresses enhancement codecs, which combine coding and compression with denoising and dereverberation. This paper presents the official baseline systems for both tracks in the 2025 LRAC Challenge. The baselines are convolutional neural codec models with Residual Vector Quantization, trained end-to-end using a combination of adversarial and reconstruction objectives. We detail the data filtering and augmentation strategies, model architectures, optimization procedures, and checkpoint selection criteria."
+  },
+  {
+   "title": "MixGAN-based Non-blind Bandwidth Extension for Audio Codec",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/icassp55912.2026.11463670",
+   "id": "https://openalex.org/W7155049483",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 0,
+   "abstract": "Bandwidth extension (BWE) enhances audio quality by reconstructing high-frequency (HF) band from the low-frequency (LF) band. Despite the proliferation of AI-based BWE methods, a solution designed for integration into audio codecs remains unexplored. To bridge this gap, we propose the MixGAN-based BWE scheme that addresses practical codec constraints including quantization, delay, and decoding distortion. The integrated MixGAN framework stabilizes adversarial training and improves reconstruction fidelity. This work presents the first AI-based non-blind BWE method that extracts a few bits of side information from the encoder to guide HF reconstruction. Experiments demonstrate superior perceptual quality for diverse audio content, alongside lower computational cost and inherent robustness to quantization artifacts against state-of-the-art methods, paving the way for high-quality, low-bitrate neural audio codecs."
+  },
+  {
+   "title": "MP3 Compression to Diminish Adversarial Noise in End-to-End Speech Recognition",
+   "year": 2020,
+   "doi": "https://doi.org/10.1007/978-3-030-60276-5_3",
+   "id": "https://openalex.org/W3045156829",
+   "venue": "Lecture notes in computer science",
+   "cites": 23,
+   "abstract": ""
+  },
+  {
+   "title": "Hierarchical Representation Alignment Learning of Diffusion Transformers for Neural Audio Codec",
+   "year": 2026,
+   "doi": "https://doi.org/10.18653/v1/2026.findings-acl.1622",
+   "id": "https://openalex.org/W7166850311",
+   "venue": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+   "cites": 1,
+   "abstract": "Despite recent progress in diffusion and conditional flow matching (CFM) models for low-resolution domains such as latent representations, their application to high-resolution data like raw waveform signals remains underexplored. Generative adversarial networks (GANs) have been the dominant approach in neural vocoder and neural audio codecs for realistic waveform generation. However, under low-bitrate conditions, these models suffer from degraded performance due to information loss caused by heavy compression and quantization, often resulting in mispronunciations. To address the aforementioned problem, we first leverage CFM to iteratively generate raw waveform in an extremely low-bitrate scenario. We then introduce hierarchical representation alignment learning (REPA-H) to enable efficient and robust CFM training. Furthermore, we propose dense vector quantization (DVQ), a novel factorized quantization method using a single quantizer. Our model, FlowTokenizer, outperforms state-of-the-art neural audio codecs in audio quality and semantic intelligibility under low-bitrate conditions, using only 25 tokens per second for 24 kHz waveform generation."
+  },
+  {
+   "title": "Neural Audio Codec Bottlenecks and Perceptual Quality in GAN Vocoders for Polyphonic Music",
+   "year": 2026,
+   "doi": "https://doi.org/10.5281/zenodo.20670949",
+   "id": "https://openalex.org/W7164525457",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "cites": 0,
+   "abstract": "While neural vocoders have made significant progress in high-fidelity speech synthesis, their application on polyphonic music has remained underexplored. In this work, we propose DisCoder, a neural vocoder that leverages a generative adversarial encoder-decoder architecture informed by a neural audio codec to reconstruct high-fidelity 44.1 kHz audio from mel spectrograms. Our approach first transforms the mel spectrogram into a lower-dimensional representation aligned with the Descript Audio Codec (DAC) latent space before reconstructing it to an audio signal using a fine-tuned DAC decoder. Di Research goal: What is the effect of neural audio codec bottlenecks on the perceptual quality scores of generative adversarial vocoders trained on polyphonic music spectrograms? Autonomous synthesis report generated by SOVEREIGN Research Kernel. Tribunal consensus score: 8.2/10."
+  },
+  {
+   "title": "Efficient Audio CODEC for IoT Devices - Leveraging GANs, Adaptive Quantization and Arithmetic Coding",
+   "year": 2026,
+   "doi": "https://doi.org/10.1007/978-3-032-17184-9_26",
+   "id": "https://openalex.org/W7161813631",
+   "venue": "Communications in computer and information science",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "title": "ScoreDec: A Phase-Preserving High-Fidelity Audio Codec with a Generalized Score-Based Diffusion Post-Filter",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/icassp48485.2024.10448371",
+   "id": "https://openalex.org/W4392909975",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 20,
+   "abstract": "Although recent mainstream waveform-domain end-to-end (E2E) neural audio codecs achieve impressive coded audio quality with a very low bitrate, the quality gap between the coded and natural audio is still significant. A generative adversarial network (GAN) training is usually required for these E2E neural codecs because of the difficulty of direct phase modeling. However, such adversarial learning hinders these codecs from preserving the original phase information. To achieve human-level naturalness with a reasonable bitrate, preserve the original phase, and get rid of the tricky and opaque GAN training, we develop a score-based diffusion post-filter (SPF) in the complex spectral domain and combine our previous AudioDec with the SPF to propose ScoreDec, which can be trained using only spectral and score-matching losses. Both the objective and subjective experimental results show that ScoreDec with a 24 kbps bitrate encodes and decodes full-band 48 kHz speech with human-level naturalness and well-preserved phase information."
+  },
+  {
+   "title": "MDCTCodec: A Lightweight MDCT-Based Neural Audio Codec Towards High Sampling Rate and Low Bitrate Scenarios",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/slt61566.2024.10832214",
+   "id": "https://openalex.org/W4406461725",
+   "venue": "IEEE Spoken Language Technology Workshop (SLT)",
+   "cites": 34,
+   "abstract": "In this paper, we propose MDCTCodec, an efficient lightweight end-to-end neural audio codec based on the modified discrete cosine transform (MDCT). The encoder takes the MDCT spectrum of audio as input, encoding it into a continuous latent code which is then discretized by a residual vector quantizer (RVQ). Subsequently, the decoder decodes the MDCT spectrum from the quantized latent code and reconstructs audio via inverse MDCT. During the training phase, a novel multi-resolution MDCT-based discriminator (MR-MDCTD) is adopted to discriminate the natural or decoded MDCT spectrum for adversarial training. Experimental results confirm that, in scenarios with high sampling rates and low bitrates, the MDCTCodec exhibited high decoded audio quality, improved training and generation efficiency, and compact model size compared to baseline codecs. Specifically, the MDCTCodec achieved a ViSQOL score of 4.18 at a sampling rate of 48 kHz and a bitrate of 6 kbps on the public VCTK corpus."
+  },
+  {
+   "title": "ADAGIO: Interactive Experimentation with Adversarial Attack and Defense for Audio",
+   "year": 2019,
+   "doi": "https://doi.org/10.1007/978-3-030-10997-4_50",
+   "id": "https://openalex.org/W2807336454",
+   "venue": "Lecture notes in computer science",
+   "cites": 53,
+   "abstract": ""
+  },
+  {
+   "title": "APCodec+: A Spectrum-Coding-Based High-Fidelity and High-Compression-Rate Neural Audio Codec with Staged Training Paradigm",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/iscslp63861.2024.10800013",
+   "id": "https://openalex.org/W4405709614",
+   "venue": "International Symposium on Chinese Spoken Language Processing (ISCSLP)",
+   "cites": 8,
+   "abstract": "This paper proposes a novel neural audio codec, named AP-Codec+, which is an improved version of APCodec. The AP-Codec+ takes the audio amplitude and phase spectra as the coding object, and employs an adversarial training strategy. Innovatively, we propose a two-stage joint-individual training paradigm for APCodec+. In the joint training stage, the encoder, quantizer, decoder and discriminator are jointly trained with complete spectral loss, quantization loss, and adversarial loss. In the individual training stage, the encoder and quantizer fix their parameters and provide high-quality training data for the decoder and discriminator. The decoder and discriminator are individually trained from scratch without the quantization loss. The purpose of introducing individual training is to reduce the learning difficulty of the decoder, thereby further improving the fidelity of the decoded audio. Experimental results confirm that our proposed APCodec+ at low bitrates achieves comparable performance with baseline codecs at higher bitrates, thanks to the proposed staged training paradigm."
+  },
+  {
+   "title": "Robustness of Adversarial Attacks in Sound Event Classification",
+   "year": 2019,
+   "doi": "https://doi.org/10.33682/sp9n-qk06",
+   "id": "https://openalex.org/W2972678295",
+   "venue": "Detection and Classification of Acoustic Scenes and Events Workshop (DCASE)",
+   "cites": 33,
+   "abstract": "An adversarial attack is a method to generate perturbations to the input of a machine learning model in order to make the output of the model incorrect. The perturbed inputs are known as adversarial examples. In this paper, we investigate the robustness of adversarial examples to simple input transformations such as mp3 compression, resampling, white noise and reverb in the task of sound event classification. By performing this analysis, we aim to provide insight on strengths and weaknesses in current adversarial attack algorithms as well as provide a baseline for defenses against adversarial attacks. Our work shows that adversarial attacks are not robust to simple input transformations. White noise is the most consistent method to defend against adversarial attacks with a success rate of $73.72\\%$ averaged across all models and attack algorithms."
+  },
+  {
+   "title": "Advanced Error Concealment in G.723 Audio Codec via Nested UNet-GAN and Adaptive Neuro-Fuzzy Inference System",
+   "year": 2026,
+   "doi": "https://doi.org/10.1007/s00034-026-03724-x",
+   "id": "https://openalex.org/W7202070773",
+   "venue": "Circuits Systems and Signal Processing",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "title": "Neural Codec-based Adversarial Sample Detection for Speaker Verification",
+   "year": 2024,
+   "doi": "https://doi.org/10.21437/interspeech.2024-1191",
+   "id": "https://openalex.org/W4402111541",
+   "venue": "Interspeech (USB)",
+   "cites": 13,
+   "abstract": "Automatic Speaker Verification (ASV), increasingly used in security-critical applications, faces vulnerabilities from rising adversarial attacks, with few effective defenses available. In this paper, we propose a neural codec-based adversarial sample detection method for ASV. The approach leverages the codec's ability to discard redundant perturbations and retain essential information. Specifically, we distinguish between genuine and adversarial samples by comparing ASV score differences between original and re-synthesized audio (by codec models). This comprehensive study explores all open-source neural codecs and their variant models for experiments. The Descript-audio-codec model stands out by delivering the highest detection rate among 15 neural codecs and surpassing seven prior state-of-the-art (SOTA) detection methods. Note that, our single-model method even outperforms a SOTA ensemble method by a large margin."
+  },
+  {
+   "title": "Stochastic Restoration of Heavily Compressed Musical Audio Using Generative Adversarial Networks",
+   "year": 2021,
+   "doi": "https://doi.org/10.3390/electronics10111349",
+   "id": "https://openalex.org/W3169882120",
+   "venue": "Electronics",
+   "cites": 35,
+   "abstract": "Lossy audio codecs compress (and decompress) digital audio streams by removing information that tends to be inaudible in human perception. Under high compression rates, such codecs may introduce a variety of impairments in the audio signal. Many works have tackled the problem of audio enhancement and compression artifact removal using deep-learning techniques. However, only a few works tackle the restoration of heavily compressed audio signals in the musical domain. In such a scenario, there is no unique solution for the restoration of the original signal. Therefore, in this study, we test a stochastic generator of a Generative Adversarial Network (GAN) architecture for this task. Such a stochastic generator, conditioned on highly compressed musical audio signals, could one day generate outputs indistinguishable from high-quality releases. Therefore, the present study may yield insights into more efficient musical data storage and transmission. We train stochastic and deterministic generators on MP3-compressed audio signals with 16, 32, and 64 kbit/s. We perform an extensive evaluation of the different experiments utilizing objective metrics and listening tests. We find that the models can improve the quality of the audio signals over the MP3 versions for 16 and 32 kbit/s and that the stochastic generators are capable of generating outputs that are closer to the original signals than those of the deterministic generators."
+  },
+  {
+   "title": "MP3 Compression as a Means to Improve Robustness against Adversarial Noise Targeting Attention-based End-to-End Speech Recognition",
+   "year": 2020,
+   "doi": null,
+   "id": "https://openalex.org/W3091780131",
+   "venue": "mediaTUM (Technical University of Munich)",
+   "cites": 2,
+   "abstract": "Adversarial Examples represent an imminent security threat to any Machine Learning system. The present thesis addresses this issue by proposing MP3-compression as a potential measure to reduce the susceptibility of Automatic Speech Recognition (ASR) systems to be mislead by Audio Adversarial Examples (AAEs). In essence, we used the Fast Gradient Sign Method (FGSM) to generate untargeted AAEs in the form of adversarial noise added to original speech samples. We used a feature inversion procedure to convert the adversarial examples from the feature into the audio domain. Different from prior work, we targeted an end-to-end, fully neural ASR system (namely ESPnet) featuring a hybrid decoder enhanced with both Connectionist Temporal Classification (CTC) and Attention mechanisms. We found that MP3 compression applied to adversarial examples indeed reduces the recognition errors when compared to raw, uncompressed adversarial inputs. This result was validated by experiments with four ASR models trained on four types of audio data (uncompressed .wav format, as well as MP3 formats at three compression bitrates - 128, 64 and 24 kbps). Additionally, when we decoded compressed adversarial examples originating from a different audio format than the training data, in a train-test mismatch scenario, we observed a further alleviation in the error rates. In a parallel series of decoding experiments, we found that MP3 compression applied to speech inputs augmented with \\textit{non-adversarial "
+  },
+  {
+   "title": "Defending Adversarial Attacks on Cloud-aided Automatic Speech Recognition Systems",
+   "year": 2019,
+   "doi": "https://doi.org/10.1145/3327962.3331456",
+   "id": "https://openalex.org/W2959757889",
+   "venue": "International Workshop on Security in Cloud Computing (SCC)",
+   "cites": 20,
+   "abstract": "With the advancement of deep learning based speech recognition technology, an increasing number of cloud-aided automatic voice assistant applications, such as Google Home, Amazon Echo, and cloud AI services, such as IBM Watson, are emerging in our daily life. In a typical usage scenario, after keyword activation, the user's voice will be recorded and submitted to the cloud for automatic speech recognition (ASR) and then further action(s) might be triggered depending on the user's command(s). However, recent researches show that the deep learning based systems could be easily attacked by adversarial examples. Subsequently, the ASR systems are found being vulnerable to audio adversarial examples. Unfortunately, very few works about defending audio adversarial attack are known in the literature. Constructing a generic and robust defense mechanism to resolve this issue remains an open problem. In this work, we propose several proactive defense mechanisms against targeted audio adversarial examples in the ASR systems via code modulation and audio compression. We then show the effectiveness of the proposed strategies through extensive evaluation on natural dataset."
+  },
+  {
+   "title": "Exploring generative adversarial networks for controllable musical audio synthesis",
+   "year": 2022,
+   "doi": "https://doi.org/10.70675/834b6be0z22afz42cez8589z4190efea7654",
+   "id": "https://openalex.org/W7150738891",
+   "venue": "theses.fr (ABES)",
+   "cites": 3,
+   "abstract": "Synthèse audio musicale contrôlable à l'aide de réseaux adverses génératifs Les synthétiseurs audio sont des instruments de musique électroniques qui génèrent des sons artificiels sous un certain contrôle paramétrique. Alors que les synthétiseurs ont évolué depuis leur popularisation dans les années 70, deux défis fondamentaux restent encore non résolus: 1) le développement de systèmes de synthèse répondant à des paramètres sémantiquement intuitifs; 2) la conception de techniques de synthèse «universelles», indépendantes de la source à modéliser. Cette thèse étudie l’utilisation des réseaux adversariaux génératifs (ou GAN) pour construire de tels systèmes. L’objectif principal est de rechercher et de développer de nouveaux outils pour la production musicale, qui oﬀrent des moyens intuitifs de manipulation du son, par exemple en contrôlant des paramètres qui répondent aux propriétés perceptives du son et à d’autres caractéristiques. Notre premier travail étudie les performances des GAN lorsqu’ils sont entraînés sur diverses représentations de signaux audio. Ces expériences comparent différentes formes de données audio dans le contexte de la synthèse sonore tonale. Les résultats montrent que la représentation magnitude-fréquence instantanée et la transformée de Fourier à valeur complexe obtiennent les meilleurs résultats. En s’appuyant sur ce résultat, notre travail suivant présente DrumGAN, un synthétiseur audio de sons percussifs. En conditionnant le modèle sur des caractéris"
+  },
+  {
+   "title": "GAGE: Generative Adversarial Enhancement for High-Fidelity Audio Watermark Removal",
+   "year": 2026,
+   "doi": "https://doi.org/10.1007/978-981-92-2859-1_6",
+   "id": "https://openalex.org/W7168020278",
+   "venue": "Lecture notes in computer science",
+   "cites": 0,
+   "abstract": ""
+  },
+  {
+   "title": "Text-Free Streaming Speech to Speech Translation with Voice Preservation via Semantic Tokens and Speaker-Conditioned Acoustic Models",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/icsit70359.2026.11765977",
+   "id": "https://openalex.org/W7226016550",
+   "venue": "International Conference on Sustainability, Innovation & Technology (ICSIT)",
+   "cites": 0,
+   "abstract": "Traditional speech-to-speech translation (S2ST) systems chain automatic speech recognition (ASR), machine translation (MT), and text-to-speech (TTS). This multi-stage design accumulates errors, increases latency, and discards the speaker's vocal traits. We present a unified, text-free streaming S2ST framework that converts source speech directly into target-language speech while preserving the speaker's voice identity. The architecture combines an RNN-Transducer with an Emformer encoder for streaming semantic token prediction and a speaker-conditioned Acoustic Language Model (AcousticLM) that captures speaker style from the input audio through a Perceiver encoder and crossattention. Semantic tokens are produced by a random-projection quantizer that needs no labeled data, and a Descript Audio Codec (DAC) reconstructs the waveform from predicted residual vector quantization (RVQ) acoustic tokens, with an adversarial discriminator refining quality during training. By removing intermediate text, the approach also applies to languages without standardized writing systems."
+  },
+  {
+   "title": "Concept-Based Adversarial Audio: Query-Free Attacks via CLAP Dependencies",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2611.35515",
+   "id": "https://openalex.org/W7241647479",
+   "venue": "arXiv",
+   "cites": 0,
+   "abstract": "In this paper, we introduce query-free attacks that manipulate models across the diverse universe of audio AI by exploiting their common CLAP dependency, without accessing or querying them. Public Contrastive Language-Audio Pretraining (CLAP) models are widely reused as input audio encoders across otherwise independent systems for audio classification, generation, retrieval, captioning, and question answering. We study a query-free threat model where an adversary has white-box access only to the public CLAP checkpoints, but no access or queries to the target model and no knowledge of its task, architecture, parameters, or training data. We study two classes of attacks, both optimized entirely offline against the public checkpoints. First, we study conventional attacks that apply a small norm-bounded perturbation to the waveform to change CLAP's output using ensemble PGD, then test transfer to the unseen downstream system. Second, we introduce the first concept-based adversarial audio attack. These attacks generate replacement audio that stays within the same semantic concept as the original (e.g., sound of a slightly different gunshot; meow of a slightly different kitten) while being incorrectly encoded by CLAP. We show that both attacks transfer downstream, and concept attacks in particular transfer even to peripheral CLAP-family-dependent systems that share no public CLAP checkpoint parameters. These attacks can continue to survive under downsampling, low-pass filtering, MP"
+  },
+  {
+   "title": "Cover Enhancement Method for Audio Steganography Based on Universal Adversarial Perturbations with Sample Diversification",
+   "year": 2023,
+   "doi": "https://doi.org/10.32604/cmc.2023.036819",
+   "id": "https://openalex.org/W4372082093",
+   "venue": "Computers, materials & continua/Computers, materials & continua (Print)",
+   "cites": 3,
+   "abstract": "Steganography techniques, such as audio steganography, have been widely used in covert communication. However, the deep neural network, especially the convolutional neural network (CNN), has greatly threatened the security of audio steganography. Besides, existing adversarial attacks-based countermeasures cannot provide general perturbation, and the transferability against unknown steganography detection methods is weak. This paper proposes a cover enhancement method for audio steganography based on universal adversarial perturbations with sample diversification to address these issues. Universal adversarial perturbation is constructed by iteratively optimizing adversarial perturbation, which applies adversarial attack techniques, such as Deepfool. Moreover, the sample diversification strategy is designed to improve the transferability of adversarial perturbations in black-box attack scenarios, where two types of common audio-processing operations are considered, including noise addition and moving picture experts group audio layer III (MP3) compression. Furthermore, the perturbation ensemble method is applied to further improve the attacks’ transferability by integrating perturbations of different detection networks with heterogeneous architectures. Consequently, the single universal adversarial perturbation can enhance different cover audios against a CNN-based detection network. Extensive experiments have been conducted, and the results demonstrate that the average missed-"
+  },
+  {
+   "title": "APFT: Adaptive Phoneme Filter Template to Generate Anti-Compression Speech Adversarial Example in Real-Time",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/tifs.2025.3573182",
+   "id": "https://openalex.org/W4410639448",
+   "venue": "IEEE Transactions on Information Forensics and Security",
+   "cites": 1,
+   "abstract": "Automatic Speech Recognition (ASR) systems are widely used for speech censoring. Speech Adversarial Example (AE) offers a novel approach to protect speech privacy by forcing ASR to mistranscribe. However, existing speech AE faces two challenges in real-time voice communication scenarios, such as IP telephone, voice chat, or video conference, it cannot be generated in real-time, and its defensive capability is significantly reduced after the essential audio compression for network transmission. In this paper, we proposeAdaptive Phoneme Filter Template (APFT)to address these issues. The key features of APFT include: 1)Phoneme-level Templatesfor universal AE generation in real-time, 2)Filter, which eliminates redundant signals to improve compression robustness. 3)Adaptive Band Filtering, which limits the attack area from the frequency band without affecting the attack effectiveness and improves speech quality. The comprehensive experimental results show that APFT has four advantages: 1) Real-time Generation, with AE generation time below 1.1ms for 1s speech; 2) Compression Robustness, achieving a WER of 0.64 under AAC and Opus codecs; 3) Transferability, with an average WER of 0.72 across datasets and ASR systems; 4) Stealthiness, achieving a MOS of 4.07 for high-quality speech. In addition, the experiment on Telegram voice calls further proves the practical applicability of APFT. The demo of APFT can be obtained in https://yihuan-qaq.github.io/APFT.github.io/."
+  },
+  {
+   "title": "Q-PGD: A Stealthy and Effective Speaker Recognition Adversarial Attacks Based on Quantized Projected Gradient Descent",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/ijcnn64981.2025.11228591",
+   "id": "https://openalex.org/W4416249818",
+   "venue": "International Joint Conference on Neural Networks (IJCNN)",
+   "cites": 1,
+   "abstract": "With the widespread adoption of Neural Network Model in Speaker Recognition Systems (SRS), the vulnerability caused by Adversarial Attacks poses significant security concerns recently. However, adversarial attack research on SRS focuses mainly on the audio signal perturbation in the time domain, while studies on frequency-domain-based attacks still remain limited. In this work, inspired by the MP3 compression process, we proposed a frequency-domain quantization attack method based on Projected Gradient Descent (PGD), which leverages the (inverse) Modified Discrete Cosine Transform (MDCT) to convert audio signals from the time domain to the frequency domain, and iteratively optimized a trainable quantization table to compress and manipulate frequency-domain magnitudes. For both closed and open data sets used by the current mainstream speaker recognition models, the proposed method not only achieved a 100% attack success rate but also made the attack process more stealthy. Meanwhile, it can maintain a high attack success rate even against SRS equipped with transformation-based defense mechanisms. In particular, to our knowledge, the proposed work is the first successful attack to the Cam++ SRS model."
+  },
+  {
+   "title": "Generating Targeted Universal Adversarial Perturbation against Automatic Speech Recognition via Phoneme Tailoring",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/icassp49660.2025.10889070",
+   "id": "https://openalex.org/W4408351845",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 3,
+   "abstract": "There is a growing concern about adversarial attacks against automatic speech recognition (ASR) systems. Although research into targeted universal adversarial examples (AEs) has progressed, current methods are constrained by inefficient exploitation of audio features, demonstrating insufficient attack ability and robustness in the physical world. To solve this problem, we propose a phoneme-tailored attack (PTA) to improve the quality of the generated AEs. Specifically, to improve attack ability, we propose a Diverse Audio Composition Enrichment method, which enhances the utilization of audio features through phoneme-level slicing and recombination. To adapt AEs to complex environments, we propose a Natural Noise Pattern Guidance method to align AEs with natural noise patterns to improve their robustness. Experiments show that our method achieves an average accuracy of more than 72.34% and 98% with and without a norm constraint, and also demonstrates excellent performance in terms of generalization across datasets and resilience to MP3 compression."
+  },
+  {
+   "title": "DUAP: Disentanglement-Based Universal Adversarial Perturbations for Robust Multilingual Speech Privacy Protection",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/tifs.2026.3671687",
+   "id": "https://openalex.org/W7134113222",
+   "venue": "IEEE Transactions on Information Forensics and Security",
+   "cites": 0,
+   "abstract": "The rapid advancement of automatic speech recognition (ASR) models has significantly bolstered their multilingual proficiency and robustness, amplifying concerns over user speech privacy. Attackers may use hidden microphones or network attacks to capture and transcribe sensitive user interactions. Whisper, a state-of-the-art (SOTA) multilingual speech recognition model, delivers exceptional transcription accuracy across diverse languages. However, its superior performance also extends privacy leakage risks to multilingual contexts. Previous privacy-preserving methods based on adversarial examples were primarily optimized for monolingual models, limiting their effectiveness in multilingual settings. Moreover, as these perturbation mechanisms were predominantly tailored for English, their transferability to other languages remains constrained. To address this vulnerability, we propose the Disentanglement-based Universal Adversarial Perturbation (DUAP), a privacy-preserving method designed to counteract the Whisper model. Unlike optimization-based approaches, DUAP embeds language-specific features in the latent space to generate robust adversarial perturbations, providing consistent protection across multiple languages and effectively mitigating privacy risks in multilingual contexts. The method employs a two-stage language attack: first, a Language Feature Disentanglement model disentangles and reconstructs language-specific features to produce adversarial examples (AEs); secon"
+  },
+  {
+   "title": "Low Frame-rate Speech Codec: a Codec Designed for Fast High-quality Speech LLM Training and Inference",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/icassp49660.2025.10888202",
+   "id": "https://openalex.org/W4408352440",
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "cites": 30,
+   "abstract": "Large language models (LLMs) have significantly advanced audio processing through audio codecs that convert audio into discrete tokens, enabling the application of language modeling techniques to audio data. However, audio codecs often operate at high frame rates, resulting in slow training and inference, especially for autoregressive models. To address this challenge, we present the Low Frame-rate Speech Codec (LFSC): a neural audio codec that leverages finite scalar quantization and adversarial training with large speech language models to achieve high-quality audio compression with a 1.89 kbps bitrate and 21.5 frames per second. We demonstrate that our novel codec can make the inference of LLM-based text-to-speech models around three times faster while improving intelligibility and producing quality comparable to previous models."
+  },
+  {
+   "title": "Can Offline-Optimized Latent Adversarial Perturbations Be Amortized? A Study of Teacher–Student Distillation for Real-Time Speech Protection",
+   "year": 2026,
+   "doi": "https://doi.org/10.5281/zenodo.22847288",
+   "id": "https://openalex.org/W7213674767",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "cites": 0,
+   "abstract": "Real-time adversarial speech protection requires feed-forward inference, whereas the highest-quality adversarial perturbations are typically obtained through expensive per-utterance optimization. We investigate whether these optimized perturbations can be amortized into a lightweight feed-forward generator without sacrificing intelligibility or attack effectiveness. Operating in the latent space of a neural audio codec (EnCodec), we present three experiments. (1) Offline per-utterance latent optimization, regularized for smoothness, produces perturbations that are both effective (WER gain 60 ± 13 pp) and of high measured intelligibility and signal quality (STOI ≈ 0.97, SNR ≈ 18 dB). (2) A directly trained feed-forward universal generator transfers across unseen speakers and an unseen (though same-family) architecture (wav2vec2-Conformer: 65.8 ± 2.1 pp WER gain over 3 seeds) but at a perceptual cost (STOI ≈ 0.77). (3) We attempt to obtain a clean feed-forward generator by distilling the offline teacher into a lightweight student. Across a dataset-size sweep and a per-clip norm-projection diagnostic that fixes the student's budget to the teacher's own, the student fails to transfer the attack (WER gain ≤ 2 pp vs +75 pp for the teacher on the same held-out set). A target-stability test shows the teacher is not a stable, uniquely selected regression target: a 0.1%-of-norm change to the optimizer initialization already yields a comparably effective but substantially different solu"
+  }
+ ],
+ "qid": "Q1a-OA",
+ "db": "openalex",
+ "q": "adversarial AND (MP3 OR Opus OR AAC OR Vorbis OR \"audio compression\" OR \"audio codec\" OR \"lossy codec\") AND (speech OR audio OR speaker OR \"keyword spotting\" OR sound)",
+ "date": "2026-12-09"
+}

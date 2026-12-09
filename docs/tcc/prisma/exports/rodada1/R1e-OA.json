@@ -1,0 +1,154 @@
+{
+ "count": 16,
+ "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%28%22audio+adversarial%22+OR+%22adversarial+audio%22+OR+%22adversarial+speech%22%29+AND+%28%22input+transformation%22+OR+%22compression%22+OR+MP3+OR+%22adaptive+attack%22%29%2Cpublication_year%3A2016-2026&per-page=40&sort=relevance_score%3Adesc",
+ "results": [
+  {
+   "title": "Characterizing Audio Adversarial Examples Using Temporal Dependency",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1809.10875",
+   "id": "https://openalex.org/W2892852825",
+   "venue": "arXiv",
+   "cites": 170,
+   "abstract": "Recent studies have highlighted adversarial examples as a ubiquitous threat to different neural network models and many downstream applications. Nonetheless, as unique data properties have inspired distinct and powerful learning principles, this paper aims to explore their potentials towards mitigating adversarial inputs. In particular, our results reveal the importance of using the temporal dependency in audio data to gain discriminate power against adversarial examples. Tested on the automatic speech recognition (ASR) tasks and three recent audio adversarial attacks, we find that (i) input transformation developed from image adversarial defense provides limited robustness improvement and is subtle to advanced attacks; (ii) temporal dependency can be exploited to gain discriminative power against audio adversarial examples and is resistant to adaptive attacks considered in our experiments. Our results not only show promising means of improving the robustness of ASR systems, but also offer novel insights in exploiting domain-specific data properties to mitigate negative effects of adversarial examples."
+  },
+  {
+   "title": "Dompteur: Taming Audio Adversarial Examples",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2102.05431",
+   "id": "https://openalex.org/W3127994681",
+   "venue": "arXiv",
+   "cites": 35,
+   "abstract": "Adversarial examples seem to be inevitable. These specifically crafted inputs allow attackers to arbitrarily manipulate machine learning systems. Even worse, they often seem harmless to human observers. In our digital society, this poses a significant threat. For example, Automatic Speech Recognition (ASR) systems, which serve as hands-free interfaces to many kinds of systems, can be attacked with inputs incomprehensible for human listeners. The research community has unsuccessfully tried several approaches to tackle this problem. In this paper we propose a different perspective: We accept the presence of adversarial examples against ASR systems, but we require them to be perceivable by human listeners. By applying the principles of psychoacoustics, we can remove semantically irrelevant information from the ASR input and train a model that resembles human perception more closely. We implement our idea in a tool named DOMPTEUR and demonstrate that our augmented system, in contrast to an unmodified baseline, successfully focuses on perceptible ranges of the input signal. This change forces adversarial examples into the audible range, while using minimal computational overhead and preserving benign performance. To evaluate our approach, we construct an adaptive attacker that actively tries to avoid our augmentations and demonstrate that adversarial examples from this attacker remain clearly perceivable. Finally, we substantiate our claims by performing a hearing test with crowd-"
+  },
+  {
+   "title": "Towards Understanding and Mitigating Audio Adversarial Examples for Speaker Recognition",
+   "year": 2022,
+   "doi": "https://doi.org/10.1109/tdsc.2022.3220673",
+   "id": "https://openalex.org/W4312458120",
+   "venue": "IEEE Transactions on Dependable and Secure Computing",
+   "cites": 67,
+   "abstract": "Speaker recognition systems (SRSs) have recently been shown to be vulnerable to adversarial attacks, raising significant security concerns. In this work, we systematically investigate transformation and adversarial training based defenses for securing SRSs. According to the characteristic of SRSs, we present 22 diverse transformations and thoroughly evaluate them using 7 recent promising adversarial attacks (4 white-box and 3 black-box) on speaker recognition. With careful regard for best practices in defense evaluations, we analyze the strength of transformations to withstand adaptive attacks. We also evaluate and understand their effectiveness against adaptive attacks when combined with adversarial training. Our study provides thirteen useful insights and findings, many of them are new or inconsistent with the conclusions in the image and speech recognition domains, e.g., variable and constant bit rate speech compressions have different performance, and some non-differentiable transformations remain effective against current promising evasion techniques which often work well in the image domain. We demonstrate that the proposed novel feature-level transformation combined with adversarial training is rather effective compared to the sole adversarial training in a complete white-box setting, e.g., increasing the accuracy by 13.62% and attack cost by two orders of magnitude, while other transformations do not necessarily improve the overall defense capability. This work sheds "
+  },
+  {
+   "title": "Defending against Adversarial Audio via Diffusion Model",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2303.01507",
+   "id": "https://openalex.org/W4323322758",
+   "venue": "International Conference on Learning Representations",
+   "cites": 46,
+   "abstract": "Deep learning models have been widely used in commercial acoustic systems in recent years. However, adversarial audio examples can cause abnormal behaviors for those acoustic systems, while being hard for humans to perceive. Various methods, such as transformation-based defenses and adversarial training, have been proposed to protect acoustic systems from adversarial attacks, but they are less effective against adaptive attacks. Furthermore, directly applying the methods from the image domain can lead to suboptimal results because of the unique properties of audio data. In this paper, we propose an adversarial purification-based defense pipeline, AudioPure, for acoustic systems via off-the-shelf diffusion models. Taking advantage of the strong generation ability of diffusion models, AudioPure first adds a small amount of noise to the adversarial audio and then runs the reverse sampling step to purify the noisy audio and recover clean audio. AudioPure is a plug-and-play method that can be directly applied to any pretrained classifier without any fine-tuning or re-training. We conduct extensive experiments on speech command recognition task to evaluate the robustness of AudioPure. Our method is effective against diverse adversarial attacks (e.g. $\\mathcal{L}_2$ or $\\mathcal{L}_\\infty$-norm). It outperforms the existing methods under both strong adaptive white-box and black-box attacks bounded by $\\mathcal{L}_2$ or $\\mathcal{L}_\\infty$-norm (up to +20\\% in robust accuracy). Besi"
+  },
+  {
+   "title": "A Unified Framework for Detecting Audio Adversarial Examples",
+   "year": 2020,
+   "doi": "https://doi.org/10.1145/3394171.3413603",
+   "id": "https://openalex.org/W3093004624",
+   "venue": "ACM International Conference on Multimedia (ACM MM)",
+   "cites": 22,
+   "abstract": "Adversarial attacks have been widely recognized as the security vulnerability of deep neural networks, especially in deep automatic speech recognition (ASR) systems. The advanced detection methods against adversarial attacks mainly focus on pre-processing the input audio to alleviate the threat of adversarial noise. Although these methods could detect some simplex adversarial attacks, they fail to handle robust complex attacks especially when the attacker knows the detection details. In this paper, we propose a unified adversarial detection framework for detecting adaptive audio adversarial examples, which combines noise padding with sound reverberation. Specifically, a well-designed adaptive artificial utterances generator is proposed to balance the design complexity, such that the artificial utterances (speech with reverberation) are efficiently determined to reduce the false positive rate and false negative rate of detection results. Moreover, to destroy the continuity of the adversarial noise, we develop a novel multi-noise padding strategy, which implants the Gaussian noises in the silent fragments of the input speech by the voice activity detector. Furthermore, our proposed method can effectively tackle the robust adaptive attacks in an adaptive learning manner. Importantly, the conceived system is easily embedded into any ASR models without requiring additional retraining or modification. The experimental results show that our method consistently outperforms the state-"
+  },
+  {
+   "title": "MP3 Compression to Diminish Adversarial Noise in End-to-End Speech Recognition",
+   "year": 2020,
+   "doi": "https://doi.org/10.1007/978-3-030-60276-5_3",
+   "id": "https://openalex.org/W3045156829",
+   "venue": "Lecture notes in computer science",
+   "cites": 23,
+   "abstract": ""
+  },
+  {
+   "title": "EveGuard: Defeating Vibration-based Side-Channel Eavesdropping with Audio Adversarial Perturbations",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/sp61157.2025.00235",
+   "id": "https://openalex.org/W4411337610",
+   "venue": "IEEE Symposium on Security and Privacy (S&P)",
+   "cites": 7,
+   "abstract": "Vibrometry-based side channels pose a significant privacy risk, exploiting sensors like mmWave radars, light sensors, and accelerometers to detect vibrations from sound sources or proximate objects, enabling speech eavesdropping. Despite various proposed defenses, these involve costly hard-ware solutions with inherent physical limitations. This paper presents EveGuard, a software-driven defense framework that creates adversarial audio, protecting voice privacy from side channels without compromising human perception. We leverage the distinct sensing capabilities of side channels and traditional microphones-where side channels capture vibrations and microphones record changes in air pressure, resulting in different frequency responses. EveGuard first proposes a perturbation generator model (PGM) that effectively suppresses sensor-based eavesdropping while maintaining high audio quality. Second, to enable end-to-end training of PGM, we introduce a new domain translation task called Eve-GAN for inferring an eavesdropped signal from a given audio. We further apply few-shot learning to mitigate the data collection overhead for Eve-GAN training. Our extensive experiments show that EveGuard achieves a protection rate of more than 97% from audio classifiers and significantly hinders eaves-dropped audio reconstruction. We further validate the performance of EveGuard across three adaptive attack mechanisms. We have conducted a user study to verify the perceptual quality of our perturbe"
+  },
+  {
+   "title": "Concept-Based Adversarial Audio: Query-Free Attacks via CLAP Dependencies",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2611.35515",
+   "id": "https://openalex.org/W7241647479",
+   "venue": "arXiv",
+   "cites": 0,
+   "abstract": "In this paper, we introduce query-free attacks that manipulate models across the diverse universe of audio AI by exploiting their common CLAP dependency, without accessing or querying them. Public Contrastive Language-Audio Pretraining (CLAP) models are widely reused as input audio encoders across otherwise independent systems for audio classification, generation, retrieval, captioning, and question answering. We study a query-free threat model where an adversary has white-box access only to the public CLAP checkpoints, but no access or queries to the target model and no knowledge of its task, architecture, parameters, or training data. We study two classes of attacks, both optimized entirely offline against the public checkpoints. First, we study conventional attacks that apply a small norm-bounded perturbation to the waveform to change CLAP's output using ensemble PGD, then test transfer to the unseen downstream system. Second, we introduce the first concept-based adversarial audio attack. These attacks generate replacement audio that stays within the same semantic concept as the original (e.g., sound of a slightly different gunshot; meow of a slightly different kitten) while being incorrectly encoded by CLAP. We show that both attacks transfer downstream, and concept attacks in particular transfer even to peripheral CLAP-family-dependent systems that share no public CLAP checkpoint parameters. These attacks can continue to survive under downsampling, low-pass filtering, MP"
+  },
+  {
+   "title": "Towards the universal defense for query-based audio adversarial attacks on speech recognition system",
+   "year": 2023,
+   "doi": "https://doi.org/10.1186/s42400-023-00177-6",
+   "id": "https://openalex.org/W4385566651",
+   "venue": "Cybersecurity",
+   "cites": 11,
+   "abstract": "Recently, studies show that deep learning-based automatic speech recognition (ASR) systems are vulnerable to adversarial examples (AEs), which add a small amount of noise to the original audio examples. These AE attacks pose new challenges to deep learning security and have raised significant concerns about deploying ASR systems and devices. The existing defense methods are either limited in application or only defend on results, but not on process. In this work, we propose a novel method to infer the adversary intent and discover audio adversarial examples based on the AEs generation process. The insight of this method is based on the observation: many existing audio AE attacks utilize query-based methods, which means the adversary must send continuous and similar queries to target ASR models during the audio AE generation process. Inspired by this observation, We propose a memory mechanism by adopting audio fingerprint technology to analyze the similarity of the current query with a certain length of memory query. Thus, we can identify when a sequence of queries appears to be suspectable to generate audio AEs. Through extensive evaluation on four state-of-the-art audio AE attacks, we demonstrate that on average our defense identify the adversary’s intent with over $$90\\%$$ 90 % accuracy. With careful regard for robustness evaluations, we also analyze our proposed defense and its strength to withstand two adaptive attacks. Finally, our scheme is available out-of-the-box and "
+  },
+  {
+   "title": "MP3 Compression as a Means to Improve Robustness against Adversarial Noise Targeting Attention-based End-to-End Speech Recognition",
+   "year": 2020,
+   "doi": null,
+   "id": "https://openalex.org/W3091780131",
+   "venue": "mediaTUM (Technical University of Munich)",
+   "cites": 2,
+   "abstract": "Adversarial Examples represent an imminent security threat to any Machine Learning system. The present thesis addresses this issue by proposing MP3-compression as a potential measure to reduce the susceptibility of Automatic Speech Recognition (ASR) systems to be mislead by Audio Adversarial Examples (AAEs). In essence, we used the Fast Gradient Sign Method (FGSM) to generate untargeted AAEs in the form of adversarial noise added to original speech samples. We used a feature inversion procedure to convert the adversarial examples from the feature into the audio domain. Different from prior work, we targeted an end-to-end, fully neural ASR system (namely ESPnet) featuring a hybrid decoder enhanced with both Connectionist Temporal Classification (CTC) and Attention mechanisms. We found that MP3 compression applied to adversarial examples indeed reduces the recognition errors when compared to raw, uncompressed adversarial inputs. This result was validated by experiments with four ASR models trained on four types of audio data (uncompressed .wav format, as well as MP3 formats at three compression bitrates - 128, 64 and 24 kbps). Additionally, when we decoded compressed adversarial examples originating from a different audio format than the training data, in a train-test mismatch scenario, we observed a further alleviation in the error rates. In a parallel series of decoding experiments, we found that MP3 compression applied to speech inputs augmented with \\textit{non-adversarial "
+  },
+  {
+   "title": "Defending Adversarial Attacks on Cloud-aided Automatic Speech Recognition Systems",
+   "year": 2019,
+   "doi": "https://doi.org/10.1145/3327962.3331456",
+   "id": "https://openalex.org/W2959757889",
+   "venue": "International Workshop on Security in Cloud Computing (SCC)",
+   "cites": 20,
+   "abstract": "With the advancement of deep learning based speech recognition technology, an increasing number of cloud-aided automatic voice assistant applications, such as Google Home, Amazon Echo, and cloud AI services, such as IBM Watson, are emerging in our daily life. In a typical usage scenario, after keyword activation, the user's voice will be recorded and submitted to the cloud for automatic speech recognition (ASR) and then further action(s) might be triggered depending on the user's command(s). However, recent researches show that the deep learning based systems could be easily attacked by adversarial examples. Subsequently, the ASR systems are found being vulnerable to audio adversarial examples. Unfortunately, very few works about defending audio adversarial attack are known in the literature. Constructing a generic and robust defense mechanism to resolve this issue remains an open problem. In this work, we propose several proactive defense mechanisms against targeted audio adversarial examples in the ASR systems via code modulation and audio compression. We then show the effectiveness of the proposed strategies through extensive evaluation on natural dataset."
+  },
+  {
+   "title": "Codec-Robust Attacks on Audio LLMs",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2605.20519",
+   "id": "https://openalex.org/W7161982096",
+   "venue": "arXiv",
+   "cites": 1,
+   "abstract": "Prior attacks on Audio Large Language Models (Audio LLMs) demonstrated that carefully crafted waveform-domain perturbations can force targeted adversarial outputs. As a defense mechanism against these attacks, real-world codec compression preprocessing has been studied to both detect and remove the perturbations. Yet no existing attack has demonstrated robustness against these compressions. We introduce CodecAttack, which optimizes a perturbation in a neural audio codec's continuous latent space rather than directly perturbing the audio waveform. We show that the codec's compression channel, which discards waveform perturbations, transmits perturbations crafted in its own latent space. To further harden the attack across real-world compression channels, we apply multi-bitrate straight-through Expectation-over-Transformation (EoT), all without modifying the target model. Across three realistic Audio LLM deployment scenarios and three target models, CodecAttack achieves an average 85.5% target-substring attack success rate (ASR) on Opus at moderate bitrates, while the waveform baseline trained with identical EoT hardening does not exceed 26% at any bitrate. The attack transfers to held-out codecs, reaching up to 100% ASR on MP3 and 84% on AAC-LC without retraining. A per-band energy analysis shows that the latent perturbation concentrates below 4kHz, exactly where codecs allocate the most bits, while the waveform baseline spreads into higher frequencies that codecs discard. The"
+  },
+  {
+   "title": "Any-to-Any Speaker Attribute Perturbation for Asynchronous Voice Anonymization",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/tifs.2025.3592553",
+   "id": "https://openalex.org/W4412624422",
+   "venue": "IEEE Transactions on Information Forensics and Security",
+   "cites": 5,
+   "abstract": "Speaker attribute perturbation offers a feasible approach to asynchronous voice anonymization by employing adversarially perturbed speech as anonymized output. In order to enhance the identity unlinkability among anonymized utterances from the same original speaker, the targeted attack training strategy is usually applied to anonymize the utterances to a common designated speaker. However, this strategy may violate the privacy of the designated speaker who is an actual speaker. To mitigate this risk, this paper proposes an any-to-any training strategy. It is accomplished by defining a batch mean loss to anonymize the utterances from various speakers within a training mini-batch to a common pseudo-speaker, which is approximated as the average speaker in the mini-batch. Based on this, a speaker-adversarial speech generation model is proposed, incorporating the supervision from both the untargeted attack and the any-to-any strategies. The speaker attribute perturbations are generated and incorporated into the original speech to produce its anonymized version. The effectiveness of the proposed model was justified in asynchronous voice anonymization through experiments conducted on the LibriSpeech datasets. Additional experiments were carried out to explore the potential limitations of speaker-adversarial speech in voice privacy protection. With them, we aim to provide insights for future research on its protective efficacy against black-box speaker extractors and adaptive attacks"
+  },
+  {
+   "title": "Isolated and Ensemble Audio Preprocessing Methods for Detecting Adversarial Examples against Automatic Speech Recognition",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1809.04397",
+   "id": "https://openalex.org/W2889910486",
+   "venue": "arXiv",
+   "cites": 36,
+   "abstract": "An adversarial attack is an exploitative process in which minute alterations are made to natural inputs, causing the inputs to be misclassified by neural models. In the field of speech recognition, this has become an issue of increasing significance. Although adversarial attacks were originally introduced in computer vision, they have since infiltrated the realm of speech recognition. In 2017, a genetic attack was shown to be quite potent against the Speech Commands Model. Limited-vocabulary speech classifiers, such as the Speech Commands Model, are used in a variety of applications, particularly in telephony; as such, adversarial examples produced by this attack pose as a major security threat. This paper explores various methods of detecting these adversarial examples with combinations of audio preprocessing. One particular combined defense incorporating compressions, speech coding, filtering, and audio panning was shown to be quite effective against the attack on the Speech Commands Model, detecting audio adversarial examples with 93.5% precision and 91.2% recall."
+  },
+  {
+   "title": "Deepfake detection: a visual forensic tool",
+   "year": 2026,
+   "doi": "https://doi.org/10.1049/icp.2026.3754",
+   "id": "https://openalex.org/W7224249581",
+   "venue": "IET conference proceedings.",
+   "cites": 0,
+   "abstract": "Deepfake technology uses advanced artificial intelligence to generate highly realistic synthetic images, videos, and audio that often appear indistinguishable from authentic media. As these manipulations become increasingly sophisticated, they pose significant threats to cybersecurity, journalism, legal investigations, and public trust by enabling misinformation, identity theft, and reputational damage. This paper presents a unified multimodal deepfake detection framework that integrates frequency-domain image analysis, RAW sensor-level temporal video modelling, and codec-invariant adversarial audio learning into a single detection system. The proposed framework is designed to remain robust against compression artifacts, cross-dataset variations, and diverse manipulation techniques. Experimental evaluation on benchmark datasets including FaceForensics++, Celeb-DF, and ASVspoof demonstrates reliable detection performance across image, video, and audio modalities."
+  },
+  {
+   "title": "A Semantic-Guided Framework for Efficient and Robust Underwater Speech Communication",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/joe.2026.3747196",
+   "id": "https://openalex.org/W7242576964",
+   "venue": "IEEE Journal of Oceanic Engineering",
+   "cites": 1,
+   "abstract": "Underwater acoustic (UWA) communication faces significant challenges because of its limited bandwidth and the difficulty in maintaining reliable transmission over time-varying channels. To address the severe degradation of speech signals caused by UWA channels, we propose an efficient and robust semantic-guided underwater speech communication (SUSC) system. The system transmits multidimensional semantic features that include speech content, pitch, and contextual information by using a hybrid digital and analog communication scheme. This design improves the intelligibility of the reconstructed speech at the receiver. A context-aware semantic module is introduced to extract long-term semantic dependencies from speech and to support semantic error correction under channel impairments. An adversarial speech reconstruction network guided by long-term semantic relationships is further developed to enhance reconstruction quality through global semantic feature extraction, semantic fusion, and error repair. To improve the generalization and robustness of SUSC under diverse UWA channel conditions, a two-stage training strategy with degradation-aware modeling is employed. Simulation results show that the proposed method provides stable reconstruction under low-rate compression. The proposed SUSC scheme achieves a short-time objective intelligibility of nearly 0.8 at 208 sps with a bit-error rate of$10^{-1}$, while SUSC+ further improves intelligibility by incorporating contextual infor"
+  }
+ ],
+ "qid": "R1e-OA",
+ "db": "openalex",
+ "q": "(\"audio adversarial\" OR \"adversarial audio\" OR \"adversarial speech\") AND (\"input transformation\" OR \"compression\" OR MP3 OR \"adaptive attack\")",
+ "date": "2026-12-09"
+}
