@@ -8,7 +8,7 @@ Registros novos triados: **1819** (os 594 já vistos na rodada 1 não foram retr
 | incerto | 225 | 12.4% |
 | excluir | 1477 | 81.2% |
 
-Seguem para leitura do texto completo: **342** (incluir + incerto).
+Seguem para leitura do texto completo: **342** (incluir + incerto), antes do corte temporal E10 (ver `e10-resumo.md` e `texto-completo.csv`).
 
 ## Motivos de exclusão
 

@@ -1,0 +1,67 @@
+id,origem,ano,titulo,citado_por_corpus,passa_citacao,significancia,justificativa,decisao_e10,citantes
+hendrycks2019imagenetc,rodada1:incluido,2019,Benchmarking Neural Network Robustness to Common Corruptions and Perturbations,33,sim,alta,benchmark de corrupções (inclui JPEG) usado para comparar arquiteturas; QP4/QP5,mantido,R0930;R1082;R1104;R1115;R1124;R1135;R1157;R1163;R1186;R1225;R1270;R1292;R1316;R1328;R1341;R1573;R1734;R1773;R1784;R1806;R1812;R1850;R2203;R2209;R2278;R2327;R2332;R2407;bai2021transformers;bhojanapalli2021understanding;otani2022lowquality;schiappa2023largescale;yi2021benchmarking
+athalye2018obfuscated,rodada1:incluido,2018,Obfuscated Gradients Give a False Sense of Security: Circumventing Defenses to Adversarial Examples,15,sim,alta,ataques adaptativos (BPDA) que derrubam defesas por JPEG; QP3,mantido,R0643;R0997;R1063;R1073;R1129;R1186;R1196;R1328;R2200;cakiroglu2026phantom;chen2022speakerguard;hussain2021adversarialdeepfakes;mahmood2021robustness;mu2023deepsava;prescott2026attackdependent
+carlini2018audio,rodada1:incluido,2018,Audio Adversarial Examples: Targeted Attacks on Speech-to-Text,11,sim,alta,"ataque alvo a ASR, base da fase de áudio; QP1",mantido,R0617;R0639;R2392;R2393;chang2023rovisq;chen2022speakerguard;huang2025apft;hussain2021adversarialdeepfakes;prescott2026attackdependent;roh2026codecattack;wang2023antiforensics
+athalye2018synthesizing,rodada1:incluido,2018,Synthesizing Robust Adversarial Examples,10,sim,alta,"EOT, ataque robusto a transformações como compressão; QP3",mantido,R0975;R1244;R2056;R2294;R2393;cakiroglu2026phantom;chen2022speakerguard;hussain2021adversarialdeepfakes;prescott2026attackdependent;roh2026codecattack
+dodge2016quality,rodada1:incluido,2016,Understanding how image quality affects deep neural networks,10,sim,alta,"efeito da qualidade (inclui JPEG) em DNNs, precursor direto do LIMLA; QP5",mantido,R0801;R1077;R1710;R1753;R1770;R1795;R1850;R2004;otani2022lowquality;poyser2021impact
+dziugaite2016jpg,rodada1:incluido,2016,A study of the effect of JPG compression on adversarial images,10,sim,alta,"JPEG contra exemplos adversariais, origem da linha; QP3",mantido,R0997;R1001;R1010;R1082;R2036;R2040;R2395;R2396;hussain2021adversarialdeepfakes;raber2025humanaligned
+guo2018countering,rodada1:incluido,2018,Countering Adversarial Images using Input Transformations,10,sim,alta,transformações de entrada (inclui JPEG) como defesa; QP3,mantido,R0997;R1033;R1328;R2038;R2041;R2396;cakiroglu2026phantom;evans2026amplifier;hussain2021adversarialdeepfakes;mu2023deepsava
+R0709,triagem:incerto,2020,Video Coding for Machines: A Paradigm of Collaborative Compression and Intelligent Analytics,9,sim,media,"paradigma video coding for machines, contexto para a fase de vídeo; QP2",mantido,R0771;R0875;R1750;R1795;R1919;R1920;R1923;R1938;R1955
+das2017keeping,rodada1:incluido,2017,Keeping the Bad Guys Out: Protecting and Vaccinating Deep Learning with JPEG Compression,8,sim,alta,JPEG como defesa e vacinação; QP3,mantido,R0997;R1052;R1710;R2149;R2394;R2396;cakiroglu2026phantom;hussain2021adversarialdeepfakes
+jia2019comdefend,rodada1:incluido,2019,ComDefend: An Efficient Image Compression Model to Defend Adversarial Examples,7,sim,media,compressão aprendida como defesa; QP3,mantido,R0975;R0992;R1035;R2036;R2396;chang2023rovisq;evans2026amplifier
+shin2017jpegresistant,rodada1:incluido,2017,JPEG-resistant Adversarial Images,7,sim,alta,ataque que sobrevive ao JPEG; QP3,mantido,R0639;R0643;R0997;R2149;R2398;raber2025humanaligned;wang2023antiforensics
+R0957,triagem:incluir,2018,Robustness of Deep Convolutional Neural Networks for Image Degradations,6,sim,alta,"JPEG e JPEG 2000 em CNNs, comparação de codecs; QP5",mantido,R1397;R1718;R1729;R1753;R1812;R1850
+das2018shield,rodada1:incluido,2018,"SHIELD: Fast, Practical Defense and Vaccination for Deep Learning using JPEG Compression",6,sim,alta,JPEG estocástico como defesa; QP3,mantido,R0643;R0975;R0997;R1033;R2038;cheng2021selfadaptivejpeg
+tramer2020adaptive,rodada1:incluido,2020,On Adaptive Attacks to Adversarial Example Defenses,5,sim,alta,metodologia de avaliação de defesas com ataques adaptativos; QP3,mantido,R1328;R2392;cakiroglu2026phantom;chen2022speakerguard;mahmood2021robustness
+R1713,triagem:incluir,2020,Training CNNs in Presence of JPEG Compression: Multimedia Forensics vs Computer Vision,3,sim,alta,treino com JPEG e descasamento treino/teste; QP5,mantido,R0948;R0961;R2035
+R1714,triagem:incluir,2020,Semantic-Preserving Image Compression,3,sim,baixa,propõe codec orientado à tarefa; o TCC usa codecs padronizados,excluido,R1779;R1788;R2144
+R1769,triagem:incerto,2020,Classifying Degraded Images Over Various Levels Of Degradation,3,sim,media,treino com vários níveis de degradação; QP5,mantido,R1718;R1729;R1861
+aydemir2018jpeg2000,rodada1:incluido,2018,The Effects of JPEG and JPEG2000 Compression on Attacks using Adversarial Examples,3,sim,alta,JPEG e JPEG 2000 contra ataques adversariais; QP3,mantido,R2040;R2149;chang2023rovisq
+liu2019featuredistillation,rodada1:incluido,2019,Feature Distillation: DNN-Oriented JPEG Compression Against Adversarial Examples,3,sim,alta,JPEG adaptado a DNN como defesa; QP3,mantido,R1035;chang2023rovisq;evans2026amplifier
+R1728,triagem:incluir,2020,Feature Consistency Training With JPEG Compressed Images,2,nao,,,excluido,R1718;R1729
+andronic2020mp3,rodada1:incluido,2020,MP3 Compression To Diminish Adversarial Noise in End-to-End Speech Recognition,2,nao,alta,"exceção do autor (2026-12-09): 2 citações no corpus (contagem é piso), MP3 contra ruído adversarial em ASR, central para a fase de áudio; QP1/QP5",mantido,prescott2026attackdependent;roh2026codecattack
+pourreza2019compressed,rodada1:incluido,2019,Recognizing Compressed Videos: Challenges and Promises,2,nao,,,excluido,R1919;otani2022lowquality
+R1004,triagem:incerto,2020,Benchmarking Adversarial Robustness on Image Classification,1,nao,,,excluido,R1328
+R1054,triagem:incluir,2018,Protecting JPEG Images Against Adversarial Attacks,1,nao,,,excluido,chang2023rovisq
+R1910,triagem:incerto,2017,Accuracy prediction for pedestrian detection,1,nao,,,excluido,R1911
+R1912,triagem:incerto,2018,STRATEGIES FOR QUALITY-AWARE VIDEO CONTENT ANALYTICS,1,nao,,,excluido,R1919
+R1994,triagem:incerto,2018,DeepDecision: A Mobile Deep Learning Framework for Edge Video Analytics,1,nao,,,excluido,R2004
+das2018adagio,rodada1:incluido,2018,ADAGIO: Interactive Experimentation with Adversarial Attack and Defense for Audio,1,nao,,,excluido,R0639
+das2018rescue,rodada1:incluido,2018,Compression to the Rescue: Defending from Adversarial Attacks Across Modalities,1,nao,,,excluido,evans2026amplifier
+pistono2020training,rodada1:incluido,2020,Training Machine Learning on JPEG Compressed Images,1,nao,,,excluido,R1750
+wang2020photosharing,rodada1:incluido,2020,Towards compression-resistant privacy-preserving photo sharing on social networks,1,nao,,,excluido,wang2023antiforensics
+R0644,triagem:incerto,2020,Adversarial Deception in Deep Learning: Analysis and Mitigation,0,nao,,,excluido,
+R0735,triagem:incerto,2020,Detecting Deepfake Videos via Frame Serialization Learning,0,nao,,,excluido,
+R0773,triagem:incerto,2020,A Novel Machine Learning based Method for Deepfake Video Detection in Social Media,0,nao,,,excluido,
+R0952,triagem:incerto,2020,Deep Face Representations for Differential Morphing Attack Detection,0,nao,,,excluido,
+R0953,triagem:incerto,2018,End-to-End Facial Image Compression with Integrated Semantic Distortion Metric,0,nao,,,excluido,
+R0958,triagem:incerto,2019,Ultracompression: Framework For High Density Compression Of Ultrasound Volumes Using Physics Modeling Deep Neural Networks,0,nao,,,excluido,
+R0959,triagem:incluir,2019,How do you Perceive Differently from an AI — A Database for Semantic Distortion Measurement,0,nao,,,excluido,
+R0984,triagem:incluir,2020,Review on Image Processing Based Adversarial Example Defenses in Computer Vision,0,nao,,,excluido,
+R1019,triagem:incluir,2018,"Enhancing the Robustness of Deep Neural Networks from ""Smart"" Compression",0,nao,,,excluido,
+R1061,triagem:incerto,2020,Robust Superpixel-Guided Attentional Adversarial Attack,0,nao,,,excluido,
+R1098,triagem:incerto,2019,Barrage of Random Transforms for Adversarially Robust Defense,0,nao,,,excluido,
+R1716,triagem:incerto,2020,Decoupling-Gan for Camera Model Identification of JPEG Compressed Images,0,nao,,,excluido,
+R1786,triagem:incluir,2018,Spatial Effects of Video Compression on Classification in Convolutional Neural Networks,0,nao,,,excluido,
+R1874,triagem:incerto,2016,Assessment of automatic speaker verification on lossy transcoded speech,0,nao,,,excluido,
+R1875,triagem:incerto,2016,An impact of wideband speech codec mismatch on a performance of GMM-UBM speaker verification over telecommunication channel,0,nao,,,excluido,
+R1877,triagem:incluir,2018,Toward Domain-Invariant Speech Recognition via Large Scale Training,0,nao,,,excluido,
+R1880,triagem:incerto,2018,Parallel GMM Sub-Band Speaker Identification Over AMR-NB Codec,0,nao,,,excluido,
+R1881,triagem:incerto,2018,Approaches to Codec Independent Speaker Identification in Voip Speech,0,nao,,,excluido,
+R1909,triagem:incluir,2016,On the robustness of action recognition methods in compressed and pixel domain,0,nao,,,excluido,
+R1913,triagem:incluir,2017,Influence of Video Quality on Multi-view Activity Recognition,0,nao,,,excluido,
+R1914,triagem:incluir,2017,Quality-adaptive deep learning for pedestrian detection,0,nao,,,excluido,
+R1944,triagem:incerto,2017,A Quality-of-Content-Based Joint Source and Channel Coding for Human Detections in a Mobile Surveillance Cloud,0,nao,,,excluido,
+R1961,triagem:incerto,2017,Analytical distortion aware video coding for computer based video analysis,0,nao,,,excluido,
+R1962,triagem:incerto,2018,Model Predictive Compression for Drone Video Analytics,0,nao,,,excluido,
+R1971,triagem:incluir,2020,Effect of Video Transcoding Parameters on Visual Object Tracking for Surveillance Systems,0,nao,,,excluido,
+R2076,triagem:incerto,2020,"22nd International Conference on Speech and Computer, SPECOM 2020",0,nao,,,excluido,
+R2130,triagem:incerto,2018,Data Compression Conference Proceedings,0,nao,,,excluido,
+R2377,triagem:incerto,2020,Amazigh digits through interactive speech recognition system in noisy environment,0,nao,,,excluido,
+R2411,triagem:incerto,2020,"Towards Objection Detection Under IoT Resource Constraints: Combining Partitioning, Slicing and Compression",0,nao,,,excluido,
+borsky2016dithering,rodada1:incluido,2016,"Dithering techniques in automatic recognition of speech corrupted by MP3 compression: Analysis, solutions and experiments",0,nao,,,excluido,
+cornelius2019shield,rodada1:incluido,2019,The Efficacy of SHIELD under Different Threat Models,0,nao,,,excluido,
+jubran2019rateaccuracy,rodada1:incluido,2019,Rate-Accuracy Trade-Off in Video Classification With Deep Convolutional Neural Networks,0,nao,,,excluido,
+khare2020opus,rodada1:incluido,2020,Multi-channel Acoustic Modeling using Mixed Bitrate OPUS Compression,0,nao,,,excluido,
+rajaratnam2018isolated,rodada1:incluido,2018,Isolated and Ensemble Audio Preprocessing Methods for Detecting Adversarial Examples against Automatic Speech Recognition,0,nao,,,excluido,
+subramanian2019robustness,rodada1:incluido,2019,Robustness of Adversarial Attacks in Sound Event Classification,0,nao,,,excluido,

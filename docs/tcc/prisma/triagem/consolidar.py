@@ -90,7 +90,8 @@ def escrever_resumo(todas, n_amostra):
            "| Decisão | Registros | % |", "|---|---|---|"]
     for d in DECISOES:
         out.append(f"| {d} | {dec[d]} | {100 * dec[d] / total:.1f}% |")
-    out += ["", f"Seguem para leitura do texto completo: **{dec['incluir'] + dec['incerto']}** (incluir + incerto).", "",
+    out += ["", f"Seguem para leitura do texto completo: **{dec['incluir'] + dec['incerto']}** (incluir + incerto), antes do corte temporal E10 "
+            "(ver `e10-resumo.md` e `texto-completo.csv`).", "",
             "## Motivos de exclusão", "", "| Código | Motivo | Registros |", "|---|---|---|"]
     for c in sorted(crit):
         out.append(f"| {c or '(vazio)'} | {nomes.get(c, '')} | {crit[c]} |")

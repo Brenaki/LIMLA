@@ -42,6 +42,7 @@ Use o código do primeiro critério que se aplicar:
 - **E7:** backdoor ou envenenamento.
 - **E8:** sem resumo e com título insuficiente para decidir.
 - **E9:** fora do tema. A palavra "adversarial" aparece em outro sentido (GAN, aprendizado adversarial de domínio), ou o trabalho é sobre outra área (comunicação, química, redes).
+- **E10 (emenda de 2026-12-09, aplicada depois da triagem aos registros incluir/incerto e aos incluídos da rodada 1):** publicado antes de 2021. Exceção: o registro é mantido se for citado por mais de dois (3 ou mais) artigos do corpus publicados de 2021 em diante **e** tiver significância para o TCC. Aplicação e contagens em `e10-resumo.md`; script `e10.py`.
 
 ## Decisão
 

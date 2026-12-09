@@ -1,0 +1,354 @@
+id,origem,ano,doi,titulo
+ali2024vitcnn,rodada1:incluido,2024,10.1109/access.2024.3435347,Adversarial Robustness of Vision Transformers Versus Convolutional Neural Networks
+andronic2020mp3,rodada1:incluido,2020,10.1007/978-3-030-60276-5_3,MP3 Compression To Diminish Adversarial Noise in End-to-End Speech Recognition
+athalye2018obfuscated,rodada1:incluido,2018,10.48550/arxiv.1802.00420,Obfuscated Gradients Give a False Sense of Security: Circumventing Defenses to Adversarial Examples
+athalye2018synthesizing,rodada1:incluido,2018,10.48550/arxiv.1707.07397,Synthesizing Robust Adversarial Examples
+aydemir2018jpeg2000,rodada1:incluido,2018,10.48550/arxiv.1803.10418,The Effects of JPEG and JPEG2000 Compression on Attacks using Adversarial Examples
+bai2021transformers,rodada1:incluido,2021,10.48550/arxiv.2111.05464,Are Transformers More Robust Than CNNs?
+bhattacharya2026naclatents,rodada1:incluido,2026,10.21437/interspeech.2026-3055,Exploiting Neural Audio Codec Latents for Adversarial Audio Attacks
+bhojanapalli2021understanding,rodada1:incluido,2021,10.1109/iccv48922.2021.01007,Understanding Robustness of Transformers for Image Classification
+cakiroglu2026phantom,rodada1:incluido,2026,10.48550/arxiv.2612.06432,Phantom Robustness: Gradient Evaluations Give False Assurance for Motion-Vector Detectors of AI-Generated Video
+carlini2018audio,rodada1:incluido,2018,10.1109/spw.2018.00009,Audio Adversarial Examples: Targeted Attacks on Speech-to-Text
+chang2023rovisq,rodada1:incluido,2023,10.14722/ndss.2023.23165,RoVISQ: Reduction of Video Service Quality via Adversarial Attacks on Deep Learning-based Video Compression
+chen2022speakerguard,rodada1:incluido,2022,10.1109/tdsc.2022.3220673,Towards Understanding and Mitigating Audio Adversarial Examples for Speaker Recognition
+chen2024ncdetection,rodada1:incluido,2024,10.21437/interspeech.2024-1191,Neural Codec-based Adversarial Sample Detection for Speaker Verification
+cheng2021selfadaptivejpeg,rodada1:incluido,2021,10.1145/3444685.3446308,Defense for adversarial videos by self-adaptive JPEG compression and optical texture
+das2017keeping,rodada1:incluido,2017,10.48550/arxiv.1705.02900,Keeping the Bad Guys Out: Protecting and Vaccinating Deep Learning with JPEG Compression
+das2018shield,rodada1:incluido,2018,10.1145/3219819.3219910,"SHIELD: Fast, Practical Defense and Vaccination for Deep Learning using JPEG Compression"
+dodge2016quality,rodada1:incluido,2016,10.1109/qomex.2016.7498955,Understanding how image quality affects deep neural networks
+dziugaite2016jpg,rodada1:incluido,2016,10.48550/arxiv.1608.00853,A study of the effect of JPG compression on adversarial images
+evans2026amplifier,rodada1:incluido,2026,10.48550/arxiv.2604.06954,Compression as an Adversarial Amplifier Through Decision Space Reduction
+ferrofilho2025speaker,rodada1:incluido,2025,10.21437/interspeech.2025-2167,"Evaluating Deep Speaker Embedding Robustness to Domain, Sampling Rate, and Codec Variations"
+guo2018countering,rodada1:incluido,2018,10.48550/arxiv.1711.00117,Countering Adversarial Images using Input Transformations
+hendrycks2019imagenetc,rodada1:incluido,2019,10.48550/arxiv.1903.12261,Benchmarking Neural Network Robustness to Common Corruptions and Perturbations
+huang2025apft,rodada1:incluido,2025,10.1109/tifs.2025.3573182,APFT: Adaptive Phoneme Filter Template to Generate Anti-Compression Speech Adversarial Example in Real-Time
+hussain2021adversarialdeepfakes,rodada1:incluido,2021,10.1109/wacv48630.2021.00339,Adversarial Deepfakes: Evaluating Vulnerability of Deepfake Detectors to Adversarial Examples
+janeiro2023compression,rodada1:incluido,2023,10.48550/arxiv.2304.04518,Are Visual Recognition Models Robust to Image Compression?
+jia2019comdefend,rodada1:incluido,2019,10.1109/cvpr.2019.00624,ComDefend: An Efficient Image Compression Model to Defend Adversarial Examples
+liu2019featuredistillation,rodada1:incluido,2019,10.1109/cvpr.2019.00095,Feature Distillation: DNN-Oriented JPEG Compression Against Adversarial Examples
+mahmood2021robustness,rodada1:incluido,2021,10.1109/iccv48922.2021.00774,On the Robustness of Vision Transformers to Adversarial Examples
+mu2023deepsava,rodada1:incluido,2023,10.1016/j.neunet.2023.11.056,Enhancing robustness in video recognition models: Sparse adversarial attacks and beyond
+okocha2026african,rodada1:incluido,2026,10.48550/arxiv.2610.00154,How Robust Are Neural Audio Codecs for African Speech? A Multi-Task Benchmark and the Limits of Perceptual Quality
+olivier2023whisper,rodada1:incluido,2023,10.21437/interspeech.2023-1105,There is more than one kind of robustness: Fooling Whisper with adversarial examples
+otani2022lowquality,rodada1:incluido,2022,10.1109/access.2022.3204755,Performance Evaluation of Action Recognition Models on Low Quality Videos
+paul2022vit,rodada1:incluido,2022,10.1609/aaai.v36i2.20103,Vision Transformers Are Robust Learners
+poyser2021impact,rodada1:incluido,2021,10.1109/icpr48806.2021.9412455,On the Impact of Lossy Image and Video Compression on the Performance of Deep Convolutional Neural Network Architectures
+prescott2026attackdependent,rodada1:incluido,2026,10.48550/arxiv.2603.09034,Attack-Dependent Robustness of Neural Audio Codecs for Adversarial ASR
+raber2025humanaligned,rodada1:incluido,2025,10.48550/arxiv.2504.12255,Human Aligned Compression for Robust Models
+raber2025keepitreal,rodada1:incluido,2025,10.3929/ethz-c-000789408,Keep It Real: Challenges in Attacking Compression-Based Adversarial Purification
+roh2026codecattack,rodada1:incluido,2026,10.48550/arxiv.2605.20519,Codec-Robust Attacks on Audio LLMs
+schiappa2023largescale,rodada1:incluido,2023,10.1109/cvpr52729.2023.01412,A Large-Scale Robustness Analysis of Video Action Recognition Models
+shin2017jpegresistant,rodada1:incluido,2017,,JPEG-resistant Adversarial Images
+sokol2022asvcompressed,rodada1:incluido,2022,10.1109/dessert58054.2022.10018734,Automatic Speaker Verification on Compressed Audio
+sui2024transferable,rodada1:incluido,2024,10.1109/dcc58796.2024.00099,Transferable Learned Image Compression-Resistant Adversarial Perturbations
+tanaka2026nacvuln,rodada1:incluido,2026,10.48550/arxiv.2612.11193,Adversarial Vulnerabilities of Neural Audio Codecs in Waveform Reconstruction and Downstream Tasks
+thakur2025nacsv,rodada1:incluido,2025,10.1109/apsipaasc65261.2025.11249281,Analysis of Speaker Verification Performance Trade-Offs with Neural Audio Codec Transmission
+tramer2020adaptive,rodada1:incluido,2020,10.48550/arxiv.2002.08347,On Adaptive Attacks to Adversarial Example Defenses
+wang2023antiforensics,rodada1:incluido,2023,10.1007/978-981-99-4761-4_50,Robust Anti-forensics on Audio Forensics System
+wang2025qpgd,rodada1:incluido,2025,10.1109/ijcnn64981.2025.11228591,Q-PGD: A Stealthy and Effective Speaker Recognition Adversarial Attacks Based on Quantized Projected Gradient Descent
+yi2021benchmarking,rodada1:incluido,2021,10.48550/arxiv.2110.06513,Benchmarking the Robustness of Spatial-Temporal Models Against Corruptions
+zhao2022longliving,rodada1:incluido,2022,,Research on video adversarial attack with long living cycle
+zhao2024hevcdetection,rodada1:incluido,2024,10.1109/tifs.2024.3516569,HEVC Video Adversarial Samples Detection via Joint Features of Compression and Pixel Domains
+R0609,triagem:incerto,2024,10.1109/icassp48485.2024.10448332,NOLACE: Improving Low-Complexity Speech Codec Enhancement Through Adaptive Temporal Shaping
+R0617,triagem:incerto,2026,10.1109/tdsc.2025.3624972,Critical Information Only: A Content Privacy-Preserving Framework for Detecting Audio Deepfakes
+R0624,triagem:incerto,2022,10.1109/icassp43922.2022.9747305,Amicable Examples for Informed Source Separation
+R0636,triagem:incerto,2024,10.1109/icassp48485.2024.10447523,"FunCodec: A Fundamental, Reproducible and Integrable Open-Source Toolkit for Neural Speech Codec"
+R0639,triagem:incerto,2025,10.1109/ijcnn64981.2025.11228304,Audio Adversarial Example Generation via Information Reduction
+R0649,triagem:incerto,2026,10.1109/icimtech202671078.2026.11698910,MI-EOT-PGD Transformation-Resilient Adversarial Perturbations for Zero-Trust Biometric Interception
+R0685,triagem:incerto,2026,10.1109/jbhi.2025.3624113,Facial Privacy Protection for Remote Photoplethysmography
+R0709,triagem:incerto,2020,10.1109/tip.2020.3016485,Video Coding for Machines: A Paradigm of Collaborative Compression and Intelligent Analytics
+R0745,triagem:incerto,2025,10.1109/iciteics64870.2025.11341147,Detection of Deepfake Videos Created Through Face Swapping Techniques
+R0754,triagem:incerto,2025,10.1109/indiscon66021.2025.11251858,Hybrid CNN–Transformer Ensemble for Robust Deepfake Video Detection
+R0762,triagem:incerto,2025,10.1109/cises66934.2025.11265239,A Hybrid Deepfake Detection Framework using HoG Features and Transfer Learning
+R0771,triagem:incerto,2025,10.1109/access.2025.3583047,Video Coding for Machines With Neural-Network-Based Chroma Synthesis
+R0776,triagem:incerto,2022,10.1109/icme52920.2022.9859736,Multi-Definition Video Deepfake Detection via Semantics Reduction and Cross-Domain Training
+R0783,triagem:incerto,2026,10.1109/wacv61042.2026.00735,SVD-Det: A Lightweight Framework for Video Forgery Detection Using Semantic and Visual Defect Cues
+R0787,triagem:incerto,2025,10.1109/tip.2024.3441821,Generalizable Deepfake Detection With Phase-Based Motion Analysis
+R0788,triagem:incerto,2026,10.1109/aidml70736.2026.11748964,Hybrid EfficientNet-B4 and Transformer Encoder for Robust Deepfake Video Detection
+R0806,triagem:incerto,2025,10.1109/trustcom66490.2025.00251,Real-Time Forgery Detection via Dynamic Frequency-Domain Selection and Phoneme Alignment
+R0823,triagem:incerto,2021,10.1109/tip.2021.3112008,Joint Feature Optimization and Fusion for Compressed Action Recognition
+R0824,triagem:incerto,2025,10.1109/icspis67605.2025.11318323,3D Spatiotemporal Model for Detection of Compressed Deepfake Videos
+R0831,triagem:incerto,2026,10.1109/gcon69192.2026.11648912,Adaptive Deepfake Detection Using Feedback-Driven Learning
+R0833,triagem:incerto,2021,10.1109/iccvw54120.2021.00224,DeepFake MNIST+: A DeepFake Facial Animation Dataset
+R0834,triagem:incerto,2025,10.1109/cspa64953.2025.10933317,Transformer-Based Ensemble Approach for Robust Deepfake Detection in Low-Resolution Short Videos
+R0842,triagem:incerto,2026,10.1109/ispp69262.2026.11542863,TCFFNet: Temporal and Cross-Modal Feature Fusion Network for Deepfake Detection
+R0843,triagem:incerto,2021,10.1109/icpr48806.2021.9412213,Towards Practical Compressed Video Action Recognition: A Temporal Enhanced Multi-Stream Network
+R0848,triagem:incerto,2025,10.1109/jsac.2025.3560359,Information Compression in the AI Era: Recent Advances and Future Challenges
+R0857,triagem:incerto,2021,10.1109/iwbf50991.2021.9465076,Deepfake Detection Using Robust Spatial and Temporal Features from Facial Landmarks
+R0863,triagem:incerto,2022,10.1109/tcsvt.2021.3113572,Just Noticeable Difference for Deep Machine Vision
+R0868,triagem:incerto,2022,10.1109/lsp.2022.3205562,Protecting World Leader Using Facial Speaking Pattern Against Deepfakes
+R0873,triagem:incerto,2025,10.1109/tip.2025.3618379,Hierarchical Semantic Compression for Consistent Image Semantic Restoration
+R0874,triagem:incerto,2026,10.1109/access.2026.3705875,Remote Photoplethysmography-Based Deepfake Detection: A Systematic Review
+R0875,triagem:incerto,2024,10.1109/icip51287.2024.10647820,Generative Visual Compression: A Review
+R0884,triagem:incerto,2021,10.1109/cvpr46437.2021.00500,Lips Don't Lie: A Generalisable and Robust Approach to Face Forgery Detection
+R0891,triagem:incerto,2024,10.1109/icesc60852.2024.10689995,Unmasking Deep Fakes: Detecting Low-Quality Forgeries through Unseen Artifacts
+R0896,triagem:incerto,2023,10.1109/iccv51070.2023.02045,Quality-Agnostic Deepfake Detection with Intra-model Collaborative Learning
+R0905,triagem:incerto,2025,10.1109/icecit67774.2025.11451099,"TriFusionFakeGuard: A Multi-Modal Deepfake Detection Framework with Landmark, Frequency, and RGB Fusion"
+R0908,triagem:incerto,2021,10.1109/tip.2021.3091909,Task-Driven Semantic Coding via Reinforcement Learning
+R0918,triagem:incerto,2021,10.1109/cvpr46437.2021.00361,Improving the Efficiency and Robustness of Deepfakes Detection through Precise Geometric Features
+R0921,triagem:incerto,2024,10.1109/tip.2024.3403034,Sensitivity Decouple Learning for Image Compression Artifacts Reduction
+R0939,triagem:incerto,2023,10.1109/infocom53939.2023.10228933,AccDecoder: Accelerated Decoding for Neural-enhanced Video Analytics
+R0943,triagem:incerto,2026,10.1109/mpcon69668.2026.11508560,Performance Analysis of Deepfake Video Detection Using Deep Learning Models
+R0945,triagem:incerto,2021,10.1109/tgrs.2020.3007523,Remote-Sensing Image Scene Classification With Deep Neural Networks in JPEG 2000 Compressed Domain
+R0961,triagem:incerto,2025,10.1109/iccvw69036.2025.00167,Is JPEG AI Going to Change Image Forensics?
+R0964,triagem:incerto,2022,10.1109/tip.2022.3180208,JPD-SE: High-Level Semantics for Joint Perception-Distortion Enhancement in Image Compression
+R0992,triagem:incerto,2025,10.1109/vcris68011.2025.11250547,DBA: A Novel Diffusion-Based Method for Adversarial Defense via Image Restoration
+R0997,triagem:incerto,2021,10.1109/iccv48922.2021.00741,AdvDrop: Adversarial Attack to DNNs by Dropping Information
+R1010,triagem:incerto,2024,10.1109/tetc.2023.3319659,Memristive Crossbar Array-Based Adversarial Defense Using Compression
+R1021,triagem:incerto,2022,10.1109/mmsp55362.2022.9949282,Evaluation of Pre-Trained CNN Models for Geographic Fake Image Detection
+R1033,triagem:incerto,2023,10.1109/tcsvt.2022.3207008,Self-Recoverable Adversarial Examples: A New Effective Protection Mechanism in Social Networks
+R1035,triagem:incerto,2024,10.1109/tcsvt.2024.3448351,Dual Protection for Image Privacy and Copyright via Traceable Adversarial Examples
+R1052,triagem:incerto,2021,10.1109/ijcnn52387.2021.9534119,Digital Watermark Perturbation for Adversarial Examples to Fool Deep Neural Networks
+R1063,triagem:incerto,2026,10.1109/tmm.2026.3682154,Vulnerabilities in AI-Generated Image Detection: The Challenge of Adversarial Attacks
+R1072,triagem:incerto,2022,10.1109/access.2022.3179116,Forensic Analysis of Synthetically Generated Western Blot Images
+R1076,triagem:incerto,2021,10.1109/cvprw53098.2021.00107,On the Robustness and Generalizability of Face Synthesis Detection Methods
+R1077,triagem:incerto,2024,10.1109/wacv57701.2024.00381,Defending Object Detection Models against Image Distortions
+R1082,triagem:incerto,2026,10.1109/tpami.2026.3698837,Robustness of SAM: Segment Anything Under Corruptions and Beyond
+R1100,triagem:incerto,2026,10.1109/aiiot68874.2026.11569588,Adversarial Robustness of CNN-Based Architectures for Deepfake Image Detection
+R1104,triagem:incerto,2025,10.1109/tmm.2024.3521721,The Role of ViT Design and Training in Robustness to Common Corruptions
+R1106,triagem:incerto,2024,10.1109/cait64506.2024.10963309,A CNN-MLP hybrid architecture for visual model robustness
+R1110,triagem:incerto,2025,10.23919/eusipco63237.2025.11226696,Computer-Generated Image Forensics Based on Vision Transformer with High-Frequency Feature Enhancement
+R1115,triagem:incerto,2026,10.1109/icaiic68212.2026.11454422,Multi-Scale Convolutional Reconstruction Defense Against Adversarial and Real-World Corruptions in Plant Disease Recognition
+R1122,triagem:incerto,2025,10.1109/icecmsn68058.2025.11383514,Lightweight Vision Transformer for Deepfake Image Detection in Messaging Apps
+R1135,triagem:incerto,2025,10.1109/tbdata.2025.3593385,Robustness Benchmarking of Convolutional and Transformer Architectures for Image Classification
+R1138,triagem:incerto,2025,10.1109/icdsca67083.2025.11350238,Lightweight CNN and Transfer Learning Techniques for Robust Small-Image Classification
+R1157,triagem:incerto,2025,10.1109/cvpr52734.2025.00909,SATA: Spatial Autocorrelation Token Analysis for Enhancing the Robustness of Vision Transformers
+R1163,triagem:incerto,2022,10.1109/icpr56361.2022.9956167,Are Deep Models Robust against Real Distortions? A Case Study on Document Image Classification
+R1169,triagem:incerto,2025,10.1109/icccmla66092.2025.11581126,Beyond Accuracy: Robustness and Calibration Evaluation of Deep Learning Models for Plant Disease Detection
+R1171,triagem:incerto,2025,10.1109/aectsd65988.2025.11411165,RT-SROD: Real-Time Suspicious Roadside Object Detection with a CNN–ViT Hybrid
+R1181,triagem:incerto,2025,10.1109/ic-ftai67960.2025.11384255,State-of-the-Art Methods and Insights for Deepfake Detection
+R1186,triagem:incerto,2024,10.1109/icmla61862.2024.00105,Energy-Based Models Trained with Equilibrium Propagation are Inherently Robust
+R1188,triagem:incerto,2022,10.23919/apsipaasc55919.2022.9980243,On the Adversarial Transferability of ConvMixer Models
+R1198,triagem:incerto,2026,10.1109/icipai70034.2026.11605741,Deep Learning Applications for Automated Dental Arch Form Diagnosis
+R1206,triagem:incerto,2025,10.1109/icrito66076.2025.11241973,AI-Based Image Forgery Detection (AI-IFD)
+R1225,triagem:incerto,2022,10.1109/cvpr52688.2022.00900,Does Robustness on ImageNet Transfer to Downstream Tasks?
+R1256,triagem:incerto,2025,10.1109/jiot.2024.3470872,AdvLUT: Cloaking Geographic Location With Semantic-Based Adversarial 3-D Lookup Tables
+R1264,triagem:incerto,2025,10.1109/ic-ftai67960.2025.11384131,Secure and Efficient AI Architectures for Real-Time Video Forensics
+R1278,triagem:incerto,2025,10.1109/icicml67980.2025.11333802,Deepfake Face Detection Based on EfficientNet-Optimized Swin Transformer
+R1285,triagem:incerto,2025,10.1109/tcsvt.2024.3488181,High Efficiency Image Compression for Large Visual-Language Models
+R1292,triagem:incerto,2026,10.1109/codit70676.2026.11631064,Architectural Inductive Bias in Knowledge Distillation: Disentangling Representational Similarity from Performance Transfer
+R1303,triagem:incerto,2024,10.1109/cipcv61763.2024.00018,Deepfake Detection Based on Multi-scale RGB-Frequency Feature Fusion
+R1318,triagem:incerto,2024,10.1109/wifs61860.2024.10810696,On the Use of Mixup Augmentation for Synthetic Image Attribution in the Wild
+R1323,triagem:incerto,2026,10.1109/iccimmr71310.2026.11731686,FAAMD: A Frequency-Aware Attention-Based Multi-Domain Framework for Robust and Generalizable Deepfake Image Detection
+R1326,triagem:incerto,2023,10.1109/dsc61021.2023.10354225,Semantic Video Transformer for Robust Action Recognition
+R1328,triagem:incerto,2026,10.1109/tkde.2026.3709786,"Data-Centric Challenges, Techniques, and Impacts: A Survey on Image Data Perturbation"
+R1336,triagem:incerto,2026,10.1109/access.2026.3758431,"Deepfake Detection in the Era of Generative AI: A Comprehensive Survey of Methods, Benchmarks, Generalization, and Open Challenges"
+R1340,triagem:incerto,2025,10.1109/inc465408.2025.11256330,Development of AI/ML-based solution for detection of face-swap based deepfake videos and AI-generated videos
+R1341,triagem:incerto,2026,10.1109/access.2026.3738005,Clean Accuracy Is Not Enough: A Deployment-Aware Benchmark of Lightweight Vision Models for On-Edge Traffic-Incident Recognition
+R1350,triagem:incerto,2025,10.1109/wacv61041.2025.00608,On Which Data Distribution (Synthetic or Real) We Should Rely for Soft Biometric Classification
+R1359,triagem:incerto,2024,10.1109/access.2024.3392512,Self-Supervised Graph Transformer for Deepfake Detection
+R1360,triagem:incerto,2026,10.1109/iciss67859.2026.11453872,Multimodal Vision Transformer Forensics for Deepfake Resistant Secure Authentication
+R1371,triagem:incerto,2025,10.1109/mmsp64401.2025.11324356,Latent Space Stability vs. Perceptual Sensitivity: A Study of Visual Encoders under Distortion
+R1383,triagem:incerto,2025,10.1109/tpami.2024.3520508,Demystify Transformers & Convolutions in Modern Image Deep Networks
+R1397,triagem:incerto,2023,10.1109/crv60082.2023.00043,"Clarifying Myths About the Relationship Between Shape Bias, Accuracy, and Robustness"
+R1405,triagem:incerto,2026,10.1109/iciss67859.2026.11453614,Seeing Through Deepfakes: Explainable AI (XAI) for Image Forensics and Visual Detection
+R1420,triagem:incerto,2025,10.1109/iscs69371.2025.11385930,Deepfake Identification Strategies for Secure Cyberspace Engagement
+R1421,triagem:incerto,2022,10.23919/apsipaasc55919.2022.9980144,Image Classification Using Vision Transformer for EtC Images
+R1435,triagem:incerto,2024,10.1109/tetci.2024.3400867,Hybrid Architecture-Based Evolutionary Robust Neural Architecture Search
+R1452,triagem:incerto,2025,10.1109/icssip68411.2025.11692752,Accuracy–Efficiency Trade-offs in Lightweight Deepfake Detection Models: CNN and Transformer Benchmarks on Raspberry Pi 5
+R1469,triagem:incerto,2026,10.1109/isrimt72363.2026.11808626,Robustness and Structured Pruning for Industrial Part Classification Under Image Perturbations with Robotic Sorting Validation
+R1478,triagem:incerto,2025,10.1109/ijcnn64981.2025.11227289,WILD: a new in-the-Wild Image Linkage Dataset for synthetic image attribution
+R1486,triagem:incerto,2022,10.1109/mmul.2022.3168441,Privacy-Preserving Image Classification Using an Isotropic Network
+R1530,triagem:incerto,2025,10.1109/i-smac65734.2025.11597656,Semantic Forensics with Explainable AI for Multimodal Deepfake and Media Manipulation Detection
+R1537,triagem:incerto,2026,10.1109/ccpqt71140.2026.11780404,Spatial-Frequency Forensic Guided Transformer for AI-Generated Image Detection in Perception and Computing Scenarios
+R1559,triagem:incerto,2026,10.1109/esci68015.2026.11493320,Fusion Based Multi-Branch Deep Learning Framework for Real Time Audio Deepfake Detection in Financial Fraud Prevention
+R1560,triagem:incerto,2024,10.1109/jiot.2023.3337128,Robust Frame-Level Detection for Deepfake Videos With Lightweight Bayesian Inference Weighting
+R1573,triagem:incerto,2026,10.1109/icosec70158.2026.11735864,Dynamic Window Shifting Swin Transformer for Remote Sensing Scene Classification
+R1598,triagem:incerto,2026,10.1109/tgrs.2026.3691073,Robust Remote Sensing Scene Classification via Diffusion-Based Knowledge Distillation Under Mixed-Noise Degradation
+R1611,triagem:incerto,2026,10.1109/jiot.2025.3635785,Ultraefficient Compressed Phonocardiogram Classification on a Custom Embedded Neural Accelerator
+R1635,triagem:incerto,2026,10.1109/access.2026.3653134,REFORGE: A Robust Ensemble for Image Forgery Detection and Localization in Social Network Images
+R1655,triagem:incerto,2025,10.1109/icmnwc66779.2025.11354435,"Empirical Research on Facial Deepfake Detection: Taxonomy, Challenges, and Future Directions"
+R1656,triagem:incerto,2022,10.1109/tifs.2022.3198275,Hierarchical Frequency-Assisted Interactive Networks for Face Manipulation Detection
+R1674,triagem:incerto,2024,10.1109/slt61566.2024.10832289,"ESPnet-Codec: Comprehensive Training and Evaluation of Neural Codecs For Audio, Music, and Speech"
+R1678,triagem:incerto,2025,10.1109/asru65441.2025.11434771,Towards Generalized Source Tracing for Codec-Based Deepfake Speech
+R1679,triagem:incerto,2026,10.1109/icme66108.2026.11790640,SPG-Codec: Exploring the Role and Boundaries of Semantic Priors in Ultra-Low-Bitrate Neural Speech Coding
+R1685,triagem:incerto,2026,10.1109/icassp55912.2026.11464945,Discrete-Continuous Fusion With Adaptive Hierarchical Features For Audio Deepfake Detection
+R1687,triagem:incerto,2026,10.23919/costcps00105.2026.00027,A Survey on Audio Deepfake Detection
+R1692,triagem:incerto,2026,10.1109/dlcv69906.2026.11635588,A Joint Framework for Video Deepfake Detection and Frame-Level Provenance Protection
+R1711,triagem:incerto,2025,10.1109/i-smac65734.2025.11597669,SVD-Based Image Compression and ResNet-10 Classification for Efficient Deep Learning in Resource-Constrained Systems
+R1726,triagem:incerto,2024,10.1109/wispnet61464.2024.10533080,Comparative Study on Classification of Images in Compressed and Uncompressed Domains
+R1741,triagem:incerto,2021,10.1109/iccv48922.2021.01476,Self-supervised Domain Adaptation for Forgery Localization of JPEG Compressed Images
+R1750,triagem:incerto,2024,10.23919/eusipco63174.2024.10715347,Learning on JPEG-LDPC Compressed Images: Classifying with Syndromes
+R1769,triagem:incerto,2020,10.1109/icip40778.2020.9191087,Classifying Degraded Images Over Various Levels Of Degradation
+R1773,triagem:incerto,2026,10.1109/icsip70099.2026.11744230,Compression-Denoising Action Selection for Pixelated Image Classification
+R1779,triagem:incerto,2023,10.1109/cvpr52729.2023.00201,Neural Rate Estimator and Unsupervised Learning for Efficient Distributed Image Analytics in Split-DNN models
+R1787,triagem:incerto,2021,10.1109/iccv48922.2021.00238,Variable-Rate Deep Image Compression through Spatially-Adaptive Feature Transform
+R1788,triagem:incerto,2021,10.1109/icme51207.2021.9428224,Learned Image Coding for Machines: A Content-Adaptive Approach
+R1795,triagem:incerto,2023,10.1109/access.2023.3326718,Quantization-Based Adaptive Deep Image Compression Using Semantic Information
+R1799,triagem:incerto,2024,10.1109/cvprw63382.2024.00373,Learning to Classify New Foods Incrementally Via Compressed Exemplars
+R1806,triagem:incerto,2026,10.1109/icfsp70244.2026.11665130,Robustness and Reliability Evaluation of Dermatological Image Classifiers Under Realistic Image Corruptions
+R1812,triagem:incerto,2025,10.1109/iccv51701.2025.01584,Processing and Acquisition Traces in Visual Encoders: What Does CLIP Know About Your Camera?
+R1832,triagem:incerto,2026,10.1109/icriset69660.2026.11759424,Vision Transformer-Based Deepfake Face Detection Using Multi-Resolution Artifact Learning
+R1848,triagem:incerto,2023,10.1109/infocom53939.2023.10229096,A2-UAV: Application-Aware Content and Network Optimization of Edge-Assisted UAV Systems
+R1850,triagem:incerto,2021,10.1109/iccvw54120.2021.00009,Impact of Colour on Robustness of Deep Neural Networks
+R1861,triagem:incerto,2023,10.1109/icce56470.2023.10043389,Top-K Confidence Map Aggregation for Robust Semantic Segmentation Against Unexpected Degradation
+R1873,triagem:incerto,2025,10.1109/icassp49660.2025.10888177,Codec-ASV: Exploring Neural Audio Codec For Speaker Representation Learning
+R1883,triagem:incerto,2025,10.1109/asru65441.2025.11434796,Towards General Discrete Speech Codec for Complex Acoustic Environments: A Study of Reconstruction and Downstream Task Consistency
+R1884,triagem:incerto,2025,10.1109/slaai-icai68534.2025.11318537,A Neural Speech Codec with TimbrePreservation at Low Bitrates
+R1887,triagem:incerto,2022,10.1109/icassp43922.2022.9747768,The Vicomtech Audio Deepfake Detection System Based on Wav2vec2 for the 2022 ADD Challenge
+R1916,triagem:incerto,2024,10.1109/cvpr52733.2024.02460,Task-Aware Encoder Control for Deep Video Compression
+R1920,triagem:incerto,2023,10.1109/tmm.2022.3233245,Task-Driven Video Compression for Humans and Machines: Framework Design and Optimization
+R1923,triagem:incerto,2026,10.1109/tpami.2025.3625063,SMC++: Masked Learning of Unsupervised Video Semantic Compression
+R1926,triagem:incerto,2026,10.1109/icassp55912.2026.11460882,STDLC: Video Coding for Machines WITH Spatial-Temporal Decoupled Latent Composition
+R1932,triagem:incerto,2026,10.1109/tmm.2026.3743639,Brain-Inspired Unified Video Coding for Human and Machine via Multi-Task Learning
+R1934,triagem:incerto,2022,10.1109/icid57362.2022.9969734,ARefine: Efficiently Storing Surveillance Videos via Accuracy-aware Refining Mechanism
+R1939,triagem:incerto,2022,10.1109/iwqos54832.2022.9812896,VPPlus: Exploring the Potentials of Video Processing for Live Video Analytics at the Edge
+R1943,triagem:incerto,2023,10.1109/vtc2023-spring57618.2023.10200972,Multiple Cars Remote Monitoring System using AI-based Video Streaming and Alert
+R1955,triagem:incerto,2024,10.1109/tpami.2024.3356548,VNVC: A Versatile Neural Video Coding Framework for Efficient Human-Machine Vision
+R1959,triagem:incerto,2024,10.1109/tnet.2024.3375108,Accelerated Neural Enhancement for Video Analytics With Video Quality Adaptation
+R1979,triagem:incerto,2026,10.1109/iccc70295.2026.11680306,A Video Deepfake Detection Algorithm Based on Fusion of Physical Laws and Spatial-Temporal Features
+R1982,triagem:incerto,2024,10.1109/noms59830.2024.10574920,Learn to Compress (LtC): Efficient Learning-based Streaming Video Analytics
+R1996,triagem:incerto,2025,10.1109/tmc.2025.3588474,Minimizing Age of Semantic Information for Analytics-Oriented Video Streaming Systems
+R1999,triagem:incerto,2022,10.1109/cvpr52688.2022.01453,Leveraging Real Talking Faces via Self-Supervision for Robust Forgery Detection
+R2012,triagem:incerto,2026,10.1109/tmc.2026.3760171,AdaEnhance: Motion-Aware Adaptive Content Enhancement for Efficient Edge Video Analytics
+R2034,triagem:incerto,2025,10.1109/tpami.2022.3210379,Towards JPEG-Resistant Image Forgery Detection and Localization Via Self-Supervised Domain Adaptation
+R2036,triagem:incerto,2022,10.1109/bigdia56350.2022.9874193,A Survey of Defense Methods Against Adversarial Examples
+R2038,triagem:incerto,2025,10.1109/tcsvt.2025.3559212,Enhancing NR-IQA Model Robustness Through Simple Image Compression Techniques
+R2041,triagem:incerto,2025,10.1109/tfuzz.2024.3396845,"Boosting Robustness in Deep Neuro-Fuzzy Systems: Uncovering Vulnerabilities, Empirical Insights, and a Multiattack Defense Mechanism"
+R2055,triagem:incerto,2025,10.1109/tcsvt.2025.3546702,"Toward a Universal, Transferable, and Robust Adversarial Perturbation Framework Against Deep Hashing-Based Facial Image Retrieval"
+R2056,triagem:incerto,2026,10.1109/cbmi70236.2026.11808334,Latent Adversarial Illusions: Defense-Aware Poisoning of Image Retrieval
+R2064,triagem:incerto,2026,10.1109/tifs.2026.3684843,Query-Efficient Hard-Label Attacks Against Black-Box Image Forgery Localization Model via Reinforcement Learning
+R2082,triagem:incerto,2025,10.1145/3746027.3755061,PhonoFence: A Cross-Task Defense Framework for DeepFake via Phoneme-Level Adversarial Perturbations
+R2094,triagem:incerto,2025,10.1371/journal.pone.0334980,Deepfake defense: Combining spatial and temporal cues with CNN–BiLSTM–transformer architecture
+R2097,triagem:incerto,2025,10.1016/j.aej.2025.04.007,"Deepfake video detection methods, approaches, and challenges"
+R2099,triagem:incerto,2025,10.1145/3706109,Pr-Ge-Ne: Efficient Encoding of Pervasive Video Sensing Streams by Pruned Generative Networks
+R2111,triagem:incerto,2024,,Proceedings - DCC 2024: 2024 Data Compression Conference
+R2144,triagem:incerto,2025,10.1186/s13640-024-00661-0,Side information-driven image coding for hybrid machine–human vision
+R2152,triagem:incerto,2024,,"A new method for countering evasion adversarial attacks on information systems based on artificial intelligence | Новый метод противодействия состязательным атакам уклонения на информационные системы, основанные на искусственном интеллекте"
+R2155,triagem:incerto,2022,,Adversarial Sample Defense Method Based on Noise Dissolution
+R2197,triagem:incerto,2026,10.2139/ssrn.6916027,SF-ViT: Harnessing Complementary Spatial and Spectral Representations for Robust Deepfake Detection
+R2200,triagem:incerto,2026,10.3390/s26092888,Evaluating the Adversarial Robustness and Clinical Safety of Quantized Hierarchical Transformers for Edge-Based Malaria Microscopy
+R2209,triagem:incerto,2026,10.1007/s10994-025-06919-6,Evaluating the robustness of explainable AI in medical image recognition under natural and adversarial data corruption
+R2211,triagem:incerto,2026,10.1007/978-3-032-17837-4_24,Spot the Fake: Vision Transformers in the Fight Against DeepFakes
+R2213,triagem:incerto,2026,10.1007/978-3-032-26908-9_24,Hybrid Noise-Aware Vision Transformers for Robust Object Detection in Low-Quality Images
+R2218,triagem:incerto,2026,,Improving Vision Model Robustness against Misclassification and Uncertainty Attacks via Underconfidence Adversarial Training
+R2220,triagem:incerto,2026,10.1177/15330338261465522,Bridging Global Attention and Local Hierarchies: A Robust Hybrid Ensemble Framework With Multi-Perspective Explainability for Automated HER2-IHC Scoring
+R2223,triagem:incerto,2026,10.14569/ijacsa.2026.0170844,HDST-CAF: Adaptive CNN Transformer Frequency Fusion for Deepfake Detection Under Visual Degradation
+R2225,triagem:incerto,2026,10.1007/978-3-032-36846-1_30,Mechanistic Interventions for Explainable Digital Pathology Uncovers Adversarial Vulnerabilities
+R2264,triagem:incerto,2025,10.1007/s10341-025-01388-6,Vision Transformer-Capsule Network for Orange Quality Inspection: Ripeness and Black Spot Disease Detection
+R2278,triagem:incerto,2025,10.1007/978-3-031-72949-2_21,Wavelet Convolutions for Large Receptive Fields
+R2291,triagem:incerto,2024,10.1016/j.engappai.2024.109340,Automatic real-time crack detection using lightweight deep learning models
+R2293,triagem:incerto,2024,,Deepfake Detection Method Integrating Multiple Parameter-Efficient Fine-Tuning Techniques | 融合多种参数高效微调技术的深度伪造检测方法
+R2301,triagem:incerto,2024,,Multi-Scale Deepfake Detection Method with Fusion of Spatial Features
+R2304,triagem:incerto,2024,10.1609/aaai.v38i12.29213,Curved Representation Space of Vision Transformers
+R2308,triagem:incerto,2024,10.3934/era.2024259,Learning deep forest for face anti-spoofing: An alternative to the neural network against adversarial attacks
+R2309,triagem:incerto,2024,,Interpreting Global Perturbation Robustness of Image Models using Axiomatic Spectral Importance Decomposition
+R2311,triagem:incerto,2024,10.3389/fncom.2024.1387077,Translational symmetry in convolutions with localized kernels causes an implicit bias toward high frequency adversarial examples
+R2316,triagem:incerto,2023,10.1145/3624062.3624106,Optimized Uncertainty Estimation for Vision Transformers: Enhancing Adversarial Robustness and Performance Using Selective Classification
+R2321,triagem:incerto,2023,10.1145/3555776.3577769,Robust DeepFake Detection Method based on Ensemble of ViT and CNN
+R2327,triagem:incerto,2023,10.1007/978-3-031-45725-8_14,Transformers in Unsupervised Structure-from-Motion
+R2332,triagem:incerto,2022,10.5220/0010884000003124,Transformers in Self-Supervised Monocular Depth Estimation with Unknown Camera Intrinsics
+R2334,triagem:incerto,2022,,Exploring Diversity in Neural Architectures for Safety
+R2339,triagem:incerto,2026,10.32604/cmc.2026.080444,A Prosody-Guided Multi-Stream Framework for Universal Detection of AI-Synthesized Speech across Codec and Vocoder Domains
+R2340,triagem:incerto,2026,10.21437/interspeech.2026-1420,From Dispersion to Attraction: Spectral Dynamics of Hallucination Across Whisper Model Scales
+R2341,triagem:incerto,2025,10.1145/3746027.3755594,WhiADD: Semantic-Acoustic Fusion for Robust Audio Deepfake Detection
+R2350,triagem:incerto,2025,10.3390/sym17071037,STA-3D: Combining Spatiotemporal Attention and 3D Convolutional Networks for Robust Deepfake Detection
+R2356,triagem:incerto,2026,,Bridging Single-Label Training and Multi-Label Inference with Vision Transformers for Vegetation Monitoring
+R2385,triagem:incerto,2022,10.1145/3542929.3563502,Minimizing packet retransmission for real-time video analytics
+R2392,triagem:incerto,2025,10.1109/access.2025.3613140,Efficient Detection of Targeted Adversarial Attacks in Automatic Speech Recognition Systems
+R2393,triagem:incerto,2024,10.1007/s10462-024-10863-7,Adaptive unified defense framework for tackling adversarial audio attacks
+R2407,triagem:incerto,2025,10.1145/3766071,Joint Spatiotemporal Adversarial Attacks on Video Transformer Models Through XAI-guided Perturbation
+R2408,triagem:incerto,2026,10.1145/3799682.3840784,HybridDet: Redistribution-Robust Visual Content Provenance for Information Credibility
+R0610,triagem:incluir,2022,10.1109/icme52920.2022.9859621,Mel-Spectrogram Image-Based End-to-End Audio Deepfake Detection Under Channel-Mismatched Conditions
+R0643,triagem:incluir,2026,10.1109/icsip70099.2026.11744373,Frequency-Guided JPEG Recompression Scheduling for Adversarial Defense
+R0713,triagem:incluir,2022,10.1109/icspis57063.2022.10002433,Detection of Compressed DeepFake Video Drawbacks and Technical Developments
+R0752,triagem:incluir,2021,10.23919/eusipco54536.2021.9616262,Detection of GAN-Synthesized street videos
+R0763,triagem:incluir,2025,10.1109/access.2025.3544773,Automotive DNN-Based Object Detection in the Presence of Lens Obstruction and Video Compression
+R0774,triagem:incluir,2023,10.1109/icdsns58469.2023.10245432,Hybrid Model for Detecting Deepfake Videos
+R0780,triagem:incluir,2026,10.1109/ickecs70176.2026.11527812,Robust Deepfake Detection Using a Hybrid CNN-GRU Architecture with Topology-Aware Face Preprocessing
+R0801,triagem:incluir,2021,10.1109/icip42928.2021.9506763,Analysis Of Neural Image Compression Networks For Machine-To-Machine Communication
+R0803,triagem:incluir,2026,10.1109/icicis70832.2026.11780954,Deepfake Video Detection Using Generative Convolutional Vision Transformer
+R0805,triagem:incluir,2026,10.1109/iicaiet70567.2026.11805336,Deepfake Detection in Low-Quality and Compressed Videos Using a Hybrid Deep Learning Method
+R0807,triagem:incluir,2024,10.1109/cvprw63382.2024.00443,Beyond Deepfake Images: Detecting AI-Generated Videos
+R0819,triagem:incluir,2023,10.1109/dsp58604.2023.10167906,Impact of Video Processing Operations in Deepfake Detection
+R0826,triagem:incluir,2022,10.1109/raai56146.2022.10092961,Optimising Faster R-CNN Training to Enable Video Camera Compression for Assisted and Automated Driving Systems
+R0855,triagem:incluir,2024,10.1109/tai.2023.3299894,Low-Quality Deepfake Detection via Unseen Artifacts
+R0869,triagem:incluir,2025,10.1109/trustcom66490.2025.00244,LDInfer: Landmarks Inference-Based for Facial Forgery Detection of Different Quality
+R0878,triagem:incluir,2025,10.1109/access.2025.3592358,Compression-Aware Hybrid Framework for Deep Fake Detection in Low-Quality Video
+R0879,triagem:incluir,2024,10.1109/tmm.2023.3347103,Anti-Compression Contrastive Facial Forgery Detection
+R0893,triagem:incluir,2026,10.1109/access.2026.3753208,Distribution Shift Alters Decision-Level Error Dependence in Multi-Stream Deepfake Detection: A Controlled Diagnostic Study
+R0916,triagem:incluir,2024,10.1109/tmm.2023.3301242,Pixel Bleach Network for Detecting Face Forgery Under Compression
+R0930,triagem:incluir,2025,10.1109/indin64977.2025.11279474,Breaking the Vision: Assessing and Mitigating the Impact of Video Artifacts on ML Models in Industrial Use Cases
+R0948,triagem:incluir,2022,10.1109/euvip53989.2022.9922751,Impact of Conventional and AI-based Image Coding on AI-based Face Recognition Performance
+R0957,triagem:incluir,2018,10.1109/icassp.2018.8461907,Robustness of Deep Convolutional Neural Networks for Image Degradations
+R0975,triagem:incluir,2021,10.1109/icip42928.2021.9506545,Squeeze And Reconstruct: Improved Practical Adversarial Defense Using Paired Image Compression And Reconstruction
+R0988,triagem:incluir,2026,10.1109/iitcee67948.2026.11394335,"Defensive Mechanisms Against Deepfake Threats in Cybersecurity: Detection, Robustness, and Simulation-Based Evaluation"
+R1001,triagem:incluir,2021,10.1109/ijcnn52387.2021.9534067,Hiding All Labels for Multi-label Images: An Empirical Study of Adversarial Examples
+R1073,triagem:incluir,2026,10.1109/access.2026.3688286,Robust and Stealthy Traffic Sign Adversarial Attacks via Diffusion-Augmented I-FGSM
+R1102,triagem:incluir,2025,10.1109/icbme68496.2025.11392428,"Histopathology Image Classification: Performance, Efficiency, and Adversarial Robustness"
+R1103,triagem:incluir,2026,10.1109/icmi68585.2026.11539827,A Comparative Analysis of CNN and Vision Transformer Object Detectors Under Physical Adversarial Attacks in Automated Driving
+R1105,triagem:incluir,2026,10.1109/aibthings71029.2026.11771325,Adversarial Training Narrows the CNN-Transformer Robustness Gap: A KITTI-Based Evaluation of YOLO11x and RT-DETR-X
+R1107,triagem:incluir,2026,10.1109/paee71887.2026.11660678,Adversarial Robustness of Transformer Architectures in Deep Metric Learning
+R1112,triagem:incluir,2026,10.1109/cyber-ai70573.2026.11755180,Adversarial Robustness of CNN vs Transformer Architectures for Traffic Sign Recognition: A Comparative Study with Defense Evaluation
+R1114,triagem:incluir,2025,10.1109/itt69610.2025.11352938,"A Comparative Study of Deepfake Image Detection Models Across Public Datasets: Performance, Robustness, and Generalization"
+R1116,triagem:incluir,2026,10.1109/ssiai68148.2026.11553734,Adversarial Attack Transferability and Defenses for Vision Transformers
+R1124,triagem:incluir,2026,10.1109/tgrs.2026.3729143,Onboard Satellite Image Classification for Earth Observation: A Comparative Study of ViT Models
+R1129,triagem:incluir,2026,10.1109/fg67764.2026.11557075,Adversarial-Robust Child Face Verification Using Spiking Neural Networks
+R1133,triagem:incluir,2025,10.1109/idicaihei65991.2025.11379028,Adversarial Robust Deepfake Detection with Hybrid CNN-Transformer and Domain Alignment Framework
+R1134,triagem:incluir,2025,10.1109/icivp66296.2025.00013,Robustness Assessment of Defect Detection Models for Power Equipment
+R1139,triagem:incluir,2025,10.1109/mlprae67267.2025.11290762,The Robustness of Deep Learning Models to Adversarial Attacks in Lung X-ray Classification
+R1180,triagem:incluir,2025,10.1109/cvprw67362.2025.00339,Towards Evaluating the Robustness of Visual State Space Models
+R1184,triagem:incluir,2024,10.1109/wifs61860.2024.10810719,Exploring the Adversarial Robustness of CLIP for AI-generated Image Detection
+R1185,triagem:incluir,2025,10.1109/biosig65492.2025.11358324,Transformers for Iris Presentation Attack Detection: Effectiveness and Behavior under Image Compression
+R1192,triagem:incluir,2026,10.1109/smc63593.2026.11788372,Attack Success Rate is Not All You Need: A Comprehensive Adversarial Vulnerability Assessment in Medical AI
+R1196,triagem:incluir,2025,10.1109/scored68498.2025.11399096,Comparing Hybrid Transformers and Pure CNNs: MaxViT-Tiny vs. EfficientNetV2-M for Robust Fine-Grained Malaysian Kuih Classification
+R1197,triagem:incluir,2023,10.1109/wf-iot58464.2023.10539404,Securing Tiny Transformer-Based Computer Vision Models: Evaluating Real-World Patch Attacks
+R1220,triagem:incluir,2026,10.1109/iceca70594.2026.11790161,Early Paddy Leaf Disease Detection Using a CNN–Transformer Model Under Challenging Agricultural Conditions
+R1244,triagem:incluir,2026,10.1109/access.2026.3740742,Cross-Architecture Transferability of Adversarial Patches: A Large-Scale ImageNet Study
+R1270,triagem:incluir,2026,10.1109/iciss71466.2026.11715190,Comparative Analysis of Pre-trained Image Classification Models through Fine-Tuning on Indonesian Traditional Batik Motifs
+R1275,triagem:incluir,2026,10.1109/icicit69063.2026.11634062,Robust Multimodal Emotion Detection via Temporal-Enhanced CAMER-PHYS with Action-Unit Graph Regularization
+R1276,triagem:incluir,2026,10.1109/icecet65726.2026.11632529,Adversarial Evaluation of Multi-Organ Lassification in Computational Pathology with CNNS and Foundation Models
+R1295,triagem:incluir,2026,10.1109/icoict71118.2026.11664811,Detection of AI Generated Faces and Real Human Faces Using Deep Learning-Based Transfer Learning
+R1316,triagem:incluir,2023,10.1109/cvpr52729.2023.00399,Exploring the Relationship Between Architectural Design and Adversarially Robust Generalization
+R1710,triagem:incluir,2023,10.1109/ism59092.2023.00033,Deep Layers Beware: Unraveling the Surprising Benefits of JPEG Compression for Image Classification Pre-processing
+R1713,triagem:incluir,2020,10.1109/wifs49906.2020.9360903,Training CNNs in Presence of JPEG Compression: Multimedia Forensics vs Computer Vision
+R1718,triagem:incluir,2021,10.1109/tcsvt.2020.3045659,CNN-Based Classification of Degraded Images With Awareness of Degradation Levels
+R1729,triagem:incluir,2023,10.1109/tcsvt.2022.3218104,Picking Up Quantization Steps for Compressed Image Classification
+R1734,triagem:incluir,2024,10.1109/tmm.2024.3350917,Lightweight Adaptive Feature De-Drifting for Compressed Image Classification
+R1753,triagem:incluir,2023,10.1109/icaiic57133.2023.10067012,Noise-cuts-Noise Approach for Mitigating the JPEG Distortions in Deep Learning
+R1759,triagem:incluir,2024,10.1109/jsait.2024.3422011,JPEG Compliant Compression for DNN Vision
+R1770,triagem:incluir,2022,10.1109/ijcb54206.2022.10007956,Does lossy image compression affect racial bias within face recognition?
+R1781,triagem:incluir,2024,10.1109/icmacc62921.2024.10893897,Real- Time Compressed Domain Face Recognition Using Deep Learning
+R1784,triagem:incluir,2026,10.1109/codassca69992.2026.00056,Image Corruption Robustness of Lightweight CNNs under Limited Compute
+R1843,triagem:incluir,2026,10.1109/icdsbs69077.2026.11634849,A CPU-Efficient Compression-Robust Deepfake Detection Framework via Temporal Inconsistency Reformulation
+R1879,triagem:incluir,2024,10.1109/lsp.2023.3347148,ASQ: An Ultra-Low Bit Rate ASR-Oriented Speech Quantization Method
+R1905,triagem:incluir,2025,10.1109/telfor67910.2025.11314399,Resource-Efficient Transfer Learning by Evaluating Model Robustness to Aggressive Video Metadata Modification
+R1911,triagem:incluir,2022,10.1109/icip46576.2022.9897965,Video-Analytics Task-Aware Quad-Tree Partitioning and Quantization for HEVC
+R1919,triagem:incluir,2025,10.1109/access.2025.3561063,A Survey on Video Compression Optimization Techniques for Accuracy Enhancement in Video Analytics Applications (VAPs)
+R1938,triagem:incluir,2023,10.1109/iicaiet59451.2023.10291646,Accuracy Improvement of Object Detection in VVC Coded Video Using YOLO-v7 Features
+R1954,triagem:incluir,2026,10.1109/ievc69170.2026.11508261,Gaussian Filtering to Improve Object Detection Accuracy in Coded Video
+R1985,triagem:incluir,2023,10.1109/tvt.2022.3223250,Performance Analysis of VCA-Based Target Detection System for Maritime Surveillance
+R2004,triagem:incluir,2022,10.1109/ccnc49033.2022.9700636,Balancing Latency and Accuracy on Deep Video Analytics at the Edge
+R2035,triagem:incluir,2023,10.1109/mmsp59012.2023.10337726,On the Impact of AI-Based Compression on Deep Learning-Based Source Social Network Identification
+R2040,triagem:incluir,2025,10.1109/tdsc.2024.3521942,Rethinking the Design of Backdoor Triggers and Adversarial Perturbations: A Color Space Perspective
+R2054,triagem:incluir,2026,10.1109/apscon68325.2026.11497446,Evaluating and Mitigating Adversarial Vulnerabilities in Vision Foundation Models
+R2066,triagem:incluir,2026,10.1007/s11416-026-00690-5,Robustness of psychoacoustic keystroke obfuscation against lossy audio compression in zoom and messenger eavesdropping attacks
+R2108,triagem:incluir,2024,10.1609/aaai.v38i15.29657,On the Robustness of Neural-Enhanced Video Streaming against Adversarial Attacks
+R2147,triagem:incluir,2024,10.1109/wifs61860.2024.10810674,Effectiveness of learning-based image codecs on fingerprint storage
+R2149,triagem:incluir,2026,10.1145/3803629.3803673,Lightweight Preprocessing Defenses for Robust Deepfake Detection Against Adversarial Perturbations
+R2150,triagem:incluir,2026,,"Defensive Mechanisms Against Deepfake Threats ln Cybersecurity: Detection, Robustness, and Simulation-Based Evaluation"
+R2154,triagem:incluir,2023,,Adversarial attack method identification model based on multi-factor compression error | 基于多质量因子压缩误差的对抗样本攻击方法识别
+R2165,triagem:incluir,2026,10.1186/s13000-026-01830-7,Evaluating JPEG2000 compression effects on prediction accuracy and storage efficiency in lung cancer whole-slide images: a deep learning–based analysis
+R2188,triagem:incluir,2026,10.47857/irjms.2026.v07i03.012628,A Hybrid Feature Fusion Approach for Cross-quality Deepfake Detection – F2CV
+R2190,triagem:incluir,2026,10.3389/frai.2026.1835651,Evaluating the real-world robustness of face-swap detection models under compression and noise
+R2203,triagem:incluir,2026,10.1117/12.3108744,Robustness of facial expression recognition to image corruptions: A comparison of Vision Transformer and VGG-16 on FER2013
+R2208,triagem:incluir,2026,10.1007/978-3-032-22795-9_13,Resolution Matters: Evaluating Adversarial Robustness of CNN and ViT Models Under Varying Image Resolutions
+R2210,triagem:incluir,2026,10.3390/engproc2026150052,Adversarial Robustness and Explainability in AI-Generated Face Detection †
+R2214,triagem:incluir,2026,10.1007/978-3-032-20544-5_9,"Adversarial Robustness of CNN, Transformer, and Hybrid Architectures in Medical Imaging AI"
+R2251,triagem:incluir,2025,10.14569/ijacsa.2025.0161278,Adversarial Robustness of Deep Learning in Medical Imaging: A Comprehensive Survey and Benchmark of State-of-the-Art Architectures
+R2262,triagem:incluir,2025,10.1016/j.iswa.2025.200555,Certified Accuracy and Robustness: How different architectures stand up to adversarial attacks
+R2271,triagem:incluir,2025,10.1007/s00521-023-09297-z,Knowledge distillation vulnerability of DeiT through CNN adversarial attack
+R2289,triagem:incluir,2025,10.5604/01.3001.0055.3261,Vulnerability to One-Pixel Attacks of Neural Network Architectures in Medical Image Classification
+R2294,triagem:incluir,2024,10.3233/faia240774,Benchmarking Adversarial Robustness in Speech Emotion Recognition: Insights into Low-Resource Romanian and German Languages
+R2331,triagem:incluir,2022,10.5220/0010917800003124,A Comprehensive Study of Vision Transformers on Dense Prediction Tasks
+R2362,triagem:incluir,2023,,Abstract: Deep-learning on Lossily Compressed Pathology Images Adverse Effects for ImageNet Pre-trained Models
+R2364,triagem:incluir,2026,10.1145/3785353.3815087,Explainable-by-Design Audio Deepfake Detection via Wiener-Hopf Linear Prediction
+R2366,triagem:incluir,2026,10.21437/interspeech.2026-1004,"Codec-induced Mismatch, Speech Duration, and Speaker-dependent Effect in a DNN-based Forensic Speaker Recognition System"
+R2372,triagem:incluir,2024,,Multimodal Environmental Sensing Using AI & IoT Solutions: A Cognitive Sound Analysis Perspective
+R2374,triagem:incluir,2023,10.21437/interspeech.2023-1696,A Compressed Synthetic Speech Detection Method with Compression Feature Embedding
+R2394,triagem:incluir,2026,10.1016/j.neunet.2026.109011,IRAW: Novel invisible and robust adversarial watermark perturbations for digital image protection
+R2395,triagem:incluir,2026,10.1016/j.sysarc.2026.103838,Dual-source attention-guided frequency-spatial ensemble attacks for cross-architecture adversarial transferability
+R2396,triagem:incluir,2026,10.1049/bme2/5664546,Introducing Learnable Gaussian Noise Into Defed for Enhanced Defense Against Adversarial Attacks in Fingerprint Liveness Detection
+R2398,triagem:incluir,2023,10.1007/s10489-023-05037-x,SenAttack: adversarial attack method based on perturbation sensitivity and perceptual color distance
+R2400,triagem:incluir,2026,10.1145/3767308.3837704,LOKI: Dual Domain Perturbation Network for Deepfake Detector Evasion
+R2410,triagem:incluir,2023,10.1145/3586209.3591404,Analysis of Lossy Generative Data Compression for Robust Remote Deep Inference
