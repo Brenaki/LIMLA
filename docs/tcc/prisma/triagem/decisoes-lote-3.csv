@@ -1,0 +1,229 @@
+rid,decisao,qp,criterio,justificativa
+R1051,excluir,,E6,"Ataque adversarial transferível em dados heterogêneos, sem codec nem compressão."
+R1052,incerto,QP3,,"Ataque com marca d'água adversarial; robustez a defesas por transformação de imagem, possivelmente JPEG."
+R1053,excluir,,E6,"Ataque de colorização semântica; defesas genéricas, sem compressão explícita."
+R1054,incluir,QP3,,Codificador JPEG adaptativo como defesa contra ataques adversariais em classificadores.
+R1055,excluir,,E6,Detecção de exemplos adversariais sem codec.
+R1056,excluir,,E3,Detecção de adulteração por ELA e SVM; forense de compressão.
+R1057,excluir,,E3,Marca d'água e rastreabilidade de imagens.
+R1058,excluir,,E6,"Treinamento adversarial auto-supervisionado, sem compressão."
+R1059,excluir,,E6,"Ataque adversarial a detectores de objetos orientados, sem codec."
+R1060,excluir,,E5,Exposição de deepfakes por contaminação de dados de treino.
+R1061,incerto,QP3,,"Ataque adversarial por superpixels robusto a defesas de processamento de imagem, talvez JPEG."
+R1062,excluir,,E6,"Detecção de exemplos adversariais com equalização de histograma, sem codec."
+R1063,incerto,QP3,,"Ataque a detectores de imagens geradas por IA, evadindo detecção em imagens comprimidas; CNN e ViT."
+R1064,excluir,,E5,"Detecção de deepfake com filtros passa-alta, sem codec nem ataque."
+R1065,excluir,,E6,"Defesa por recuperação de matriz de baixo posto contra ataques, sem codec."
+R1066,excluir,,E6,"Ataque generativo direcionado, sem compressão."
+R1067,excluir,,E6,"Patches adversariais em modelos visão-linguagem, sem compressão."
+R1068,excluir,,E7,Exemplos não aprendíveis e proteção de privacidade contra aumento de dados.
+R1069,excluir,,E7,Survey de ataques backdoor.
+R1070,excluir,,E6,"Treinamento adversarial em distribuições de cauda longa, sem codec."
+R1071,excluir,,E3,Esteganálise com CNN.
+R1072,incerto,QP5,,"Detecção de western blots sintéticos; robustez a compressão JPEG avaliada, sem ataque adversarial."
+R1073,incluir,QP3;QP4,,"Ataque FGSM com difusão robusto a JPEG, avaliado em CNNs e ViTs."
+R1074,excluir,,E6,Restauração não pareada de imagens e nuvens de pontos.
+R1075,excluir,,E6,"Detecção de ataques a detectores de deepfake via XAI, sem codec."
+R1076,incerto,QP5,,"Robustez de detectores de faces sintéticas a perturbações de pós-processamento, possivelmente JPEG."
+R1077,incerto,QP5,,"Robustez de detectores de objetos a 15 distorções, possivelmente incluindo JPEG; sem ataque."
+R1078,excluir,,E4,"Rede de restauração de imagens JPEG, sem classificador."
+R1079,excluir,,E5,Visão geral de forense de mídia e deepfakes.
+R1080,excluir,,E3,Defesa de marca d'água de modelo contra remoção.
+R1081,excluir,,E5,Visão geral de detecção de imagens sintéticas.
+R1082,incerto,QP4,,Robustez do SAM a 15 corrupções e ataques adversariais; compressão possível entre corrupções.
+R1083,excluir,,E3,Ocultação de rosto no fundo com robustez a JPEG; sem classificador.
+R1084,excluir,,E6,Proteção contra síntese por difusão; sem codec.
+R1085,excluir,,E6,"Purificação adversarial por NeRF, sem compressão."
+R1086,excluir,,E6,Viés de frequência em detectores de forjas; ataque e defesa sem codec.
+R1087,excluir,,E3,Ataque de remoção de marca d'água por difusão.
+R1088,excluir,,E3,Proteção preventiva contra esteganografia.
+R1089,excluir,,E7,Envenenamento em tempo de teste contra adaptação.
+R1090,excluir,,E3,Detecção e localização de manipulação de imagem.
+R1091,excluir,,E7,"Exemplos não aprendíveis para proteção de dados, envenenamento."
+R1092,excluir,,E5,Survey de detecção de adulteração e deepfakes.
+R1093,excluir,,E3,Impressão digital de modelos generativos para rastreio.
+R1094,excluir,,E5,"Evasão de detectores de deepfake por purificação, sem codec."
+R1095,excluir,,E3,Marca d'água cega com extrator ViT.
+R1096,excluir,,E9,Processamento de sinais para aparelhos auditivos.
+R1097,excluir,,E6,Patches adversariais em detectores de borda; defesas de pré-processamento sem codec.
+R1098,incerto,QP3,,"Defesa por transformações aleatórias combinadas, possivelmente incluindo compressão JPEG, contra PGD."
+R1099,excluir,,E6,"Defesa adversarial para nuvens de pontos 3D, sem codec."
+R1100,incerto,QP4,,"Robustez adversarial PGD de CNNs distintas para deepfake; sem codec, famílias pouco claras."
+R1101,excluir,,E6,"Detector híbrido CNN-ViT com treinamento adversarial, sem comparação de famílias nem codec."
+R1102,incluir,QP4,,"Compara VGG16, ResNet-50, ConvNeXt-Tiny e outras sob ataques PGD e FGSM."
+R1103,incluir,QP4,,Compara detectores CNN e transformer sob patches adversariais.
+R1104,incerto,QP4,,"Robustez de variantes de ViT a corrupções comuns, possivelmente com JPEG."
+R1105,incluir,QP4,,Compara robustez adversarial de detectores CNN e transformer sob patch.
+R1106,incerto,QP4,,Híbrido CNN-MLP comparado a ViT e MLP-Mixer sob ataques adversariais.
+R1107,incluir,QP4,,"Compara ResNet50, ConvNeXt-T, DeiT-S e Swin-T sob FGSM, PGD e C&W."
+R1108,excluir,,E1,Quantização de pesos do modelo e robustez adversarial.
+R1109,excluir,,E6,"Detecção de placas em neblina com ViT e GAN, sem codec."
+R1110,incerto,QP3,,"Forense de imagens CG com ViT, robusto a pós-processamento e ataques adversariais."
+R1111,excluir,,E6,"Classificação de sinais de rádio com ViT, sem codec de imagem."
+R1112,incluir,QP4,,Compara YOLOv8 e ViT-B/16 sob ataques adversariais e defesas.
+R1113,excluir,,E6,"Classificação de doenças em folhas com ViT, sem codec."
+R1114,incluir,QP4;QP5,,"Compara detectores CNN e transformer, avaliando robustez sob compressão."
+R1115,incerto,QP3,,ConvNeXt V2 com ataques adversariais e corrupções ImageNet-C; artefatos de compressão citados.
+R1116,incluir,QP4,,Transferibilidade de ataques entre CNN e ViT; defesas por filtragem.
+R1117,excluir,,E3,Marca d'água CNN-ViT contra deepfakes.
+R1118,excluir,,E6,"Treinamento adversarial para ViT, sem codec nem comparação de famílias."
+R1119,excluir,,E6,"Defesa por fusão de tokens em ViT, sem codec."
+R1120,excluir,,E6,"Anti-spoofing facial com ViT convolucional, sem codec."
+R1121,excluir,,E6,"Defesa híbrida de ViT em imagens médicas, sem codec."
+R1122,incerto,QP5,,"ViT leve para deepfake; robustez a compressão testada, sem ataque adversarial."
+R1123,excluir,,E6,"Treinamento adversarial em CNNs para sinais de trânsito, sem codec."
+R1124,incluir,QP4;QP5,,Compara CNN e ViTs em imagens de satélite com JPEG no downlink.
+R1125,excluir,,E6,"Detecção de alvos infravermelhos com treinamento adversarial, sem codec."
+R1126,excluir,,E6,"ViT robusto a ataques em imagens médicas, sem codec."
+R1127,excluir,,E9,"GAN como defesa em raios-X de COVID, sem codec."
+R1128,excluir,,E9,"Super-resolução de MRI com GAN, sem classificador."
+R1129,incluir,QP4,,"Compara SNN, CNN e ViT em verificação facial sob FGSM e APGD."
+R1130,excluir,,E6,"Classificação de células de Papanicolau com CNN-ViT, sem codec."
+R1131,excluir,,E6,"Robustez adversarial do CLIP zero-shot sob PGD, sem codec."
+R1132,excluir,,E6,"Certificação por suavização aleatória, sem codec."
+R1133,incluir,QP3;QP4,,"Detector de deepfake CNN-Transformer avaliado sob ataques e perturbações de compressão, versus Xception e ViT."
+R1134,incluir,QP4,,Compara robustez adversarial de CNNs e ViT em defeitos de equipamentos elétricos.
+R1135,incerto,QP4,,"Benchmark de 18 CNNs e ViTs sob 15 corrupções, talvez incluindo JPEG."
+R1136,excluir,,E6,"Ensemble de CNNs para leucemia, sem codec."
+R1137,excluir,,E6,"Híbrido CNN-Transformer com porta probabilística sob PGD, sem codec."
+R1138,incerto,QP4,,"Compara LeNet, ResNet, EfficientNet e ViT-Tiny sob seis corrupções, talvez compressão."
+R1139,incluir,QP4,,"Compara MobileNet, ResNet-152 e ViT sob FGSM e AutoAttack."
+R1140,excluir,,E6,"Ajuste fino seletivo de ViT para robustez adversarial, sem codec."
+R1141,excluir,,E6,"Treinamento adversarial com GAN para aumento de dados, sem codec."
+R1142,excluir,,E6,"Ataque a rastreadores ViT; compressão refere-se ao ruído, não a codec."
+R1143,excluir,,E6,"Segmentação com ViT e atenção multiescala, sem codec."
+R1144,excluir,,E5,"Detecção de deepfake com ViT por patches, sem codec nem ataque."
+R1145,excluir,,E6,"Autoencoder com Transformer para restauração de imagens, sem codec."
+R1146,excluir,,E3,Esteganografia robusta com ViT em redes sociais.
+R1147,excluir,,E6,"Teoria de robustez adversarial por subredes, sem codec."
+R1148,excluir,,E6,Transferibilidade de exemplos adversariais entre modelos criptografados.
+R1149,excluir,,E6,"Robustez adversarial em aprendizado zero-shot, sem codec."
+R1150,excluir,,E6,"Patch adversarial com GAN contra detectores, sem codec."
+R1151,excluir,,E6,"Vulnerabilidades adversariais de modelos de IA gerais, sem codec."
+R1152,excluir,,E6,Detecção de ataques adversariais por engenharia de atributos.
+R1153,excluir,,E6,"Restauração por CycleGAN contra ataques em placas, sem codec."
+R1154,excluir,,E5,Survey de detecção de deepfakes em imagens.
+R1155,excluir,,E6,"Mistura de especialistas em CNNs com treinamento adversarial, sem codec."
+R1156,excluir,,E5,Framework multimodal de detecção de deepfake e moderação.
+R1157,incerto,QP4,,"Melhora robustez de ViT avaliada em ImageNet-C, que inclui corrupção JPEG."
+R1158,excluir,,E6,"Classificação de doenças do milho com ViT, sem codec."
+R1159,excluir,,E6,"Defesa por aprendizado por reforço contra ataques, sem codec."
+R1160,excluir,,E6,"Patches adversariais explorando atenção em ViT, sem codec."
+R1161,excluir,,E9,Conjunto de dados de expressões faciais gerado por GAN.
+R1162,excluir,,E6,"Pré-treino adversarial para detecção em sensoriamento remoto, sem codec."
+R1163,incerto,QP5,,"Robustez de classificadores de documentos a 21 distorções reais, possivelmente com compressão."
+R1164,excluir,,E6,"Perturbação universal adversarial contra ViTs, sem codec."
+R1165,excluir,,E5,"Detecção de deepfake com fusão Swin e EfficientNet, sem codec."
+R1166,excluir,,E6,"Detecção de deepfake explicável e ataques, sem codec."
+R1167,excluir,,E5,Detecção de imagens sintéticas com ensemble de CNNs.
+R1168,excluir,,E6,"ViT bayesiano para incerteza, sem codec."
+R1169,incerto,QP4,,"Compara ResNet-18, EfficientNet e ConvNeXt-Tiny sob oito corrupções, talvez compressão."
+R1170,excluir,,E6,"Defesa adversarial por gargalo de informação causal, sem codec."
+R1171,incerto,QP5,,"Detector CNN-ViT para vigilância; compressão de vídeo citada como dificuldade, avaliação pouco clara."
+R1172,excluir,,E5,Survey de detecção de deepfakes multimodal e sociocomportamental.
+R1173,excluir,,E6,"Revisão de reidentificação de pessoas, sem codec."
+R1174,excluir,,E6,"Teoria dos jogos para defesas adversariais combinadas, sem codec explícito."
+R1175,excluir,,E6,"Classificação de doenças em arroz com ViT-CNN, sem codec."
+R1176,excluir,,E5,"Detecção de imagens falsas com ViT, sem codec nem ataque."
+R1177,excluir,,E6,"Detecção de COVID em tomografia com CNN-ViT, sem codec."
+R1178,excluir,,E6,"Ataque adversarial a VLM multilíngue, sem codec."
+R1179,excluir,,E6,"Rede de remoção de perturbações adversariais, sem codec."
+R1180,incluir,QP4,,Robustez de modelos de espaço de estados visuais versus CNNs e transformers sob corrupções e ataques.
+R1181,incerto,QP3;QP4,,"Survey de deepfake cobrindo robustez a compressão, ViTs e CNNs e resiliência adversarial."
+R1182,excluir,,E6,"CNNs para gatos e cães, sem codec."
+R1183,excluir,,E6,"Generalização entre domínios em detecção de violência, sem codec."
+R1184,incluir,QP4,,Robustez adversarial de detectores CLIP-ViT versus CNN e transferência entre eles.
+R1185,incluir,QP4;QP5,,ViT e Swin na detecção de ataques de apresentação de íris sob JPEG e JPEG AI.
+R1186,incerto,QP4,,Modelos baseados em energia comparados a transformers sob ataques e corrupções naturais.
+R1187,excluir,,E3,Marca d'água esteganográfica com ViT.
+R1188,incerto,QP4,,Transferibilidade adversarial envolvendo ConvMixer e outras arquiteturas.
+R1189,excluir,,E6,"Ajuste fino com LoRA para robustez adversarial de ViT, sem codec."
+R1190,excluir,,E6,"Adaptadores para equilíbrio entre acurácia e robustez em ViT, sem codec."
+R1191,excluir,,E6,"Método de ataque transferível entre ViTs e CNNs, sem codec."
+R1192,incluir,QP4,,Compara CNNs e ViTs sob sete ataques em imagens médicas.
+R1193,excluir,,E6,"Ataque PGD a modelos visão-linguagem, sem codec."
+R1194,excluir,,E6,"Geração de patch adversarial com GAN condicional, sem codec."
+R1195,excluir,,E6,"Compara CNN, ViT e híbrido sob desfoque e ruído; sem compressão."
+R1196,incluir,QP4,,Compara EfficientNetV2 e MaxViT sob ataques FGSM e PGD.
+R1197,incluir,QP4,,Compara Swin tiny e ConvNeXt tiny sob patches adversariais.
+R1198,incerto,QP4,,"Compara ResNet-50, Swin-Tiny e CapsNet sob corrupções de imagem não especificadas."
+R1199,excluir,,E6,"Método de ataque transferível em ViTs, sem codec."
+R1200,excluir,,E6,"Treinamento adversarial para robustez a ponto de vista, sem codec."
+R1201,excluir,,E6,"Treinamento adversarial de detector de deepfake em vídeo, sem codec."
+R1202,excluir,,E1,"Quantização e poda de modelos, comparação de arquiteturas."
+R1203,excluir,,E6,"Robustez adversarial de MAE por prompts em frequência, sem codec."
+R1204,excluir,,E3,Marca d'água para imagens médicas com ViT.
+R1205,excluir,,E9,Previsão de beamforming em redes 6G.
+R1206,incerto,QP3,,"Detecção de falsificações com CNN ciente de JPEG, robusta a FGSM e PGD."
+R1207,excluir,,E6,"Identificação de gatos com ViT, sem codec."
+R1208,excluir,,E5,"Detecção de deepfake com ViT e autoencoder, sem codec."
+R1209,excluir,,E6,"Exemplos adversariais irrestritos por difusão, sem codec."
+R1210,excluir,,E6,"Invariância a deslocamento em CNNs, sem codec."
+R1211,excluir,,E6,"ViT contra FGSM para imagens reais e sintéticas, sem codec."
+R1212,excluir,,E6,"Ataque com gradiente dinâmico para transferibilidade, sem codec."
+R1213,excluir,,E6,"Reconhecimento multimodal de emoção com spiking transformer, sem codec."
+R1214,excluir,,E9,Classificação de modulação em comunicação sem fio.
+R1215,excluir,,E6,"Método de ataque transferível entre CNNs e transformers, sem codec."
+R1216,excluir,,E6,"Vulnerabilidade adversarial por pares de classes, sem codec."
+R1217,excluir,,E6,"Classificação de tumores cerebrais com ViT, sem codec."
+R1218,excluir,,E6,"Método de ataque transferível em ViTs, sem codec."
+R1219,excluir,,E5,"Detecção de deepfake com Swin e CNN, sem codec nem ataque."
+R1220,incluir,QP5,,Classificador híbrido CNN-Transformer de folhas avaliado sob degradações sintéticas incluindo compressão JPEG.
+R1221,excluir,,E9,Revisão PRISMA de câncer de pele com CNN e GAN.
+R1222,excluir,,E5,"Detecção de deepfake com Xception, SVM e GAN."
+R1223,excluir,,E6,"Perturbação adversarial em detectores de deepfake, sem codec."
+R1224,excluir,,E6,"Reconhecimento de expressões faciais, sem codec."
+R1225,incerto,QP4,,Transferência de robustez ImageNet a tarefas posteriores; Swin versus CNNs sob corrupções.
+R1226,excluir,,E5,"Identificação de imagens geradas por computador com ViT, sem ataque."
+R1227,excluir,,E9,Segmentação de lesões com GAN.
+R1228,excluir,,E9,Classificação de modulação para vídeo de drones.
+R1229,excluir,,E9,Revisão de segmentação semântica em sensoriamento remoto.
+R1230,excluir,,E9,GAN para avaliação de dor facial.
+R1231,excluir,,E6,"Purificação adversarial com redes convolucionais, sem codec."
+R1232,excluir,,E9,Detecção de intrusão em redes com ViT.
+R1233,excluir,,E5,"Detecção de deepfake interpretável com ConvNeXt, sem codec."
+R1234,excluir,,E5,"Detecção de deepfake com CNN e ViT, sem codec."
+R1235,excluir,,E6,"Método de ataque transferível por classe negativa, sem codec."
+R1236,excluir,,E5,Detecção de deepfake em vídeo com CNN multifluxo; compressão apenas citada.
+R1237,excluir,,E5,Detecção de deepfake em vídeo híbrida; robustez adversarial sem codec.
+R1238,excluir,,E6,Classificação histopatológica de mama com CNN.
+R1239,excluir,,E5,"Detecção de imagens falsas CNN-ViT multifrequência, sem codec."
+R1240,excluir,,E6,Classificação de folhas de moringa com ViT e GAN.
+R1241,excluir,,E9,Codificação conjunta fonte-canal em comunicação semântica.
+R1242,excluir,,E6,"Compara CNNs sob ataques em sensoriamento remoto, sem codec nem famílias distintas."
+R1243,excluir,,E6,"Método de ataque transferível em ViTs, sem codec."
+R1244,incluir,QP4,,"Benchmark de transferência de patches entre CNN, transformer e híbridos, incluindo ConvNeXt."
+R1245,excluir,,E6,"Ruído e transformações afins contra detectores de deepfake, sem codec."
+R1246,excluir,,E6,Geração rápida de patches adversariais por difusão.
+R1247,incluir,QP4,,Robustez de ViT comparada a ResNet sob perturbações de entrada e ataques.
+R1248,excluir,,E6,Classificação de qualidade de cebolas com treinamento adversarial.
+R1249,excluir,,E5,Compara CNNs e transformers em deepfake sem robustez a codec ou ataque.
+R1250,excluir,,E5,Revisão comparativa de detectores de deepfake.
+R1251,incerto,QP2;QP4,,"Robustez de modelos CNN e transformer de ação em vídeo a 90 perturbações, possivelmente incluindo compressão."
+R1252,excluir,,E5,"Detecção de deepfake em MRI com ViViT, sem codec nem ataque."
+R1253,excluir,,E9,Detecção de DDoS com redes em grafo.
+R1254,excluir,,E6,Revisão histórica de CNNs e transformers em classificação.
+R1255,excluir,,E6,"Atenção esparsa para robustez de ViT, sem codec."
+R1256,incerto,QP3,,"Perturbação adversarial por LUT contra geolocalização, com efeito reforçado após compressão JPEG."
+R1257,excluir,,E6,"Defesa adversarial inspirada em visão biológica, sem codec."
+R1258,excluir,,E6,"Perturbação universal adversarial sem dados, sem codec."
+R1259,excluir,,E6,Reconhecimento de fácies sedimentares com ViT.
+R1260,excluir,,E6,"Ensemble de CNNs contra ataques em imagens de tumor cerebral, sem codec."
+R1261,excluir,,E4,"Restauração de imagens em tempo real, sem classificador."
+R1262,excluir,,E6,Ataque adversarial a reconhecimento de fórmulas por VLM.
+R1263,excluir,,E6,"Rede quântica com treinamento adversarial para deepfake, sem codec."
+R1264,incerto,QP2,,"Forense de vídeo adversarialmente robusta, detecta manipulações em vídeo comprimido."
+R1265,excluir,,E9,Survey de classificação de morfologia de galáxias.
+R1266,excluir,,E6,Ensemble de CNNs para lesões de pele.
+R1267,excluir,,E6,Reidentificação de veículos com ViT.
+R1268,excluir,,E5,"Detecção e prevenção de deepfakes multimodal, sem codec."
+R1269,excluir,,E6,Dados sintéticos por difusão para classificação de pele.
+R1270,incluir,QP4;QP5,,"Compara CNNs, ViT e YOLO em batik, com robustez a compressão JPEG."
+R1271,excluir,,E6,Survey de ensembles de aprendizado profundo.
+R1272,excluir,,E3,"Localização de manipulação de imagem com ELA, forense."
+R1273,excluir,,E5,"Detecção de deepfake ResNet50-ViT, sem codec nem ataque."
+R1274,excluir,,E6,"Ataque multimodal a modelos visão-linguagem, sem codec."
+R1275,incluir,QP5,,Reconhecimento de emoção em vídeo avaliado sob degradações incluindo compressão JPEG.
+R1276,incluir,QP4,,Compara ResNet-50 e modelos de fundação baseados em ViT sob ataque white-box.
+R1277,excluir,,E6,"Defesa adversarial em lâminas histológicas, sem codec."
+R1278,incerto,QP4;QP5,,Detector Swin híbrido de deepfake avaliado em imagens fortemente comprimidas FF++ c40.

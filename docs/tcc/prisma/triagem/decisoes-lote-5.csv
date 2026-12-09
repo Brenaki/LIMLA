@@ -1,0 +1,229 @@
+rid,decisao,qp,criterio,justificativa
+R1507,excluir,,E5,"Revisão de detecção de deepfake em redes sociais, sem codec como variável"
+R1508,excluir,,E9,"Survey de interfaces multimodais em IHC, fora do tema"
+R1509,excluir,,E9,Segmentação de edificações em sensoriamento remoto com difusão
+R1510,excluir,,E3,Detecção de imagens estego com classificadores clássicos
+R1511,excluir,,E5,"Detecção de deepfake com discriminadores GAN, sem codec nem ataque"
+R1512,excluir,,E9,Comunicação semântica de imagens; JPEG apenas como baseline de reconstrução
+R1513,excluir,,E6,"Revisão de detecção de doenças em plantas, sem compressão"
+R1514,excluir,,E5,"Detecção de spoofing de fala e verificação de locutor, sem codec"
+R1515,excluir,,E5,"Sistema de detecção de conteúdo sintético multimodal, sem codec explícito"
+R1516,excluir,,E9,Reconhecimento de crises epilépticas com GAN para aumento de dados
+R1517,excluir,,E9,"Posicionamento WiFi com ViT, compressão de feedback de beamforming"
+R1518,excluir,,E9,"Reconhecimento biométrico por EEG, adversarial de domínio"
+R1519,excluir,,E6,"Estimativa de altura em sensoriamento remoto, sem compressão"
+R1520,excluir,,E3,Localização de splicing em forense de imagens com ViT
+R1521,excluir,,E9,Reconhecimento de modulação de radar com grafos
+R1522,excluir,,E3,Marca d'água robusta para imagens de resolução variável
+R1523,excluir,,E6,Aumento de dados para segmentação de instâncias
+R1524,excluir,,E5,"Detecção de deepfake com Swin e aumento de dados, sem codec"
+R1525,excluir,,E1,Poda e fusão de tokens para comprimir ViTs
+R1526,excluir,,E6,Robustez a clima em classificação; sem codec nem ataque
+R1527,excluir,,E9,Hash perceptual com ViT para detecção de duplicatas
+R1528,excluir,,E9,Detecção de rumores multimodal em redes sociais
+R1529,excluir,,E6,Remoção de chuva em imagens com transformer
+R1530,incerto,QP5,,Forense de deepfake multimodal com ViT/ConvNeXt; avalia robustez a compressão pesada
+R1531,excluir,,E5,"Detecção de deepfake multimodal, sem codec nem ataque"
+R1532,excluir,,E9,"Comunicação semântica com perturbações adversariais, sem codec de entrada"
+R1533,excluir,,E6,Classificação de câncer de pele com fusão de backbones
+R1534,excluir,,E6,Classificação de defeitos de solda com aumento por difusão
+R1535,excluir,,E9,Diagnóstico de Alzheimer com adaptação de domínio adversarial
+R1536,excluir,,E9,Comunicação semântica JSCC com Swin sobre canais SIMO
+R1537,incerto,QP4;QP5,,Detector de imagens geradas por IA com transformer; robustez a compressão pesada e treino ciente de distorção
+R1538,excluir,,E9,Comunicação semântica para IoT com CNN e ViT
+R1539,excluir,,E6,Survey geral de arquiteturas de aprendizado profundo
+R1540,excluir,,E5,"Detecção de falsificação facial com transformer, sem codec"
+R1541,excluir,,E9,Detecção de ataques em blockchain com ViT
+R1542,excluir,,E5,"Detecção de falsificação de imagens explicável, sem codec"
+R1543,excluir,,E5,"Localização de deepfake com CLIP, sem codec nem ataque"
+R1544,excluir,,E9,Prova de aprendizado e marca d'água de modelos
+R1545,excluir,,E9,Diagnóstico de câncer de pulmão com modelos gráficos
+R1546,excluir,,E9,Fusão de imagens multimodal com difusão e transformer
+R1547,excluir,,E6,"Classificação de câncer de pele com Swin, sem compressão"
+R1548,excluir,,E9,"Detecção de falsificação e fraude em exames, texto confuso, fora do tema"
+R1549,excluir,,E6,Aumento de dados por difusão em dermatologia
+R1550,excluir,,E5,"Detecção de deepfake em tempo real com ViT, sem codec"
+R1551,excluir,,E9,Comunicação semântica IoT com difusão adversarial
+R1552,excluir,,E9,Design de artesanato com GAN
+R1553,excluir,,E9,Detecção de defeitos em tanques com GAN e DETR
+R1554,excluir,,E9,Defesa contra bit-flip em pesos de DNN em SoC
+R1555,excluir,,E6,Revisão de reidentificação de pessoas com transformers
+R1556,excluir,,E9,Hash perceptual com aprendizado profundo
+R1557,excluir,,E6,Detecção de defeitos industriais com transformer
+R1558,excluir,,E6,Detecção de classes desconhecidas em danos de estrada
+R1559,incerto,QP1,,"Detecção de áudio deepfake; cita artefatos de compressão como desafio, sem codec explícito"
+R1560,incerto,QP2,,Detecção de deepfake em vídeo sob quatro interferências; pode incluir compressão de vídeo
+R1561,excluir,,E6,Colorização de imagens com atenção híbrida
+R1562,excluir,,E9,"Compressão de tokens de VLM para offloading, não codec de entrada"
+R1563,excluir,,E7,Ataque backdoor a ViTs
+R1564,excluir,,E9,"Condições adversas climáticas em estradas, sentido não adversarial"
+R1565,excluir,,E6,Diagnóstico hepático multimodal generativo
+R1566,excluir,,E5,Detecção de edições locais de deepfake em vídeo
+R1567,excluir,,E6,Classificação de DMRI com autoencoder e BiT
+R1568,excluir,,E6,Diagnóstico de tumor cerebral com PCA e SVC
+R1569,excluir,,E6,Localização geográfica dia e noite com fusão visível e infravermelho
+R1570,excluir,,E5,"Detecção de deepfake com ResNet, sem codec"
+R1571,excluir,,E9,Restauração de imagens subaquáticas com transformer
+R1572,excluir,,E6,Reconhecimento de placas de trânsito com YOLOv8
+R1573,incerto,QP4,,"Swin dinâmico em sensoriamento remoto; testa robustez a corrupções contra baseline, tipo de corrupção incerto"
+R1574,excluir,,E5,"Localização de manipulação em imagens com ViT, robustez a distorções comuns"
+R1575,excluir,,E5,Detecção de deepfake em vídeo por inconsistência direcional
+R1576,excluir,,E6,Detecção de objetos robusta a desfoque
+R1577,excluir,,E5,Survey de detecção de deepfake multimodal
+R1578,excluir,,E3,Detecção e recuperação de adulteração em imagens médicas
+R1579,excluir,,E6,Defeitos em baterias com generalização entre domínios
+R1580,excluir,,E9,Detecção de ataque de apresentação em fingerphoto por difusão
+R1581,excluir,,E9,Reconstrução de CT de baixa dose
+R1582,excluir,,E5,"Detecção de deepfake híbrida, adversarial só como trabalho futuro"
+R1583,excluir,,E9,Desmistura hiperespectral com modelo fundacional
+R1584,excluir,,E5,Revisão de detecção de deepfake em vídeo
+R1585,excluir,,E6,Identificação por raio-X com CNN e DCGAN
+R1586,excluir,,E5,Detecção de imagens deepfake no domínio da frequência
+R1587,excluir,,E6,Reconhecimento de tipo de torre a partir de nuvem de pontos LiDAR
+R1588,excluir,,E6,Reconhecimento de ações de artes marciais por keypoints
+R1589,excluir,,E5,Detecção de deepfake em vídeo com transformer espaço-temporal
+R1590,excluir,,E6,Classificação de cobertura do solo sob neblina
+R1591,excluir,,E6,Reconhecimento de tumor cerebral com CNN e transformers
+R1592,excluir,,E1,Quantização de ViTs sem dados
+R1593,excluir,,E6,"Geração adversarial de casos de teste, sem compressão"
+R1594,excluir,,E3,Marca d'água de imagens com atenção cruzada
+R1595,excluir,,E9,Comunicação semântica com autoencoders mascarados
+R1596,excluir,,E6,Restauração e reconhecimento de documentos históricos
+R1597,excluir,,E9,Revisão de recuperação de imagens sob oclusão
+R1598,incerto,QP4;QP5,,Classificação de cenas de sensoriamento remoto sob ruído misto que inclui compressão; destilação
+R1599,excluir,,E9,Governança de direitos autorais com hash perceptual e blockchain
+R1600,excluir,,E9,Predição de Ki-67 por ultrassom com Pix2Pix
+R1601,excluir,,E6,Aumento de dados por difusão e SMOTE
+R1602,excluir,,E9,Colorização de imagens com transformer piramidal
+R1603,excluir,,E4,"Codificação conjunta fonte-canal semântica, sem classificador a jusante"
+R1604,excluir,,E6,Competição de IA hiperespectral na agricultura
+R1605,excluir,,E9,Restauração de imagens hiperespectrais com transformer
+R1606,excluir,,E9,Reconhecimento de íris com aprendizado por reforço e GAN
+R1607,excluir,,E5,Detecção de deepfake leve com frequência e Mamba
+R1608,excluir,,E6,Segmentação semântica de LiDAR em cenas urbanas
+R1609,excluir,,E9,Aumento de dados Doppler com difusão e VAE
+R1610,excluir,,E6,Diagnóstico multirrótulo de doenças oculares
+R1611,incerto,QP1,,Classificação de fonocardiograma com compressive sensing até 100x; compressão com perdas na entrada do classificador
+R1612,excluir,,E6,Segmentação de lesões de pele com modelo de espaço de estados
+R1613,excluir,,E6,"Contagem de multidões sob desfoque sintético, sem compressão"
+R1614,excluir,,E5,Detecção de falsificação de imagens geradas por IA
+R1615,excluir,,E6,Detecção de doenças em plantas com modelo híbrido
+R1616,excluir,,E6,Diagnóstico médico neuro-simbólico; robustez adversarial sem codec
+R1617,excluir,,E9,Restauração de imagens sob clima adverso
+R1618,excluir,,E6,"Reidentificação de pessoas com transformer, treino adversarial sem codec"
+R1619,excluir,,E9,Aprendizado federado quântico em bioinformática
+R1620,excluir,,E9,Aprendizado federado para reconhecimento de alvos SAR
+R1621,excluir,,E6,Reidentificação de pessoas com troca de roupa
+R1622,excluir,,E9,Previsão de chuva com BiLSTM
+R1623,excluir,,E6,Detecção de doenças de citros com YOLOv11
+R1624,excluir,,E9,Síntese de CT e segmentação em terapia de prótons
+R1625,excluir,,E6,Survey de anomalias de tráfego com modelos visão-linguagem
+R1626,excluir,,E9,Survey de reconstrução de hologramas
+R1627,excluir,,E9,Revisão de IA na manufatura de baterias de lítio
+R1628,excluir,,E5,"Detecção de músicas geradas por IA entre domínios, sem codec"
+R1629,excluir,,E6,Reconhecimento de ações com seleção de quadros multimodal
+R1630,excluir,,E9,Imagem através de meios espalhadores com difusão
+R1631,excluir,,E9,Classificação de Parkinson multimodal com DANN
+R1632,excluir,,E6,ViT para estimar reserva compensatória por sinal arterial
+R1633,excluir,,E9,Burla de desbloqueio facial por espelho e gêmeos
+R1634,excluir,,E6,Extração de características para estimativa de pose 6D
+R1635,incerto,QP5,,Detecção e localização de falsificação em imagens degradadas de redes sociais; compressão possivelmente variável
+R1636,excluir,,E6,"Ruído anti-clonagem de voz, sem codec"
+R1637,excluir,,E9,Detecção de objetos LiDAR cooperativa com comunicação semântica
+R1638,excluir,,E6,Detecção de colisão de robô com modelos profundos
+R1639,excluir,,E7,Ataque backdoor de baixa frequência
+R1640,excluir,,E6,Identificação de drones por RF com injeção de ruído
+R1641,excluir,,E5,Localização de manipulação de imagens no domínio da frequência
+R1642,excluir,,E6,Ajuste eficiente de parâmetros para ConvNets
+R1643,excluir,,E9,Co-projeto hardware-software para sistemas de IA
+R1644,excluir,,E5,Detecção de imagens manipuladas ou filtradas em redes sociais
+R1645,excluir,,E6,Segmentação semântica robusta à mudança de domínio noturna
+R1646,excluir,,E9,Posicionamento WiFi com feedback de beamforming comprimido
+R1647,excluir,,E9,Comunicação semântica de imagens com difusão compacta
+R1648,excluir,,E9,Detecção de Alzheimer com adaptação de domínio adversarial
+R1649,excluir,,E6,Revisão de estresse em folhas de tomate com IA
+R1650,excluir,,E9,Detecção de defeitos industriais auto-supervisionada
+R1651,excluir,,E9,Classificação de modulação de sinais com regularização contrastiva
+R1652,excluir,,E6,Aumento de dados médicos com Stable Diffusion e LoRA
+R1653,excluir,,E9,Tradução de imagens SAR para óptico
+R1654,excluir,,E9,Defesa com enxames de drones e aprendizado por reforço
+R1655,incerto,QP5,,"Survey de detecção de deepfake facial; discute robustez sob compressão, ruído e baixa resolução"
+R1656,incerto,QP5,,"Detecção de manipulação facial com CNN e transformer; avalia perturbações, possivelmente compressão"
+R1657,excluir,,E6,"Ataque semântico por difusão a reidentificação, sem codec"
+R1658,excluir,,E9,Supressão de interferência radar auto-supervisionada
+R1659,excluir,,E7,Ataque backdoor a DNNs e ViTs
+R1660,excluir,,E6,Segmentação de tumores 3D robusta a corrupção de dados
+R1661,excluir,,E9,Adaptação de domínio para distração de motoristas
+R1662,excluir,,E9,Comunicação semântica multiusuário orientada a tarefas
+R1663,excluir,,E1,Quantização pós-treino de transformers grandes
+R1664,excluir,,E6,Revisão sistemática de Mamba em imagens médicas
+R1665,excluir,,E6,Segmentação de vasos da bexiga com ViT e CNN
+R1666,excluir,,E9,Decisão de veículos autônomos com GNN e PPO
+R1667,excluir,,E7,Ataque backdoor para classificação automática de modulação
+R1668,excluir,,E9,Contagem de multidões em vídeo com perda adversarial GAN
+R1669,excluir,,E6,Revisão de ViTs em reidentificação; patches adversariais sem codec
+R1670,excluir,,E9,"Estimativa de visibilidade para drones, sentido não adversarial"
+R1671,excluir,,E9,Interpretação litológica por sensoriamento remoto multimodal
+R1672,excluir,,E4,"Projeto de codec neural de áudio, sem classificador a jusante"
+R1673,excluir,,E4,"Compressão de imagens hiperespectrais com GAN, sem classificador"
+R1674,incerto,QP1,,Plataforma de treino e avaliação de codecs neurais com integração a tarefas ESPnet a jusante
+R1675,excluir,,E6,Predição de inteligibilidade de letras com Whisper
+R1676,excluir,,E4,Modelo de verificação do compressor CCSDS para hiperespectral
+R1677,excluir,,E1,Poda de modelos de fala como Whisper
+R1678,incerto,QP1,,Rastreamento de fonte de fala deepfake gerada por codecs neurais; classificador sobre áudio resintetizado por codec
+R1679,incerto,QP1,,"Codec neural de fala em baixa taxa avaliado por WER com ASR, priors Whisper e HuBERT"
+R1680,excluir,,E6,Revisão de predição de inteligibilidade para aparelhos auditivos
+R1681,excluir,,E9,TTS emocional em alemão com VALL-E
+R1682,excluir,,E9,TTS baseado em codec hierárquico
+R1683,excluir,,E6,Avaliação de inteligibilidade de letras musicais
+R1684,excluir,,E5,"Detecção de deepfakes multimodais em saúde, sem codec"
+R1685,incerto,QP1,,Detecção de deepfake de áudio com Whisper; avalia no conjunto CodecFake
+R1686,excluir,,E6,TTS sintético para identificação de idioma falado
+R1687,incerto,QP1,,Survey de detecção de deepfake de áudio; trata codecs neurais e robustez em ambientes complexos
+R1688,excluir,,E5,"Detecção de deepfake com Swin e ConvNeXt, sem codec"
+R1689,excluir,,E5,Detecção de deepfake em vídeo com TimeSformer
+R1690,excluir,,E5,Detecção de deepfake com Swin e aumento por GAN
+R1691,excluir,,E9,"Compressão de características 3D para análise de vídeo, não codec de entrada"
+R1692,incerto,QP2,,Detecção de deepfake em vídeo com robustez sob oito corrupções e perturbação adversarial universal para proteção
+R1693,excluir,,E3,Marca d'água reversível em vídeo
+R1694,excluir,,E9,Restauração de imagens multiquadro no domínio do gradiente
+R1695,excluir,,E9,Comunicação semântica de vídeo com taxa adaptativa
+R1696,excluir,,E6,"Explicabilidade de vídeo com perturbações adversariais, sem codec"
+R1697,excluir,,E6,Reidentificação em vídeo com 3D-CNN; adversarial sem codec
+R1698,excluir,,E5,Detecção de deepfake em chamadas de vídeo em tempo real
+R1699,excluir,,E5,Detecção de deepfake em vídeo com Swin e 3D-CNN
+R1700,excluir,,E9,Geração de vídeo com GAN semântica
+R1701,excluir,,E5,Detecção de deepfake audiovisual com fusão adaptativa
+R1702,excluir,,E5,Generalização entre domínios em detecção de deepfake
+R1703,excluir,,E5,Detecção de deepfake leve para chamadas móveis
+R1704,excluir,,E9,Super-resolução de imagens Sentinel-2 para incêndios
+R1705,excluir,,E5,Detecção de manipulação facial por bordas e 3D-CNN
+R1706,excluir,,E9,Super-resolução sísmica com Swin
+R1707,excluir,,E9,Sistema de vigilância com criptografia pós-quântica
+R1708,excluir,,E3,Forense de JPEG: estimação de bloco e fator de qualidade
+R1709,excluir,,E3,Classificação forense de manipulações em imagens JPEG
+R1710,incluir,QP5,,"Pré-processamento com compressão JPEG para classificação; avalia acurácia, convergência e robustez a ruído"
+R1711,incerto,QP5,,Compressão SVD de imagens CIFAR-10 com ResNet-10 treinada em dados comprimidos; SVD não é codec padrão
+R1712,excluir,,E3,Esteganálise de JPEG com CNN
+R1713,incluir,QP5,,"Efeito da compressão JPEG e desalinhamento de grade no treino de CNNs, forense e visão computacional"
+R1714,incluir,QP3;QP5,,"Compressão de imagens orientada à tarefa, avaliada em classificação contra JPEG"
+R1715,excluir,,E3,Detecção de dupla compressão JPEG
+R1716,incerto,QP5,,"Identificação de modelo de câmera com CNN em imagens JPEG, GAN para mitigar efeito da compressão"
+R1717,excluir,,E3,Esteganálise binária e quantitativa em JPEG
+R1718,incluir,QP5,,Classificação CNN de imagens degradadas por JPEG; efeito da qualidade dos dados de treino
+R1719,excluir,,E3,Esteganálise de JPEG com descasamento de domínio
+R1720,excluir,,E3,Classificação de origem de imagens em redes sociais
+R1721,excluir,,E4,Redução de artefatos JPEG sem classificador a jusante
+R1722,excluir,,E3,Localização de dupla compressão JPEG
+R1723,excluir,,E4,"Restauração cega de JPEG com difusão, sem classificador"
+R1724,excluir,,E4,"Redução de artefatos de compressão, sem classificador"
+R1725,excluir,,E4,Restauração de imagens JPEG-LS sem classificador
+R1726,incerto,QP5,,"Classificação de imagens no domínio comprimido por wavelet, com perda de acurácia por nível"
+R1727,excluir,,E3,Estimação da matriz de quantização em dupla compressão JPEG
+R1728,incluir,QP5,,Treino com consistência de características para robustez a artefatos JPEG em DNNs
+R1729,incluir,QP5,,Uso de passos de quantização para reduzir sensibilidade de classificadores a imagens comprimidas
+R1730,excluir,,E3,Detecção de operações antiforenses em coeficientes DCT
+R1731,excluir,,E3,Esteganálise em JPEG recomprimido
+R1732,excluir,,E4,"Ensemble para redução de artefatos JPEG, sem classificador"
+R1733,excluir,,E4,"CNN para remoção de artefatos JPEG, sem classificador"
+R1734,incluir,QP5,,Módulo leve de correção de deriva de características para classificação de imagens JPEG

@@ -1,0 +1,229 @@
+rid,decisao,qp,criterio,justificativa
+R1279,excluir,,E6,Diagnóstico médico com ViT híbrido e IA generativa; sem codec nem ataque.
+R1280,excluir,,E5,Detecção de deepfake em tempo real sem componente adversarial nem codec.
+R1281,excluir,,E6,Ataques adversariais a identificação de dispositivos IoT; sem codec.
+R1282,excluir,,E9,Diagnóstico de falhas em motor PMSM; compressed sensing de séries temporais.
+R1283,excluir,,E6,Purificação adversarial por difusão latente para ViT; sem codec.
+R1284,excluir,,E9,Classificação de imagens GPR com CGAN para aumento de dados.
+R1285,incerto,QP3,,Codec de imagem otimizado para LVLMs com avaliação de tarefas a jusante; sem ataque claro.
+R1286,excluir,,E6,Classificação de flores com ViT; sem codec nem ataque.
+R1287,excluir,,E6,Vulnerabilidade de ViTs a ataques de patch adversarial; sem compressão.
+R1288,excluir,,E3,Survey de esteganálise com aprendizado profundo.
+R1289,excluir,,E7,Ataque de backdoor com gatilho de névoa.
+R1290,excluir,,E6,Ataque BPDA a defesas TEE em ViT e purificação de entrada; sem codec.
+R1291,excluir,,E6,Detecção de alvos em neblina com transformada de Radon; sem codec.
+R1292,incerto,QP4,,Destilação ViT para CNN transfere robustez a corrupções (mCE) e perturbações adversariais; compara famílias.
+R1293,excluir,,E9,Segmentação de tumores com CycleGAN e ViT.
+R1294,excluir,,E6,Detector de exemplos adversariais para CNN e ViT; sem codec.
+R1295,incluir,QP4;QP5,,"Compara ViT-B/16 e EfficientNetV2 na detecção de faces geradas, com robustez a compressão JPEG."
+R1296,excluir,,E9,Adaptação de domínio adversarial com ViT.
+R1297,excluir,,E9,GAN para aumento de dados em doença falciforme.
+R1298,excluir,,E6,Classificação de doenças de plantas com ViT; sem codec nem ataque.
+R1299,excluir,,E6,Ataque direcionado com GAN em recuperação de imagens médicas; sem codec.
+R1300,excluir,,E6,Correspondência texto-imagem de pessoas com nó de ataque simulado; sem codec.
+R1301,excluir,,E6,Classificação de doenças de camarão com treino adversarial FGSM; sem codec.
+R1302,excluir,,E5,Detecção de imagens geradas por IA com ViT e LLM; sem codec.
+R1303,incerto,QP5,,Detecção de deepfake robusta a diferentes taxas de compressão (FF++ HQ/LQ); sem ataque.
+R1304,excluir,,E5,Benchmark de detecção de deepfake multimodal sem codec nem ataque.
+R1305,excluir,,E1,Compressão de modelo por poda e destilação.
+R1306,excluir,,E9,Comunicações semânticas com ViT e CNN; canal sem fio.
+R1307,excluir,,E9,GANs para geração de dados sintéticos e aumento.
+R1308,excluir,,E9,Fusão multimodal MRI/PET com transformer e treino adversarial de domínio.
+R1309,excluir,,E6,"Patch adversarial em segmentação semântica; transferibilidade entre modelos, sem compressão."
+R1310,excluir,,E6,Revisão de detecção de falhas fotovoltaicas; sem codec nem ataque.
+R1311,excluir,,E5,Comparação ViT e CNN para deepfake sem ataque nem codec.
+R1312,excluir,,E6,Perturbação universal adversarial; sem compressão.
+R1313,excluir,,E3,Marca d'água robusta a fotografia de tela com GAN.
+R1314,excluir,,E6,Reconhecimento facial com ViT e tokens dinâmicos; sem codec.
+R1315,excluir,,E9,Métrica de qualidade de imagem de referência completa.
+R1316,incluir,QP4,,Avalia 20 arquiteturas (ViT e CNN) treinadas adversarialmente sob múltiplos ataques Lp; sem codec.
+R1317,excluir,,E5,Comparação de CNNs para deepfake sem codec nem ataque.
+R1318,incerto,QP4;QP5,,"Mixup em atribuição de imagens sintéticas com CNN e ViT; robustez em cenário real, possível compressão."
+R1319,excluir,,E9,GAN para estimativa de direção de chegada em arrays.
+R1320,excluir,,E9,Segmentação de tumor cerebral com CycleGAN e ViT.
+R1321,excluir,,E6,Transferibilidade de ataques adversariais com rede de alinhamento; sem compressão.
+R1322,excluir,,E5,Detecção de deepfake híbrida com treino adversarial por GAN; sem codec.
+R1323,incerto,QP5,,"Detector de deepfake com CNN, DCT e ViT; estudo de robustez a compressão e ruído."
+R1324,excluir,,E5,Detecção de deepfake com InceptionV3 e distorção adversarial; sem codec.
+R1325,excluir,,E5,Survey de detecção de deepfakes sem foco em codec.
+R1326,incerto,QP2;QP4,,Transformer de vídeo robusto a perturbações naturais e adversariais em reconhecimento de ação (ROSE).
+R1327,excluir,,E9,Detecção de Western blots gerados; alinhamento adversarial de domínio.
+R1328,incerto,QP3,,Survey de perturbações de dados de imagem (naturais e adversariais) em classificação; pode incluir compressão.
+R1329,excluir,,E9,Adaptação adversarial de domínio para eletrodomésticos.
+R1330,excluir,,E9,GAN com Swin para adaptação de domínio em segmentação cardíaca.
+R1331,excluir,,E6,"Robustez de arquiteturas leves a ruído, desfoque e resolução; sem compressão."
+R1332,excluir,,E6,Reconhecimento de emoção multimodal; apenas ruído.
+R1333,excluir,,E6,Detecção de poeira em painéis solares com CNN-Transformer.
+R1334,excluir,,E6,Ataque adversarial transferível entre CNNs e ViTs; sem compressão.
+R1335,excluir,,E5,Survey de detecção multimodal de deepfake; sem foco em codec.
+R1336,incerto,QP3;QP4,,Survey de deepfake com discussão de robustez a compressão e ataques adversariais.
+R1337,excluir,,E6,Defesa TEE contra exemplos adversariais em aprendizado federado; sem codec.
+R1338,excluir,,E9,Aprendizado federado com CycleGAN para monkeypox.
+R1339,excluir,,E6,Arquitetura interpretável com robustez a PGD; sem compressão.
+R1340,incerto,QP5,,"Detecção de deepfake com CNN, LSTM e ViT; generalização entre níveis de compressão."
+R1341,incerto,QP4;QP5,,Benchmark de CNNs leves com corrupções de imagem (menção a compressão) e quantização de pesos.
+R1342,excluir,,E9,"Revisão de CNNs, GANs e transformers em doenças de tomate."
+R1343,excluir,,E6,Revisão de oclusão em vídeo; sem codec nem ataque.
+R1344,excluir,,E5,Classificação open-set de manipulações GAN com ViT.
+R1345,excluir,,E6,Benchmark de robustez a variações de fundo; sem compressão.
+R1346,excluir,,E6,Detecção de mudanças com resolução variável; sem codec.
+R1347,excluir,,E6,Segmentação de sensoriamento remoto sob ruído adversarial; sem codec.
+R1348,excluir,,E5,Identificação de imagens de design de interiores geradas por IA.
+R1349,excluir,,E9,DCGAN para aumento de dados em câncer de pele.
+R1350,incerto,QP4,,Classificação de gênero com CNNs e ViTs sob seis corrupções de imagem; pode incluir compressão.
+R1351,excluir,,E5,Detecção multimodal de deepfake com XAI; sem codec.
+R1352,excluir,,E5,"Detecção de face swap com fluxos ViT, CNN e frequência; sem codec."
+R1353,excluir,,E6,ViT espigado com neurônios ruidosos contra FGSM e PGD; sem compressão.
+R1354,excluir,,E6,"Degradações de face em ViT: ruído, desfoque e resolução; sem compressão."
+R1355,excluir,,E6,Classificação de doenças de folhas de amendoim; sem codec nem ataque.
+R1356,excluir,,E6,Transferibilidade de ataques a modelos visão-linguagem; sem compressão.
+R1357,excluir,,E6,Desempenho por classe em modelos profundos; sem codec nem ataque.
+R1358,excluir,,E9,Sistema de comunicação semântica robusto a perturbações adversariais.
+R1359,incerto,QP5,,Detecção de deepfake com ViT auto-supervisionado; robustez a compressão de vídeo e desfoque.
+R1360,incerto,QP5,,Forense de deepfake com ViT; avaliação em condições padrão e comprimidas.
+R1361,excluir,,E6,Mistura espacial aleatória e robustez adversarial; sem compressão.
+R1362,excluir,,E6,Ataque a atenção de modelos de fundação; sem compressão.
+R1363,excluir,,E6,Defesa certificável a patch com ViT; sem codec.
+R1364,excluir,,E5,Extensão de navegador para detecção de deepfake.
+R1365,excluir,,E6,Difusão para remoção de ruído e treino adversarial; sem codec.
+R1366,excluir,,E9,Detecção de deepfake justa com debiasing adversarial de grupo.
+R1367,excluir,,E9,Vitalidade de sementes de arroz com WGAN e poda.
+R1368,excluir,,E6,Ataque esparso a reconhecimento de ação em vídeo; sem codec.
+R1369,excluir,,E9,Diagnóstico de falhas em bombas aeronáuticas com meta-aprendizado.
+R1370,excluir,,E6,Classificação de tumores cerebrais com ViT e Swin; sem codec nem ataque.
+R1371,incerto,QP4;QP5,,"Robustez de codificadores visuais (CLIP, DINO, ConvNeXt, ResNet) a distorções incluindo artefatos de compressão."
+R1372,excluir,,E5,Detecção de deepfake em vídeo com U-Net e ensemble.
+R1373,excluir,,E9,Aprendizado contínuo com ViT e replay por cGAN.
+R1374,excluir,,E6,Benchmark de busca de arquitetura híbrida CNN-ViT; sem codec nem ataque.
+R1375,excluir,,E6,Classificação de peixes com treino adversarial; sem codec.
+R1376,excluir,,E6,ViT com aprendizado contrastivo em cenas de sensoriamento remoto; sem codec.
+R1377,excluir,,E9,GAN baseada em Transformer para geração de imagens.
+R1378,excluir,,E5,Detecção de deepfake com EfficientNetB4 e LIME.
+R1379,excluir,,E9,Segmentação de pólipos com DCGAN e ViT.
+R1380,excluir,,E5,Detecção de deepfake com CNN 1D.
+R1381,excluir,,E5,Forense de deepfake com EfficientNet e grafos.
+R1382,excluir,,E6,Classificação de doenças de plantas com CNN; sem codec nem ataque.
+R1383,incerto,QP4,,"Compara operadores de convolução e atenção em arquitetura unificada, com testes de robustez adversarial."
+R1384,excluir,,E9,Reconstrução de imagens de satélite com super-resolução.
+R1385,excluir,,E9,Segmentação de veias da palma com aprendizado adversarial gerador.
+R1386,excluir,,E6,Transformer multiescala para percepção visual em tempo real.
+R1387,excluir,,E6,Detecção de defeitos em vidro com CNN leve.
+R1388,excluir,,E9,"Aumento ""adversarial"" por sobreposição de bordas; não é ataque."
+R1389,excluir,,E6,Classificação de lesões de pele em celular; baixa resolução e quantização do modelo.
+R1390,excluir,,E5,Detecção de deepfake GAN com abordagem híbrida estatística.
+R1391,excluir,,E9,Aumento de dados com cGAN para úlcera diabética.
+R1392,excluir,,E6,"Robustez de segmentação facial a ruído, desfoque e escala de cinza; sem compressão."
+R1393,excluir,,E6,Classificação de doenças de cana-de-açúcar com ViT multiescala.
+R1394,excluir,,E9,ViT com realinhamento adversarial de domínio em pneumonia.
+R1395,excluir,,E6,Revisão de detecção de atributos de pedestres; sem codec nem ataque.
+R1396,excluir,,E9,Geolocalização cruzada com apagamento adversarial.
+R1397,incerto,QP4;QP5,,Efeito de 39 aumentos de dados na robustez OOD de CNNs; corrupções possivelmente incluem compressão.
+R1398,excluir,,E9,Detecção de smishing em texto SMS.
+R1399,excluir,,E7,Detecção de imagens com backdoor via prompt tuning.
+R1400,excluir,,E5,Detecção de face swap com Swin e BiLSTM; sem codec.
+R1401,excluir,,E6,Identificação facial infantil com degradações de baixa resolução e desfoque; sem compressão.
+R1402,excluir,,E5,Detector de deepfake explicável com ViT; compressão só citada como problema.
+R1403,excluir,,E9,Estimativa de direção de chegada com aumento adversarial.
+R1404,excluir,,E6,Reconhecimento de emoções facial com CNN; sem codec nem ataque.
+R1405,incerto,QP5,,Detector de deepfake com dataset que inclui variações de compressão e distorções online.
+R1406,excluir,,E6,Pooling de covariância global em CNNs e ViTs; sem codec.
+R1407,excluir,,E6,Segmentação de estruturas geológicas em imagens de poço; sem codec.
+R1408,excluir,,E9,Redução de ruído speckle em imagens OCT.
+R1409,excluir,,E5,Distinção entre imagens reais e geradas por IA; sem codec.
+R1410,excluir,,E9,Adaptação de domínio não supervisionada com ViT.
+R1411,excluir,,E6,Revisão de recuperação de imagens por conteúdo com CNN.
+R1412,excluir,,E9,Destilação adversarial para cenas de sensoriamento remoto.
+R1413,excluir,,E9,Detecção de manipulação em imagens de satélite com adaptação de domínio.
+R1414,excluir,,E6,Classificação de cenas de sensoriamento remoto com PVT.
+R1415,excluir,,E5,Detecção de faces geradas por IA com dados desbalanceados.
+R1416,excluir,,E7,Robustez de ViTs a ataques de backdoor.
+R1417,excluir,,E6,Arquitetura MLP-like para classificação de imagens.
+R1418,excluir,,E6,Revisão de segmentação de tumores cerebrais.
+R1419,excluir,,E6,Survey geral de modelos de aprendizado profundo.
+R1420,incerto,QP3,,Revisão de detecção de deepfake mencionando degradação sob exemplos adversariais; relação com codec incerta.
+R1421,incerto,QP3,,Classificação com ViT de imagens criptografadas compressíveis (EtC); papel da compressão incerto.
+R1422,excluir,,E6,Detecção de doenças de chá com YOLOv8-CBAM.
+R1423,excluir,,E9,Diagnóstico de retinopatia com CNN-ViT e GANs.
+R1424,excluir,,E9,Revisão de IA generativa para tumores cerebrais.
+R1425,excluir,,E3,Detecção de adulteração de imagens por ELA e PRNU.
+R1426,excluir,,E6,Detecção de liveness facial com ViT multimodal.
+R1427,excluir,,E5,Detecção de falsificação facial com ViT; sem codec.
+R1428,excluir,,E9,Detecção de falsificação facial com treino adversarial de domínio.
+R1429,excluir,,E1,"Revisão de detecção de objetos leves com poda, quantização e destilação."
+R1430,excluir,,E6,Detecção de pneumonia com EfficientNet e aumento de dados.
+R1431,excluir,,E6,Ataque transferível a reconhecimento facial via modelos visão-linguagem; sem compressão.
+R1432,excluir,,E6,Classificação de incêndio florestal com VGG16.
+R1433,excluir,,E9,Tradução infravermelho-visível com GAN e ViT.
+R1434,excluir,,E6,Classificador de difusão para expressões faciais; robustez adversarial sem codec.
+R1435,incerto,QP4,,Busca de arquitetura híbrida CNN-ViT-MLP maximizando acurácia adversarial.
+R1436,excluir,,E5,Detecção de escrita manual sintética com perturbação de fronteira.
+R1437,excluir,,E5,Defesa proativa contra deepfake por perturbação de textura.
+R1438,excluir,,E6,Benchmark de robustez a edição de atributos de objetos; sem compressão.
+R1439,excluir,,E9,Câncer de mama com ViT e DCGAN.
+R1440,excluir,,E5,Dataset para detecção de imagens geradas por IA.
+R1441,excluir,,E9,Inpainting de imagens de temperatura do mar.
+R1442,excluir,,E6,Novo backbone ViT; sem codec nem ataque.
+R1443,excluir,,E3,Marca d'água robusta a captura de impressão por câmera.
+R1444,excluir,,E1,Acelerador de segmentação com compressão de mapas de características.
+R1445,excluir,,E6,Detecção de defeitos têxteis com ViT em dispositivo de borda.
+R1446,excluir,,E9,Codificação conjunta fonte-canal para comunicação de imagens.
+R1447,excluir,,E5,Detecção de imagens geradas com CLIP e LoRA.
+R1448,excluir,,E6,Reidentificação de pessoas visível-infravermelho.
+R1449,excluir,,E6,Classificação de imagens de baixa resolução com cápsulas.
+R1450,excluir,,E3,Marca d'água em pesos de redes neurais.
+R1451,excluir,,E6,Survey de anti-spoofing facial automotivo.
+R1452,incerto,QP4;QP5,,Benchmark de CNNs e transformers leves em deepfake com aumento ciente de compressão.
+R1453,excluir,,E3,Esteganografia robusta com CNN e ViT.
+R1454,excluir,,E9,Detecção de malware convertendo binários em imagens.
+R1455,excluir,,E6,Segmentação pulmonar com autoencoder; robustez a corrupção genérica.
+R1456,excluir,,E6,"Alzheimer com ruído, desfoque e movimento; sem compressão."
+R1457,excluir,,E9,Classificação de folhas de chá com CNN e algoritmo genético.
+R1458,excluir,,E9,Comunicação semântica de imagens com esquema Alamouti.
+R1459,excluir,,E5,Detecção de deepfake facial sem treino por perturbação; sem codec.
+R1460,excluir,,E6,Classificação de câncer de pele com MobileNet-V4 e aumento de dados.
+R1461,excluir,,E6,Comparação de CNNs e otimizadores para pé plano.
+R1462,excluir,,E9,Avaliação de risco de segurança de dados multimodal.
+R1463,excluir,,E9,Grande modelo industrial para manutenção de equipamentos.
+R1464,excluir,,E9,Codificação conjunta fonte-canal profunda para comunicação.
+R1465,excluir,,E9,Segmentação médica com GAN Pix2Pix e CLIP.
+R1466,excluir,,E9,Reconstrução do terreno lunar com GAN-VAE.
+R1467,excluir,,E5,Detecção de imagens geradas por IA com espectro e CLIP.
+R1468,excluir,,E6,Detecção 3D em neblina com fusão LiDAR e radar.
+R1469,incerto,QP4;QP5,,"Compara cinco CNNs sob perturbações de imagem em peças industriais, com poda; tipos de perturbação incertos."
+R1470,excluir,,E6,Survey de segurança de Transformers; sem foco em codec.
+R1471,excluir,,E6,Classificação hierárquica de alimentos com VOLO.
+R1472,excluir,,E6,Avaliação de reconhecimento facial sob spoofing e ataques; sem codec.
+R1473,excluir,,E3,Esteganografia robusta a impressão.
+R1474,excluir,,E9,Reconhecimento de atividade com radar e inercial.
+R1475,excluir,,E6,Defesa certificada a patch com ViT suavizado; sem codec.
+R1476,excluir,,E9,Monitoramento de turbinas eólicas por espectrogramas de vibração.
+R1477,excluir,,E1,Destilação de CNN para ViT.
+R1478,incerto,QP3;QP4,,Dataset de atribuição de imagens sintéticas; robustez a pós-processamento (possível JPEG) e ataques adversariais.
+R1479,excluir,,E9,Segmentação mamária com SAM e prompts perturbados.
+R1480,excluir,,E3,Marca d'água robusta com Transformer.
+R1481,excluir,,E6,Classificação de doenças renais em CT com ViT-ResNet.
+R1482,excluir,,E9,Detecção de plágio multimodal em trabalhos de programação.
+R1483,excluir,,E6,Survey de reconhecimento de texto manuscrito indiano; sem codec nem ataque.
+R1484,excluir,,E5,Detecção de deepfake com TimeSformer; sem codec.
+R1485,excluir,,E6,Transformers para veículos off-road; sem codec nem ataque.
+R1486,incerto,QP3;QP4,,Classificação com ViT e ConvMixer de imagens criptografadas compressíveis (EtC) e robustez a ataques.
+R1487,excluir,,E6,Revisão de IA para doenças de plantas ayurvédicas.
+R1488,excluir,,E5,Detecção de deepfake por análise espectral Contourlet.
+R1489,excluir,,E9,Detecção de veículos com tensor de radar.
+R1490,excluir,,E9,Restauração de imagens com neve por wavelet e ViT.
+R1491,excluir,,E9,Compressão semântica multimodal para comunicações.
+R1492,excluir,,E1,Survey de poda de redes neurais.
+R1493,excluir,,E5,Detecção de faces falsas com DenseNet-121; distorções genéricas.
+R1494,excluir,,E9,Realce de imagens de baixa luz.
+R1495,excluir,,E6,"Classificação de imagens astronômicas com CNN, ViT e cápsulas."
+R1496,excluir,,E9,Segmentação de nuvem de pontos LiDAR com ViT.
+R1497,excluir,,E9,Diagnóstico de falhas com generalização adversarial de domínio.
+R1498,excluir,,E9,Detecção de tigres com Faster R-CNN e GAN.
+R1499,excluir,,E5,Revisão de métodos de detecção de deepfake.
+R1500,excluir,,E3,"Detecção de dupla compressão HEVC por forense, sem classificador sob ataque."
+R1501,excluir,,E6,Classificação de cédulas indianas com aprendizado profundo.
+R1502,excluir,,E5,Detecção universal de deepfake com Transformer espectral.
+R1503,excluir,,E9,Inversão de radar de penetração no solo por difusão.
+R1504,excluir,,E6,Detecção de alvos militares em SAR com YOLO.
+R1505,excluir,,E6,Comparação de CNNs para classificação de fígado em ultrassom.
+R1506,excluir,,E6,Sumarização de vídeo para detecção de anomalias.

@@ -1,0 +1,229 @@
+rid,decisao,qp,criterio,justificativa
+R1735,excluir,,E3,"Esteganálise de JPEG com VGG, sem ataque adversarial a classificador."
+R1736,excluir,,E6,"Detecção e classificação de tipo de distorção, sem robustez de classificador nem ataque."
+R1737,excluir,,E3,Esteganálise com poucos pares cover-stego.
+R1738,excluir,,E3,"Forense de dupla compressão JPEG, estimativa de desalinhamento."
+R1739,excluir,,E3,Detecção forense de compressão JPEG com SVM.
+R1740,excluir,,E4,"Remoção de artefatos JPEG, restauração de imagem sem classificador."
+R1741,incerto,QP5,,"Localização de falsificação robusta a JPEG via adaptação de domínio; compressão como variável, mas sem ataque."
+R1742,excluir,,E4,"Rede para redução de artefatos JPEG, sem classificador."
+R1743,excluir,,E3,Detecção forense de reamostragem sob pós-compressão JPEG.
+R1744,excluir,,E5,Detecção de falsificação splicing/copy-move sem codec como variável.
+R1745,excluir,,E3,Esteganálise de imagens JPEG com CNN.
+R1746,excluir,,E5,"Detecção de falsificação usando diferenças de qualidade comprimida, sem ataque."
+R1747,excluir,,E3,Detecção de dupla compressão JPEG e descasamento de tabelas de quantização.
+R1748,excluir,,E4,"Rede ISP consciente de compressão, sem classificador a jusante."
+R1749,excluir,,E3,Detector forense de dupla compressão JPEG contra ataques anti-forense.
+R1750,incerto,QP5,,"Classificação direta de imagens JPEG com codificação LDPC; classificador sobre dados comprimidos, sem ataque."
+R1751,excluir,,E4,"Restauração de imagem com wavelet-CNN, sem classificador."
+R1752,excluir,,E5,Localização de falsificação com U-Net e ELA.
+R1753,incluir,QP5,,Aumento de dados com ruído para mitigar degradação de classificadores por distorção JPEG.
+R1754,excluir,,E4,"Compressão perceptual com predição de JND, sem classificador."
+R1755,excluir,,E3,Conjunto de classificadores para esteganálise.
+R1756,excluir,,E3,Forense de filtro mediano em imagens JPEG.
+R1757,excluir,,E3,Forense de detecção de compressão JPEG contra ataques anti-forense.
+R1758,excluir,,E3,"Detecção de desbloqueio em quadros MJPEG, forense."
+R1759,incluir,QP3,,"Compressão JPEG-compatível otimizada para visão DNN, avaliando classificadores sobre imagens comprimidas."
+R1760,excluir,,E5,"Detecção de deepfake com deslocamento de distribuição, sem codec."
+R1761,excluir,,E4,"Supressão de artefatos de compressão, sem classificador."
+R1762,excluir,,E3,Esteganografia JPEG com exemplos adversariais contra esteganálise.
+R1763,excluir,,E3,Detecção forense de reamostragem.
+R1764,excluir,,E4,Métrica de qualidade perceptual para compressão.
+R1765,excluir,,E4,"Codec neural de imagem, sem classificador."
+R1766,excluir,,E4,"Codec neural de taxa variável, sem classificador."
+R1767,excluir,,E3,Esteganálise JPEG leve.
+R1768,excluir,,E3,Esteganálise JPEG com filtros em cascata.
+R1769,incerto,QP5,,"Classificação de imagens degradadas; qualidade dos dados de treino afeta desempenho, tipo de degradação incerto."
+R1770,incluir,QP5,,Efeito da compressão JPEG com perdas no viés racial de reconhecimento facial.
+R1771,excluir,,E4,"Redução leve de artefatos JPEG, sem classificador."
+R1772,excluir,,E9,Adaptação de domínio de documentos com GAN.
+R1773,incerto,QP3,,Pré-processamento com compressão JPEG e remoção de ruído antes de ResNet em ImageNet-C pixelado.
+R1774,excluir,,E3,"Identificação de rede social de origem, forense."
+R1775,excluir,,E3,Forense de falsificação por filtragem e splicing em imagens JPEG.
+R1776,excluir,,E3,"Identificação de modelo de câmera, forense."
+R1777,excluir,,E3,Esteganálise JPEG híbrida com aprendizado profundo.
+R1778,excluir,,E4,"Redução de artefatos de compressão de vídeo, sem classificador."
+R1779,incerto,QP5,,"Análise distribuída split-DNN; codecs convencionais degradam tarefas a jusante, estimador neural de taxa; relação com classificador incerta."
+R1780,excluir,,E4,"Predição de JND para compressão, sem classificador."
+R1781,incluir,QP5,,Reconhecimento facial com VGG-16 ajustado em imagens JPEG comprimidas.
+R1782,excluir,,E3,Marca d'água em DNN via mixup.
+R1783,excluir,,E5,"Detecção de deepfake leve, sem codec."
+R1784,incluir,QP4;QP5,,Robustez de CNNs leves a corrupções incluindo artefatos de compressão.
+R1785,excluir,,E3,Ocultação reversível de dados em JPEG.
+R1786,incluir,QP5,,Estudo empírico do efeito da compressão H.264 na classificação por CNN.
+R1787,incerto,QP3,,Codec neural de taxa variável com compressão orientada à tarefa de classificação.
+R1788,incerto,QP3,,"Codificação de imagem aprendida para máquinas, avaliada em tarefas de visão."
+R1789,excluir,,E6,"Super-resolução em classificação de cobertura do solo, sem codec."
+R1790,excluir,,E3,Forense de filtro mediano em imagens comprimidas.
+R1791,excluir,,E5,Detecção de falsificação com CNN e ELA.
+R1792,excluir,,E3,"Revisão de detecção de filtro mediano, forense."
+R1793,excluir,,E5,Distinção entre imagens fotorrealistas e naturais via DCT.
+R1794,excluir,,E4,Predição de curva SUR para compressão JPEG.
+R1795,incerto,QP3,,Codec profundo adaptativo para reconstrução e classificação; avaliação em classificador provável.
+R1796,excluir,,E3,"Atribuição de fonte de imagens por análise de compressão, forense."
+R1797,excluir,,E4,Pré-processamento CNN para eficiência de taxa-distorção do JPEG.
+R1798,excluir,,E5,Detecção de falsificação com ELA e CNN.
+R1799,incerto,QP5,,Aprendizado contínuo de alimentos com exemplares comprimidos; tipo de compressão e efeito no classificador incertos.
+R1800,excluir,,E3,"Identificação de modelo de câmera, forense."
+R1801,excluir,,E3,Detecção anti-forense de filtro mediano.
+R1802,excluir,,E6,"Reparo de DNN para corrupções, sem compressão."
+R1803,excluir,,E3,Comparação PRNU e CNN para identificação de câmera.
+R1804,excluir,,E5,Localização de splicing por autoencoder.
+R1805,excluir,,E5,Detecção de splicing com U-Net em anel.
+R1806,incerto,QP4;QP5,,Robustez de classificadores dermatológicos a doze corrupções; compressão possivelmente incluída.
+R1807,excluir,,E3,"Classificação da rede social de origem via PRNU, forense."
+R1808,excluir,,E3,Esteganálise heterogênea assistida por forense.
+R1809,excluir,,E3,Detecção forense de dupla compressão MPEG.
+R1810,excluir,,E3,Detecção forense de filtro mediano em imagens recomprimidas.
+R1811,excluir,,E5,"Detecção de falsificação com ELA e aumento por GAN, sem ataque."
+R1812,incerto,QP4;QP5,,Traços de processamento e aquisição em codificadores visuais como CLIP; compressão possivelmente incluída como variável.
+R1813,excluir,,E5,"Detecção de ataque de morphing facial, forense."
+R1814,excluir,,E5,Conjunto de dados para detecção de imagens manipuladas.
+R1815,excluir,,E1,JPEG usado para comprimir pesos da rede neural.
+R1816,excluir,,E3,Detecção forense de filtro mediano.
+R1817,excluir,,E3,Marca d'água zero com CNN.
+R1818,excluir,,E4,"Remoção de artefatos de compressão, sem classificador."
+R1819,excluir,,E5,Detecção de copy-move com CNN e pontos-chave.
+R1820,excluir,,E5,Localização de adulterações mistas em imagens.
+R1821,excluir,,E4,Transparência de rede de restauração de imagem.
+R1822,excluir,,E3,"Impressão digital de modelo de câmera, forense."
+R1823,excluir,,E4,Compressão quase sem perdas com decodificador CNN.
+R1824,excluir,,E5,"Classificação de arte gerada por IA com ResNet50, sem codec."
+R1825,excluir,,E5,Detecção de manipulação facial por ruído.
+R1826,excluir,,E3,CNN invariante à rotação para forense de realce.
+R1827,excluir,,E3,"Proveniência de imagens em aplicativos de mensagens, forense."
+R1828,excluir,,E3,Identificação de esteganógrafo.
+R1829,excluir,,E4,Compressão de vídeo com autoencoder variacional.
+R1830,excluir,,E3,Marca d'água de imagem.
+R1831,excluir,,E3,"Identificação de origem em redes sociais, forense."
+R1832,incerto,QP4;QP5,,Detector de deepfake com ViT multirresolução; generalização entre graus de compressão mencionada.
+R1833,excluir,,E5,Detecção de adulteração com ELA e metadados.
+R1834,excluir,,E3,Identificação de câmera por descritor WLBP.
+R1835,excluir,,E6,Robustez fora de distribuição sem compressão nem ataque.
+R1836,excluir,,E3,Esteganálise nos domínios espacial e JPEG.
+R1837,excluir,,E3,Marca d'água para proteção de GANs.
+R1838,excluir,,E6,"Ataque adversarial a segmentação de pessoas, sem codec."
+R1839,excluir,,E6,"Robustez genérica a deslocamentos de distribuição, sem compressão."
+R1840,excluir,,E4,Pré e pós-processamento por CNN para eficiência de codec.
+R1841,excluir,,E9,"Identificação de bactérias na água, outra área."
+R1842,excluir,,E4,"Melhoria de qualidade de vídeo comprimido, sem classificador."
+R1843,incluir,QP2;QP5,,"Detecção de deepfake robusta a compressão de vídeo, avaliando classificador sob compressão."
+R1844,excluir,,E3,"Reconstrução de cadeias de compartilhamento, forense."
+R1845,excluir,,E9,"Comunicação semântica, otimização de sistema de comunicação."
+R1846,excluir,,E3,Esteganálise com rede residual.
+R1847,excluir,,E5,Detecção de falsificação em imagens de satélite.
+R1848,incerto,QP5,,Otimização de transmissão em UAV relacionando acurácia da DNN e compressão de conteúdo.
+R1849,excluir,,E5,Detecção de imagens geradas por IA em FPGA.
+R1850,incerto,QP5,,Impacto da cor na robustez de DNNs a perturbações de qualidade de imagem; compressão citada entre perturbações.
+R1851,excluir,,E3,Forense de splicing em imagens com ruído sal e pimenta.
+R1852,excluir,,E3,Marca d'água profunda baseada em modelos.
+R1853,excluir,,E5,"Detecção de imagens sintéticas por espectro, sem codec."
+R1854,excluir,,E5,Detecção de imagens geradas por IA e espaços de cor.
+R1855,excluir,,E5,"Autenticação de imagens em redes sociais, detecção de manipulação."
+R1856,excluir,,E3,Marca d'água de DNN em caixa preta.
+R1857,excluir,,E5,Atribuição de fonte de deepfakes.
+R1858,excluir,,E3,Forense de filtro mediano no domínio DCT.
+R1859,excluir,,E4,Remoção de artefatos de compressão em sensoriamento remoto.
+R1860,excluir,,E5,"Detecção de imagens falsas por reconstrução, sem codec."
+R1861,incerto,QP5,,Segmentação robusta a degradações inesperadas incluindo distorção de compressão.
+R1862,excluir,,E5,Detecção de imagens geradas por difusão.
+R1863,excluir,,E5,Detecção de imagens geradas por IA via ruído.
+R1864,excluir,,E4,Restauração de imagem por aprendizado por reforço.
+R1865,excluir,,E4,Restauração de imagem colorida com CNN.
+R1866,excluir,,E3,Identificação de modelo de câmera com ResNet.
+R1867,excluir,,E5,Detecção de faces geradas por GAN.
+R1868,excluir,,E3,Seleção de subespaços em esteganálise.
+R1869,excluir,,E3,Esteganografia adversarial contra esteganálise.
+R1870,excluir,,E3,Marca d'água frágil para certificação de imagem.
+R1871,excluir,,E3,Detecção forense de filtro gaussiano.
+R1872,excluir,,E9,"CNNs para problemas inversos, outra área."
+R1873,incerto,QP1,,Codec neural de áudio para representação de locutor em verificação; uso do codec como entrada incerto.
+R1874,incerto,QP1;QP5,,"Efeito de codecs de fala com perdas na verificação de locutor, casado e descasado; método pode não ser profundo."
+R1875,incerto,QP1;QP5,,Descasamento de codec de banda larga em verificação de locutor GMM-UBM; método pode não ser profundo.
+R1876,excluir,,E4,"Anonimização de locutor com codec neural, sem classificador sob compressão."
+R1877,incluir,QP1;QP5,,ASR invariante a domínio treinado com distorções de codec simuladas e descasamento.
+R1878,excluir,,E6,"Construção de base de fala, sem codec nem ataque."
+R1879,incluir,QP1,,"Quantização de fala de taxa ultrabaixa otimizada para ASR, avaliada no reconhecimento."
+R1880,incerto,QP1;QP5,,Identificação de locutor sobre codec AMR-NB com GMM; método pode não ser profundo.
+R1881,incerto,QP1;QP5,,"Identificação de locutor independente de codec VoIP, descasamento treino-teste; GMM e i-vector."
+R1882,excluir,,E4,Teletransporte acústico com representações de codec neural.
+R1883,incerto,QP1,,Benchmark de codecs de fala neurais com consistência em tarefas a jusante.
+R1884,incerto,QP1,,Codec neural de fala preservando timbre; avaliação de identidade do locutor possível.
+R1885,excluir,,E6,"Diarização de locutor com Whisper, sem codec."
+R1886,excluir,,E4,"Tokens de fala por codec neural, sem classificador sob compressão."
+R1887,incerto,QP1,,Detecção de áudio sintético com wav2vec2 em ASVspoof 2021; aumento de dados possivelmente com codecs.
+R1888,excluir,,E6,"Benchmark de robustez em reconhecimento de emoção com ruído, sem codec."
+R1889,excluir,,E7,Backdoor em áudio com transformações como gatilho.
+R1890,excluir,,E6,"Classificação de cantos de aves, sem codec nem ataque."
+R1891,excluir,,E9,Sistema de ensino online e segurança de rede.
+R1892,excluir,,E6,"Reconhecimento de emoção em fala com aumento de dados, sem codec."
+R1893,excluir,,E6,"Reconhecimento de locutor remoto com MFCC e códigos polares, sem codec com perdas."
+R1894,excluir,,E4,Projeto de codec de fala de baixa taxa de quadros.
+R1895,excluir,,E9,Síntese de fala TTS.
+R1896,excluir,,E3,"Identificação de chamadas VoIP, forense de canal."
+R1897,excluir,,E9,Localização sonora em UAV.
+R1898,excluir,,E4,"Viés de codecs de voz por métricas de qualidade, sem classificador."
+R1899,excluir,,E4,Treino de VQ-VAE para representações de fala.
+R1900,excluir,,E6,"Identificação de áudio por impressões digitais, sem codec nem ataque."
+R1901,excluir,,E4,"Avaliação de qualidade de áudio, sem classificador sob compressão."
+R1902,excluir,,E3,"Detecção de tipo de codec e taxa em fala codificada, forense."
+R1903,excluir,,E6,"Modelos de linguagem de fala, sem codec como variável de robustez."
+R1904,excluir,,E3,"Detecção de dupla compressão de áudio AMR, forense."
+R1905,incluir,QP2;QP5,,"Reconhecimento de ação com R(2+1)D sob compressão de vídeo CRF, fine-tuning com dados reduzidos."
+R1906,excluir,,E4,Avaliação de qualidade de vídeo comprimido.
+R1907,excluir,,E1,Destilação multi-professor para reconhecimento de ação em vídeo comprimido.
+R1908,excluir,,E4,Análise de conteúdo para avaliação de qualidade de vídeo.
+R1909,incluir,QP2;QP5,,Robustez de reconhecimento de ação (C3D) a qualidade e codificação de vídeo.
+R1910,incerto,QP2;QP5,,Predição de acurácia de detecção de pedestres sob degradação de qualidade de vídeo.
+R1911,incluir,QP2,,"Quantização e partição HEVC orientadas a análise de vídeo por DNN, avaliando desempenho."
+R1912,incerto,QP2;QP5,,Estratégias de análise de vídeo cientes de qualidade; compressão entre degradações.
+R1913,incluir,QP2;QP5,,Reconhecimento de atividade multivisão com vídeo comprimido em diferentes taxas de bits.
+R1914,incluir,QP2;QP5,,Detecção de pedestres CNN adaptativa à qualidade sob compressão de vídeo.
+R1915,excluir,,E6,"Reconhecimento de ação no domínio comprimido, sem avaliar perdas."
+R1916,incerto,QP2,,Codec profundo de vídeo para máquinas com controle por tarefa; avaliação downstream provável.
+R1917,excluir,,E6,"Reconhecimento de ação no domínio comprimido, sem variar compressão."
+R1918,excluir,,E4,Codificação de vídeos de usuário com menor taxa de bits.
+R1919,incluir,QP2;QP5,,Revisão de otimização de compressão de vídeo para acurácia de análise de vídeo.
+R1920,incerto,QP2,,"Compressão de vídeo aprendida para humanos e máquinas, avaliada em tarefas de visão."
+R1921,excluir,,E4,Armazenamento e recuperação de vídeo em nuvem.
+R1922,excluir,,E4,"Interpolação de movimento HEVC, sem classificador."
+R1923,incerto,QP2,,Compressão de vídeo preservando semântica para análise downstream.
+R1924,excluir,,E6,"Monitoramento de qualidade de vídeo, detecta distorções."
+R1925,excluir,,E6,Extração de primeiro plano em vídeo HEVC.
+R1926,incerto,QP2,,Codificação de vídeo para máquinas incluindo reconhecimento de ação no domínio comprimido.
+R1927,excluir,,E6,Classificação de vídeos ruidosos por qualidade perceptual.
+R1928,excluir,,E4,Avaliação de qualidade de vídeos de jogos.
+R1929,excluir,,E9,Big data em análise de imagem médica.
+R1930,excluir,,E4,Esquema de taxa adaptativa para latência em streaming de vídeo industrial.
+R1931,excluir,,E4,"Vetores de movimento AV1 para fluxo óptico, sem classificador."
+R1932,incerto,QP2,,Codificação de vídeo unificada para humanos e máquinas; avaliação em tarefas de visão provável.
+R1933,excluir,,E4,Compressão de vídeo de vigilância com modelagem de fundo.
+R1934,incerto,QP2,,Compressão adaptativa de vídeos de vigilância guiada pela acurácia da análise de vídeo.
+R1935,excluir,,E6,"Remoção de quadros por movimento para armazenamento, sem codec com perdas avaliado."
+R1936,excluir,,E9,Avaliação de RCP por visão monocular.
+R1937,excluir,,E4,Fluxo óptico a partir de movimento HEVC.
+R1938,incluir,QP2;QP5,,Pós-processamento neural melhora detecção de objetos YOLO em vídeo codificado com VVC.
+R1939,incerto,QP2,,Compressão de vídeo no dispositivo preservando acurácia da análise de vídeo ao vivo.
+R1940,excluir,,E9,Streaming de vídeo 360 graus e taxa de bits.
+R1941,excluir,,E4,Fluxo óptico a partir de movimento HEVC decodificado.
+R1942,excluir,,E6,Vetor de características temporal robusto a razão de aspecto.
+R1943,incerto,QP2,,Streaming minimizando taxa de bits mantendo acurácia de análise de vídeo.
+R1944,incerto,QP2,,Codificação conjunta fonte-canal orientada à detecção humana em vigilância.
+R1945,excluir,,E6,"Sistema de vigilância inteligente, sem codec avaliado."
+R1946,excluir,,E6,Conversão de vídeo esportivo por otimização multiobjetivo.
+R1947,excluir,,E4,Codec neural de vídeo com controle espacial de taxa.
+R1948,excluir,,E5,Detecção de vídeos esportivos gerados por IA.
+R1949,excluir,,E9,Entrega de conteúdo em redes de borda.
+R1950,excluir,,E6,Acelerador de hardware para análise de vídeo comprimido.
+R1951,excluir,,E4,Codificação escalável de vídeo de vigilância.
+R1952,excluir,,E9,Serviço de vídeo sob demanda em nuvem.
+R1953,excluir,,E4,Redução de resolução para streaming móvel aprimorado por rede neural.
+R1954,incluir,QP2;QP5,,Filtros antes e depois da codificação para mitigar perda de acurácia de detecção em vídeo codificado.
+R1955,incerto,QP2,,Codificação neural de vídeo com análise direta de representações codificadas.
+R1956,excluir,,E6,Arquitetura de processamento de vídeo comprimido na borda.
+R1957,excluir,,E6,Computação de borda para vigilância sem fio.
+R1958,excluir,,E4,ANOVA de notas subjetivas de qualidade para SVC e AVC.
+R1959,incerto,QP2;QP5,,Melhoria neural de vídeo de baixa qualidade e supercomprimido para análise de vídeo.
+R1960,excluir,,E6,Transformadas aproximadas a partir de coeficientes DCT JPEG.
+R1961,incerto,QP2,,Codificação de vídeo ciente de distorção para análise por computador.
+R1962,incerto,QP2,,Compressão preditiva para análise de vídeo de drones.

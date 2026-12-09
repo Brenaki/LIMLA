@@ -1,0 +1,229 @@
+rid,decisao,qp,criterio,justificativa
+R1963,excluir,,E6,"RQA para análise de vídeo e detecção de movimento, sem codec nem classificador sob compressão"
+R1964,excluir,,E6,Analítica de vídeo em domínio comprimido para eficiência energética; compressão não é variável degradante
+R1965,excluir,,E4,"Analisador de bitstream de codecs de vídeo, sem classificador"
+R1966,excluir,,E3,Realce de vídeo e detecção de adulteração em vigilância
+R1967,excluir,,E9,Sistema de streaming para modelos multimodais; foco em QoE e rede
+R1968,excluir,,E9,Desafios de teste de dispositivos multimídia 4K
+R1969,excluir,,E4,Orquestração de banda e codec híbrido adaptativo para analítica de vídeo; foco em rede
+R1970,excluir,,E4,Versão estendida do BiSwift: controle de banda e codec híbrido para analítica
+R1971,incluir,QP2;QP5,,Avalia impacto de parâmetros de transcodificação com perdas no desempenho de rastreadores visuais
+R1972,excluir,,E9,Fatiamento de rede 5G
+R1973,excluir,,E4,"Refinamento de quantização HEVC perceptual, sem classificador"
+R1974,excluir,,E6,Estimação de pose em vídeo comprimido usando vetores de movimento para velocidade
+R1975,excluir,,E4,Framework de compressão-reconstrução para IIoT; foco em codec e banda
+R1976,excluir,,E9,Arquitetura de software para analítica de vídeo
+R1977,excluir,,E6,Video QA com características do bitstream comprimido para reduzir complexidade
+R1978,excluir,,E9,Adaptação de taxa de streaming guiada por conteúdo
+R1979,incerto,QP2,,Detecção de deepfake robusta a vídeos degradados; pode incluir compressão como degradação
+R1980,excluir,,E9,Arquitetura de vigilância com edge e fog computing
+R1981,excluir,,E4,Sistema de analítica de vídeo com ajuste de brilho e afinamento; foco em transmissão
+R1982,incerto,QP2;QP5,,Compressão de vídeo aprendida guiada por desempenho da analítica no servidor
+R1983,excluir,,E9,Correção de erros para entrega de vídeo de UAV
+R1984,excluir,,E9,Política de streaming adaptativo para analítica de drones
+R1985,incluir,QP2;QP5,,Efeito da taxa de compressão e perda de pacotes na acurácia de detecção de navios
+R1986,excluir,,E4,Refinamento de vídeo de vigilância para armazenamento; foco em eficiência
+R1987,excluir,,E9,Streaming adaptativo com pipelines serverless
+R1988,excluir,,E4,Análise de textura para otimizar codificação VVC
+R1989,excluir,,E6,Adaptação em tempo de teste de fluxo óptico com vetores de movimento
+R1990,excluir,,E9,Infraestrutura VANET 5G
+R1991,excluir,,E5,Detecção de deepfake facial sem codec nem componente adversarial
+R1992,excluir,,E4,Gargalo de informação para compartilhamento de dados em borda; codificação não é avaliada como degradação
+R1993,excluir,,E6,"Reconhecimento de zoom de câmera com vetores de movimento, sem degradação por compressão"
+R1994,incerto,QP5,,"Mede compromisso entre qualidade de vídeo, rede e acurácia de detecção para offloading"
+R1995,excluir,,E4,Codificação por blocos com QP otimizado para analítica; projeto de codec e banda
+R1996,incerto,QP5,,Prediz relação entre taxa de compressão e acurácia de inferência em streaming para analítica
+R1997,excluir,,E4,Codificação HEVC por regiões para economizar banda; projeto de streaming
+R1998,excluir,,E9,Plataforma de conversão de formatos de áudio e vídeo
+R1999,incerto,QP5,,Detector de falsificação facial avaliado quanto à robustez a corrupções como compressão
+R2000,excluir,,E9,Controle de streaming adaptativo para analítica industrial
+R2001,excluir,,E9,Survey de privacidade em big data de vídeo
+R2002,excluir,,E4,Comunicação semântica generativa para vídeo volumétrico
+R2003,excluir,,E6,"Descritores profundos compactos para recuperação de vídeo, sem estudo de compressão"
+R2004,incluir,QP2;QP5,,Mede como bitrate e resolução de streaming afetam acurácia de detecção YOLO
+R2005,excluir,,E6,Seleção de pontos de interesse para busca visual
+R2006,excluir,,E9,Processamento de vídeo multicanal em nuvem-borda
+R2007,excluir,,E9,Sistema de armazenamento para vigilância
+R2008,excluir,,E9,Padrão de arquitetura do subsistema de nuvem de retina digital
+R2009,excluir,,E4,"Configuração adaptativa de resolução, taxa e quantização por aprendizado por reforço"
+R2010,excluir,,E9,Offloading de quadros entre borda e nuvem
+R2011,excluir,,E9,Rascunho de padrão do subsistema de nuvem de retina digital
+R2012,incerto,QP5,,Realce de conteúdo para compensar perda de acurácia causada por compressão e redução de resolução
+R2013,excluir,,E6,"Estimador rPPG com convolução espaço-temporal, sem compressão"
+R2014,excluir,,E6,Filtragem em domínio comprimido para segmentação de vídeo eficiente
+R2015,excluir,,E9,Framework de análise de vídeo estilo Unix
+R2016,excluir,,E6,Segmentação de vídeo rápida usando vetores de movimento do domínio comprimido
+R2017,excluir,,E4,Codificação H.264 por regiões com QP via aprendizado por reforço para detecção
+R2018,excluir,,E4,Gargalo de informação para análise colaborativa de borda; codecs só como baseline
+R2019,excluir,,E6,Detecção de engajamento com super-resolução; compressão só citada como desafio
+R2020,excluir,,E9,Comunicação óptica sem fio integrada a sensoriamento
+R2021,excluir,,E9,Telemetria de fluxos de vídeo com SDN
+R2022,excluir,,E4,Codificação diferencial com vetores de movimento e alocação de bitrate para analítica
+R2023,excluir,,E4,Extensão do DiVE: codificação diferencial com vetores de movimento para analítica
+R2024,excluir,,E8,"Página de título de anais, sem conteúdo"
+R2025,excluir,,E6,"CAPTCHA de áudio com exemplos adversariais contra ASR, sem codec"
+R2026,excluir,,E6,"Detecção de exemplos adversariais de áudio por partições, sem codec"
+R2027,excluir,,E1,Destilação de modelo para robustez adversarial em keyword spotting
+R2028,excluir,,E6,"Ataque adversarial transferível em anti-spoofing de fala com suavização temporal, sem codec"
+R2029,excluir,,E9,Controle de acesso a modelos ASR via exemplos adversariais ocultos
+R2030,excluir,,E6,"Ataque adversarial a recuperação texto-vídeo, sem compressão"
+R2031,excluir,,E3,Esteganálise de esteganografia resistente a JPEG
+R2032,excluir,,E3,Marca d'água de modelos resistente à compressão de imagem
+R2033,excluir,,E3,Survey de marca d'água com IA resistente a JPEG
+R2034,incerto,QP5,,Detecção de falsificação resistente a JPEG com adaptação de domínio entre não comprimido e comprimido
+R2035,incluir,QP3;QP5,,Impacto de compressão por IA e JPEG sobre classificador de rede social de origem
+R2036,incerto,QP3,,Survey de defesas contra exemplos adversariais em imagens; pode incluir defesas por compressão
+R2037,excluir,,E4,"Ataques adversariais a compressão de imagem aprendida e purificação, sem classificador"
+R2038,incerto,QP3,,JPEG como defesa contra ataques adversariais em modelos de qualidade de imagem
+R2039,excluir,,E6,"Defesa contra patches adversariais em detecção de objetos, sem compressão"
+R2040,incluir,QP3,,Ataques adversariais em espaço de cor robustos a defesas como compressão de imagem
+R2041,incerto,QP3,,Defesa adversarial para classificação comparada a JPEG como baseline
+R2042,excluir,,E9,Perturbação adversarial para proteger faces contra deepfakes
+R2043,excluir,,E6,"Ataque adversarial com estilo de clima em detectores aéreos, sem compressão"
+R2044,excluir,,E6,Ataque adversarial em segmentação semântica para direção autônoma
+R2045,excluir,,E6,Defesa adversarial por votação com cópias ruidosas em diagnóstico médico
+R2046,excluir,,E6,"Exemplos não aprendíveis e aprendizado por prompt, sem compressão"
+R2047,excluir,,E6,"Métrica de robustez adversarial por hipervolume, sem compressão"
+R2048,excluir,,E3,Revisão de esteganografia digital de imagens
+R2049,excluir,,E6,Ataque adversarial alvo transferível a modelos visão-linguagem com difusão
+R2050,excluir,,E9,Defesa proativa contra edição por difusão
+R2051,excluir,,E6,"Defesa contra patches adversariais em detectores, sem compressão"
+R2052,excluir,,E6,"Geração de exemplos adversariais por otimização multiobjetivo, sem compressão"
+R2053,excluir,,E6,"Ataque adversarial alvo caixa-preta ao SAM, sem compressão"
+R2054,incluir,QP3,,Avalia FGSM e PGD em Florence-2 e defesa de inferência que inclui compressão JPEG
+R2055,incerto,QP3,,"Perturbação adversarial universal contra hashing profundo facial, testada sob compressão de imagem"
+R2056,incerto,QP3,,Envenenamento adversarial de recuperação de imagens com transformações de ingestão incluindo compressão
+R2057,excluir,,E9,"Defesa proativa contra manipulação por modelos generativos, sentido de proteção de imagem"
+R2058,excluir,,E2,Compressão de imagens sem perdas em FPGA para satélite
+R2059,excluir,,E6,"Ataque adversarial físico por transformações de imagem, sem compressão"
+R2060,excluir,,E6,Autenticação de sinistros veicular com forense e defesa FGSM; compressão não é variável
+R2061,excluir,,E6,Robustez de hashing perceptual DCT a perturbações adversariais; não é codec nem classificador
+R2062,excluir,,E6,Cloaking adversarial contra imitação de estilo por difusão
+R2063,excluir,,E6,"Exemplos não aprendíveis com aumento de dados, sem compressão"
+R2064,incerto,QP3,,"Ataque caixa-preta a localização de falsificação, validado sob defesas de implantação possivelmente com JPEG"
+R2065,excluir,,E4,Projeto de codec de áudio neural para conteúdo tonal
+R2066,incluir,QP1,,PGD psicoacústico contra classificador de teclas sob compressão com perdas do Zoom e Messenger
+R2067,excluir,,E9,Otimização de preferência em geração de texto de áudio; amostragem adversarial em outro sentido
+R2068,excluir,,E4,Geração vídeo para áudio usando codec de áudio como componente
+R2069,excluir,,E4,Codec neural de fala leve para borda com destilação
+R2070,excluir,,E9,Anais de conferência genérica de IA; sem registro individual avaliável
+R2071,excluir,,E6,Modelo autossupervisionado sobre características de codec neural; codec não é variável de degradação
+R2072,excluir,,E9,Sistema de comunicação aumentativa com texto e TTS
+R2073,excluir,,E6,Detecção de aspiração por voz; MP3 apenas formato de armazenamento
+R2074,incluir,QP1,,Exemplos adversariais de anti-forense de áudio resistentes a AAC e MP3 contra classificador forense
+R2075,excluir,,E4,"Codificação de áudio por fluxo normalizante, sem classificador"
+R2076,incerto,QP1,,Anais SPECOM com artigo sobre compressão MP3 para reduzir ruído adversarial em ASR
+R2077,excluir,,E3,Anais de forense digital e marca d'água
+R2078,excluir,,E4,Aproximação neural de codec MP3 como perda perceptual para geração
+R2079,excluir,,E3,Anais de ocultação de informação e segurança multimídia
+R2080,excluir,,E4,Codec neural de fala com taxa variável
+R2081,excluir,,E4,Codec neural de fala baseado em espectrograma mel
+R2082,incerto,QP1,,"Perturbações adversariais fonêmicas contra síntese e verificação de locutor, robustas a compressão"
+R2083,excluir,,E4,"Transcodificação com GAN-autoencoder avaliada por qualidade perceptual, sem classificador"
+R2084,excluir,,E4,Codificação de vídeo por objetos com GAN; detecção é parte do codec
+R2085,excluir,,E4,"Restauração generativa de vídeos de rosto comprimidos, avaliada por qualidade"
+R2086,excluir,,E4,Compressão de vídeo retrato com modelo de animação e GAN
+R2087,excluir,,E9,"Anais gerais da ECCV, sem registro individual avaliável"
+R2088,excluir,,E9,Anais gerais da DAGM GCPR
+R2089,excluir,,E9,Capítulo sobre IA generativa em redes de entrega de conteúdo
+R2090,excluir,,E4,"Revisão de codificação aprendida de imagem e vídeo, sem classificador"
+R2091,excluir,,E4,"GAN para restaurar vídeo H.264 de baixa taxa, avaliado por qualidade"
+R2092,excluir,,E4,Compressão generativa de vídeo facial adaptativa a QP
+R2093,excluir,,E3,Forense de vídeos editados no Apple Photos
+R2094,incerto,QP2;QP5,,Detector de deepfake híbrido avaliado quanto à robustez a compressão de vídeo
+R2095,excluir,,E4,Super-resolução para compressão de imagens de projeção em radioterapia
+R2096,excluir,,E4,Codec generativo para vídeos de cena fixa
+R2097,incerto,QP2,,Survey de detecção de deepfake em vídeo discutindo compressão e ataques adversariais como barreiras
+R2098,excluir,,E4,GAN de pós-processamento para qualidade de vídeo VVC
+R2099,incerto,QP2;QP5,,Compressão generativa podada de vídeo comparada a H.265 quanto ao impacto em percepção de máquina
+R2100,excluir,,E4,Filtro em laço para HEVC com GAN
+R2101,excluir,,E4,Compressão profunda de vídeo com contexto temporal hierárquico
+R2102,excluir,,E4,Compressão generativa de imagem e vídeo com controles de fidelidade
+R2103,excluir,,E9,Anais de conferência de aprendizado e mídia
+R2104,excluir,,E9,Anais de conferência de redes sem fio
+R2105,excluir,,E9,Revisão de detecção de saliência para computação de borda
+R2106,excluir,,E9,Anais gerais da ICPR
+R2107,excluir,,E3,Identificação de origem de vídeo por metadados de aplicativos de mensagens
+R2108,incluir,QP2;QP3,,Ataque adversarial de sequestro de codec em streaming neural com impacto em tarefas de percepção
+R2109,excluir,,E6,Aprendizado autossupervisionado com keyframes para reconhecimento de ação
+R2110,excluir,,E4,Aceleração da codificação inter VVC
+R2111,incerto,QP3,,Anais DCC 2024 com artigos sobre distorção reconhecível para detecção de objetos e ataque a compressão aprendida
+R2112,excluir,,E3,Contra anti-forense de dupla compressão HEVC
+R2113,excluir,,E9,"Reconhecimento de expressão facial com GAN generativa, sem compressão"
+R2114,excluir,,E9,"Anais gerais da ICIG 2023, sem registro individual avaliável"
+R2115,excluir,,E3,Esteganografia de vídeo robusta a compressão
+R2116,excluir,,E4,Revisão de reconstrução de vídeo com modelos generativos para compressão semântica
+R2117,excluir,,E9,Interpolação de quadros com GAN
+R2118,excluir,,E5,"Revisão de falsificação facial e detecção, sem componente de codec ou adversarial"
+R2119,excluir,,E9,Anais gerais da ICME 2022
+R2120,excluir,,E8,Sem resumo; título de conferência insuficiente
+R2121,excluir,,E8,Sem resumo; título de conferência insuficiente
+R2122,excluir,,E9,Anais gerais da ICVISP 2020
+R2123,excluir,,E4,Restauração de vídeo com GAN após codificação semântica
+R2124,excluir,,E9,Anais de conferência de ciência de dados em cibernética
+R2125,excluir,,E4,GAN para restauração subjetiva de vídeo HEVC comprimido
+R2126,excluir,,E9,Anais gerais da ECCV 2020
+R2127,excluir,,E4,"GAN leve para reduzir artefatos de compressão de vídeo, avaliada por qualidade"
+R2128,excluir,,E9,Detecção de objeto saliente com cGAN
+R2129,excluir,,E3,Anais de forense digital e marca d'água
+R2130,incerto,QP3,,Anais DCC 2018 incluindo artigo sobre proteção de imagens JPEG contra ataques adversariais
+R2131,excluir,,E9,Anais gerais da VCIP 2018
+R2132,excluir,,E9,Anais gerais de imagem eletrônica
+R2133,excluir,,E4,Redução de artefatos de codificação de imagem com SVM
+R2134,excluir,,E9,Anais gerais de multimídia e big data
+R2135,excluir,,E9,Modelo multimodal de comportamento tático no futebol
+R2136,excluir,,E9,Anais gerais da ICIG 2025
+R2137,excluir,,E9,Reconhecimento de ação incremental com poucos exemplos; sem codec
+R2138,excluir,,E9,Anais gerais da IFTC 2023
+R2139,excluir,,E1,Survey de destilação de modelos
+R2140,excluir,,E9,Anais gerais da ICIAP 2022
+R2141,excluir,,E9,Anais gerais do ACM MM 2020
+R2142,excluir,,E9,Anais gerais da ACCV 2018
+R2143,excluir,,E9,"Anais de indexação multimídia baseada em conteúdo, sem registro individual avaliável"
+R2144,incerto,QP3,,Codificação de imagem para máquinas avaliada em classificação e segmentação a taxas baixas
+R2145,excluir,,E9,Anais gerais de web e big data
+R2146,excluir,,E9,Anais gerais da ICIAP 2023
+R2147,incluir,QP3;QP5,,Efeito de codecs de imagem aprendidos e JPEG2000 na extração de minúcias de impressão digital
+R2148,excluir,,E9,Anais gerais da ICIG 2019
+R2149,incluir,QP3;QP4,,Defesas de pré-processamento com JPEG contra ataque adversarial em detectores CNN e ViT
+R2150,incluir,QP3,,FGSM e PGD contra detector de deepfake e defesas por compressão JPEG e redução de bits
+R2151,excluir,,E9,Defesa ativa com perturbação adversarial contra edição facial
+R2152,incerto,QP3,,Defesa contra ataques de evasão combinando treino adversarial e pré-processamento incluindo JPEG
+R2153,excluir,,E6,"Defesa adversarial por graduação de perturbação, sem compressão explícita"
+R2154,incluir,QP3,,Identifica método de ataque adversarial pelo erro de compressão JPEG em múltiplas qualidades
+R2155,incerto,QP3,,Defesa adversarial por pré-processamento comparada a JPEG como baseline em ImageNet
+R2156,excluir,,E1,Quantização de modelo com equidade
+R2157,excluir,,E9,Aerogéis de poliimida
+R2158,excluir,,E9,Privacidade em aprendizado federado
+R2159,excluir,,E9,Aerogéis de poliimida em filme fino
+R2160,excluir,,E9,Aerogéis de poliimida por liofilização
+R2161,excluir,,E9,Aerogéis de poliimida de duplo dianidrido
+R2162,excluir,,E9,Anais de criptografia
+R2163,excluir,,E9,Anais gerais da ICML 2018
+R2164,excluir,,E6,"Treino adversarial com dados sintéticos em raios-X, sem compressão"
+R2165,incluir,QP3;QP4;QP5,,JPEG2000 sobre CNNs e Transformer treinados sem perdas e testados com compressão em patologia
+R2166,excluir,,E9,Detecção de intrusão em IoT com atenção híbrida
+R2167,excluir,,E6,"Detector de deepfake com treino adversarial e criptografia pós-quântica, sem compressão"
+R2168,excluir,,E6,"Recuperação de imagens médicas com corrupções genéricas, sem compressão"
+R2169,excluir,,E9,Revisão de correção de atenuação em PET
+R2170,excluir,,E6,"Hashing de imagens com ConvNeXt, sem compressão de entrada"
+R2171,excluir,,E6,"Diagnóstico de folhas com avaliação adversarial, sem compressão"
+R2172,excluir,,E6,Revisão de análise de imagens viárias sob clima adverso
+R2173,excluir,,E9,Reconhecimento visual de malware por imagens de bytes
+R2174,excluir,,E5,Detecção de deepfake federada CNN-ViT; compressão só citada como artefato
+R2175,excluir,,E9,Detecção de malware por imagens com aprendizado adversarial
+R2176,excluir,,E5,Detecção de deepfake com YOLOv8 e ViT sem codec como variável
+R2177,excluir,,E1,Destilação de conhecimento para classificação de mapas de wafer
+R2178,excluir,,E6,Diagnóstico de tomografia renal com corrupções sintéticas sem compressão
+R2179,excluir,,E7,Seleção de amostras para ataque de backdoor
+R2180,excluir,,E6,"Ataque adversarial transferível via perturbação em valores singulares, sem compressão"
+R2181,excluir,,E9,"Revisão de mudança de domínio em imagens médicas CNN versus ViT, sem codec"
+R2182,excluir,,E5,"Detecção de imagens geradas por IA com ELA e CNN, sem codec como variável"
+R2183,excluir,,E6,"ViT para pneumonia com CLAHE e GAN, sem compressão"
+R2184,excluir,,E9,Detecção de ataques Sybil em redes de sensores
+R2185,excluir,,E6,Detecção de defeitos em pontes com YOLO e ViT
+R2186,excluir,,E6,"Robustez de 37 modelos CNN e ViT a corrupções de ruído e estruturadas, sem compressão"
+R2187,excluir,,E9,Melhoria de GAN com redes pré-treinadas
+R2188,incluir,QP2;QP5,,Detector de deepfake ciente de compressão com ConvNeXt e Swin avaliado entre níveis de compressão
+R2189,excluir,,E6,"Ataque adversarial guiado por SVD em ViT, sem compressão"
+R2190,incluir,QP2;QP5,,Robustez de detectores de face-swap a JPEG e bitrate de vídeo

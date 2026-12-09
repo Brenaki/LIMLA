@@ -1,0 +1,224 @@
+rid,decisao,qp,criterio,justificativa
+R2191,excluir,,E6,Classificação de retinopatia diabética com ensemble; sem codec nem ataque.
+R2192,excluir,,E9,Classificação de malware multimodal; fora do tema de imagens com codec.
+R2193,excluir,,E6,"Revisão de detecção de plágio de imagens; robustez a recorte e escala, sem codec."
+R2194,excluir,,E6,Classificação de Alzheimer em MRI com super-resolução; sem avaliar codec nem ataque.
+R2195,excluir,,E9,Revisão de sensoriamento remoto de derramamento de óleo; fora do tema.
+R2196,excluir,,E6,Diagnóstico de câncer colorretal com ViT e XAI; sem codec nem ataque.
+R2197,incerto,QP4;QP5,E5,Detector de deepfake ViT robusto a compressão; compressão pode ser variável avaliada.
+R2198,excluir,,E9,Reconhecimento de modos OAM em comunicação óptica submarina; fora do tema.
+R2199,excluir,,E6,Classificação de doenças de plantas com CNN-ViT; sem codec nem ataque.
+R2200,incerto,QP4,,"Auditoria adversarial PGD de Swin, ViT e MobileNet quantizados; compara famílias, quantização é do modelo."
+R2201,excluir,,E6,Robustez de CNNs a corrupções artísticas sintéticas; sem compressão nem ataque.
+R2202,excluir,,E6,Classificação de histopatologia com ViT-CNN federado; sem codec nem ataque.
+R2203,incluir,QP4;QP5,,Compara ViT-B/16 e VGG-16 sob JPEG e outras corrupções em reconhecimento de expressões.
+R2204,excluir,,E6,Legendagem de imagens de sensoriamento remoto; sem codec nem ataque.
+R2205,excluir,,E9,Detecção de monkeypox com GAN e aprendizado federado; fora do tema.
+R2206,excluir,,E9,Classificação de células Hep-2 com GAN de aumento de dados; fora do tema.
+R2207,excluir,,E6,Inpainting para estimar biomassa de alface; sem codec nem ataque.
+R2208,incluir,QP4,,"Compara robustez adversarial de CNN, CNN dilatada e ViT sob FGSM, PGD e resoluções."
+R2209,incerto,QP3;QP4,, Robustez de métodos XAI a JPEG e ataques adversariais em CNN e transformers médicos.
+R2210,incluir,QP4,,Robustez adversarial FGSM/PGD de CNNs e ViT na detecção de faces geradas por IA.
+R2211,incerto,QP4,E5,Revisão de ViTs em deepfake com discussão de robustez adversarial; resumo genérico.
+R2212,excluir,,E6,Classificação de retinopatia com CNN-ViT e CGAN; sem codec nem ataque.
+R2213,incerto,QP5,E6,Detecção de objetos com ViT sob imagens degradadas incluindo artefatos de compressão.
+R2214,incluir,QP4,,"Compara robustez de DenseNet, ViT e ConViT a FGSM, PGD e CW em imagens médicas."
+R2215,excluir,,E3,Marca d'água robusta com CNN-ViT; sem classificador sob ataque.
+R2216,excluir,,E6,"ViT para histopatologia com poucos dados; quantização do modelo, sem codec de entrada."
+R2217,excluir,,E5,Detecção de faces geradas por IA com ensemble; sem componente adversarial nem codec.
+R2218,incerto,QP4,E6,Ataques de subconfiança e treino adversarial avaliados em arquiteturas CNN e ViT.
+R2219,excluir,,E6,Método de treino adversarial com regularização de frequência; sem comparação focada em famílias.
+R2220,incerto,QP4,,"Ensemble ViT e ConvNeXt com análise de 20+ corrupções, possivelmente incluindo compressão."
+R2221,excluir,,E9,Revisão de detecção de phishing por QR code; fora do tema.
+R2222,excluir,,E6,Pré-processamento ESRGAN e SAM2 em radiografias dentárias; sem codec nem ataque.
+R2223,incerto,QP5,E5,Detector de deepfake sob degradações incluindo artefatos de compressão; codec possivelmente variável.
+R2224,excluir,,E8,Volume de anais de conferência sem resumo específico do estudo.
+R2225,incerto,QP4,,Vulnerabilidades adversariais de ViT e ResNet em patologia com treino adversarial mecanístico.
+R2226,excluir,,E6,Novo ataque transferível entre CNN e ViT; sem codec nem compressão.
+R2227,excluir,,E8,Volume de anais de conferência sem resumo específico do estudo.
+R2228,excluir,,E6,Capítulo sobre processamento de imagem cardíaca; sem codec nem ataque.
+R2229,excluir,,E8,Anais de conferência sem resumo.
+R2230,excluir,,E3,Revisão de marca d'água de imagens com aprendizado profundo.
+R2231,excluir,,E6,Detector leve para dispositivos móveis; sem codec nem ataque.
+R2232,excluir,,E1,Compartilhamento de pesos em transformers; compressão do modelo.
+R2233,excluir,,E8,Anais de conferência sem resumo.
+R2234,excluir,,E8,Sem resumo; título genérico sobre fake news e deepfake.
+R2235,excluir,,E1,Destilação multi-professor para retinopatia; compressão do modelo.
+R2236,excluir,,E1,Revisão de quantização e poda de transformers para detecção em borda.
+R2237,excluir,,E6,Livro sobre modelos de fundação em visão; resumo genérico sem compressão.
+R2238,excluir,,E6,"Reconhecimento de placas com modelo híbrido; robustez PGD própria, sem codec."
+R2239,excluir,,E1,Destilação de conhecimento com supervisão confiável; compressão do modelo.
+R2240,excluir,,E9,Revisão de detecção de rachaduras em concreto; fora do tema.
+R2241,excluir,,E6,Sistema de diagnóstico dermatológico com GAN; sem codec nem ataque.
+R2242,excluir,,E6,Estimativa de idade com ResNet18 por transferência; sem codec nem ataque.
+R2243,excluir,,E1,Poda de ativações modelada termodinamicamente; compressão do modelo.
+R2244,excluir,,E6,Revisão de XAI em imagem médica; sem codec nem ataque combinado.
+R2245,excluir,,E8,Anais de conferência sem resumo específico do estudo.
+R2246,excluir,,E8,Anais de conferência sem resumo específico do estudo.
+R2247,excluir,,E6,Capítulo geral de aprendizado profundo em dados médicos; sem codec.
+R2248,excluir,,E6,Relatório de desenvolvimento em biometria; sem codec nem ataque específico.
+R2249,excluir,,E5,Revisão de detecção de imagens geradas por IA; sem componente adversarial nem codec.
+R2250,excluir,,E9,Autoencoder mascarado para fMRI; fora do tema.
+R2251,incluir,QP4,,"Benchmark de robustez adversarial AutoAttack comparando cinco arquiteturas CNN, incluindo ConvNeXt e móveis."
+R2252,excluir,,E6,Nova perturbação universal para transformers; sem codec nem comparação com compressão.
+R2253,excluir,,E6,ViT com WGAN-GP para nódulos de tireoide; sem codec nem ataque.
+R2254,excluir,,E3,Marca d'água híbrida com ViT e difusão; sem classificador sob ataque.
+R2255,excluir,,E6,ViT com aumento por GAN para pneumonia; sem codec nem ataque.
+R2256,excluir,,E6,Classificação de histopatologia com ResViT e GAN; sem codec nem ataque.
+R2257,excluir,,E6,Detecção de engajamento de alunos com YOLOv8; sem codec nem ataque.
+R2258,excluir,,E6,Defesa por difusão contra ataques em CNN e ViT; sem codec nem compressão.
+R2259,excluir,,E6,"Super-resolução facial com transformer; sem classificador, codec ou ataque."
+R2260,excluir,,E6,Revisão de detecção de doenças em plantas; sem codec nem ataque.
+R2261,excluir,,E6,Novo ataque adversarial transferível; sem codec nem compressão.
+R2262,incluir,QP4,,"Compara CNNs e transformers (ViT, CaiT) em acurácia certificada com treino adversarial."
+R2263,excluir,,E6,"Invariância de CNNs e ViTs a desfoque, ruído, rotação e escala; sem compressão."
+R2264,incerto,QP5,,Modelo ViT-CapsNet avaliado sob compressão JPEG entre outras perturbações; avaliação pontual de codec.
+R2265,excluir,,E6,Diagnóstico respiratório em raios X com ViT; sem codec nem ataque.
+R2266,excluir,,E6,Segmentação de rachaduras com ConvNeXt; sem codec nem ataque.
+R2267,excluir,,E6,"Classificação de Alzheimer com GAN, CNN e ViT; sem codec nem ataque."
+R2268,excluir,,E5,Detecção de falsificação copy-move com GAN e ViT; sem ataque nem codec.
+R2269,excluir,,E9,Diagnóstico de falhas de rolamento com GAN; fora do tema.
+R2270,excluir,,E6,Classificação few-shot de cenas de sensoriamento remoto; sem codec nem ataque.
+R2271,incluir,QP4,,Vulnerabilidade da DeiT a ataques FGSM/PGD gerados por CNN e ViT; compara famílias.
+R2272,excluir,,E6,Compressão de features de lâminas patológicas; não é codec na entrada nem ataque.
+R2273,excluir,,E6,Reconhecimento de emoções faciais com ConvNeXt modificada; sem codec nem ataque.
+R2274,excluir,,E6,ViT modificado para câncer de mama; sem codec nem ataque.
+R2275,excluir,,E5,Localização de manipulação em imagens; robustez a JPEG sem componente adversarial ou comparação de famílias.
+R2276,excluir,,E5,"Detecção de manipulação de imagens com ELA, CNN e ViT; sem ataque adversarial."
+R2277,excluir,,E6,Detecção da linha mar-céu por segmentação; sem codec nem ataque.
+R2278,incerto,QP4,,Camada wavelet em ConvNeXt e MobileNetV2 com robustez a corrupções de imagem; incerto se inclui JPEG.
+R2279,excluir,,E6,"Biometria multimodal com LBP, VGG e ViT; sem codec nem ataque."
+R2280,excluir,,E9,Classificação não supervisionada de morfologia de galáxias; fora do tema.
+R2281,excluir,,E6,Classificação de câncer de pele com modelos híbridos; sem codec nem ataque.
+R2282,excluir,,E9,Dados sintéticos por GAN para aumento de dados; fora do tema.
+R2283,excluir,,E9,Detecção de phishing por URL; fora do tema.
+R2284,excluir,,E6,Detector de deepfake híbrido Swin-EfficientNet com teste adversarial simples; sem codec nem comparação de famílias.
+R2285,excluir,,E5,Revisão de detecção de deepfake em imagens; sem componente adversarial nem codec.
+R2286,excluir,,E9,Classificação de sinais RF 5G e LTE; fora do tema.
+R2287,excluir,,E6,Visão geral de IA em processamento de imagens; sem codec nem ataque.
+R2288,excluir,,E8,Anais de conferência sem resumo específico do estudo.
+R2289,incluir,QP4,,"Vulnerabilidade a ataques de um pixel em sete arquiteturas, CNNs e ViT, em MRI."
+R2290,excluir,,E9,Framework multimodal com adaptação adversarial de domínio; sentido fora do tema.
+R2291,incerto,QP4,,"Compara CNNs, ViTs e híbridos leves em detecção de rachaduras, com testes de robustez."
+R2292,excluir,,E9,GAN híbrida para geração com poucos dados; fora do tema.
+R2293,incerto,QP5,E5,Detector de deepfake ViT com LoRA avaliado em compressão cruzada; codec como variável.
+R2294,incluir,QP4,,"Robustez adversarial em reconhecimento de emoção em fala comparando CNN-LSTM, VGG, ViT, CvT e LeViT."
+R2295,excluir,,E6,"Redução de viés de textura por difusão; sem codec como variável, robustez adversarial secundária."
+R2296,excluir,,E6,Adaptação de redes por caminhos invariantes; sem codec nem comparação de arquiteturas.
+R2297,excluir,,E9,Reconstrução 3D LIDAR com ViT e GAN; fora do tema.
+R2298,excluir,,E6,Rede de defesa adversarial CNN-ViT; sem codec nem comparação de famílias.
+R2299,excluir,,E6,Arquitetura ViT com fusão em frequência para robustez adversarial; sem codec.
+R2300,excluir,,E5,Detector de deepfake com textura e atenção cruzada; sem ataque nem codec.
+R2301,incerto,QP5,E5,Detector de deepfake multiescala com robustez em compressão cruzada de vídeo.
+R2302,excluir,,E6,Melhoria de ViT com atenção de características; ataques apenas secundários.
+R2303,excluir,,E6,ViT com GAN para tumores cerebrais com ruído; sem codec.
+R2304,incerto,QP4,,Explica maior robustez de Transformers que CNNs a corrupções e perturbações lineares.
+R2305,excluir,,E6,Ataque transferível contra ViTs; sem codec nem compressão.
+R2306,excluir,,E6,Classificação de câncer de mama com DCGAN; sem codec nem ataque.
+R2307,excluir,,E6,ViT recorrente com robustez adversarial; sem codec nem comparação de famílias.
+R2308,incerto,QP4,,Anti-spoofing facial; compara CNN e ViT sob ataques com floresta profunda.
+R2309,incerto,QP4,,Interpretação de robustez a corrupções e ataques em CNNs e transformers de visão.
+R2310,excluir,,E9,Reconstrução de ressonância magnética com Swin; fora do tema.
+R2311,incerto,QP4,,"Compara convoluções, ViTs e MLPs quanto ao viés de alta frequência de exemplos adversariais."
+R2312,excluir,,E5,Análise comparativa de detectores de deepfake; sem componente adversarial nem codec.
+R2313,excluir,,E8,Anais de conferência sem resumo específico do estudo.
+R2314,excluir,,E9,Classificação de malware com DCGAN; fora do tema.
+R2315,excluir,,E6,Diagnóstico multimodal de câncer oral; sem codec nem ataque.
+R2316,incerto,QP4,,Estimativa de incerteza em CNN e ViT com robustez adversarial e seleção de classificação.
+R2317,excluir,,E6,Tokenização em espaço de escala para robustez do ViT; sem codec nem comparação de famílias.
+R2318,excluir,,E3,Detecção e localização de falsificação de imagens com ConvNeXt-UperNet; forense.
+R2319,excluir,,E6,Certificação de robustez a patches em ViT; sem codec nem compressão.
+R2320,excluir,,E7,Defesa contra ataques backdoor em ViT.
+R2321,incerto,QP4;QP5,E5,"Ensemble ViT e CNN para deepfake, melhor em vídeos de baixa qualidade e outros conjuntos."
+R2322,excluir,,E4,"Revisão de ViT em restauração de imagens, incluindo redução de artefatos JPEG; sem classificador."
+R2323,excluir,,E6,Classificação de qualidade de cogumelo com CoTNet; sem codec nem ataque.
+R2324,excluir,,E9,Segmentação de vasos da retina com GAN; fora do tema.
+R2325,excluir,,E6,Detecção de flores e frutos de tomate; sem codec nem ataque.
+R2326,excluir,,E6,Defesa de ViT com módulo SE contra ataques; sem codec nem comparação de famílias.
+R2327,incerto,QP4,,Compara transformers e CNNs em estrutura a partir de movimento sob corrupções e ataques.
+R2328,excluir,,E6,Regularização por ortogonalidade para adaptação e robustez; sem codec.
+R2329,excluir,,E6,Certificação de robustez determinística em ImageNet; sem codec nem compressão.
+R2330,excluir,,E6,ViT com módulo SK e treino adversarial; sem codec nem comparação de famílias.
+R2331,incluir,QP4,,Compara ViTs e CNNs em detecção e segmentação quanto a corrupções naturais e ataques adversariais.
+R2332,incerto,QP4,,Compara transformers e CNNs em estimativa de profundidade sob corrupções e ataques.
+R2333,excluir,,E9,Mascaramento adversarial em aprendizado autossupervisionado; sentido fora do tema.
+R2334,incerto,QP4,,"Ensembles de arquiteturas CNN, ViT e MLP-Mixer avaliados sob corrupções de entrada."
+R2335,excluir,,E6,Novo ataque esparso baseado em decisão contra CNNs e ViTs; sem codec.
+R2336,excluir,,E8,Anais de conferência sem resumo específico do estudo.
+R2337,excluir,,E8,Anais de conferência sem resumo específico do estudo.
+R2338,excluir,,E9,LLM de áudio para diagnóstico de falhas em minas; fora do tema.
+R2339,incerto,QP1,,Detecção de fala sintética entre codecs e vocoders com cabeça de robustez adversarial.
+R2340,incerto,QP1;QP4,,Estresse adversarial em modelos Whisper de várias escalas; sem codec explícito.
+R2341,incerto,QP1,,"Detecção de deepfakes de áudio gerados por codec em cenários adversariais; codec como gerador, não na entrada."
+R2342,excluir,,E6,Whisper adaptado para classificar sons cardíacos; sem codec nem ataque.
+R2343,excluir,,E9,Reconhecimento de fala sussurrada com HMM; fora do tema.
+R2344,excluir,,E9,Revisão de super-resolução de imagens infravermelhas; fora do tema.
+R2345,excluir,,E6,Detecção multimodal de deepfake com teste FGSM simples; sem codec nem comparação de arquiteturas.
+R2346,excluir,,E6,Detecção de anomalias em vídeo com treino adversarial; sem codec como variável.
+R2347,excluir,,E3,Marca d'água de vídeo com Conv2D-Swin; forense sem classificador sob ataque.
+R2348,excluir,,E6,Reconhecimento multimodal de emoções; sem codec nem ataque.
+R2349,excluir,,E5,Detecção e localização de falsificação em vídeo; sem componente adversarial nem codec.
+R2350,incerto,QP2,E5,Detector de deepfake 3D em vídeo avaliado em níveis de compressão C23 e C40.
+R2351,excluir,,E5,Detecção de deepfake por correlações áudio-visuais; sem ataque nem codec.
+R2352,excluir,,E6,Reconhecimento visual de fala com 3D-CNN; sem codec nem ataque específico.
+R2353,excluir,,E6,Benchmark de reconhecimento de ações few-shot federado; sem codec nem ataque.
+R2354,excluir,,E6,Revisão de reconhecimento de marcha entre vistas; sem codec nem ataque.
+R2355,excluir,,E1,Poda adaptativa de modelos com LLM; compressão do modelo.
+R2356,incerto,QP5,,"ViT DINOv2 sob mudança de domínio, ajustando estatísticas de compressão JPEG no pré-processamento."
+R2357,excluir,,E8,Anais de conferência sem resumo específico do estudo.
+R2358,excluir,,E9,Classificação few-shot entre domínios em sensoriamento remoto; fora do tema.
+R2359,excluir,,E4,Compressão de imagens por CNN comparada a JPEG; sem classificador a jusante.
+R2360,excluir,,E9,Detecção de sinais MIMO sob mudança de domínio; fora do tema.
+R2361,excluir,,E3,Detecção de falsificação por análise de nível de erro e CNN; forense de compressão.
+R2362,incluir,QP3;QP5,,Efeito da compressão JPEG com qualidades combinadas no treino e inferência em classificação de patologia.
+R2363,excluir,,E3,Detecção de adulteração por seam carving; forense sem classificador sob ataque.
+R2364,incluir,QP1;QP5,,Detecção de deepfake de áudio com CNN avaliada sob compressão MP3 e ajuste fino.
+R2365,excluir,,E4,Realce de fala com codec neural; sem classificador a jusante.
+R2366,incluir,QP1;QP5,,"Descasamento por codecs G.711, AMR-NB e Opus em sistema DNN de reconhecimento de locutor."
+R2367,excluir,,E4,Projeto de codec de áudio neural para modelos de linguagem; sem classificador.
+R2368,excluir,,E4,Projeto de codec de áudio neural por bandas; sem classificador sob avaliação.
+R2369,excluir,,E4,Codec híbrido discreto-contínuo para modelos de fala; foco em projeto de codec.
+R2370,excluir,,E4,"Revisão de clonagem de voz com codecs neurais; síntese, não classificação."
+R2371,excluir,,E3,Esteganografia em codec de fala AMR-WB.
+R2372,incluir,QP1,,Codec de áudio híbrido DL e convencional avaliado pela acurácia de classificação sonora a baixas taxas.
+R2373,excluir,,E3,Identificação forense de codecs neurais de fala; sem classificador sob ataque.
+R2374,incluir,QP1;QP5,,Detecção de fala sintética comprimida em MP3 e AAC com rede residual e embedding de compressão.
+R2375,excluir,,E8,Anais de conferência sem resumo específico do estudo.
+R2376,excluir,,E3,Forense de suavização de fala; robustez a MP3 sem classificador sob ataque.
+R2377,incerto,QP1,,Reconhecimento de dígitos amazigh com fala decodificada por codec e ruído; método de ASR não claro.
+R2378,excluir,,E3,Esteganografia por parâmetros de pitch em codec de fala.
+R2379,excluir,,E4,Estimativa de qualidade de fala e causas de degradação; sem classificador de aprendizado profundo.
+R2380,excluir,,E3,Forense de operações em fala com robustez a MP3; sem classificador sob ataque.
+R2381,excluir,,E3,Esteganálise de fala AMR.
+R2382,excluir,,E9,Plataforma multimídia de ensino com HEVC; fora do tema.
+R2383,excluir,,E8,Anais de conferência sem resumo específico do estudo.
+R2384,excluir,,E8,Anais de conferência sem resumo específico do estudo.
+R2385,incerto,QP2,,Análise de vídeo com DNN sob perdas de pacotes e compressão de quadros; impacto na inferência.
+R2386,excluir,,E9,Algoritmo de taxa de bits adaptativa para streaming; fora do tema.
+R2387,excluir,,E8,Anais de conferência sem resumo específico do estudo.
+R2388,excluir,,E8,Anais de conferência sem resumo específico do estudo.
+R2389,excluir,,E8,Anais de conferência sem resumo específico do estudo.
+R2390,excluir,,E8,Anais de conferência sem resumo específico do estudo.
+R2391,excluir,,E6,Defesa por diversificação de redes contra ataques de áudio; sem codec.
+R2392,incerto,QP1;QP4,,"Detecção de ataques adversariais em ASR; compara vulnerabilidade de Whisper e Wav2Vec2, sem codec."
+R2393,incerto,QP1,,Defesa por pré-processamento contra ataques adaptativos de áudio em ASR; pré-processamento pode incluir compressão.
+R2394,incluir,QP3,,Perturbações adversariais invisíveis no domínio DCT robustas à compressão JPEG contra análise por IA.
+R2395,incluir,QP3;QP4,,Ataque transferível CNN-ViT avaliado contra defesas incluindo JPEG-75.
+R2396,incluir,QP3,,"Defesas por transformação de entrada, incluindo JPEG, contra ataques em detecção de vivacidade de impressão digital."
+R2397,excluir,,E2,Robustez adversarial de compressão sem perdas baseada em fluxos.
+R2398,incluir,QP3,,Ataque adversarial perceptual avaliado contra modelos de defesa com compressão de imagem parcial.
+R2399,excluir,,E8,Anais de conferência sem resumo específico do estudo.
+R2400,incluir,QP3,,"Ataque a detectores de deepfake com EOT sobre compressão, redimensionamento e desfoque."
+R2401,excluir,,E4,Ataques a autoencoders; sem classificador a jusante.
+R2402,excluir,,E6,Ataque esparso sem gradiente a detectores de objetos; sem codec.
+R2403,excluir,,E6,Pré-treino adversarial de ViT; sem codec nem comparação de famílias.
+R2404,excluir,,E6,Ensemble DeiT e ResNet-50 para osteoporose; sem codec nem ataque.
+R2405,excluir,,E9,Destilação de conjuntos de dados; fora do tema.
+R2406,excluir,,E1,Quantização de modelos em sistema conversacional de borda.
+R2407,incerto,QP2;QP4,,"Ataque espaço-temporal em transformers de vídeo, comparando com CNNs e corrupções comuns."
+R2408,incerto,QP3;QP5,E5,"Detecção de imagens geradas por IA robusta a recompressão JPEG, com transferência de tabelas de quantização."
+R2409,excluir,,E3,Esteganálise de JPEG por ataque de compatibilidade reversa.
+R2410,incluir,QP3;QP5,,"Robustez de classificador MNIST a compressão JPEG e aprendida, inclusive sob ataque adversarial."
+R2411,incerto,QP5,,Detecção de objetos com compressão com perdas de mapas de filtros comparada a JPEG.
+R2412,excluir,,E9,Geração automática de histórias em quadrinhos; fora do tema.
+R2413,excluir,,E9,Classificação de algoritmos de controle de congestionamento; fora do tema.

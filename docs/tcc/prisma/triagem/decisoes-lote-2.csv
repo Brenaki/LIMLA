@@ -1,0 +1,229 @@
+rid,decisao,qp,criterio,justificativa
+R0823,incerto,QP2,,"Reconhecimento de ação em vídeo comprimido (MPEG4, vetores de movimento); não está claro se avalia degradação por codec."
+R0824,incerto,QP2;QP5,,"Detecção de deepfake em vídeos comprimidos (FF++); compressão é variável, mas foco é detecção forense."
+R0825,excluir,,E4,"Módulo híbrido CNN e Swin para compressão de imagem aprendida, sem classificador."
+R0826,incluir,QP2;QP5,,Detector Faster R-CNN retreinado com dados H.264/H.265; avalia nível de compressão no treino e teste.
+R0827,excluir,,E5,"Detecção de deepfake com VGG16; compressão apenas incidental, sem componente adversarial."
+R0828,excluir,,E5,"Detecção de faces manipuladas por características locais, sem codec como variável."
+R0829,excluir,,E5,"Detecção de vídeos falsos por séries temporais, sem adversarial nem codec."
+R0830,excluir,,E5,"Detecção de falsificação facial por padrões rPPG, sem codec ou ataque."
+R0831,incerto,QP5,,Detector de deepfake com EfficientNet+BiLSTM; mede vulnerabilidade a artefatos de compressão (FF++ C23).
+R0832,excluir,,E9,"Comunicação de vídeo holográfico, fora do tema."
+R0833,incerto,QP5,,Dataset de deepfake com análise de detecção sob diferentes qualidades de compressão.
+R0834,incerto,QP4;QP5,,Detecção de deepfake com ViT e ensemble; analisa efeito de alta compressão em vídeos.
+R0835,excluir,,E5,"Detecção de falsificação facial por segmentação, sem codec ou adversarial."
+R0836,excluir,,E4,"Rede de redução de artefatos e super-resolução, sem classificador a jusante."
+R0837,excluir,,E7,Ataques de backdoor em reconhecimento de ação.
+R0838,excluir,,E5,"Detecção de deepfake com CNN+LSTM, sem codec como variável."
+R0839,excluir,,E9,"Revisão de gerenciamento de QoE em streaming, fora do tema."
+R0840,excluir,,E3,Prevenção de falsificação por esteganografia baseada em GAN.
+R0841,excluir,,E6,"Detecção de quedas com sensoriamento compressivo, sem codec de imagem nem ataque."
+R0842,incerto,QP5,,Detector de deepfake robusto a vídeos muito comprimidos; compressão como condição degradada.
+R0843,incerto,QP2,,Reconhecimento de ação em vídeo comprimido com perda de pacotes; relação com codec incerta.
+R0844,excluir,,E9,Adaptação de domínio adversarial para deepfake; adversarial em outro sentido.
+R0845,excluir,,E3,Ocultação de informação em vídeo por aprendizado profundo.
+R0846,excluir,,E5,"Detecção de deepfake com aumento por GAN, sem codec ou ataque."
+R0847,excluir,,E4,"Pós-processamento GAN de artefatos de codificação intra, sem classificador."
+R0848,incerto,QP5,,Survey de compressão orientada a tarefa e inferência; pode tratar classificadores sobre dados comprimidos.
+R0849,excluir,,E5,"Revisão de detecção de deepfake, sem codec nem ataque."
+R0850,excluir,,E9,Geração de conteúdo audiovisual multilíngue com GAN.
+R0851,excluir,,E5,"Detecção de deepfake com destilação e DCT; compressão marginal, sem adversarial."
+R0852,excluir,,E9,"Modelagem contextual de dados de clientes, fora do tema."
+R0853,excluir,,E4,Conceito de compressão generativa e robustez a erros de bits; sem classificador.
+R0854,excluir,,E4,"Redução de artefatos de compressão em vídeo multivista, sem classificador."
+R0855,incluir,QP5,,Detecção de deepfake robusta a diferentes fatores de compressão em FF++ e Celeb-DF.
+R0856,excluir,,E4,"Remoção de artefatos de compressão de nuvem de pontos, sem classificador."
+R0857,incerto,QP5,,"Detector de deepfake por marcos faciais, robusto à compressão de vídeo; avaliação de robustez pouco clara."
+R0858,excluir,,E4,Teoria de taxa-distorção-percepção com restrições de realismo.
+R0859,excluir,,E4,Survey de codificação e processamento visual com modelos generativos.
+R0860,excluir,,E4,Survey de compressão visual para metaverso.
+R0861,excluir,,E4,"Sistema de transmissão semântica de vídeo talking-head, sem classificador."
+R0862,excluir,,E4,"Remoção de banding por cGAN, sem classificador."
+R0863,incerto,QP5,,"JND para visão de máquina em classificação de imagens; distorções toleradas, possível relação com compressão."
+R0864,excluir,,E4,"Compressão de imagens em camadas com VAE e GAN, sem classificador."
+R0865,excluir,,E5,Visão geral de detecção de deepfake; adversarial no sentido de GAN.
+R0866,excluir,,E5,"Detecção de deepfake com DNN, sem codec nem ataque."
+R0867,excluir,,E4,"Codificação de imagens de campo de luz, sem classificador."
+R0868,incerto,QP5,,Detector de deepfake com resistência à compressão de vídeo; compressão como variável.
+R0869,incluir,QP5,,Detecção de deepfake avaliada em várias taxas de compressão de vídeo.
+R0870,excluir,,E5,Detecção de deepfake por GNN focada em generalização entre bases.
+R0871,excluir,,E4,"Melhoria perceptual de vídeo comprimido, sem classificador."
+R0872,excluir,,E4,Codec de imagem em camadas com segmentação semântica.
+R0873,incerto,QP3,,Compressão semântica de imagem avaliada também em tarefas de visão de máquina sobre bitstreams.
+R0874,incerto,QP5,,Revisão de deepfake por rPPG; examina robustez a compressão e manipulação adversarial de rPPG.
+R0875,incerto,QP3,,Revisão de compressão visual generativa incluindo análise de máquina; foco em codec.
+R0876,excluir,,E5,"Detecção de deepfake com atenção fundida, sem codec nem ataque."
+R0877,excluir,,E5,"Revisão de deepfake com rPPG, sem codec nem ataque."
+R0878,incluir,QP5,,"Detecção de deepfake com treino e teste em níveis de compressão distintos (C23, C40)."
+R0879,incluir,QP5,,Detecção de falsificação facial robusta a níveis desconhecidos de compressão H.264.
+R0880,excluir,,E6,"Perturbação adversarial contra extração de marcos faciais, sem codec."
+R0881,excluir,,E6,"Robustez de classificadores a perturbações temporais naturais em vídeo, sem compressão."
+R0882,excluir,,E4,"Rede de remoção de contornos, sem classificador."
+R0883,excluir,,E5,"Detecção de deepfake com ResNeXt e LSTM, sem codec nem ataque."
+R0884,incerto,QP5,,LipForensics: detector de deepfake robusto a distorções como compressão; avaliação de robustez a codec provável.
+R0885,excluir,,E6,"Geração de imagens térmicas sintéticas para classificação, sem codec."
+R0886,excluir,,E5,"Pré-processamento para detecção de deepfake, sem codec como variável."
+R0887,excluir,,E5,Revisão e experimento de detecção de deepfake com CNN e ViT.
+R0888,excluir,,E4,"Predição intra neural em codec de vídeo, sem classificador."
+R0889,excluir,,E4,Revisão de aprendizado de representação para compressão em comunicações sem fio.
+R0890,excluir,,E5,"Detecção de deepfake com CNN-LSTM, sem codec nem ataque."
+R0891,incerto,QP5,,Detecção de deepfakes de baixa qualidade; resumo não esclarece se a degradação é por compressão.
+R0892,excluir,,E6,"Avaliação de qualidade e tone mapping de imagem, sem classificador sob compressão."
+R0893,incluir,QP5,,Detector multi-stream de deepfake sob compressão H.264 severa; analisa deslocamento de distribuição e falhas.
+R0894,excluir,,E4,Entrega de nuvem de pontos por processamento de sinais em grafos.
+R0895,excluir,,E3,Revisão de marca d'água digital com IA.
+R0896,incerto,QP5,,Detecção de deepfake agnóstica à qualidade com perturbação adversarial de pesos; qualidade possivelmente por compressão.
+R0897,excluir,,E4,"Compressão de dados científicos com autoencoder, sem classificador."
+R0898,excluir,,E5,"Detecção de deepfake audiovisual auto-supervisionada, sem codec nem ataque."
+R0899,excluir,,E9,Transferência de estilo com GAN.
+R0900,excluir,,E5,"Detecção e localização de deepfake, sem codec nem ataque."
+R0901,excluir,,E5,"Detecção de deepfake explicável com ViT, sem codec nem ataque."
+R0902,excluir,,E9,Estimação de rPPG com aprendizado adversarial de desacoplamento de ruído.
+R0903,excluir,,E5,Generalização de detecção de deepfake por supressão de textura.
+R0904,excluir,,E9,Revisão de monitoramento de sinais vitais por câmera.
+R0905,incerto,QP5,,Detector de deepfake multimodal citando robustez a artefatos de compressão; avaliação pouco clara.
+R0906,excluir,,E4,"Avaliação subjetiva de qualidade de codecs de imagem neurais, sem classificador."
+R0907,excluir,,E6,"Detecção de deepfake alegando robustez a ataques, sem codec e sem ataque concreto."
+R0908,incerto,QP3;QP5,,"Codificação HEVC orientada a tarefa avaliada em classificação, detecção e segmentação; foco em codec."
+R0909,excluir,,E9,"Tutorial de comunicações semânticas, fora do tema."
+R0910,excluir,,E9,Framework de comunicação sem fio com eficiência e sigilo.
+R0911,excluir,,E5,"Comparação de CNNs para detecção de deepfake, sem codec nem ataque."
+R0912,excluir,,E4,"Compressão de hologramas, sem classificador."
+R0913,excluir,,E5,"Detecção de deepfake híbrida com EfficientNet e ViT, sem codec nem ataque."
+R0914,excluir,,E5,"Comparação de autoencoders para detecção de deepfake, sem codec como variável."
+R0915,excluir,,E4,"Compressão de imagem variável orientada a tarefa para sistemas distribuídos, avaliada em PSNR."
+R0916,incluir,QP5,,Pré-processamento que recupera imagens comprimidas para detectores de falsificação facial em FF++ de baixa qualidade.
+R0917,excluir,,E5,"Detecção de falsificação facial por espectro de fase, sem codec nem ataque."
+R0918,incerto,QP5,,"Detector de deepfake por características geométricas; robusto a vídeos muito comprimidos, avaliação de compressão incidental."
+R0919,excluir,,E5,"Descritor de textura para deepfake faceswap, sem codec como variável."
+R0920,excluir,,E4,"Codificação de imagens lenslet com VVC e CNN 3D, sem classificador."
+R0921,incerto,QP3,,Redução de artefatos de compressão JPEG avaliada em tarefas de visão a jusante.
+R0922,excluir,,E4,Revisão de codificação por transformada não linear (taxa-distorção).
+R0923,excluir,,E9,Adaptação de domínio adversarial para reconhecimento de ação noturno.
+R0924,excluir,,E6,"Reconhecimento de ação de estudantes com VAE, sem codec nem ataque."
+R0925,excluir,,E6,"Ataques adversariais a redes de fluxo de cena em nuvens de pontos, sem codec."
+R0926,excluir,,E6,"Defesa de detecção de vídeos adversariais em reconhecimento de vídeo, sem codec."
+R0927,excluir,,E6,"Reconhecimento de ação 3D one-shot em nuvens de pontos, sem codec."
+R0928,excluir,,E6,"Reconhecimento de atividade por radar com VGG16; compressão do modelo, sem codec de entrada."
+R0929,excluir,,E9,GAN para geração de séries temporais de atividade humana.
+R0930,incluir,QP2;QP5,,"Impacto de artefatos de vídeo (redução de bitrate, pixelização) em Vision Transformer multiescala de detecção de defeitos."
+R0931,excluir,,E6,"Aumento de dados para radar mmWave, sem codec."
+R0932,excluir,,E6,"Dataset térmico de pose humana; conversão de modelo, sem codec de entrada."
+R0933,excluir,,E5,Detecção multimodal de deepfake com marca d'água de áudio.
+R0934,excluir,,E5,"Detecção de deepfake por padrões de patch, espectro e olhos, sem codec."
+R0935,excluir,,E9,Adaptação de domínio para reconhecimento por radar simulado.
+R0936,excluir,,E6,"Anonimização de IMU com autoencoder e ADPCM; sinal de sensor, não mídia classificada sob codec."
+R0937,excluir,,E6,"Reconhecimento de atividade por CSI WiFi, sem codec nem ataque."
+R0938,excluir,,E6,"Reconstrução de juntas ausentes em ação por esqueleto, sem codec."
+R0939,incerto,QP2;QP5,,Análise de vídeo em fluxos sobrecomprimidos com super-resolução neural; impacto da compressão na acurácia de inferência.
+R0940,excluir,,E6,"Condensação de vídeo e detecção de anomalias com YOLO, sem compressão com perdas avaliada."
+R0941,excluir,,E6,Reconhecimento de atividade por CSI WiFi em dispositivos leves.
+R0942,excluir,,E1,Destilação de CNN para dispositivos de baixo recurso.
+R0943,incerto,QP5,,"Comparação de detectores de deepfake; relata queda de CNNs sob compressão severa, sem experimento próprio claro."
+R0944,excluir,,E4,Compressão de imagens aprendida com módulo de super-resolução e DISTS.
+R0945,incerto,QP3,,Classificação de cenas de sensoriamento remoto direto no domínio comprimido JPEG 2000.
+R0946,excluir,,E4,Compressão facial generativa de baixa taxa com GAN invertida.
+R0947,excluir,,E4,Aproximação de quantização em compressão de imagem aprendida.
+R0948,incluir,QP3;QP5,,"Impacto de JPEG, JPEG 2000, JPEG XL e codecs neurais no desempenho do ArcFace em verificação facial."
+R0949,excluir,,E4,Taxonomia de erros semânticos de compressão neural para forense.
+R0950,excluir,,E4,Compressão extrema com GAN e controle de fidelidade.
+R0951,excluir,,E4,Compressão de imagem aprendida com mecanismo adversarial (GAN).
+R0952,incerto,QP3;QP5,,Detecção de morphing facial avaliada sob pós-processamentos como compressão JPEG 2000; ataque não adversarial.
+R0953,incerto,QP3,,"Codec facial otimizado por métrica semântica, comparado a JPEG2000 e WebP em acurácia de verificação facial."
+R0954,excluir,,E4,Atenção por janelas para compressão de imagem aprendida.
+R0955,excluir,,E4,Compressão de imagem com GAN e compensação residual semântica.
+R0956,excluir,,E4,"Compressão perceptual com GAN relativista, sem classificador."
+R0957,incluir,QP3;QP5,,Robustez de CNNs de classificação a JPEG e JPEG 2000 em toda faixa de qualidade; propõe método de melhoria.
+R0958,incerto,QP3,,"Codec de ultrassom; segmentação em imagens descomprimidas comparada a JPEG, JPEG2000, WebP e BPG."
+R0959,incluir,QP3;QP5,,Base de distorção semântica: reconhecimento por IA e humanos sob JPEG e BPG; tolerância e generalização.
+R0960,excluir,,E4,"Medida de erro insensível a deformação para melhorar codecs, sem classificador."
+R0961,incerto,QP3;QP5,,Efeito do JPEG AI sobre detectores forenses de imagens sintéticas e localização de montagens.
+R0962,excluir,,E4,Difusão e quantização universal para compressão de imagem generativa.
+R0963,excluir,,E4,"Codificação escalável semântica de imagem, sem avaliação de classificador."
+R0964,incerto,QP3,,Codec com semântica de alto nível que melhora desempenho de algoritmos de visão a jusante.
+R0965,excluir,,E4,"Compressão de imagens multiespectrais por CNN, sem classificador."
+R0966,excluir,,E6,"Avaliação de ataques e defesas adversariais em MNIST e CIFAR-10, sem codec de imagem."
+R0967,excluir,,E6,"Defesa adversarial por super-resolução leve, sem codec com perdas."
+R0968,excluir,,E6,"Defesa adversarial por decomposição tensorial, sem codec."
+R0969,excluir,,E6,"Defesa adversarial com GAN guiada por características robustas, sem codec."
+R0970,excluir,,E6,"Defesa por consenso de exemplos aumentados, sem codec."
+R0971,excluir,,E6,"Defesa adversarial por marca d'água na rede, sem codec com perdas."
+R0972,excluir,,E6,"Ataques adversariais a resolvedores de CAPTCHA, sem codec."
+R0973,excluir,,E6,"Defesa adversarial por GAN adicional que reconstrói entradas, sem codec com perdas."
+R0974,excluir,,E6,"Revisão e proposta de defesa adversarial com treino adversarial e suavização, sem codec."
+R0975,incluir,QP3,,Defesa por compressão JPEG seguida de reconstrução contra FGSM e PGD white-box na ImageNet.
+R0976,excluir,,E6,"Defesa por transformações dinâmicas (rotação, flip), sem codec."
+R0977,excluir,,E6,"Defesa por difusão contra adversarial patches, sem codec."
+R0978,excluir,,E6,"Defesa adaptativa por RL contra FGSM, PGD, BPDA e EOT, sem codec."
+R0979,excluir,,E6,"Avaliação de CNN sob FGSM e PGD com feature squeezing, sem codec."
+R0980,excluir,,E6,"Autoencoder contra adversarial patches em detecção de objetos, sem codec."
+R0981,excluir,,E6,"Retificação de exemplos adversariais com XAI, sem codec."
+R0982,excluir,,E6,"Dataset e métricas de dificuldade de perturbação adversarial, sem codec."
+R0983,excluir,,E6,"Defesa por dithering e criptografia de pixels, sem codec de imagem."
+R0984,incluir,QP3,,"Revisão de defesas adversariais por processamento de imagem, incluindo compressão e remoção de ruído."
+R0985,excluir,,E6,"Super-resolução como defesa adversarial, sem codec."
+R0986,excluir,,E6,"Defesa por transformação de entrada com chave, sem codec."
+R0987,excluir,,E6,"Defesa por halftoning de difusão de erro contra ataques adaptativos, sem codec de imagem."
+R0988,incluir,QP3,,"Detector de deepfake sob FGSM e PGD; avalia JPEG, redução de bits e denoising como defesa."
+R0989,excluir,,E6,"Ataque esparso adversarial por dicionário, sem codec."
+R0990,excluir,,E6,"Defesa de domínio duplo contra ataques adversariais, sem codec."
+R0991,excluir,,E6,"Ataques e defesa no canal Y do YCbCr, sem codec de imagem."
+R0992,incerto,QP3,,"Defesa por difusão contra ataques em YOLO, comparada a baseline de compressão JPEG."
+R0993,excluir,,E6,"Defesa por cadeia de Markov contra exemplos adversariais, sem codec."
+R0994,excluir,,E6,"Módulo SVD contra ataques adversariais por transferência, sem codec."
+R0995,excluir,,E6,"Defesa contra adversarial patches em reconhecimento facial, sem codec."
+R0996,excluir,,E6,"Treino adversarial em diagnóstico médico, sem codec."
+R0997,incerto,QP3,,"AdvDrop: ataque que descarta informação da imagem, possivelmente via quantização tipo codec com perdas."
+R0998,excluir,,E6,"Defesa contra ataque ZOO por ruído gaussiano e Poisson, sem codec."
+R0999,excluir,,E6,"Retificação de exemplos adversariais por re-ataque, sem codec."
+R1000,excluir,,E6,"Detecção de exemplos adversariais por transformações de entrada, sem codec com perdas."
+R1001,incluir,QP3,,Ataques adversariais multi-rótulo avaliados contra defesa baseada em compressão JPEG.
+R1002,excluir,,E6,"Discretização de pixels como defesa adversarial, sem codec com perdas."
+R1003,excluir,,E6,"Defesa por gerador online alternado contra ataques gray-box, sem codec."
+R1004,incerto,QP3;QP4,,Benchmark de robustez adversarial em classificação com muitas defesas e modelos; pode incluir JPEG e comparar arquiteturas.
+R1005,excluir,,E6,"Defesa por ruído na saída contra ataques black-box, sem codec."
+R1006,excluir,,E6,"Denoiser eficiente como defesa adversarial, sem codec."
+R1007,excluir,,E6,"Ataques adversariais à identificação de câmera, sem codec."
+R1008,excluir,,E6,"Ataque generativo adversarial AdvFoolGen, sem codec."
+R1009,excluir,,E6,"Autoencoder denoising para detectar exemplos adversariais, sem codec."
+R1010,incerto,QP3,,Defesa adversarial em memristores com pré-processamento baseado em compressão; natureza da compressão incerta.
+R1011,excluir,,E6,"Detecção de ataques adversariais em detecção de faces, sem codec."
+R1012,excluir,,E6,"Pipeline de pré-processamento para ViT médico contra ataques, sem codec."
+R1013,excluir,,E6,"Vulnerabilidade de modelos imagem-para-imagem a ataques, sem codec."
+R1014,excluir,,E6,"Módulo de inversão de gradiente como defesa, sem codec."
+R1015,excluir,,E6,"Detecção de adversarial patches por assinatura de frequência, sem codec."
+R1016,excluir,,E6,"Perturbação adversarial contra sistemas de manipulação facial, sem classificador sob codec."
+R1017,excluir,,E6,"Defesa por marca d'água para detectar exemplos adversariais, sem codec com perdas."
+R1018,excluir,,E6,"Ataque generativo escalável com PQ-GAN, sem codec."
+R1019,incluir,QP3,,"Survey de defesas por compressão (JPEG, redução de cor) contra exemplos adversariais em DNNs."
+R1020,excluir,,E6,"Detecção de exemplos adversariais por esteganálise, sem codec."
+R1021,incerto,QP4;QP5,,Avalia robustez de CNNs pré-treinadas a distorções de imagem na detecção de imagens de satélite falsas.
+R1022,excluir,,E6,"Ataque adversarial por retoque de imagem, sem codec."
+R1023,excluir,,E6,"Defesa proativa por perturbação contra manipulação facial generativa, sem classificador."
+R1024,excluir,,E6,"Avaliação de FGSM e defesas genéricas, sem codec."
+R1025,excluir,,E6,"Ataque adversarial por nuvens em sensoriamento remoto, sem codec."
+R1026,excluir,,E6,"Defesa adversarial em imagens médicas com ResNet, sem codec."
+R1027,excluir,,E6,"Ataque adversarial por filtro de cor, sem codec."
+R1028,excluir,,E6,"Extensão da métrica CLEVER de robustez com BPDA, sem codec com perdas."
+R1029,excluir,,E6,"VLMs robustos a ataques de percepção veicular, sem codec."
+R1030,excluir,,E6,"Modelo com ativação por gatilho contra exemplos adversariais transferíveis, sem codec."
+R1031,excluir,,E7,Ataque de backdoor com gatilhos por restauração via difusão.
+R1032,excluir,,E6,"Defesa por deflexão de pixels e denoising wavelet, sem codec."
+R1033,incerto,QP3,,Exemplos adversariais recuperáveis para proteção em redes sociais; robustez a processamento como compressão incerta.
+R1034,excluir,,E6,"Detecção de exemplos adversariais por reconstrução GAN, sem codec."
+R1035,incerto,QP3,,"Exemplos adversariais rastreáveis contra reconhecedores, robustos a processamentos de imagem possivelmente JPEG."
+R1036,excluir,,E6,"Ajuste fino adversarial de encoders pré-treinados, sem codec."
+R1037,excluir,,E5,"Detecção de deepfake e rastreio por marca d'água, sem codec como variável."
+R1038,excluir,,E6,"Ataque adversarial baseado em decisão com mixup em frequência, sem codec."
+R1039,excluir,,E6,"Defesa contra ataques adversariais em detectores de falsificação facial, sem codec."
+R1040,excluir,,E6,"Exemplos adversariais robustos a recaptura física, sem codec."
+R1041,excluir,,E6,"Defesa por codificação esparsa e localização de objeto, sem codec."
+R1042,excluir,,E3,Proteção reversível de datasets de imagem por perturbações.
+R1043,excluir,,E6,"Defesa por dithering Floyd-Steinberg (quantização), sem codec com perdas."
+R1044,excluir,,E6,"Defesa por inpainting e denoising wavelet contra BPDA, sem codec."
+R1045,excluir,,E6,"Ataque adversarial por modificação de cor, sem codec."
+R1046,excluir,,E6,"Modelos ortogonais contra ataques black-box, sem codec."
+R1047,excluir,,E6,"Robustez adversarial por distância geodésica, sem codec."
+R1048,excluir,,E6,"Detecção de adversarial patches com VLMs e RAG, sem codec."
+R1049,excluir,,E6,"Ataque opaco contra aprendizado profundo interpretável, sem codec."
+R1050,excluir,,E6,"Ataques de rebroadcast contra forense de imagem, sem codec com perdas."

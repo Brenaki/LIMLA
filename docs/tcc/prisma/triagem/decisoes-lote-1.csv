@@ -1,0 +1,229 @@
+rid,decisao,qp,criterio,justificativa
+R0595,excluir,,E4,"Compressão/restauração de áudio com redes neurais, sem classificador a jusante."
+R0596,excluir,,E4,"Projeto de codec semântico de áudio, sem ataque nem classificador sob avaliação."
+R0597,excluir,,E4,Denoiser baseado em codec neural; sem classificador.
+R0598,excluir,,E2,Compressão de áudio sem perdas (FLAC/LPC) em FPGA.
+R0599,excluir,,E4,Projeto de codec de áudio neural leve.
+R0600,excluir,,E3,Marca d'água de fala robusta a codecs; sem classificador sob ataque adversarial.
+R0601,excluir,,E4,Projeto de codec de áudio neural em streaming.
+R0602,excluir,,E4,Extensão de banda de fala usando features de codec neural.
+R0603,excluir,,E4,Melhoria de codec neural com perda psicoacústica e discriminador.
+R0604,excluir,,E4,Codec neural de fala de taxa ultrabaixa.
+R0605,excluir,,E4,Codec de fala com realce; sem classificador.
+R0606,excluir,,E4,VAE de compressão semântica de áudio; projeto de codec.
+R0607,excluir,,E3,Esteganografia MP3 contra esteganálise; sem classificador de tarefa sob ataque.
+R0608,excluir,,E6,"Adaptação em tempo de teste para realce de fala, sem codec."
+R0609,incerto,QP1,,Realce de decodificação Opus; ASR avaliado apenas marginalmente.
+R0610,incluir,QP1;QP5,,Detecção de deepfake de áudio com descasamento de codec/compressão entre treino e teste.
+R0611,excluir,,E4,"Survey de tokens discretos de fala, sem robustez a codec."
+R0612,excluir,,E4,Codec neural de fala com codificação preditiva.
+R0613,excluir,,E4,Estudo de projeto de decodificador de codecs neurais.
+R0614,excluir,,E4,Codec neural consciente de fontes.
+R0615,excluir,,E3,Esteganografia de áudio robusta a MP3.
+R0616,excluir,,E9,Conversão de voz guiada por texto.
+R0617,incerto,QP5,,Detector de deepfake com aumento por codecs; não claro se codec é variável avaliada.
+R0618,excluir,,E4,Extração de one-shots de bateria com modelo de linguagem de codec.
+R0619,excluir,,E4,"Extensão de banda sobre Opus avaliada por qualidade perceptual, sem classificador."
+R0620,excluir,,E9,GAN para realce de imagem.
+R0621,excluir,,E3,Marca d'água de áudio robusta a MP3/AAC.
+R0622,excluir,,E4,Mascaramento de ruído de quantização em codec neural.
+R0623,excluir,,E4,Comparação objetiva de codecs de fala neurais.
+R0624,incerto,QP1,,"Ataque adversarial benigno para separação de fontes, robusto à compressão; sem classificação clara."
+R0625,excluir,,E9,AAC significa audio captioning; flow matching.
+R0626,excluir,,E4,"Restauração de áudio degradado por codecs, sem classificador."
+R0627,excluir,,E3,Esteganografia de áudio robusta a MP3/AAC.
+R0628,excluir,,E4,Codec de voz para texto em redes táticas.
+R0629,excluir,,E4,Codificação fonte-canal de fala.
+R0630,excluir,,E4,Codec de fala de mel-espectrograma.
+R0631,excluir,,E4,Autoencoder convolucional para compressão de espectrogramas.
+R0632,excluir,,E4,Recuperação de música MP3 por super-resolução/GAN.
+R0633,excluir,,E4,Codec neural para sinal EGG e extração de F0.
+R0634,excluir,,E4,Vocoder de baixo atraso baseado em decodificador Encodec.
+R0635,excluir,,E4,Quantização vetorial residual para codec neural de fala.
+R0636,incerto,QP1,,"Toolkit de codecs neurais de fala; modelos usados em ASR a jusante, robustez não clara."
+R0637,excluir,,E4,Redução de dimensão latente em codecs neurais de áudio.
+R0638,excluir,,E6,"Revisão de detecção de exemplos adversariais em ASR, sem codec."
+R0639,incerto,QP1,,Ataque adversarial a ASR descartando detalhes do áudio; possível relação com compressão.
+R0640,excluir,,E6,"Survey geral de ataques adversariais, sem compressão."
+R0641,excluir,,E6,"Defesa de classificadores de áudio contra amostras adversariais, sem codec."
+R0642,excluir,,E7,Ataque backdoor por espaço de cor.
+R0643,incluir,QP3,,"Recompressão JPEG multigeração como defesa adversarial em CIFAR-10, ResNet e ViT, com ataques diferenciáveis."
+R0644,incerto,QP3,,Defesa por transformações de entrada contra 15 ataques; não claro se inclui JPEG.
+R0645,excluir,,E6,"Ataque físico a nuvem de pontos, sem compressão."
+R0646,excluir,,E6,"Ataque black-box por decomposição wavelet, sem codec."
+R0647,excluir,,E6,"Ataque transferível em sensoriamento remoto, sem compressão."
+R0648,excluir,,E7,Defesa adversarial baseada em backdoors embutidos.
+R0649,incerto,QP3,,"Perturbações adversariais resilientes a transformações (EOT); compressão não mencionada, pode incluir JPEG."
+R0650,excluir,,E6,"Defesa de jailbreak em modelos visão-linguagem, sem compressão."
+R0651,excluir,,E4,"Comparação de codecs de vídeo em telecirurgia, sem classificador."
+R0652,excluir,,E4,Degradação de compressão para restauração em codec aprendido.
+R0653,excluir,,E4,Compressão de vídeo com redes neurais.
+R0654,excluir,,E4,Codec de vídeo profundo com otimização perceptual e discriminador.
+R0655,excluir,,E4,Compressão de vídeo controlável com modelos generativos.
+R0656,excluir,,E4,Compressão de vídeo por predição de croma.
+R0657,excluir,,E4,"Super-resolução para vídeo AV1 comprimido, sem classificador."
+R0658,excluir,,E4,CNN reconhece artefatos de compressão HEVC para qualidade; sem robustez de classificador.
+R0659,excluir,,E4,Codificação condicional de features em codec de vídeo profundo.
+R0660,excluir,,E4,Compressão de vídeo com autoencoder convolucional.
+R0661,excluir,,E4,Geração de fluxo óptico a partir de informação de compressão.
+R0662,excluir,,E4,Codec de vídeo baseado em CNN.
+R0663,excluir,,E4,Compressão de vídeo por pose humana e GAN.
+R0664,excluir,,E4,"Realce de qualidade de vídeo multi-codec, sem classificador."
+R0665,excluir,,E4,Compressão generativa de vídeo para borda.
+R0666,excluir,,E4,Compressão de vídeo profunda por reamostragem de quadros P.
+R0667,excluir,,E4,Super-resolução em transcodificação AVS para HEVC.
+R0668,excluir,,E4,"Comparação de codecs de vídeo tradicionais e neurais para vigilância, sem classificador."
+R0669,excluir,,E4,Alocação de taxa em codec generativo de vídeo facial.
+R0670,excluir,,E4,Modelagem de movimento em compressão de vídeo aprendida.
+R0671,excluir,,E4,Revisão de compressão neural de vídeo.
+R0672,excluir,,E4,Compressão de vídeo de face falante por trajetórias temporais.
+R0673,excluir,,E4,Base de qualidade perceptual para vídeo facial comprimido.
+R0674,excluir,,E9,GAN para interpolação de quadros de vídeo.
+R0675,excluir,,E4,Revisão de paradigmas de codificação de vídeo inteligente.
+R0676,excluir,,E4,Compressão híbrida HEVC e GAN para 6G.
+R0677,excluir,,E4,Compressão generativa de vídeo facial de taxa ultrabaixa.
+R0678,excluir,,E4,"Melhoria de qualidade de vídeo comprimido com GAN, sem classificador."
+R0679,excluir,,E3,Marca d'água de vídeo robusta a H.264.
+R0680,excluir,,E4,Compressão generativa de vídeo de corpo humano.
+R0681,excluir,,E4,Revisão de compressão de vídeo ponta a ponta.
+R0682,excluir,,E4,Codificação latente generativa de imagem e vídeo.
+R0683,excluir,,E4,Revisão de compressão de imagem e vídeo com redes neurais.
+R0684,excluir,,E4,Arquitetura de compressão de vídeo para sistemas embarcados.
+R0685,incerto,QP5,,Anonimização facial e compressão de vídeo preservando sinal rPPG; tarefa e classificador pouco claros.
+R0686,excluir,,E4,"Deblurring de vídeo HEVC comprimido, sem classificador."
+R0687,excluir,,E4,Compressão generativa de vídeo facial multirresolução.
+R0688,excluir,,E4,Representação neural implícita de vídeo com super-resolução.
+R0689,excluir,,E4,Compressão de vídeo de vigilância por separação frente-fundo.
+R0690,excluir,,E4,"Restauração de vídeo com Real-ESRGAN, sem classificador."
+R0691,excluir,,E4,Mineração de contexto em compressão de vídeo aprendida.
+R0692,excluir,,E4,Padronização de compressão generativa de vídeo facial via SEI.
+R0693,excluir,,E4,Compressão extrema de vídeo de corpo humano.
+R0694,excluir,,E4,Transmissão de vídeo JSCC com cGAN para 6G.
+R0695,excluir,,E4,Compressão de vídeo de vigilância de ponta a ponta.
+R0696,excluir,,E4,Compressão de videoconferência baseada em geração facial neural.
+R0697,excluir,,E3,Marca d'água de vídeo robusta a HEVC.
+R0698,excluir,,E4,Avaliação de métricas de qualidade para codecs neurais e tradicionais.
+R0699,excluir,,E9,Geração de vídeo com GANs concatenadas.
+R0700,excluir,,E4,Codec de vídeo de ações humanas guiado por pose.
+R0701,excluir,,E4,Codificação de videoconferência com VVC e GAN.
+R0702,excluir,,E4,Compressão de vídeo perceptual guiada por semântica.
+R0703,excluir,,E4,Codificação perceptual de vídeo com síntese de textura GAN.
+R0704,excluir,,E3,Esteganografia de vídeo com GAN.
+R0705,excluir,,E4,Análise de métricas de qualidade para compressão.
+R0706,excluir,,E4,Compressão generativa de vídeo facial com estimação de profundidade.
+R0707,excluir,,E4,Modelagem generativa para compressão neural de vídeo.
+R0708,excluir,,E4,Codec de vídeo submarino.
+R0709,incerto,QP2,,"Video coding for machines: compressão colaborativa com análise inteligente; revisão/paradigma, avaliação de tarefas a jusante incerta."
+R0710,excluir,,E6,"Predição de embeddings de quadros com MobileNetV2 e Transformer, sem compressão."
+R0711,excluir,,E4,Compressão de imagem e vídeo por compactação de energia.
+R0712,excluir,,E3,Esteganografia de quadros de vídeo com GAN.
+R0713,incluir,QP2;QP5,,Revisão de detecção de deepfake em vídeo comprimido; desempenho cai com compressão.
+R0714,excluir,,E4,Compressão neural de vídeo para imagens solares.
+R0715,excluir,,E4,Compressão de vídeo de CCTV selecionando quadros com YOLO.
+R0716,excluir,,E4,"Restauração de vídeos faciais fortemente comprimidos, sem classificador."
+R0717,excluir,,E6,"Super-resolução de imagem com GAN, sem compressão."
+R0718,excluir,,E4,Predição e compressão de vídeo no espaço latente.
+R0719,excluir,,E4,Pós-processamento CNN para VVC e AV1.
+R0720,excluir,,E4,Realce perceptual de vídeo comprimido por wavelet temporal.
+R0721,excluir,,E5,"Atribuição de modelo de deepfake, sem codec como variável."
+R0722,excluir,,E6,"Legendagem de vídeo no domínio comprimido, sem avaliar degradação por compressão."
+R0723,excluir,,E4,Compressão de vídeo com GAN e lógica fuzzy.
+R0724,excluir,,E4,Compressão de vídeo com representações neurais restritas por entropia.
+R0725,excluir,,E4,Codificação interativa de vídeo facial generativa.
+R0726,excluir,,E4,Codec de vídeo de baixa latência para direção remota.
+R0727,excluir,,E4,Streaming adaptativo com super-resolução e compressão de DNN.
+R0728,excluir,,E4,Realce perceptual de vídeo comprimido com GAN.
+R0729,excluir,,E5,"Detecção de deepfake leve, sem codec nem ataque."
+R0730,excluir,,E4,Base de vídeo omnidirecional HEVC para super-resolução.
+R0731,excluir,,E4,Realce de qualidade facial em vídeos comprimidos.
+R0732,excluir,,E4,"Revisão de aprimoramento de streaming com deep learning, sem classificador."
+R0733,excluir,,E4,Realce conjunto codificador-decodificador para videochat.
+R0734,excluir,,E4,Codificação de vídeo orientada a realce de qualidade.
+R0735,incerto,QP2;QP5,,Detecção de deepfake com aumento de dados para vídeos comprimidos; efeito da compressão não claro.
+R0736,excluir,,E4,Preenchimento de regiões inativas para compressão de vídeo imersivo.
+R0737,excluir,,E4,Codificação escalável de vídeo para WebRTC com super-resolução.
+R0738,excluir,,E4,Desafio de super-resolução de imagem e vídeo omnidirecional.
+R0739,excluir,,E4,Realce perceptual de vídeo comprimido com GAN.
+R0740,excluir,,E4,Realce perceptual de vídeo comprimido adaptado a QP.
+R0741,excluir,,E4,Remoção de artefatos de compressão com NoGAN.
+R0742,excluir,,E4,Realce adversarial de vídeo comprimido com crítico perceptual.
+R0743,excluir,,E4,Super-resolução a partir de vídeo comprimido com vetores de movimento.
+R0744,excluir,,E5,"Detecção multimodal de deepfake, sem codec nem ataque."
+R0745,incerto,QP2;QP5,,"Detecção de deepfake CNN considerando compressão de vídeo e entradas adversariais; é projeto, detalhes incertos."
+R0746,excluir,,E4,Compressão generativa de vídeo facial leve.
+R0747,excluir,,E4,Pós-processamento neural para quadros VVC.
+R0748,excluir,,E4,Realce de conteúdo de jogos comprimido com SRGAN.
+R0749,excluir,,E6,Reconstrução de miniaturas de vídeo com perda de pacotes.
+R0750,excluir,,E9,Privacidade em streaming de vídeo com autoencoder.
+R0751,excluir,,E5,"Detecção multimodal de deepfake; codec apenas mencionado como fator de generalização, sem avaliação."
+R0752,incluir,QP2;QP5,,"Detector de vídeos GAN robusto a vídeos comprimidos, inclusive com descasamento de nível de compressão treino/teste."
+R0753,excluir,,E4,Ocultação de erros em vídeo com GAN.
+R0754,incerto,QP4;QP5,,"Ensemble CNN e ViT para deepfake, robusto a níveis de compressão diferentes; avaliação de compressão incerta."
+R0755,excluir,,E4,Redução de artefatos de compressão em videoconferência com GAN.
+R0756,excluir,,E6,"Detecção de anomalias em vídeo de vigilância, sem compressão."
+R0757,excluir,,E4,Desafio de mapeamento de qualidade de vídeo comprimido.
+R0758,excluir,,E4,Super-resolução de vídeo comprimido guiada por informação de codificação.
+R0759,excluir,,E4,Streaming adaptativo de vídeo 360 com super-resolução.
+R0760,excluir,,E6,Taxonomia de ataques físicos a sensores de imagem.
+R0761,excluir,,E6,Revisão de sumarização de vídeo.
+R0762,incerto,QP5,,Detecção de deepfake HOG e CNN robusta a artefatos de compressão e baixa definição.
+R0763,incluir,QP2;QP5,,"Detecção de veículos por DNN sob compressão H.264 e ruído, com treino ajustado para robustez."
+R0764,excluir,,E9,Geração de vídeo por difusão eficiente.
+R0765,excluir,,E6,"Defesa contra patch adversarial, sem compressão."
+R0766,excluir,,E6,Estimação de homografia usando vetores de movimento.
+R0767,excluir,,E6,"Detecção de anomalias de vídeo no domínio comprimido, sem avaliar degradação."
+R0768,excluir,,E4,Extrapolação de quadros para codificação de vídeo.
+R0769,excluir,,E5,"Detecção de deepfake por quadros-chave, sem codec nem ataque."
+R0770,excluir,,E5,"Detecção de deepfake ResNeXt e LSTM, sem codec nem ataque."
+R0771,incerto,QP2,,"Codificação de vídeo para máquinas com síntese de croma, avaliada em rastreamento de objetos."
+R0772,excluir,,E4,Representação facial com BiGAN para transmissão.
+R0773,incerto,QP2;QP5,,Detector de deepfake para vídeos comprimidos de redes sociais; detalhes da avaliação incertos.
+R0774,incluir,QP2;QP5,,"Detecção de deepfake em vídeo comprimido com duas streams, avaliado em modo comprimido."
+R0775,excluir,,E5,"Amostras sintéticas e treino adversarial para detecção de falsificação facial, sem codec."
+R0776,incerto,QP5,,Deepfake em múltiplas definições (alta e baixa) com generalização entre domínios; baixa definição pode envolver compressão.
+R0777,excluir,,E5,"Detectores de deepfake treinados com GANs, sem codec."
+R0778,excluir,,E6,"Reconhecimento de ação com anonimização no domínio comprimido, sem robustez a compressão."
+R0779,excluir,,E6,"Ajuste fino adversarial genérico, sem compressão."
+R0780,incluir,QP5,,Detecção de deepfake CNN-GRU com acurácia mantida acima de 92% sob compressão pesada de vídeo.
+R0781,excluir,,E6,"Reconhecimento de expressão no domínio comprimido, sem avaliar degradação."
+R0782,excluir,,E3,Detecção forense de aprimoramento de bit-depth em vídeo comprimido.
+R0783,incerto,QP2,,Detecção de vídeos forjados usando distorções induzidas por compressão como pista; papel do codec incerto.
+R0784,excluir,,E4,Redução de artefatos de compressão por fusão de redes.
+R0785,excluir,,E6,Predição de quadros com ConvLSTM em Moving MNIST.
+R0786,excluir,,E4,Avaliação cega de qualidade de vídeo com GAN.
+R0787,incerto,QP2;QP5,,Detector de deepfake por fase com robustez a distorções comuns e ataques adversariais; compressão não explícita.
+R0788,incerto,QP4;QP5,,"Híbrido EfficientNet-B4 e Transformer para deepfake, motivado por vídeos muito comprimidos; avaliação incerta."
+R0789,excluir,,E4,"Realce de vídeo de baixa taxa com GAN, sem classificador."
+R0790,excluir,,E4,Super-resolução de vídeos de animação com modelo de degradação.
+R0791,excluir,,E4,Predição intra para codificação de vídeo sem perdas.
+R0792,excluir,,E5,"Sistema de detecção de mídia gerada por máquina, sem codec nem ataque."
+R0793,excluir,,E6,Super-resolução de imagem com ESRGAN.
+R0794,excluir,,E9,Contra-antiforense de imagens com GAN; sentido adversarial não relacionado.
+R0795,excluir,,E5,"Detecção de forjamento em vídeo por frequência, sem codec como variável."
+R0796,excluir,,E4,Descompressão de vídeos de rostos falantes guiada por áudio.
+R0797,excluir,,E4,Representação neural implícita de vídeo.
+R0798,excluir,,E5,Revisão de geração e detecção de deepfake facial.
+R0799,excluir,,E4,Cadeia VVC com super-resolução para 4K.
+R0800,excluir,,E4,Remoção e síntese de grão de filme para codificação.
+R0801,incluir,QP3,,"Compressão neural de imagens avaliada por Mask R-CNN sobre imagens decodificadas, comparada ao VVC."
+R0802,excluir,,E4,Rede de restauração e reconstrução para codificação de vídeo.
+R0803,incluir,QP4;QP5,,Detector deepfake CNN e ViT avaliado sob compressão de vídeo e manipulações não vistas.
+R0804,excluir,,E5,"Detecção multimodal de deepfake, sem codec nem ataque."
+R0805,incluir,QP4;QP5,,"Detecção de deepfake em vídeos comprimidos e degradados, comparando híbrido ResNet-50/DeiT com outros modelos."
+R0806,incerto,QP5,,Detecção de forjamento com seleção de bandas para vídeo muito comprimido; avaliação da compressão não detalhada.
+R0807,incluir,QP2;QP5,,"Detecção de vídeos sintéticos por traços de geradores, mantida após recompressão H.264."
+R0808,excluir,,E5,"Detecção multidomínio de deepfake em FF++ c23, sem codec como variável."
+R0809,excluir,,E4,Realce de qualidade de vídeo comprimido.
+R0810,excluir,,E4,Filtro de interpolação para HEVC.
+R0811,excluir,,E4,Rede de predição intra para codificação de vídeo.
+R0812,excluir,,E4,Remoção de artefatos para VVC com GAN.
+R0813,excluir,,E4,Super-resolução de vídeo informada por compressão.
+R0814,excluir,,E5,"Detecção de spoof de áudio e deepfake de vídeo, sem codec nem ataque."
+R0815,excluir,,E3,Marca d'água de vídeo profunda.
+R0816,excluir,,E4,Compressão de videochat com modelos generativos.
+R0817,excluir,,E4,Revisão de codificação generativa de vídeo facial.
+R0818,excluir,,E6,Síntese de quadros de vídeo com sensores de evento.
+R0819,incluir,QP2;QP5,,"Avaliação sistemática do impacto de operações de vídeo, incluindo compressão, na robustez de detectores de deepfake."
+R0820,excluir,,E6,"Revisão de detecção de deepfake em vídeo, sem codec."
+R0821,excluir,,E6,"Proposta de framework multimodal de deepfake com blockchain, sem avaliação nem codec."
+R0822,excluir,,E5,"Revisão de detecção de deepfake, sem codec nem ataque."
