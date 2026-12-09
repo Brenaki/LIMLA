@@ -74,6 +74,21 @@ details.resumo summary { cursor: pointer; font-weight: 600; }
 .chips input { display: none; }
 .chips label:has(input:checked) { background: var(--sel); border-color: var(--acento); color: var(--acento); font-weight: 600; }
 .grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.qps { display: grid; gap: 8px; }
+.qps-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.qps-topo button { border: none; background: none; color: var(--acento); cursor: pointer; font: inherit; font-size: 12.5px; padding: 0; }
+.qp { border: 1px solid var(--borda); border-radius: 8px; padding: 9px 12px; background: var(--bg); }
+.qp:has(input:checked) { border-color: var(--acento); background: var(--sel); }
+.qp > label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.qp > label input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--acento); flex: none; }
+.qp .qp-nome { font-weight: 700; }
+.qp .qp-desc { font-size: 13px; color: var(--suave); }
+.qp ul { margin: 8px 0 2px 26px; padding-left: 16px; font-size: 13px; }
+.qp ul li { margin: 3px 0; }
+.qps.fechado .qp ul { display: none; }
+details.contexto { font-size: 13px; border: 1px dashed var(--borda); border-radius: 8px; padding: 8px 12px; }
+details.contexto summary { cursor: pointer; color: var(--acento); }
+details.contexto ul { margin: 6px 0; padding-left: 20px; }
 .oculto { display: none !important; }
 .nav-baixo { display: flex; justify-content: space-between; margin-top: 14px; color: var(--suave); font-size: 12.5px; align-items: center; }
 #painel-fluxo, #painel-export { grid-column: 1 / -1; overflow-y: auto; padding: 20px 28px; }
@@ -161,6 +176,83 @@ const QUALIDADE = ["Código ou dados disponíveis", "Várias seeds ou teste esta
   "Vários níveis de compressão", "Várias arquiteturas"];
 const MODALIDADES = ["Imagem", "Áudio", "Vídeo"];
 const QPS = ["QP1", "QP2", "QP3", "QP4", "QP5"];
+const QP_INFO = {
+  QP1: {
+    nome: "Áudio",
+    desc: "Ataques adversariais × codecs com perdas em áudio (MP3, Opus, AAC, AMR, codec neural): codec como defesa, ataques que sobrevivem ao codec, ordem ataque/compressão e ataques adaptativos (BPDA, EOT).",
+    perguntas: [
+      "O modelo é de áudio (ASR, verificação de locutor, classificação de som, deepfake de voz) e a entrada passa por um codec com perdas?",
+      "O codec é usado como defesa? O artigo mede quanto da acurácia ele recupera sob ataque?",
+      "O ataque foi feito para sobreviver ao codec (EOT, robusto à compressão, over-the-air)?",
+      "Compara atacar e depois comprimir com comprimir e depois atacar, ou testa um ataque adaptativo (BPDA)?",
+      "Varia o bitrate e mostra o efeito na taxa de sucesso do ataque ou na WER/acurácia?",
+    ],
+  },
+  QP2: {
+    nome: "Vídeo",
+    desc: "Ataques adversariais × codecs com perdas em vídeo (H.264, HEVC, VVC, AV1, VP9, codecs aprendidos): codec como defesa, ataques que sobrevivem ao codec, ordem ataque/compressão e ataques adaptativos.",
+    perguntas: [
+      "O modelo é de vídeo (reconhecimento de ação, detecção, rastreamento, deepfake) e o vídeo passa por H.264, HEVC, VVC, AV1 ou VP9?",
+      "Varia CRF, QP ou bitrate e mede a acurácia da tarefa?",
+      "Há ataque adversarial, e a compressão aparece como defesa ou como obstáculo ao ataque?",
+      "A perturbação é por quadro ou no clipe inteiro? Ela sobrevive à codificação temporal (quadros P/B, movimento)?",
+      "Avalia codificação de vídeo para máquinas (VCM) medindo a tarefa a jusante?",
+    ],
+  },
+  QP3: {
+    nome: "Imagem",
+    desc: "JPEG como defesa e sua quebra adaptativa; codecs além do JPEG (JPEG 2000, WebP, AVIF, BPG, codecs aprendidos); ordem ataque × compressão.",
+    perguntas: [
+      "O JPEG (ou outro codec) é usado como defesa? A defesa foi quebrada por ataque adaptativo (BPDA, EOT)?",
+      "Avalia ou compara codecs além do JPEG (JPEG 2000, WebP, AVIF, BPG, codec aprendido)?",
+      "Testa a ordem: ataque → compressão versus compressão → ataque?",
+      "Mostra como o fator de qualidade muda a taxa de sucesso do ataque ou a acurácia sob ataque?",
+      "O ataque foi desenhado para resistir ao JPEG (JPEG-resistant, ataque diferenciável pelo codec)?",
+    ],
+  },
+  QP4: {
+    nome: "Arquiteturas",
+    desc: "CNN × ViT × ConvNeXt (ou equivalentes em áudio e vídeo) diferem em robustez à compressão e/ou a ataques adversariais?",
+    perguntas: [
+      "Compara famílias de arquitetura? Imagem: ResNet × ViT/DeiT/Swin × ConvNeXt. Áudio: CNN14 × AST × Whisper. Vídeo: R(2+1)D × Swin3D × CNN por quadro.",
+      "A comparação é sob compressão, sob ataque adversarial ou sob os dois?",
+      "Explica por que uma família é mais robusta (frequência, atenção global, viés de textura, tamanho do patch)?",
+      "A comparação é justa: controla tamanho do modelo, pré-treino e dados?",
+    ],
+  },
+  QP5: {
+    nome: "Domínio",
+    desc: "O descasamento entre o nível de compressão do treino e do teste (qualidade, bitrate) causa deslocamento de domínio no classificador?",
+    perguntas: [
+      "Treina numa qualidade ou bitrate e testa em outra? Mostra uma matriz treino × teste?",
+      "Treinar com dados comprimidos, ou com mistura de qualidades, melhora a robustez?",
+      "Mede a queda de acurácia em função da qualidade ou do bitrate?",
+      "Trata o descasamento como deslocamento de domínio (adaptação de domínio, augmentation, ajuste fino)?",
+    ],
+  },
+};
+const CHAVE_QP_ABERTO = "limla-prisma-qp-perguntas";
+function blocoQPs(marcadas) {
+  const aberto = localStorage.getItem(CHAVE_QP_ABERTO) !== "0";
+  return `<div class="qps ${aberto ? "" : "fechado"}" id="qps">
+    <div class="qps-topo"><span class="rot" style="font-weight:600;font-size:13px">Em quais questões de pesquisa o artigo entra?</span>
+      <button type="button" id="alternar-perguntas">${aberto ? "Esconder perguntas-chave" : "Mostrar perguntas-chave"}</button></div>
+    ${QPS.map(q => `<div class="qp"><label><input type="checkbox" name="qps" value="${q}" ${marcadas.includes(q) ? "checked" : ""}>
+      <span><span class="qp-nome">${q} · ${QP_INFO[q].nome}</span><br><span class="qp-desc">${esc(QP_INFO[q].desc)}</span></span></label>
+      <ul>${QP_INFO[q].perguntas.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}
+    <details class="contexto"><summary>Contexto do TCC e critérios de inclusão</summary>
+      <ul>
+        <li><b>Imagem:</b> JPEG, JPEG 2000 e AVIF; ResNet-50, ConvNeXt-Tiny e ViT-B/16.</li>
+        <li><b>Áudio:</b> MP3 e Opus; CNN14/PANNs, AST e Whisper.</li>
+        <li><b>Vídeo:</b> H.264 e HEVC; R(2+1)D, Swin3D e CNN por quadro.</li>
+        <li><b>Cenários:</b> A (ataque → compressão), B (compressão → ataque), C (cruzado); A também com PGD+BPDA.</li>
+      </ul>
+      Inclui quando <b>todos</b> valem: (i) estudo empírico ou revisão sobre classificação/reconhecimento com aprendizado profundo;
+      (ii) avalia um codec com perdas na entrada do modelo e/ou um ataque adversarial combinado com codec (para a QP4, também comparar a robustez de famílias de arquitetura a ataques ou a corrupções que incluam compressão);
+      (iii) revisado por pares ou preprint; (iv) de 2021 a 2026, ou anterior mantido pelo E10.
+    </details>
+  </div>`;
+}
 const STATUS_ROT = { pendente: "Pendente", incluido: "Incluído", excluido: "Excluído", nao_recuperado: "Não recuperado", duvida: "Em dúvida" };
 
 const regs = DADOS.registros;
@@ -270,6 +362,7 @@ function abrir(id) {
             `<button type="button" data-v="${v}" aria-pressed="${st === v}">${STATUS_ROT[v]}<kbd>${i + 1}</kbd></button>`).join("")}
         </div>
       </div>
+      ${blocoQPs(d.qps || [])}
       <div class="grade2">
         <div class="campo"><label for="acesso">Texto obtido via</label>
           <select id="acesso" name="acesso">${ACESSO.map(a => `<option ${d.acesso === a ? "selected" : ""}>${esc(a)}</option>`).join("")}</select></div>
@@ -283,10 +376,7 @@ function abrir(id) {
 
       <div id="bloco-extracao" class="${st === "excluido" || st === "nao_recuperado" ? "oculto" : ""}" style="display:grid;gap:14px">
         <h3>Extração</h3>
-        <div class="grade2">
-          <div class="campo"><span class="rot">Questões de pesquisa</span>${chips("qps", QPS, d.qps || [])}</div>
-          <div class="campo"><span class="rot">Modalidade</span>${chips("modalidades", MODALIDADES, d.modalidades || [])}</div>
-        </div>
+        <div class="campo"><span class="rot">Modalidade</span>${chips("modalidades", MODALIDADES, d.modalidades || [])}</div>
         <div class="campo"><span class="rot">Codecs</span>${chips("codecs", CODECS, d.codecs || [])}
           <input type="text" name="codecs_outros" placeholder="Outros codecs" value="${esc(d.codecs_outros)}"></div>
         <div class="campo"><span class="rot">Ataques</span>${chips("ataques", ATAQUES, d.ataques || [])}
@@ -312,6 +402,13 @@ function abrir(id) {
   const form = document.getElementById("form");
   form.addEventListener("input", () => gravarForm());
   form.querySelectorAll(".status button").forEach(b => b.addEventListener("click", () => definirStatus(b.dataset.v)));
+  document.getElementById("alternar-perguntas").onclick = () => {
+    const bloco = document.getElementById("qps");
+    const fechar = !bloco.classList.contains("fechado");
+    bloco.classList.toggle("fechado", fechar);
+    localStorage.setItem(CHAVE_QP_ABERTO, fechar ? "0" : "1");
+    document.getElementById("alternar-perguntas").textContent = fechar ? "Mostrar perguntas-chave" : "Esconder perguntas-chave";
+  };
   document.getElementById("ant").onclick = () => mover(-1);
   document.getElementById("prox").onclick = () => mover(1);
   document.querySelectorAll("#lista li").forEach(li => li.toggleAttribute("aria-current", li.dataset.id === id));
