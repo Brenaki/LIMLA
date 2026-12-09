@@ -105,14 +105,16 @@ lowest val_loss, `last.pt` is most recent. Results append to consolidated long-f
 - CI (`.github/workflows/`): `rust.yml` runs `cargo build`+`cargo test`; `python.yml` runs
   `pytest tests/` on Python 3.11 with **CPU** PyTorch. Keep tests runnable without a GPU.
 
-## Active spec-driven work (OpenSpec)
+## Project context lives in ai-memory (OpenSpec retired)
 
-This repo uses OpenSpec (`openspec/changes/`). The active change
-`controlled-training-adversarial-protocol` defines the `controlled-v1` protocol: typed manifest
-schema, controlled `original` baseline, four independent seeds
-(`split_seed`/`model_init_seed`/`augmentation_seed`/`data_order_seed`), per-sample deterministic
-augmentation, full Sacred traceability, an idempotent train×test matrix runner, and an ART-based
-adversarial pipeline (FGSM then PGD). Read `openspec/changes/controlled-training-adversarial-protocol/`
-(`proposal.md`, `design.md`, `tasks.md`, `specs/`) before implementing anything in that area, and
-follow the OpenSpec propose/apply/archive workflow for functional changes. `PDR.md` and `ROADMAP.md`
-hold the research plan and schedule.
+OpenSpec is no longer used (retired 2026-12-09). Decisions, architecture notes, results, procedures
+and gotchas are kept in the ai-memory server (project `brenaki-limla`). Query it before designing or
+changing anything; start with `project/visao-geral.md`, which links to the other pages. The
+`openspec/` folder on disk is a gitignored historical archive only.
+
+The IC cycle (`controlled-v1`: typed manifest, controlled `original` baseline, four seeds,
+deterministic augmentation, Sacred traceability, train×test matrix runner, ART FGSM/PGD with
+scenarios A/B/C) is complete on Animals-10 and Imagenette. The project is now being extended into
+the author's TCC: new image architectures and codecs, then audio, then video. The TCC plan and its
+decisions are recorded in ai-memory. `PDR.md` and `ROADMAP.md` hold the IC research plan and
+schedule.

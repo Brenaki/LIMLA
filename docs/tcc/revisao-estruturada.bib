@@ -1,0 +1,665 @@
+% Revisão estruturada da literatura — ataques adversariais x compressão com perdas
+% (imagem, áudio, vídeo). Gerado em 2026-12-09.
+% Metadados verificados em OpenAlex, arXiv API e/ou no PDF (ver revisao-estruturada.md).
+% Campo "note": marca o estado da verificação e a QP. Chaves no formato autorAnoPalavra.
+% Entradas na seção "CONTEXTO / EXCLUÍDOS" são citadas na síntese, mas não foram incluídas.
+
+% =====================================================================
+% QP1 — ÁUDIO: adversarial x codec
+% =====================================================================
+
+@article{chen2022speakerguard,
+  author  = {Chen, Guangke and Zhao, Zhe and Song, Fu and Chen, Sen and Fan, Lingling and Wang, Feng and Wang, Jiashui},
+  title   = {Towards Understanding and Mitigating Audio Adversarial Examples for Speaker Recognition},
+  journal = {IEEE Transactions on Dependable and Secure Computing},
+  year    = {2022},
+  doi     = {10.1109/TDSC.2022.3220673},
+  eprint  = {2206.03393},
+  archivePrefix = {arXiv},
+  note    = {QP1. Texto completo lido parcialmente (trechos).}
+}
+
+@misc{prescott2026attackdependent,
+  author  = {Prescott, Jordan and Lertpetchpun, Thanathai and Narayanan, Shrikanth},
+  title   = {Attack-Dependent Robustness of Neural Audio Codecs for Adversarial {ASR}},
+  year    = {2026},
+  eprint  = {2603.09034},
+  archivePrefix = {arXiv},
+  doi     = {10.48550/arXiv.2603.09034},
+  note    = {QP1. Preprint; v1 intitulada "Trade-offs Between Capacity and Robustness in Neural Audio Codecs for Adversarially Robust Speech Recognition". Texto completo lido parcialmente.}
+}
+
+@misc{roh2026codecattack,
+  author  = {Roh, Jaechul and Monteuuis, Jean-Philippe and Petit, Jonathan and Houmansadr, Amir},
+  title   = {Codec-Robust Attacks on Audio {LLMs}},
+  year    = {2026},
+  eprint  = {2605.20519},
+  archivePrefix = {arXiv},
+  doi     = {10.48550/arXiv.2605.20519},
+  note    = {QP1. Preprint. Resumo + trechos.}
+}
+
+@inproceedings{andronic2020mp3,
+  author    = {Andronic, Iustina and K{\"u}rzinger, Ludwig and Chavez Rosas, Edgar Ricardo and Rigoll, Gerhard and Seeber, Bernhard U.},
+  title     = {{MP3} Compression To Diminish Adversarial Noise in End-to-End Speech Recognition},
+  booktitle = {Speech and Computer (SPECOM 2020)},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year      = {2020},
+  doi       = {10.1007/978-3-030-60276-5_3},
+  eprint    = {2007.12892},
+  archivePrefix = {arXiv},
+  note      = {QP1, QP5. Resumo.}
+}
+
+@inproceedings{das2018adagio,
+  author    = {Das, Nilaksh and Shanbhogue, Madhuri and Chen, Shang-Tse and Chen, Li and Kounavis, Michael E. and Chau, Duen Horng},
+  title     = {{ADAGIO}: Interactive Experimentation with Adversarial Attack and Defense for Audio},
+  booktitle = {Machine Learning and Knowledge Discovery in Databases (ECML PKDD 2018), Demo Track},
+  publisher = {Springer},
+  year      = {2018},
+  doi       = {10.1007/978-3-030-10997-4_50},
+  eprint    = {1805.11852},
+  archivePrefix = {arXiv},
+  note      = {QP1. Resumo.}
+}
+
+@misc{das2018rescue,
+  author  = {Das, Nilaksh and others},
+  title   = {Compression to the Rescue: Defending from Adversarial Attacks Across Modalities},
+  year    = {2018},
+  howpublished = {KDD 2018 (resumo estendido/showcase). OpenAlex W3217549878},
+  note    = {QP1, QP3. Apenas resumo disponível; lista completa de autores não verificada.}
+}
+
+@inproceedings{subramanian2019robustness,
+  author    = {Subramanian, Vinod and Benetos, Emmanouil and Sandler, Mark B.},
+  title     = {Robustness of Adversarial Attacks in Sound Event Classification},
+  booktitle = {Proceedings of the Detection and Classification of Acoustic Scenes and Events Workshop (DCASE 2019)},
+  year      = {2019},
+  doi       = {10.33682/sp9n-qk06},
+  note      = {QP1. Resumo.}
+}
+
+@misc{rajaratnam2018isolated,
+  author  = {Rajaratnam, Krishan and Shah, Kunal and Kalita, Jugal Kumar},
+  title   = {Isolated and Ensemble Audio Preprocessing Methods for Detecting Adversarial Examples against Automatic Speech Recognition},
+  year    = {2018},
+  eprint  = {1809.04397},
+  archivePrefix = {arXiv},
+  doi     = {10.48550/arXiv.1809.04397},
+  note    = {QP1. Resumo.}
+}
+
+@inproceedings{carlini2018audio,
+  author    = {Carlini, Nicholas and Wagner, David},
+  title     = {Audio Adversarial Examples: Targeted Attacks on Speech-to-Text},
+  booktitle = {2018 IEEE Security and Privacy Workshops (SPW)},
+  year      = {2018},
+  doi       = {10.1109/SPW.2018.00009},
+  eprint    = {1801.01944},
+  archivePrefix = {arXiv},
+  note      = {QP1. Resumo + trecho do PDF (robustez a MP3). Obtido por snowballing a partir de chen2022speakerguard.}
+}
+
+@article{huang2025apft,
+  author  = {Huang, Yihuan and Ren, Yanzhen and Sun, Zongkun and Zhai, Liming and Wang, Jingmin and Liu, Wuyang},
+  title   = {{APFT}: Adaptive Phoneme Filter Template to Generate Anti-Compression Speech Adversarial Example in Real-Time},
+  journal = {IEEE Transactions on Information Forensics and Security},
+  year    = {2025},
+  doi     = {10.1109/TIFS.2025.3573182},
+  note    = {QP1. Resumo.}
+}
+
+@inproceedings{wang2025qpgd,
+  author    = {Wang, Jiahui and Fu, Yulong and Yang, Jincheng},
+  title     = {{Q-PGD}: A Stealthy and Effective Speaker Recognition Adversarial Attacks Based on Quantized Projected Gradient Descent},
+  booktitle = {International Joint Conference on Neural Networks (IJCNN)},
+  year      = {2025},
+  doi       = {10.1109/IJCNN64981.2025.11228591},
+  note      = {QP1 (limítrofe). Resumo.}
+}
+
+@inproceedings{wang2023antiforensics,
+  author    = {Wang, Qingqing and Ye, Dengpan},
+  title     = {Robust Anti-forensics on Audio Forensics System},
+  booktitle = {Advanced Intelligent Computing Technology and Applications (ICIC 2023)},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year      = {2023},
+  doi       = {10.1007/978-981-99-4761-4_50},
+  note      = {QP1. Resumo.}
+}
+
+@inproceedings{chen2024ncdetection,
+  author    = {Chen, Xuanjun and Du, Jiawei and Wu, Haibin and Jang, Jyh-Shing Roger and Lee, Hung-yi},
+  title     = {Neural Codec-based Adversarial Sample Detection for Speaker Verification},
+  booktitle = {Interspeech 2024},
+  year      = {2024},
+  doi       = {10.21437/Interspeech.2024-1191},
+  eprint    = {2406.04582},
+  archivePrefix = {arXiv},
+  note      = {QP1. Resumo.}
+}
+
+@misc{tanaka2026nacvuln,
+  author  = {Tanaka, Tomoki and Yoshino, Natsuki and Yatabe, Kohei and Nakamura, Tomohiko},
+  title   = {Adversarial Vulnerabilities of Neural Audio Codecs in Waveform Reconstruction and Downstream Tasks},
+  year    = {2026},
+  eprint  = {2612.11193},
+  archivePrefix = {arXiv},
+  doi     = {10.48550/arXiv.2612.11193},
+  note    = {QP1. Preprint. Resumo.}
+}
+
+@inproceedings{bhattacharya2026naclatents,
+  author    = {Bhattacharya, Sameek and Krishnamurthy, Bharath and Rattani, Ajita},
+  title     = {Exploiting Neural Audio Codec Latents for Adversarial Audio Attacks},
+  booktitle = {Interspeech 2026},
+  year      = {2026},
+  doi       = {10.21437/Interspeech.2026-3055},
+  eprint    = {2606.20893},
+  archivePrefix = {arXiv},
+  note      = {QP1 (limítrofe). Resumo.}
+}
+
+% ---------------- QP4/QP5 — áudio ----------------
+
+@inproceedings{olivier2023whisper,
+  author    = {Olivier, Rapha{\"e}l and Raj, Bhiksha},
+  title     = {There is more than one kind of robustness: Fooling {Whisper} with adversarial examples},
+  booktitle = {Interspeech 2023},
+  year      = {2023},
+  doi       = {10.21437/Interspeech.2023-1105},
+  note      = {QP4. Resumo.}
+}
+
+@inproceedings{sokol2022asvcompressed,
+  author    = {Sokol, Oleksandra and Naumenko, Heorhii and Derkach, Viacheslav and Kuznetsov, Vasyl and Progonov, Dmytro O. and Husiev, Volodymyr},
+  title     = {Automatic Speaker Verification on Compressed Audio},
+  booktitle = {International Conference on Dependable Systems, Services and Technologies (DESSERT)},
+  year      = {2022},
+  doi       = {10.1109/DESSERT58054.2022.10018734},
+  note      = {QP5. Resumo.}
+}
+
+@inproceedings{thakur2025nacsv,
+  author    = {Thakur, Nirmalya Mallick and Yip, Jia Qi and Chng, Eng Siong},
+  title     = {Analysis of Speaker Verification Performance Trade-Offs with Neural Audio Codec Transmission},
+  booktitle = {Asia-Pacific Signal and Information Processing Association Annual Summit and Conference (APSIPA ASC)},
+  year      = {2025},
+  doi       = {10.1109/APSIPAASC65261.2025.11249281},
+  note      = {QP5. Resumo.}
+}
+
+@inproceedings{ferrofilho2025speaker,
+  author    = {Ferro Filho, Alexandre and Silva, Diogo Fernandes Costa and Borges, Pedro Elias Engelberg Silva and Galv{\~a}o Filho, Arlindo Rodrigues},
+  title     = {Evaluating Deep Speaker Embedding Robustness to Domain, Sampling Rate, and Codec Variations},
+  booktitle = {Interspeech 2025},
+  year      = {2025},
+  doi       = {10.21437/Interspeech.2025-2167},
+  note      = {QP5. Resumo.}
+}
+
+@misc{khare2020opus,
+  author  = {Khare, Aparna and Sundaram, Shiva and Wu, Minhua},
+  title   = {Multi-channel Acoustic Modeling using Mixed Bitrate {OPUS} Compression},
+  year    = {2020},
+  eprint  = {2002.00122},
+  archivePrefix = {arXiv},
+  doi     = {10.48550/arXiv.2002.00122},
+  note    = {QP5. Resumo.}
+}
+
+@article{borsky2016dithering,
+  author  = {Bors{\'k}y, Michal and Mizera, Petr and Poll{\'a}k, Petr and Nouza, Jan},
+  title   = {Dithering techniques in automatic recognition of speech corrupted by {MP3} compression: Analysis, solutions and experiments},
+  journal = {Speech Communication},
+  year    = {2016},
+  doi     = {10.1016/j.specom.2016.11.007},
+  note    = {QP5. Apenas título e metadados (resumo não recuperado no OpenAlex).}
+}
+
+@misc{okocha2026african,
+  author  = {Okocha, Chibuzor and Grant, Christan},
+  title   = {How Robust Are Neural Audio Codecs for {African} Speech? {A} Multi-Task Benchmark and the Limits of Perceptual Quality},
+  year    = {2026},
+  eprint  = {2610.00154},
+  archivePrefix = {arXiv},
+  doi     = {10.48550/arXiv.2610.00154},
+  note    = {QP5. Preprint. Resumo.}
+}
+
+% =====================================================================
+% QP2 — VÍDEO
+% =====================================================================
+
+@inproceedings{zhao2022longliving,
+  author    = {Zhao, Zeyu and Xu, Ke and Jiang, Xinghao and Sun, Tanfeng},
+  title     = {Research on video adversarial attack with long living cycle},
+  booktitle = {Proceedings of the Thirty-Eighth Conference on Uncertainty in Artificial Intelligence (UAI)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {180},
+  year      = {2022},
+  url       = {https://proceedings.mlr.press/v180/zhao22a.html},
+  note      = {QP2. Texto completo lido parcialmente (trechos extensos).}
+}
+
+@inproceedings{chang2023rovisq,
+  author    = {Chang, Jung-Woo and Javaheripi, Mojan and Hidano, Seira and Koushanfar, Farinaz},
+  title     = {{RoVISQ}: Reduction of Video Service Quality via Adversarial Attacks on Deep Learning-based Video Compression},
+  booktitle = {Network and Distributed System Security Symposium (NDSS)},
+  year      = {2023},
+  doi       = {10.14722/ndss.2023.23165},
+  eprint    = {2203.10183},
+  archivePrefix = {arXiv},
+  note      = {QP2. Resumo + trechos.}
+}
+
+@inproceedings{hussain2021adversarialdeepfakes,
+  author    = {Hussain, Shehzeen and Neekhara, Paarth and Jere, Malhar and Koushanfar, Farinaz and McAuley, Julian},
+  title     = {Adversarial Deepfakes: Evaluating Vulnerability of Deepfake Detectors to Adversarial Examples},
+  booktitle = {IEEE Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2021},
+  doi       = {10.1109/WACV48630.2021.00339},
+  eprint    = {2002.12749},
+  archivePrefix = {arXiv},
+  note      = {QP2. Resumo.}
+}
+
+@article{zhao2024hevcdetection,
+  author  = {Zhao, Zeyu and Wang, Yueneng and Xu, Ke and Sun, Tanfeng and Jiang, Xinghao},
+  title   = {{HEVC} Video Adversarial Samples Detection via Joint Features of Compression and Pixel Domains},
+  journal = {IEEE Transactions on Information Forensics and Security},
+  year    = {2024},
+  doi     = {10.1109/TIFS.2024.3516569},
+  note    = {QP2. Resumo.}
+}
+
+@inproceedings{cheng2021selfadaptivejpeg,
+  author    = {Cheng, Yupeng and Wei, Xingxing and Fu, Huazhu and Lin, Shang-Wei and Lin, Weisi},
+  title     = {Defense for adversarial videos by self-adaptive {JPEG} compression and optical texture},
+  booktitle = {ACM International Conference on Multimedia in Asia (MMAsia)},
+  year      = {2021},
+  doi       = {10.1145/3444685.3446308},
+  note      = {QP2. Resumo.}
+}
+
+@article{mu2023deepsava,
+  author  = {Mu, Ronghui and Marcolino, Leandro Soriano and Ni, Qiang and Ruan, Wenjie},
+  title   = {Enhancing robustness in video recognition models: Sparse adversarial attacks and beyond},
+  journal = {Neural Networks},
+  year    = {2023},
+  doi     = {10.1016/j.neunet.2023.11.056},
+  note    = {QP2. Resumo.}
+}
+
+@misc{cakiroglu2026phantom,
+  author  = {Cakiroglu, Mert Onur and Buxton, Elham Khorasani and Dalkilic, Mehmet M. and Kurban, Hasan},
+  title   = {Phantom Robustness: Gradient Evaluations Give False Assurance for Motion-Vector Detectors of {AI}-Generated Video},
+  year    = {2026},
+  eprint  = {2612.06432},
+  archivePrefix = {arXiv},
+  doi     = {10.48550/arXiv.2612.06432},
+  note    = {QP2 (limítrofe). Preprint. Resumo.}
+}
+
+% ---------------- QP4/QP5 — vídeo ----------------
+
+@inproceedings{schiappa2023largescale,
+  author    = {Schiappa, Madeline Chantry and Biyani, Naman and Kamtam, Prudvi and Vyas, Shruti and Palangi, Hamid and Vineet, Vibhav and Rawat, Yogesh},
+  title     = {A Large-Scale Robustness Analysis of Video Action Recognition Models},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2023},
+  doi       = {10.1109/CVPR52729.2023.01412},
+  eprint    = {2207.01398},
+  archivePrefix = {arXiv},
+  note      = {QP4, QP5. Texto completo lido parcialmente.}
+}
+
+@inproceedings{yi2021benchmarking,
+  author    = {Yi, Chenyu and Yang, Siyuan and Li, Haoliang and Tan, Yap-Peng and Kot, Alex C.},
+  title     = {Benchmarking the Robustness of Spatial-Temporal Models Against Corruptions},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks Track},
+  year      = {2021},
+  eprint    = {2110.06513},
+  archivePrefix = {arXiv},
+  doi       = {10.48550/arXiv.2110.06513},
+  note      = {QP4, QP5. Texto completo lido parcialmente.}
+}
+
+@article{otani2022lowquality,
+  author  = {Otani, Aoi and Hashiguchi, Ryota and Omi, Kazuki and Fukushima, Norishige and Tamaki, Toru},
+  title   = {Performance Evaluation of Action Recognition Models on Low Quality Videos},
+  journal = {IEEE Access},
+  year    = {2022},
+  doi     = {10.1109/ACCESS.2022.3204755},
+  note    = {QP5. Resumo.}
+}
+
+@inproceedings{poyser2021impact,
+  author    = {Poyser, Matt and Atapour-Abarghouei, Amir and Breckon, Toby P.},
+  title     = {On the Impact of Lossy Image and Video Compression on the Performance of Deep Convolutional Neural Network Architectures},
+  booktitle = {25th International Conference on Pattern Recognition (ICPR)},
+  year      = {2021},
+  doi       = {10.1109/ICPR48806.2021.9412455},
+  note      = {QP5. Resumo.}
+}
+
+@inproceedings{pourreza2019compressed,
+  author    = {Pourreza, Reza and Ghodrati, Amir and Habibian, Amirhossein},
+  title     = {Recognizing Compressed Videos: Challenges and Promises},
+  booktitle = {IEEE/CVF International Conference on Computer Vision Workshops (ICCVW)},
+  year      = {2019},
+  doi       = {10.1109/ICCVW.2019.00129},
+  note      = {QP5. Resumo.}
+}
+
+@article{jubran2019rateaccuracy,
+  author  = {Jubran, Mohammad K. and Abbas, Alhabib and Chadha, Aaron and Andreopoulos, Yiannis},
+  title   = {Rate-Accuracy Trade-Off in Video Classification With Deep Convolutional Neural Networks},
+  journal = {IEEE Transactions on Circuits and Systems for Video Technology},
+  year    = {2019},
+  doi     = {10.1109/TCSVT.2018.2887408},
+  note    = {QP5. Resumo. Há versão de conferência (ICIP 2018, doi 10.1109/ICIP.2018.8451666).}
+}
+
+% =====================================================================
+% QP3 — IMAGEM
+% =====================================================================
+
+@misc{dziugaite2016jpg,
+  author  = {Dziugaite, Gintare Karolina and Ghahramani, Zoubin and Roy, Daniel M.},
+  title   = {A study of the effect of {JPG} compression on adversarial images},
+  year    = {2016},
+  eprint  = {1608.00853},
+  archivePrefix = {arXiv},
+  doi     = {10.48550/arXiv.1608.00853},
+  note    = {QP3. Resumo.}
+}
+
+@misc{das2017keeping,
+  author  = {Das, Nilaksh and Shanbhogue, Madhuri and Chen, Shang-Tse and Hohman, Fred and Chen, Li and Kounavis, Michael E. and others},
+  title   = {Keeping the Bad Guys Out: Protecting and Vaccinating Deep Learning with {JPEG} Compression},
+  year    = {2017},
+  eprint  = {1705.02900},
+  archivePrefix = {arXiv},
+  doi     = {10.48550/arXiv.1705.02900},
+  note    = {QP3. Resumo.}
+}
+
+@inproceedings{das2018shield,
+  author    = {Das, Nilaksh and Shanbhogue, Madhuri and Chen, Shang-Tse and Hohman, Fred and Li, Siwei and Chen, Li and others},
+  title     = {{SHIELD}: Fast, Practical Defense and Vaccination for Deep Learning using {JPEG} Compression},
+  booktitle = {Proceedings of the 24th ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining (KDD)},
+  year      = {2018},
+  doi       = {10.1145/3219819.3219910},
+  note      = {QP3. Resumo.}
+}
+
+@misc{cornelius2019shield,
+  author  = {Cornelius, Cory T. and Das, Nilaksh and Chen, Shang-Tse and Chen, Li and Kounavis, Michael E. and Chau, Duen Horng},
+  title   = {The Efficacy of {SHIELD} under Different Threat Models},
+  year    = {2019},
+  eprint  = {1902.00541},
+  archivePrefix = {arXiv},
+  doi     = {10.48550/arXiv.1902.00541},
+  note    = {QP3. Resumo.}
+}
+
+@inproceedings{guo2018countering,
+  author    = {Guo, Chuan and Rana, Mayank and Ciss{\'e}, Moustapha and van der Maaten, Laurens},
+  title     = {Countering Adversarial Images using Input Transformations},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2018},
+  eprint    = {1711.00117},
+  archivePrefix = {arXiv},
+  note      = {QP3. Resumo.}
+}
+
+@misc{shin2017jpegresistant,
+  author  = {Shin, Richard and Song, Dawn},
+  title   = {{JPEG}-resistant Adversarial Images},
+  year    = {2017},
+  howpublished = {NIPS 2017 Workshop on Machine Learning and Computer Security},
+  note    = {QP3. Título e ano verificados no Semantic Scholar (sem resumo); venue conforme citação em raber2025keepitreal — confirmar antes de citar formalmente.}
+}
+
+@inproceedings{athalye2018obfuscated,
+  author    = {Athalye, Anish and Carlini, Nicholas and Wagner, David},
+  title     = {Obfuscated Gradients Give a False Sense of Security: Circumventing Defenses to Adversarial Examples},
+  booktitle = {Proceedings of the 35th International Conference on Machine Learning (ICML)},
+  year      = {2018},
+  eprint    = {1802.00420},
+  archivePrefix = {arXiv},
+  note      = {QP3 (seminal, BPDA). Resumo.}
+}
+
+@inproceedings{athalye2018synthesizing,
+  author    = {Athalye, Anish and Engstrom, Logan and Ilyas, Andrew and Kwok, Kevin},
+  title     = {Synthesizing Robust Adversarial Examples},
+  booktitle = {Proceedings of the 35th International Conference on Machine Learning (ICML)},
+  year      = {2018},
+  eprint    = {1707.07397},
+  archivePrefix = {arXiv},
+  note      = {QP1-3 (seminal, EOT). Resumo.}
+}
+
+@inproceedings{tramer2020adaptive,
+  author    = {Tram{\`e}r, Florian and Carlini, Nicholas and Brendel, Wieland and Madry, Aleksander},
+  title     = {On Adaptive Attacks to Adversarial Example Defenses},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2020},
+  eprint    = {2002.08347},
+  archivePrefix = {arXiv},
+  note      = {QP1-3 (metodológico). Resumo.}
+}
+
+@inproceedings{liu2019featuredistillation,
+  author    = {Liu, Zihao and Liu, Qi and Liu, Tao and Xu, Nuo and Lin, Xue and Wang, Yanzhi and Wen, Wujie},
+  title     = {Feature Distillation: {DNN}-Oriented {JPEG} Compression Against Adversarial Examples},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2019},
+  doi       = {10.1109/CVPR.2019.00095},
+  note      = {QP3. Resumo.}
+}
+
+@inproceedings{jia2019comdefend,
+  author    = {Jia, Xiaojun and Wei, Xingxing and Cao, Xiaochun and Foroosh, Hassan},
+  title     = {{ComDefend}: An Efficient Image Compression Model to Defend Adversarial Examples},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2019},
+  doi       = {10.1109/CVPR.2019.00624},
+  note      = {QP3. Resumo. Obtido por snowballing a partir de evans2026amplifier.}
+}
+
+@misc{aydemir2018jpeg2000,
+  author  = {Aydemir, Ayse Elvan and Temizel, Alptekin and Taskaya Temizel, Tugba},
+  title   = {The Effects of {JPEG} and {JPEG2000} Compression on Attacks using Adversarial Examples},
+  year    = {2018},
+  eprint  = {1803.10418},
+  archivePrefix = {arXiv},
+  doi     = {10.48550/arXiv.1803.10418},
+  note    = {QP3. Texto completo lido. (OpenAlex registra a primeira autora como "Ayse Elvan Gunduz".)}
+}
+
+@misc{raber2025humanaligned,
+  author  = {R{\"a}ber, Samuel and Plesner, Andreas Lindhardt and Aczel, Till and Wattenhofer, Roger},
+  title   = {Human Aligned Compression for Robust Models},
+  year    = {2025},
+  eprint  = {2504.12255},
+  archivePrefix = {arXiv},
+  doi     = {10.48550/arXiv.2504.12255},
+  note    = {QP3, QP4. Texto completo lido.}
+}
+
+@inproceedings{raber2025keepitreal,
+  author    = {R{\"a}ber, Samuel and Aczel, Till and Plesner, Andreas Lindhardt and Wattenhofer, Roger},
+  title     = {Keep It Real: Challenges in Attacking Compression-Based Adversarial Purification},
+  booktitle = {NeurIPS 2025 Workshop},
+  year      = {2025},
+  eprint    = {2508.05489},
+  archivePrefix = {arXiv},
+  doi       = {10.3929/ethz-c-000789408},
+  note      = {QP3, QP4. Texto completo lido. Nome exato do workshop a confirmar.}
+}
+
+@misc{evans2026amplifier,
+  author  = {Evans, Lewis and Jandu, Harkrishan and Ye, Zihan and Lu, Yang and Gowda, Shreyank N.},
+  title   = {Compression as an Adversarial Amplifier Through Decision Space Reduction},
+  year    = {2026},
+  eprint  = {2604.06954},
+  archivePrefix = {arXiv},
+  doi     = {10.48550/arXiv.2604.06954},
+  note    = {QP3, QP4. Preprint. Texto completo lido. Encontrado via alphaXiv.}
+}
+
+@inproceedings{sui2024transferable,
+  author    = {Sui, Yang and Li, Zhuohang and Ding, Ding and Pan, Xiang and Xu, Xiaozhong and Liu, Shan and Chen, Zhenzhong},
+  title     = {Transferable Learned Image Compression-Resistant Adversarial Perturbations},
+  booktitle = {Data Compression Conference (DCC)},
+  year      = {2024},
+  doi       = {10.1109/DCC58796.2024.00099},
+  eprint    = {2401.03115},
+  archivePrefix = {arXiv},
+  note      = {QP3. Resumo.}
+}
+
+@inproceedings{wang2020photosharing,
+  author    = {Wang, Zhibo and Guo, Hengchang and Zhang, Zhifei and Song, Mengkai and Zheng, Siyan and Wang, Qian},
+  title     = {Towards compression-resistant privacy-preserving photo sharing on social networks},
+  booktitle = {Proceedings of the 21st ACM International Symposium on Mobile Ad Hoc Networking and Computing (MobiHoc)},
+  year      = {2020},
+  doi       = {10.1145/3397166.3409141},
+  note      = {QP3. Resumo.}
+}
+
+% ---------------- QP4/QP5 — imagem ----------------
+
+@inproceedings{bhojanapalli2021understanding,
+  author    = {Bhojanapalli, Srinadh and Chakrabarti, Ayan and Glasner, Daniel and Li, Daliang and Unterthiner, Thomas and Veit, Andreas},
+  title     = {Understanding Robustness of Transformers for Image Classification},
+  booktitle = {IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year      = {2021},
+  doi       = {10.1109/ICCV48922.2021.01007},
+  note      = {QP4. Resumo.}
+}
+
+@inproceedings{mahmood2021robustness,
+  author    = {Mahmood, Kaleel and Mahmood, Rigel and van Dijk, Marten},
+  title     = {On the Robustness of Vision Transformers to Adversarial Examples},
+  booktitle = {IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year      = {2021},
+  doi       = {10.1109/ICCV48922.2021.00774},
+  note      = {QP4. Resumo.}
+}
+
+@inproceedings{paul2022vit,
+  author    = {Paul, Sayak and Chen, Pin-Yu},
+  title     = {Vision Transformers Are Robust Learners},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {36},
+  number    = {2},
+  year      = {2022},
+  doi       = {10.1609/aaai.v36i2.20103},
+  note      = {QP4. Resumo.}
+}
+
+@inproceedings{bai2021transformers,
+  author    = {Bai, Yutong and Mei, Jieru and Yuille, Alan and Xie, Cihang},
+  title     = {Are Transformers More Robust Than {CNNs}?},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2021},
+  eprint    = {2111.05464},
+  archivePrefix = {arXiv},
+  note      = {QP4. Resumo.}
+}
+
+@article{ali2024vitcnn,
+  author  = {Ali, Kazim and Bhatti, Muhammad Shahid and Saeed, Atif and Athar, Atifa and Al Ghamdi, Mohammed A. and Almotiri, Sultan H.},
+  title   = {Adversarial Robustness of Vision Transformers Versus Convolutional Neural Networks},
+  journal = {IEEE Access},
+  year    = {2024},
+  doi     = {10.1109/ACCESS.2024.3435347},
+  note    = {QP4. Resumo.}
+}
+
+@misc{janeiro2023compression,
+  author  = {Janeiro, Jo{\~a}o Maria and Frolov, Stanislav and El-Nouby, Alaaeldin and Verbeek, Jakob},
+  title   = {Are Visual Recognition Models Robust to Image Compression?},
+  year    = {2023},
+  eprint  = {2304.04518},
+  archivePrefix = {arXiv},
+  doi     = {10.48550/arXiv.2304.04518},
+  note    = {QP4, QP5. Resumo.}
+}
+
+@inproceedings{hendrycks2019imagenetc,
+  author    = {Hendrycks, Dan and Dietterich, Thomas G.},
+  title     = {Benchmarking Neural Network Robustness to Common Corruptions and Perturbations},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2019},
+  eprint    = {1903.12261},
+  archivePrefix = {arXiv},
+  note      = {QP4, QP5. Resumo.}
+}
+
+@inproceedings{dodge2016quality,
+  author    = {Dodge, Samuel and Karam, Lina J.},
+  title     = {Understanding how image quality affects deep neural networks},
+  booktitle = {Eighth International Conference on Quality of Multimedia Experience (QoMEX)},
+  year      = {2016},
+  doi       = {10.1109/QoMEX.2016.7498955},
+  note      = {QP5. Resumo.}
+}
+
+@inproceedings{pistono2020training,
+  author    = {Pistono, Maxime and Coatrieux, Gouenou and Nunes, Jean-Claude and Cozic, Michel},
+  title     = {Training Machine Learning on {JPEG} Compressed Images},
+  booktitle = {Data Compression Conference (DCC)},
+  year      = {2020},
+  doi       = {10.1109/DCC47342.2020.00070},
+  note      = {QP5. Resumo.}
+}
+
+% =====================================================================
+% CONTEXTO / EXCLUÍDOS LIMÍTROFES (citados na síntese; NÃO incluídos)
+% =====================================================================
+
+@inproceedings{hussain2021waveguard,
+  author    = {Hussain, Shehzeen and Neekhara, Paarth and Dubnov, Shlomo and McAuley, Julian and Koushanfar, Farinaz},
+  title     = {{WaveGuard}: Understanding and Mitigating Audio Adversarial Examples},
+  booktitle = {30th USENIX Security Symposium},
+  year      = {2021},
+  eprint    = {2103.03344},
+  archivePrefix = {arXiv},
+  note      = {Excluído (sem codec padronizado; usa quantização, reamostragem, Mel, LPC). Texto completo lido. Citado como contexto de ataques adaptativos em áudio.}
+}
+
+@inproceedings{yang2019temporal,
+  author    = {Yang, Zhuolin and Li, Bo and Chen, Pin-Yu and Song, Dawn},
+  title     = {Characterizing Audio Adversarial Examples Using Temporal Dependency},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2019},
+  eprint    = {1809.10875},
+  archivePrefix = {arXiv},
+  note      = {Excluído (sem codec; quantização, suavização, down-sampling, autoencoder). Texto completo lido. Citado como contexto.}
+}
+
+@misc{chang2023netflick,
+  author  = {Chang, Jung-Woo and Sheybani, Nojan and Hussain, Shehzeen Samarah and Javaheripi, Mojan and Hidano, Seira and Koushanfar, Farinaz},
+  title   = {{NetFlick}: Adversarial Flickering Attacks on Deep Learning Based Video Compression},
+  year    = {2023},
+  eprint  = {2304.01441},
+  archivePrefix = {arXiv},
+  note    = {Excluído (ataca o codec aprendido/QoE, sem classificador a jusante). Resumo.}
+}
+
+@misc{kovalev2024jpegai,
+  author  = {Kovalev, Egor and Bychkov, Georgii and Abud, Khaled and Gushchin, Aleksandr and Chistyakova, Anna and Lavrushkin, Sergey and Vatolin, Dmitriy and Antsiferova, Anastasia},
+  title   = {Exploring adversarial robustness of {JPEG AI}: methodology, comparison and new methods},
+  year    = {2024},
+  eprint  = {2411.11795},
+  archivePrefix = {arXiv},
+  note    = {Excluído (ataque ao próprio codec, sem classificação a jusante). Resumo.}
+}
