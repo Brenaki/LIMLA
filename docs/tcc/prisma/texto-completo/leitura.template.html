@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRISMA — leitura do texto completo (#43)</title>
+<style>
+:root {
+  --bg: #f6f7f9; --painel: #fff; --borda: #dde1e6; --texto: #1d232b; --suave: #5f6b7a;
+  --acento: #2f6fde; --ok: #1f8a4c; --nao: #c2412d; --nr: #8a5a00; --duv: #6b4fbb;
+  --sel: #e8f0fd; --chip: #eef1f5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c; --painel: #1b1f26; --borda: #2c323c; --texto: #e4e8ee; --suave: #9aa5b4;
+    --acento: #6b9cf2; --ok: #4cc27f; --nao: #f07a63; --nr: #e0b050; --duv: #a991f0;
+    --sel: #23304a; --chip: #262c36;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--texto); }
+header { display: flex; align-items: center; gap: 16px; padding: 10px 16px; border-bottom: 1px solid var(--borda); background: var(--painel); flex-wrap: wrap; }
+header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+.progresso { flex: 1; min-width: 220px; display: flex; align-items: center; gap: 10px; color: var(--suave); font-size: 13px; }
+.barra { flex: 1; height: 8px; border-radius: 4px; background: var(--chip); overflow: hidden; display: flex; }
+.barra span { height: 100%; }
+nav.abas button, .btn { border: 1px solid var(--borda); background: var(--painel); color: var(--texto); padding: 6px 12px; border-radius: 6px; cursor: pointer; font: inherit; }
+nav.abas button[aria-selected="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+.btn:hover, nav.abas button:hover { border-color: var(--acento); }
+main { display: grid; grid-template-columns: 380px 1fr; height: calc(100% - 53px); }
+#lista-col { border-right: 1px solid var(--borda); display: flex; flex-direction: column; min-height: 0; background: var(--painel); }
+.filtros { padding: 10px; display: grid; gap: 6px; border-bottom: 1px solid var(--borda); }
+.filtros input, .filtros select { width: 100%; padding: 6px 8px; border: 1px solid var(--borda); border-radius: 6px; background: var(--bg); color: var(--texto); font: inherit; }
+.filtros .linha { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+#lista { overflow-y: auto; flex: 1; margin: 0; padding: 0; list-style: none; }
+#lista li { padding: 8px 12px; border-bottom: 1px solid var(--borda); cursor: pointer; display: grid; grid-template-columns: 10px 1fr; gap: 10px; }
+#lista li:hover { background: var(--bg); }
+#lista li[aria-current="true"] { background: var(--sel); }
+#lista .ponto { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; border: 2px solid var(--suave); }
+#lista .t { font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#lista .m { font-size: 11.5px; color: var(--suave); }
+.st-incluido { background: var(--ok); border-color: var(--ok) !important; }
+.st-excluido { background: var(--nao); border-color: var(--nao) !important; }
+.st-nao_recuperado { background: var(--nr); border-color: var(--nr) !important; }
+.st-duvida { background: var(--duv); border-color: var(--duv) !important; }
+#detalhe { overflow-y: auto; padding: 20px 28px 60px; min-height: 0; }
+.cab { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; color: var(--suave); font-size: 12.5px; }
+.tag { background: var(--chip); padding: 2px 8px; border-radius: 10px; }
+h2.titulo { font-size: 19px; margin: 8px 0 4px; line-height: 1.3; }
+.autores { color: var(--suave); font-size: 13px; margin-bottom: 8px; }
+.links { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.links a { color: var(--acento); text-decoration: none; border: 1px solid var(--borda); padding: 4px 10px; border-radius: 6px; font-size: 13px; }
+.links a:hover { border-color: var(--acento); }
+details.resumo { background: var(--painel); border: 1px solid var(--borda); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+details.resumo summary { cursor: pointer; font-weight: 600; }
+.nota { background: var(--painel); border-left: 3px solid var(--acento); padding: 8px 12px; margin: 8px 0; font-size: 13px; border-radius: 0 6px 6px 0; }
+.form { background: var(--painel); border: 1px solid var(--borda); border-radius: 10px; padding: 16px 18px; margin-top: 16px; display: grid; gap: 14px; }
+.form h3 { margin: 0; font-size: 14px; }
+.status { display: flex; gap: 8px; flex-wrap: wrap; }
+.status button { border: 2px solid var(--borda); background: var(--painel); color: var(--texto); padding: 8px 14px; border-radius: 8px; cursor: pointer; font: inherit; font-weight: 600; }
+.status button kbd { font-size: 11px; color: var(--suave); margin-left: 6px; }
+.status button[data-v="incluido"][aria-pressed="true"] { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 16%, transparent); }
+.status button[data-v="excluido"][aria-pressed="true"] { border-color: var(--nao); background: color-mix(in srgb, var(--nao) 16%, transparent); }
+.status button[data-v="nao_recuperado"][aria-pressed="true"] { border-color: var(--nr); background: color-mix(in srgb, var(--nr) 16%, transparent); }
+.status button[data-v="duvida"][aria-pressed="true"] { border-color: var(--duv); background: color-mix(in srgb, var(--duv) 16%, transparent); }
+.campo { display: grid; gap: 5px; }
+.campo > label, .campo > .rot { font-weight: 600; font-size: 13px; }
+.campo .dica { color: var(--suave); font-size: 12px; font-weight: 400; }
+.campo input[type=text], .campo select, .campo textarea { width: 100%; padding: 7px 9px; border: 1px solid var(--borda); border-radius: 6px; background: var(--bg); color: var(--texto); font: inherit; }
+.campo textarea { min-height: 64px; resize: vertical; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips label { background: var(--chip); padding: 4px 10px; border-radius: 14px; cursor: pointer; font-size: 13px; user-select: none; border: 1px solid transparent; }
+.chips input { display: none; }
+.chips label:has(input:checked) { background: var(--sel); border-color: var(--acento); color: var(--acento); font-weight: 600; }
+.grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.oculto { display: none !important; }
+.nav-baixo { display: flex; justify-content: space-between; margin-top: 14px; color: var(--suave); font-size: 12.5px; align-items: center; }
+#painel-fluxo, #painel-export { grid-column: 1 / -1; overflow-y: auto; padding: 20px 28px; }
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.cartao { background: var(--painel); border: 1px solid var(--borda); border-radius: 10px; padding: 12px 14px; }
+.cartao b { display: block; font-size: 24px; }
+.cartao span { color: var(--suave); font-size: 12.5px; }
+table { border-collapse: collapse; background: var(--painel); }
+td, th { border: 1px solid var(--borda); padding: 5px 10px; text-align: left; font-size: 13px; }
+#svg-fluxo svg { max-width: 100%; height: auto; background: #fff; border-radius: 8px; border: 1px solid var(--borda); }
+.exp { display: grid; gap: 10px; max-width: 760px; }
+.exp .item { background: var(--painel); border: 1px solid var(--borda); border-radius: 10px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.exp .item p { margin: 2px 0 0; color: var(--suave); font-size: 12.5px; }
+.salvo { font-size: 12px; color: var(--ok); }
+</style>
+</head>
+<body>
+<header>
+  <h1>PRISMA · leitura do texto completo</h1>
+  <div class="progresso"><div class="barra" id="barra"></div><span id="prog-txt"></span></div>
+  <nav class="abas" role="tablist">
+    <button role="tab" data-aba="leitura" aria-selected="true">Leitura</button>
+    <button role="tab" data-aba="fluxo">Fluxo PRISMA</button>
+    <button role="tab" data-aba="export">Exportar</button>
+  </nav>
+</header>
+<main id="aba-leitura">
+  <section id="lista-col">
+    <div class="filtros">
+      <input id="f-busca" type="search" placeholder="Buscar título, autor, id… ( / )">
+      <div class="linha">
+        <select id="f-status" title="Status">
+          <option value="">Todos</option><option value="pendente">Pendentes</option>
+          <option value="duvida">Em dúvida</option><option value="incluido">Incluídos</option>
+          <option value="excluido">Excluídos</option><option value="nao_recuperado">Não recuperados</option>
+        </select>
+        <select id="f-origem" title="Origem">
+          <option value="">Toda origem</option><option value="triagem:incluir">Triagem: incluir</option>
+          <option value="triagem:incerto">Triagem: incerto</option><option value="rodada1:incluido">Rodada 1</option>
+        </select>
+        <select id="f-qp" title="QP sugerida na triagem ou marcada">
+          <option value="">Toda QP</option><option>QP1</option><option>QP2</option><option>QP3</option><option>QP4</option><option>QP5</option>
+        </select>
+      </div>
+      <select id="f-ordem" title="Ordem">
+        <option value="id">Ordem: id</option><option value="ano-desc">Ordem: mais recentes</option>
+        <option value="ano-asc">Ordem: mais antigos</option><option value="titulo">Ordem: título</option>
+      </select>
+      <div class="m" id="contagem-lista" style="color:var(--suave);font-size:12px"></div>
+    </div>
+    <ul id="lista"></ul>
+  </section>
+  <section id="detalhe"></section>
+</main>
+<main id="aba-fluxo" class="oculto"><section id="painel-fluxo"></section></main>
+<main id="aba-export" class="oculto"><section id="painel-export"></section></main>
+
+<script>
+const DADOS = /*__DADOS__*/null;
+const CHAVE = "limla-prisma-texto-completo-v1";
+
+const MOTIVOS = [
+  ["E1", "Compressão do modelo (poda, quantização de pesos, destilação)"],
+  ["E2", "Compressão sem perdas"],
+  ["E3", "Esteganografia, marca d'água ou forense sem classificador sob ataque"],
+  ["E4", "Projeto de codec sem avaliação de classificador a jusante"],
+  ["E5", "Deepfake/falsificação sem componente adversarial e sem codec como variável"],
+  ["E6", "Sem codec e sem compressão na entrada do modelo"],
+  ["E7", "Backdoor ou envenenamento"],
+  ["E9", "Fora do tema"],
+  ["E10", "Anterior a 2021 sem a exceção de citação"],
+  ["F1", "Não é estudo empírico nem revisão (editorial, resumo estendido, anais inteiros)"],
+  ["F2", "Duplicata ou outra versão de um registro já incluído"],
+  ["F3", "Resultados insuficientes para extração (sem números, sem método)"],
+  ["F9", "Outro motivo (descreva)"],
+];
+const ACESSO = ["", "Acesso aberto", "CAPES (proxy UEPG)", "arXiv / preprint", "Solicitado ao autor", "Outra fonte"];
+const CODECS = ["JPEG", "JPEG 2000", "WebP", "AVIF", "BPG/HEIC", "Codec aprendido (imagem)",
+  "MP3", "AAC", "Opus", "AMR/G.7xx", "Codec neural (áudio)",
+  "H.264", "HEVC", "VVC", "AV1/VP9", "Codec aprendido (vídeo)"];
+const ATAQUES = ["FGSM", "PGD", "C&W", "AutoAttack", "DeepFool", "BPDA", "EOT", "Transferência / caixa-preta", "Físico / patch", "Nenhum"];
+const CENARIOS = ["Ataque → compressão (A)", "Compressão → ataque (B)", "Compressão como defesa",
+  "Ataque adaptativo à compressão", "Treino × teste em níveis diferentes", "Robustez à compressão sem ataque"];
+const QUALIDADE = ["Código ou dados disponíveis", "Várias seeds ou teste estatístico", "Ataque adaptativo avaliado",
+  "Vários níveis de compressão", "Várias arquiteturas"];
+const MODALIDADES = ["Imagem", "Áudio", "Vídeo"];
+const QPS = ["QP1", "QP2", "QP3", "QP4", "QP5"];
+const STATUS_ROT = { pendente: "Pendente", incluido: "Incluído", excluido: "Excluído", nao_recuperado: "Não recuperado", duvida: "Em dúvida" };
+
+const regs = DADOS.registros;
+const porId = Object.fromEntries(regs.map(r => [r.id, r]));
+let estado = carregar();
+let atual = regs[0].id;
+let visiveis = [];
+
+function carregar() {
+  try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch { return {}; }
+}
+function salvar() {
+  localStorage.setItem(CHAVE, JSON.stringify(estado));
+  const s = document.getElementById("salvo");
+  if (s) { s.textContent = "salvo " + new Date().toLocaleTimeString("pt-BR"); }
+}
+function dec(id) { return estado[id] || {}; }
+function statusDe(id) { return dec(id).status || "pendente"; }
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+/* ---------- lista ---------- */
+function filtrar() {
+  const q = document.getElementById("f-busca").value.trim().toLowerCase();
+  const st = document.getElementById("f-status").value;
+  const or = document.getElementById("f-origem").value;
+  const qp = document.getElementById("f-qp").value;
+  const ordem = document.getElementById("f-ordem").value;
+  visiveis = regs.filter(r => {
+    if (st && statusDe(r.id) !== st) return false;
+    if (or && r.origem !== or) return false;
+    if (qp) {
+      const marcadas = dec(r.id).qps || [];
+      const sugeridas = (r.triagem?.qp || "") + " " + (r.nota_r1 || "");
+      if (!marcadas.includes(qp) && !sugeridas.includes(qp)) return false;
+    }
+    if (q && !(r.titulo + " " + r.autores + " " + r.id + " " + r.venue).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const cmp = {
+    "id": (a, b) => a.id.localeCompare(b.id),
+    "ano-desc": (a, b) => b.ano - a.ano || a.id.localeCompare(b.id),
+    "ano-asc": (a, b) => a.ano - b.ano || a.id.localeCompare(b.id),
+    "titulo": (a, b) => a.titulo.localeCompare(b.titulo),
+  }[ordem];
+  visiveis.sort(cmp);
+  desenharLista();
+}
+function desenharLista() {
+  const ul = document.getElementById("lista");
+  ul.innerHTML = visiveis.map(r => `
+    <li data-id="${esc(r.id)}" ${r.id === atual ? 'aria-current="true"' : ""}>
+      <span class="ponto st-${statusDe(r.id)}"></span>
+      <div><div class="t">${esc(r.titulo)}</div>
+      <div class="m">${esc(r.id)} · ${r.ano} · ${esc(rotOrigem(r.origem))}</div></div>
+    </li>`).join("");
+  document.getElementById("contagem-lista").textContent = `${visiveis.length} de ${regs.length} registros`;
+  const sel = ul.querySelector('[aria-current="true"]');
+  if (sel) sel.scrollIntoView({ block: "nearest" });
+}
+function rotOrigem(o) {
+  return { "triagem:incluir": "triagem: incluir", "triagem:incerto": "triagem: incerto", "rodada1:incluido": "rodada 1" }[o] || o;
+}
+document.getElementById("lista").addEventListener("click", e => {
+  const li = e.target.closest("li"); if (li) abrir(li.dataset.id);
+});
+["f-busca", "f-status", "f-origem", "f-qp", "f-ordem"].forEach(id =>
+  document.getElementById(id).addEventListener("input", filtrar));
+
+/* ---------- detalhe ---------- */
+function links(r) {
+  const out = [];
+  if (r.doi && !r.doi.startsWith("10.48550/")) {
+    out.push([`https://doi.org/${r.doi}`, "DOI"]);
+    out.push([`https://doi-org.ez82.periodicos.capes.gov.br/${r.doi}`, "DOI via CAPES"]);
+  }
+  if (r.arxiv) { out.push([`https://arxiv.org/abs/${r.arxiv}`, "arXiv"]); out.push([`https://arxiv.org/pdf/${r.arxiv}`, "PDF arXiv"]); }
+  const t = encodeURIComponent(r.titulo);
+  out.push([`https://scholar.google.com/scholar?q=${t}`, "Google Scholar"]);
+  out.push([`https://www.semanticscholar.org/search?q=${t}`, "Semantic Scholar"]);
+  return out.map(([u, n]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${n}</a>`).join("");
+}
+function chips(nome, opcoes, marcadas) {
+  return `<div class="chips">${opcoes.map(o =>
+    `<label><input type="checkbox" name="${nome}" value="${esc(o)}" ${marcadas.includes(o) ? "checked" : ""}>${esc(o)}</label>`).join("")}</div>`;
+}
+function abrir(id) {
+  atual = id;
+  const r = porId[id], d = dec(id), st = statusDe(id);
+  const idx = visiveis.findIndex(x => x.id === id);
+  const tri = r.triagem ? `<div class="nota"><b>Triagem (agente):</b> ${esc(r.triagem.decisao)}${r.triagem.qp ? " · " + esc(r.triagem.qp) : ""} — ${esc(r.triagem.justificativa)}</div>` : "";
+  const r1 = r.nota_r1 ? `<div class="nota"><b>Rodada 1:</b> ${esc(r.nota_r1)}</div>` : "";
+  const e10 = r.e10 ? `<div class="nota"><b>E10:</b> ${esc(r.e10)}</div>` : "";
+  document.getElementById("detalhe").innerHTML = `
+    <div class="cab"><span class="tag">${esc(r.id)}</span><span class="tag">${r.ano}</span>
+      <span class="tag">${esc(rotOrigem(r.origem))}</span><span class="tag">${r.fonte === "outros" ? "outros métodos" : "bases"}</span>
+      ${r.venue ? `<span>${esc(r.venue)}</span>` : ""}</div>
+    <h2 class="titulo">${esc(r.titulo)}</h2>
+    ${r.autores ? `<div class="autores">${esc(r.autores)}</div>` : ""}
+    <div class="links">${links(r)}</div>
+    ${tri}${r1}${e10}
+    ${r.resumo ? `<details class="resumo" open><summary>Resumo</summary><p>${esc(r.resumo)}</p></details>` : `<div class="nota">Sem resumo nos registros: leia pelo link.</div>`}
+
+    <form class="form" id="form" autocomplete="off">
+      <div class="campo"><span class="rot">Decisão</span>
+        <div class="status">
+          ${["incluido", "excluido", "nao_recuperado", "duvida"].map((v, i) =>
+            `<button type="button" data-v="${v}" aria-pressed="${st === v}">${STATUS_ROT[v]}<kbd>${i + 1}</kbd></button>`).join("")}
+        </div>
+      </div>
+      <div class="grade2">
+        <div class="campo"><label for="acesso">Texto obtido via</label>
+          <select id="acesso" name="acesso">${ACESSO.map(a => `<option ${d.acesso === a ? "selected" : ""}>${esc(a)}</option>`).join("")}</select></div>
+        <div class="campo ${st === "excluido" ? "" : "oculto"}" id="bloco-motivo"><label for="motivo">Motivo da exclusão</label>
+          <select id="motivo" name="motivo"><option value=""></option>${MOTIVOS.map(([c, t]) =>
+            `<option value="${c}" ${d.motivo === c ? "selected" : ""}>${c} — ${esc(t)}</option>`).join("")}</select></div>
+      </div>
+      <div class="campo ${st === "excluido" || st === "nao_recuperado" ? "" : "oculto"}" id="bloco-motivo-det">
+        <label for="motivo_detalhe">Detalhe do motivo <span class="dica">(o que no texto levou à decisão)</span></label>
+        <input type="text" id="motivo_detalhe" name="motivo_detalhe" value="${esc(d.motivo_detalhe)}"></div>
+
+      <div id="bloco-extracao" class="${st === "excluido" || st === "nao_recuperado" ? "oculto" : ""}" style="display:grid;gap:14px">
+        <h3>Extração</h3>
+        <div class="grade2">
+          <div class="campo"><span class="rot">Questões de pesquisa</span>${chips("qps", QPS, d.qps || [])}</div>
+          <div class="campo"><span class="rot">Modalidade</span>${chips("modalidades", MODALIDADES, d.modalidades || [])}</div>
+        </div>
+        <div class="campo"><span class="rot">Codecs</span>${chips("codecs", CODECS, d.codecs || [])}
+          <input type="text" name="codecs_outros" placeholder="Outros codecs" value="${esc(d.codecs_outros)}"></div>
+        <div class="campo"><span class="rot">Ataques</span>${chips("ataques", ATAQUES, d.ataques || [])}
+          <input type="text" name="ataques_outros" placeholder="Outros ataques, ε, norma" value="${esc(d.ataques_outros)}"></div>
+        <div class="campo"><span class="rot">Cenário / ordem</span>${chips("cenarios", CENARIOS, d.cenarios || [])}</div>
+        <div class="grade2">
+          <div class="campo"><label>Modelos / arquiteturas</label><input type="text" name="modelos" value="${esc(d.modelos)}" placeholder="ResNet-50, ViT-B/16, Whisper…"></div>
+          <div class="campo"><label>Datasets</label><input type="text" name="datasets" value="${esc(d.datasets)}" placeholder="ImageNet, CIFAR-10, LibriSpeech…"></div>
+          <div class="campo"><label>Níveis de compressão</label><input type="text" name="niveis" value="${esc(d.niveis)}" placeholder="Q = 10–90; 64–320 kbps; CRF 18–51…"></div>
+          <div class="campo"><label>Métricas</label><input type="text" name="metricas" value="${esc(d.metricas)}" placeholder="acurácia, WER, taxa de sucesso…"></div>
+        </div>
+        <div class="campo"><label>Principais achados</label><textarea name="achados">${esc(d.achados)}</textarea></div>
+        <div class="campo"><label>Impacto no TCC <span class="dica">(muda algo no plano? método, codec, arquitetura, cenário)</span></label><textarea name="impacto">${esc(d.impacto)}</textarea></div>
+        <div class="campo"><span class="rot">Qualidade do estudo</span>${chips("qualidade", QUALIDADE, d.qualidade || [])}</div>
+      </div>
+      <div class="campo"><label>Notas</label><textarea name="notas">${esc(d.notas)}</textarea></div>
+    </form>
+    <div class="nav-baixo">
+      <button class="btn" id="ant">← anterior (k)</button>
+      <span>${idx + 1} de ${visiveis.length} na lista · <span id="salvo" class="salvo">${d.atualizado ? "atualizado " + new Date(d.atualizado).toLocaleString("pt-BR") : ""}</span></span>
+      <button class="btn" id="prox">próximo (j) →</button>
+    </div>`;
+  const form = document.getElementById("form");
+  form.addEventListener("input", () => gravarForm());
+  form.querySelectorAll(".status button").forEach(b => b.addEventListener("click", () => definirStatus(b.dataset.v)));
+  document.getElementById("ant").onclick = () => mover(-1);
+  document.getElementById("prox").onclick = () => mover(1);
+  document.querySelectorAll("#lista li").forEach(li => li.toggleAttribute("aria-current", li.dataset.id === id));
+  document.querySelector('#lista li[aria-current]')?.scrollIntoView({ block: "nearest" });
+  document.getElementById("detalhe").scrollTop = 0;
+  location.hash = encodeURIComponent(id);
+}
+function gravarForm() {
+  const form = document.getElementById("form");
+  const d = { ...dec(atual) };
+  for (const el of form.elements) {
+    if (!el.name) continue;
+    if (el.type === "checkbox") continue;
+    d[el.name] = el.value;
+  }
+  for (const nome of ["qps", "modalidades", "codecs", "ataques", "cenarios", "qualidade"]) {
+    d[nome] = [...form.querySelectorAll(`input[name="${nome}"]:checked`)].map(i => i.value);
+  }
+  d.atualizado = new Date().toISOString();
+  estado[atual] = d;
+  salvar();
+  atualizarProgresso();
+}
+function definirStatus(v) {
+  const d = { ...dec(atual) };
+  d.status = d.status === v ? "pendente" : v;
+  if (d.status !== "excluido") d.motivo = "";
+  d.atualizado = new Date().toISOString();
+  estado[atual] = d;
+  salvar();
+  abrir(atual);
+  desenharLista();
+  atualizarProgresso();
+}
+function mover(passo) {
+  const i = visiveis.findIndex(x => x.id === atual);
+  const alvo = visiveis[Math.min(visiveis.length - 1, Math.max(0, i + passo))];
+  if (alvo) abrir(alvo.id);
+}
+document.addEventListener("keydown", e => {
+  if (document.getElementById("aba-leitura").classList.contains("oculto")) return;
+  const tag = e.target.tagName;
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) { if (e.key === "Escape") e.target.blur(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "j" || e.key === "ArrowDown") { mover(1); e.preventDefault(); }
+  else if (e.key === "k" || e.key === "ArrowUp") { mover(-1); e.preventDefault(); }
+  else if (e.key === "/") { document.getElementById("f-busca").focus(); e.preventDefault(); }
+  else if (["1", "2", "3", "4"].includes(e.key)) definirStatus(["incluido", "excluido", "nao_recuperado", "duvida"][+e.key - 1]);
+});
+
+/* ---------- progresso ---------- */
+function contar() {
+  const c = { pendente: 0, incluido: 0, excluido: 0, nao_recuperado: 0, duvida: 0 };
+  regs.forEach(r => c[statusDe(r.id)]++);
+  return c;
+}
+function atualizarProgresso() {
+  const c = contar(), n = regs.length;
+  const feitos = c.incluido + c.excluido + c.nao_recuperado;
+  document.getElementById("barra").innerHTML = [["incluido", "--ok"], ["excluido", "--nao"], ["nao_recuperado", "--nr"], ["duvida", "--duv"]]
+    .map(([k, v]) => `<span style="width:${100 * c[k] / n}%;background:var(${v})" title="${STATUS_ROT[k]}: ${c[k]}"></span>`).join("");
+  document.getElementById("prog-txt").textContent =
+    `${feitos}/${n} decididos · ${c.incluido} incl. · ${c.excluido} excl. · ${c.nao_recuperado} não recup. · ${c.duvida} dúvida`;
+}
+
+/* ---------- fluxo PRISMA ---------- */
+function calcularFluxo() {
+  const f = DADOS.fluxo;
+  const totalBases = Object.values(f.bases).reduce((a, b) => a + b, 0);
+  const col = fonte => {
+    const rs = regs.filter(r => r.fonte === fonte);
+    const st = s => rs.filter(r => statusDe(r.id) === s).length;
+    const motivos = {};
+    rs.filter(r => statusDe(r.id) === "excluido").forEach(r => {
+      const m = dec(r.id).motivo || "sem motivo"; motivos[m] = (motivos[m] || 0) + 1;
+    });
+    return { buscados: rs.length, nao_recuperados: st("nao_recuperado"), avaliados: rs.length - st("nao_recuperado"),
+      excluidos: st("excluido"), incluidos: st("incluido"), pendentes: st("pendente") + st("duvida"), motivos };
+  };
+  const b = col("bases"), o = col("outros");
+  const triados = f.triados_r1 + f.triados_r2;
+  const exclTriagem = f.excl_triagem_r1 + f.excl_triagem_r2;
+  return { f, totalBases, triados, exclTriagem, b, o,
+    incluidos: b.incluidos + o.incluidos, pendentes: b.pendentes + o.pendentes,
+    confere: triados - exclTriagem - f.e10_bases === b.buscados };
+}
+const NOME_BASE = { acm: "ACM DL", arxiv: "arXiv", ieee: "IEEE Xplore", openalex: "OpenAlex", scopus: "Scopus", semanticscholar: "Semantic Scholar" };
+function fmt(n) { return n.toLocaleString("pt-BR"); }
+function motivosTxt(m) {
+  return Object.entries(m).sort((a, b) => a[0].localeCompare(b[0], "pt", { numeric: true })).map(([k, v]) => `${k}: ${v}`);
+}
+function svgFluxo() {
+  const x = calcularFluxo(), f = x.f;
+  const W = 980, boxW = 400, gap = 40, lx = 120, rx = lx + boxW + gap;
+  let y = 20, out = [], fundo = 0;
+  const caixa = (bx, by, w, linhas, opts = {}) => {
+    const h = 22 + linhas.length * 18;
+    out.push(`<rect x="${bx}" y="${by}" width="${w}" height="${h}" rx="6" fill="${opts.fill || "#fff"}" stroke="#333" stroke-width="1.2"/>`);
+    linhas.forEach((l, i) => out.push(`<text x="${bx + 12}" y="${by + 26 + i * 18}" font-size="13" font-family="Arial, sans-serif" ${i === 0 && opts.bold !== false ? 'font-weight="bold"' : ""}>${esc(l)}</text>`));
+    return h;
+  };
+  const seta = (x1, y1, x2, y2) => out.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#333" stroke-width="1.4" marker-end="url(#ponta)"/>`);
+  const faixa = (y0, h, txt) => {
+    out.push(`<rect x="10" y="${y0}" width="90" height="${h}" rx="6" fill="#cfe0f7" stroke="#333"/>`);
+    out.push(`<text x="55" y="${y0 + h / 2}" font-size="14" font-family="Arial" font-weight="bold" text-anchor="middle" transform="rotate(-90 55 ${y0 + h / 2})">${txt}</text>`);
+  };
+  // Identificação
+  const y0 = y;
+  const linhasBases = [`Registros identificados nas bases (n = ${fmt(x.totalBases)})`,
+    ...Object.entries(f.bases).map(([k, v]) => `   ${NOME_BASE[k] || k}: ${fmt(v)}`)];
+  const h1 = caixa(lx, y, boxW, linhasBases, { fill: "#fff" });
+  const h1r = caixa(rx, y, boxW, ["Removidos antes da triagem:", `   Duplicatas (DOI/título): ${fmt(f.duplicatas)}`, `   Fora de 2016–2026: ${fmt(f.fora_periodo)}`]);
+  seta(lx + boxW, y + 30, rx, y + 30);
+  const hOutros = caixa(rx, y + Math.max(h1, h1r) + 20, boxW,
+    ["Registros de outros métodos (n = " + fmt(f.outros_metodos) + ")", "   incluídos da rodada 1 não reencontrados", "   pelas buscas atuais"]);
+  const yOutros = y + Math.max(h1, h1r) + 20;
+  y += Math.max(h1, h1r) + 20 + hOutros + 20;
+  faixa(y0, y - y0 - 20, "Identificação");
+  // Triagem
+  const y1 = y;
+  seta(lx + boxW / 2, y0 + h1, lx + boxW / 2, y);
+  const h2 = caixa(lx, y, boxW, [`Registros triados (n = ${fmt(x.triados)})`, `   rodada 2 (título e resumo): ${fmt(f.triados_r2)}`, `   já triados na rodada 1: ${fmt(f.triados_r1)}`]); fundo = y + h2;
+  const h2r = caixa(rx, y, boxW, [`Registros excluídos (n = ${fmt(x.exclTriagem)})`, `   rodada 2: ${fmt(f.excl_triagem_r2)}`, `   rodada 1: ${fmt(f.excl_triagem_r1)}`]);
+  seta(lx + boxW, y + 30, rx, y + 30);
+  y += Math.max(h2, h2r) + 20;
+  seta(lx + boxW / 2, fundo, lx + boxW / 2, y);
+  const h3 = caixa(lx, y, boxW, [`Registros após a triagem (n = ${fmt(x.triados - x.exclTriagem)})`]); fundo = y + h3;
+  const h3r = caixa(rx, y, boxW, [`Excluídos por E10, anteriores a 2021 (n = ${fmt(f.e10_bases + f.e10_outros)})`, `   das bases: ${fmt(f.e10_bases)} · de outros métodos: ${fmt(f.e10_outros)}`]);
+  seta(lx + boxW, y + 30, rx, y + 30);
+  y += Math.max(h3, h3r) + 20;
+  seta(lx + boxW / 2, fundo, lx + boxW / 2, y);
+  const h4 = caixa(lx, y, boxW, [`Relatórios buscados (n = ${fmt(x.b.buscados + x.o.buscados)})`, `   das bases: ${fmt(x.b.buscados)} · outros métodos: ${fmt(x.o.buscados)}`]); fundo = y + h4;
+  const h4r = caixa(rx, y, boxW, [`Relatórios não recuperados (n = ${fmt(x.b.nao_recuperados + x.o.nao_recuperados)})`]);
+  seta(lx + boxW, y + 30, rx, y + 30);
+  // outros métodos desce até "buscados"
+  out.push(`<line x1="${rx + boxW / 2}" y1="${yOutros + hOutros}" x2="${rx + boxW / 2}" y2="${yOutros + hOutros + 10}" stroke="#333" stroke-width="1.4"/>`);
+  out.push(`<polyline points="${rx + boxW / 2},${yOutros + hOutros + 10} ${rx + boxW + 15},${yOutros + hOutros + 10} ${rx + boxW + 15},${y + h4 - 12} ${lx + boxW + 6},${y + h4 - 12}" fill="none" stroke="#333" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ponta)"/>`);
+  y += Math.max(h4, h4r) + 20;
+  seta(lx + boxW / 2, fundo, lx + boxW / 2, y);
+  const exclTot = x.b.excluidos + x.o.excluidos;
+  const mot = {}; [x.b.motivos, x.o.motivos].forEach(m => Object.entries(m).forEach(([k, v]) => mot[k] = (mot[k] || 0) + v));
+  const h5 = caixa(lx, y, boxW, [`Relatórios avaliados (n = ${fmt(x.b.avaliados + x.o.avaliados)})`,
+    ...(x.pendentes ? [`   ainda pendentes: ${fmt(x.pendentes)}`] : [])]); fundo = y + h5;
+  const h5r = caixa(rx, y, boxW, [`Relatórios excluídos (n = ${fmt(exclTot)})`, ...motivosTxt(mot).map(s => "   " + s)]);
+  seta(lx + boxW, y + 30, rx, y + 30);
+  const yTri = y1;
+  y += Math.max(h5, h5r) + 20;
+  faixa(yTri, y - yTri - 20, "Triagem");
+  // Inclusão
+  const y2 = y;
+  seta(lx + boxW / 2, fundo, lx + boxW / 2, y);
+  const h6 = caixa(lx, y, boxW, [`Estudos incluídos na revisão (n = ${fmt(x.incluidos)})`, `   das bases: ${fmt(x.b.incluidos)} · outros métodos: ${fmt(x.o.incluidos)}`], { fill: "#e3f3e8" });
+  const hInc = Math.max(h6, 90);
+  y += hInc + 20;
+  faixa(y2, hInc, "Inclusão");
+  const H = y + 10;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+<defs><marker id="ponta" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>${out.join("\n")}</svg>`;
+}
+function desenharFluxo() {
+  const x = calcularFluxo(), c = contar();
+  const mot = {}; [x.b.motivos, x.o.motivos].forEach(m => Object.entries(m).forEach(([k, v]) => mot[k] = (mot[k] || 0) + v));
+  const desc = Object.fromEntries(MOTIVOS);
+  document.getElementById("painel-fluxo").innerHTML = `
+    <div class="cartoes">
+      <div class="cartao"><b>${regs.length}</b><span>relatórios para o texto completo</span></div>
+      <div class="cartao"><b style="color:var(--ok)">${c.incluido}</b><span>incluídos</span></div>
+      <div class="cartao"><b style="color:var(--nao)">${c.excluido}</b><span>excluídos</span></div>
+      <div class="cartao"><b style="color:var(--nr)">${c.nao_recuperado}</b><span>não recuperados</span></div>
+      <div class="cartao"><b>${c.pendente + c.duvida}</b><span>pendentes (${c.duvida} em dúvida)</span></div>
+    </div>
+    ${x.confere ? "" : `<p style="color:var(--nao)">Aviso: as contagens das etapas anteriores não fecham com a lista (${x.b.buscados} buscados das bases).</p>`}
+    <div id="svg-fluxo">${svgFluxo()}</div>
+    <h3>Motivos de exclusão no texto completo</h3>
+    <table><tr><th>Código</th><th>Motivo</th><th>n</th></tr>
+    ${Object.entries(mot).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(desc[k] || "")}</td><td>${v}</td></tr>`).join("") || `<tr><td colspan="3">nenhum ainda</td></tr>`}</table>
+    <h3>Incluídos por questão de pesquisa e modalidade</h3>
+    ${tabelaIncluidos()}`;
+}
+function tabelaIncluidos() {
+  const inc = regs.filter(r => statusDe(r.id) === "incluido");
+  const linhas = QPS.map(q => {
+    const rs = inc.filter(r => (dec(r.id).qps || []).includes(q));
+    return `<tr><td>${q}</td><td>${rs.length}</td>${MODALIDADES.map(m => `<td>${rs.filter(r => (dec(r.id).modalidades || []).includes(m)).length}</td>`).join("")}</tr>`;
+  }).join("");
+  return `<table><tr><th>QP</th><th>Incluídos</th>${MODALIDADES.map(m => `<th>${m}</th>`).join("")}</tr>${linhas}</table>`;
+}
+
+/* ---------- exportação ---------- */
+const CAMPOS_CSV = ["id", "origem", "fonte", "ano", "titulo", "autores", "venue", "doi", "arxiv", "status", "motivo", "motivo_detalhe",
+  "acesso", "qps", "modalidades", "codecs", "codecs_outros", "modelos", "ataques", "ataques_outros", "cenarios", "datasets", "niveis",
+  "metricas", "achados", "impacto", "qualidade", "notas", "triagem_decisao", "triagem_qp", "atualizado"];
+function linhaCSV(r) {
+  const d = dec(r.id);
+  const v = { ...r, ...d, status: statusDe(r.id), triagem_decisao: r.triagem?.decisao || "", triagem_qp: r.triagem?.qp || "" };
+  return CAMPOS_CSV.map(k => {
+    let s = Array.isArray(v[k]) ? v[k].join(";") : (v[k] ?? "");
+    s = String(s);
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  }).join(",");
+}
+function csv(lista) { return "﻿" + CAMPOS_CSV.join(",") + "\n" + lista.map(linhaCSV).join("\n") + "\n"; }
+function baixar(nome, conteudo, tipo) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([conteudo], { type: tipo }));
+  a.download = nome; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function bibtex() {
+  return regs.filter(r => statusDe(r.id) === "incluido").map(r => {
+    const d = dec(r.id);
+    const campos = [["title", `{${r.titulo}}`], ["author", r.autores.replace(/; /g, " and ")], ["year", r.ano],
+      ["journal", r.venue], ["doi", r.doi.startsWith("10.48550/") ? "" : r.doi], ["eprint", r.arxiv], ["archivePrefix", r.arxiv ? "arXiv" : ""],
+      ["note", [(d.qps || []).join(", "), (d.modalidades || []).join(", ")].filter(Boolean).join(". ")]];
+    const corpo = campos.filter(([, v]) => v).map(([k, v]) => `  ${k.padEnd(13)} = {${v}}`).join(",\n");
+    return `@article{${r.id},\n${corpo}\n}`;
+  }).join("\n\n") + "\n";
+}
+function markdownFluxo() {
+  const x = calcularFluxo(), f = x.f, c = contar();
+  const mot = {}; [x.b.motivos, x.o.motivos].forEach(m => Object.entries(m).forEach(([k, v]) => mot[k] = (mot[k] || 0) + v));
+  const desc = Object.fromEntries(MOTIVOS);
+  const L = [];
+  L.push("# Fluxo PRISMA 2020 da revisão sistemática (#43)", "", `Gerado por leitura.html em ${new Date().toLocaleString("pt-BR")}. Dados da lista: ${DADOS.gerado}.`, "");
+  if (x.pendentes) L.push(`> **Leitura incompleta:** ${x.pendentes} relatórios ainda pendentes ou em dúvida.`, "");
+  L.push("## Identificação", "", "| Base | Registros |", "|---|---|");
+  Object.entries(f.bases).forEach(([k, v]) => L.push(`| ${NOME_BASE[k] || k} | ${fmt(v)} |`));
+  L.push(`| **Total** | **${fmt(x.totalBases)}** |`, "");
+  L.push(`- Duplicatas removidas: ${fmt(f.duplicatas)}`, `- Fora de 2016–2026: ${fmt(f.fora_periodo)}`,
+    `- Outros métodos (incluídos da rodada 1 não reencontrados): ${fmt(f.outros_metodos)}`, "");
+  L.push("## Triagem", "", `- Registros triados: ${fmt(x.triados)} (rodada 2: ${fmt(f.triados_r2)}; rodada 1: ${fmt(f.triados_r1)})`,
+    `- Excluídos na triagem: ${fmt(x.exclTriagem)} (rodada 2: ${fmt(f.excl_triagem_r2)}; rodada 1: ${fmt(f.excl_triagem_r1)})`,
+    `- Excluídos por E10 (anteriores a 2021): ${fmt(f.e10_bases + f.e10_outros)} (bases: ${f.e10_bases}; outros métodos: ${f.e10_outros})`,
+    `- Relatórios buscados: ${fmt(x.b.buscados + x.o.buscados)} (bases: ${x.b.buscados}; outros métodos: ${x.o.buscados})`,
+    `- Não recuperados: ${x.b.nao_recuperados + x.o.nao_recuperados}`,
+    `- Avaliados no texto completo: ${x.b.avaliados + x.o.avaliados}`,
+    `- Excluídos no texto completo: ${x.b.excluidos + x.o.excluidos}`, "");
+  L.push("| Código | Motivo | n |", "|---|---|---|");
+  Object.entries(mot).sort().forEach(([k, v]) => L.push(`| ${k} | ${desc[k] || ""} | ${v} |`));
+  L.push("", "## Inclusão", "", `- **Estudos incluídos: ${x.incluidos}** (bases: ${x.b.incluidos}; outros métodos: ${x.o.incluidos})`, "");
+  L.push("| QP | Incluídos | Imagem | Áudio | Vídeo |", "|---|---|---|---|---|");
+  const inc = regs.filter(r => statusDe(r.id) === "incluido");
+  QPS.forEach(q => {
+    const rs = inc.filter(r => (dec(r.id).qps || []).includes(q));
+    L.push(`| ${q} | ${rs.length} | ${MODALIDADES.map(m => rs.filter(r => (dec(r.id).modalidades || []).includes(m)).length).join(" | ")} |`);
+  });
+  L.push("", "## Diagrama (Mermaid)", "", "```mermaid", "flowchart TD",
+    `  A["Registros nas bases<br/>n = ${x.totalBases}"] --> B["Triados<br/>n = ${x.triados}"]`,
+    `  A -.-> A2["Removidos: duplicatas ${f.duplicatas}, fora do período ${f.fora_periodo}"]`,
+    `  B -.-> B2["Excluídos na triagem<br/>n = ${x.exclTriagem}"]`,
+    `  B --> C["Após triagem<br/>n = ${x.triados - x.exclTriagem}"]`,
+    `  O["Outros métodos (rodada 1)<br/>n = ${f.outros_metodos}"] --> D`,
+    `  C -.-> C2["Excluídos por E10<br/>n = ${f.e10_bases + f.e10_outros}"]`,
+    `  C --> D["Buscados<br/>n = ${x.b.buscados + x.o.buscados}"]`,
+    `  D -.-> D2["Não recuperados<br/>n = ${x.b.nao_recuperados + x.o.nao_recuperados}"]`,
+    `  D --> E["Avaliados<br/>n = ${x.b.avaliados + x.o.avaliados}"]`,
+    `  E -.-> E2["Excluídos com motivo<br/>n = ${x.b.excluidos + x.o.excluidos}"]`,
+    `  E --> F["Incluídos<br/>n = ${x.incluidos}"]`, "```", "");
+  return L.join("\n");
+}
+function desenharExport() {
+  const itens = [
+    ["decisoes-texto-completo.csv", "Todos os relatórios com decisão, motivo e extração (uma linha cada).", () => baixar("decisoes-texto-completo.csv", csv(regs), "text/csv")],
+    ["incluidos-extracao.csv", "Só os incluídos, com os campos de extração.", () => baixar("incluidos-extracao.csv", csv(regs.filter(r => statusDe(r.id) === "incluido")), "text/csv")],
+    ["excluidos-motivos.csv", "Excluídos e não recuperados, com motivo (lista exigida pelo PRISMA).", () => baixar("excluidos-motivos.csv", csv(regs.filter(r => ["excluido", "nao_recuperado"].includes(statusDe(r.id)))), "text/csv")],
+    ["prisma-fluxo.md", "Contagens de todas as etapas, motivos, QP × modalidade e diagrama Mermaid.", () => baixar("prisma-fluxo.md", markdownFluxo(), "text/markdown")],
+    ["prisma-fluxo.svg", "Diagrama de fluxo PRISMA 2020 pronto para o texto.", () => baixar("prisma-fluxo.svg", svgFluxo(), "image/svg+xml")],
+    ["incluidos.bib", "BibTeX dos incluídos.", () => baixar("incluidos.bib", bibtex(), "application/x-bibtex")],
+    ["leitura-backup.json", "Cópia de tudo que você preencheu. Guarde no repositório; serve para restaurar.", () => baixar("leitura-backup.json", JSON.stringify({ versao: 1, exportado: new Date().toISOString(), estado }, null, 1), "application/json")],
+  ];
+  document.getElementById("painel-export").innerHTML = `
+    <h2 style="font-size:17px">Arquivos gerados a partir das suas decisões</h2>
+    <p style="color:var(--suave)">O preenchimento fica salvo neste navegador (localStorage). Exporte o backup de vez em quando e salve em <code>docs/tcc/prisma/texto-completo/</code>.</p>
+    <div class="exp">${itens.map(([n, d], i) => `<div class="item"><div><b>${n}</b><p>${d}</p></div><button class="btn" data-i="${i}">Baixar</button></div>`).join("")}
+      <div class="item"><div><b>Restaurar backup</b><p>Carrega um leitura-backup.json. Substitui o que está neste navegador.</p></div>
+        <label class="btn">Escolher arquivo<input type="file" id="importar" accept=".json" hidden></label></div>
+      <div class="item"><div><b>Baixar tudo</b><p>Os sete arquivos de uma vez.</p></div><button class="btn" id="tudo">Baixar tudo</button></div>
+    </div>`;
+  document.querySelectorAll("#painel-export button[data-i]").forEach(b => b.onclick = () => itens[+b.dataset.i][2]());
+  document.getElementById("tudo").onclick = () => itens.forEach(([, , fn], i) => setTimeout(fn, i * 400));
+  document.getElementById("importar").onchange = async e => {
+    const arq = e.target.files[0]; if (!arq) return;
+    try {
+      const j = JSON.parse(await arq.text());
+      const novo = j.estado || j;
+      const desconhecidos = Object.keys(novo).filter(k => !porId[k]).length;
+      if (!confirm(`Restaurar ${Object.keys(novo).length} decisões${desconhecidos ? ` (${desconhecidos} ids desconhecidos serão ignorados)` : ""}? Isso substitui o que está salvo neste navegador.`)) return;
+      estado = Object.fromEntries(Object.entries(novo).filter(([k]) => porId[k]));
+      salvar(); filtrar(); abrir(atual); atualizarProgresso();
+      alert("Backup restaurado.");
+    } catch (err) { alert("Arquivo inválido: " + err.message); }
+  };
+}
+
+/* ---------- abas ---------- */
+document.querySelectorAll("nav.abas button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav.abas button").forEach(x => x.setAttribute("aria-selected", x === b));
+  ["leitura", "fluxo", "export"].forEach(a => document.getElementById("aba-" + a).classList.toggle("oculto", a !== b.dataset.aba));
+  if (b.dataset.aba === "fluxo") desenharFluxo();
+  if (b.dataset.aba === "export") desenharExport();
+}));
+
+const inicial = decodeURIComponent(location.hash.slice(1));
+if (porId[inicial]) atual = inicial;
+filtrar();
+abrir(atual);
+atualizarProgresso();
+</script>
+</body>
+</html>
